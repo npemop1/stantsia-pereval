@@ -35,6 +35,9 @@
             "wits": 1
           }
         }
+      ],
+      "pages": [
+        "Львів у 1934-му — найбільше місто, яке ти бачив. Тут трамваї, кав'ярні, неонова реклама «Бачевських» над Ринком і полісмени в білих рукавичках. Тут на одній вулиці чути польську, ідиш, українську й вірменську, і всі вони сперечаються.\nТи винаймаєш перший у житті «кут» і першої ж ночі не спиш, бо за стіною хтось грає на скрипці. Грає погано, але до ранку."
       ]
     },
     {
@@ -140,7 +143,8 @@
             "petro_refused"
           ]
         }
-      ]
+      ],
+      "character": "characters/petro.png"
     },
     {
       "id": "a2_law_04",
@@ -193,7 +197,8 @@
             "wits": 1
           }
         }
-      ]
+      ],
+      "character": "characters/lina.png"
     },
     {
       "id": "a2_law_05",
@@ -337,7 +342,8 @@
             "humanity": 1
           }
         }
-      ]
+      ],
+      "character": "characters/father_switchman.png"
     },
     {
       "id": "a2_law_08",
@@ -428,7 +434,8 @@
             "humanity": -1
           }
         }
-      ]
+      ],
+      "character": "characters/kuzmych.png"
     },
     {
       "id": "a2_law_09b",
@@ -474,7 +481,8 @@
             "wits": 1
           }
         }
-      ]
+      ],
+      "character": "characters/rozycki.png"
     },
     {
       "id": "a2_law_09c",
@@ -667,7 +675,8 @@
           "text": "Сказати: «За місяць повернешся»",
           "nextSceneId": "a3_law_01"
         }
-      ]
+      ],
+      "character": "characters/tadek.png"
     },
     {
       "id": "a2_med_01",
@@ -709,6 +718,9 @@
             "health": 1
           }
         }
+      ],
+      "pages": [
+        "На медичний факультет приймали сто двадцять. Українців — дванадцять. Євреїв — вісім, і то після скандалу в газетах. Ліна була восьмою.\nУ перший день вам видали білі халати, накрохмалені так, що вони стояли самі. Ліна приміряла свій і сказала: «Як саван». А потім засміялася, бо ти зблід."
       ]
     },
     {
@@ -793,7 +805,8 @@
             "goldman_trust"
           ]
         }
-      ]
+      ],
+      "character": "characters/goldman.png"
     },
     {
       "id": "a2_med_03b",
@@ -810,7 +823,8 @@
             "resilience": -1
           }
         }
-      ]
+      ],
+      "character": "characters/goldman.png"
     },
     {
       "id": "a2_med_04",
@@ -1064,7 +1078,8 @@
             "stefko_reported"
           ]
         }
-      ]
+      ],
+      "character": "characters/stefko.png"
     },
     {
       "id": "a2_med_08b",
@@ -1180,7 +1195,8 @@
             "lina_kiss"
           ]
         }
-      ]
+      ],
+      "character": "characters/lina.png"
     },
     {
       "id": "a2_mil_01",
@@ -1211,6 +1227,9 @@
             "wits": 1
           }
         }
+      ],
+      "pages": [
+        "Військова школа — це перший раз, коли тобі видають усе: чоботи, ремінь, ложку, ковдру, розклад і навіть думки. Твоє прізвище в списку написали «Melniczuk», і капрал читає його так, ніби це лайка.\nСтефко поруч. Він уже знає, де можна курити, кого з капралів можна обдурити і що в їдальні по четвергах дають шкварки."
       ]
     },
     {
@@ -1329,7 +1348,8 @@
             "stefko_betrayed"
           ]
         }
-      ]
+      ],
+      "character": "characters/stefko.png"
     },
     {
       "id": "a2_mil_05",
@@ -1598,7 +1618,8 @@
             "father_flag"
           ]
         }
-      ]
+      ],
+      "character": "characters/stefko.png"
     },
     {
       "id": "a2_home_01",
@@ -1630,6 +1651,9 @@
             "humanity": 1
           }
         }
+      ],
+      "pages": [
+        "Свобода пахне тирсою і ранковою росою. Перші тижні ти прокидаєшся о шостій від звички, а потім лежиш і слухаєш, як іде потяг до міста, той самий, на якому ти їздив чотири роки. Тепер він іде без тебе.\nМама нічого не каже. Мама тре тарілки. Батько каже за вечерею: «Ну, відпочинь. Заслужив». І дивиться в миску довше, ніж треба."
       ]
     },
     {
@@ -1667,7 +1691,8 @@
             "wits": 1
           }
         }
-      ]
+      ],
+      "character": "characters/petro.png"
     },
     {
       "id": "a2_home_03",
@@ -1706,7 +1731,8 @@
           ]
         }
       ],
-      "ambient": "audio/ambient_office.mp3"
+      "ambient": "audio/ambient_office.mp3",
+      "character": "characters/petro.png"
     },
     {
       "id": "a2_home_04",
@@ -1781,7 +1807,8 @@
           }
         }
       ],
-      "ambient": "audio/ambient_station_1928.mp3"
+      "ambient": "audio/ambient_station_1928.mp3",
+      "character": "characters/lina.png"
     },
     {
       "id": "a2_home_05y",
@@ -1818,7 +1845,8 @@
             "asked_yura"
           ]
         }
-      ]
+      ],
+      "character": "characters/yaryna.png"
     },
     {
       "id": "a2_home_06",
@@ -1858,7 +1886,8 @@
             "tadek_letter"
           ]
         }
-      ]
+      ],
+      "character": "characters/mother.png"
     },
     {
       "id": "a2_home_07",
@@ -1894,7 +1923,8 @@
           }
         }
       ],
-      "ambient": "audio/ambient_forest.mp3"
+      "ambient": "audio/ambient_forest.mp3",
+      "character": "characters/petro.png"
     },
     {
       "id": "a2_home_08a",
@@ -1977,7 +2007,8 @@
           ]
         }
       ],
-      "ambient": "audio/ambient_home.mp3"
+      "ambient": "audio/ambient_home.mp3",
+      "character": "characters/hrytsenko.png"
     },
     {
       "id": "a2_home_08c",
@@ -2047,7 +2078,8 @@
           }
         }
       ],
-      "ambient": "audio/ambient_station_1928.mp3"
+      "ambient": "audio/ambient_station_1928.mp3",
+      "character": "characters/stefko.png"
     },
     {
       "id": "a2_home_10",
@@ -2105,7 +2137,7 @@
     },
     {
       "id": "a2_home_11",
-      "bg": "backgrounds/station_war_1939.jpg",
+      "bg": "backgrounds/mobilization_poster_1939.jpg",
       "ambient": "audio/ambient_station_war.mp3",
       "speaker": "Мама",
       "text": "Кінець серпня 1939-го. На дверях пошти — оголошення про загальну мобілізацію. На станції стоять ешелони з гарматами, ніхто не спить.\nУвечері мама приносить конверт. Повістка. Вона тримає його обома руками, ніби той гарячий.\n— Синку… Що робитимеш?",
@@ -2159,7 +2191,11 @@
             "hid_mountains"
           ]
         }
-      ]
+      ],
+      "pages": [
+        "Літо 1939-го видається гарячим і тривожним. По радіо говорять про Гданськ, про «коридор», про гарантії Англії. У корчмі пан Шапіро відмовляється брати злоті «в борг до війни», бо «після війни, панове, буде вже інша валюта».\nНа станції щодня проходять ешелони з гарматами під брезентом. Батько стоїть на стрілці по дванадцять годин і приходить додому такий сірий, що Ганнуся боїться до нього підходити."
+      ],
+      "character": "characters/mother.png"
     }
   ]
 }

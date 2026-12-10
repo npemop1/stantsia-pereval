@@ -47,7 +47,7 @@
     },
     {
       "id": "a1_s02",
-      "bg": "backgrounds/school_class_1932.jpg",
+      "bg": "backgrounds/gymnasium_1930.jpg",
       "ambient": "audio/ambient_school.mp3",
       "speaker": "Професор Корчинський",
       "pages": [
@@ -89,7 +89,8 @@
             "tadek_stood_up"
           ]
         }
-      ]
+      ],
+      "character": "characters/korczynski.png"
     },
     {
       "id": "a1_s03",
@@ -131,7 +132,8 @@
             "health": -1
           }
         }
-      ]
+      ],
+      "character": "characters/ostap.png"
     },
     {
       "id": "a1_s04",
@@ -170,7 +172,8 @@
             "humanity": 1
           }
         }
-      ]
+      ],
+      "character": "characters/stefko.png"
     },
     {
       "id": "a1_s05",
@@ -214,7 +217,8 @@
           ]
         }
       ],
-      "ambient": "audio/ambient_home.mp3"
+      "ambient": "audio/ambient_home.mp3",
+      "character": "characters/mother.png"
     },
     {
       "id": "a1_s06",
@@ -257,11 +261,12 @@
           "text": "Віддати гроші й одразу вертатися",
           "nextSceneId": "a1_s07"
         }
-      ]
+      ],
+      "character": "characters/yaryna.png"
     },
     {
       "id": "a1_s07",
-      "bg": "backgrounds/prosvita_hall_1931.jpg",
+      "bg": "backgrounds/prosvita_dance_1933.jpg",
       "ambient": "audio/ambient_home.mp3",
       "text": "Зима 1933-го. Вечір у «Просвіті»: скрипка, цимбали, пиріжки з маком, тісно й жарко. Ліна прийшла з батьком і стоїть біля дверей, ніби не певна, що їй тут раді. Ярина спустилася з гір на ярмарок, ночує в тітки й теж тут, у новій хустці, яка їй личить так, що старші жінки вже перешіптуються.\nМузики грають «Аркан». Потім повільний вальс. Це вже серйозно.",
       "choices": [
@@ -334,11 +339,12 @@
             "owes_petro"
           ]
         }
-      ]
+      ],
+      "character": "characters/petro.png"
     },
     {
       "id": "a1_s09",
-      "bg": "backgrounds/school_class_1932.jpg",
+      "bg": "backgrounds/matura_exam_1934.jpg",
       "ambient": "audio/ambient_school.mp3",
       "speaker": "Тадек",
       "pages": [
@@ -391,7 +397,8 @@
             "helped_tadek"
           ]
         }
-      ]
+      ],
+      "character": "characters/tadek.png"
     },
     {
       "id": "a1_s10",
@@ -439,7 +446,8 @@
             "health": 1
           }
         }
-      ]
+      ],
+      "character": "characters/father_switchman.png"
     }
   ]
 }

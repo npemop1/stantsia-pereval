@@ -5,7 +5,7 @@
   "scenes": [
     {
       "id": "a0_s01",
-      "bg": "backgrounds/station_pereval_1928.jpg",
+      "bg": "backgrounds/station_dawn_1926.jpg",
       "ambient": "audio/ambient_station_1928.mp3",
       "speaker": "Батько",
       "pages": [
@@ -45,7 +45,8 @@
             "met_stranger"
           ]
         }
-      ]
+      ],
+      "character": "characters/father_switchman.png"
     },
     {
       "id": "a0_s02",
@@ -96,7 +97,8 @@
           ]
         }
       ],
-      "ambient": "audio/ambient_home.mp3"
+      "ambient": "audio/ambient_home.mp3",
+      "character": "characters/mother.png"
     },
     {
       "id": "a0_s03",
@@ -174,7 +176,8 @@
           ]
         }
       ],
-      "ambient": "audio/ambient_station_1928.mp3"
+      "ambient": "audio/ambient_station_1928.mp3",
+      "character": "characters/hoffman.png"
     },
     {
       "id": "a0_s05",
@@ -211,7 +214,7 @@
     },
     {
       "id": "a0_s06",
-      "bg": "backgrounds/tunnel_night_1927.jpg",
+      "bg": "backgrounds/tunnel_door_1927.jpg",
       "speaker": "Батько",
       "text": "Ти бачиш, як батько з дідом Юрою відсувають щось біля самої цегли. Цегла… відходить, як двері. Троє незнайомих по черзі пірнають у чорну щілину. Остання жінка тримає на руках клунок, і клунок тихо плаче.\nТи дихаєш надто голосно. Батько озирається просто на тебе. Довго мовчить. Потім питає тим голосом, яким питають на станції, чи вільна колія:\n— Що бачив?",
       "choices": [
@@ -243,11 +246,12 @@
           }
         }
       ],
-      "ambient": "audio/ambient_rain.mp3"
+      "ambient": "audio/ambient_rain.mp3",
+      "character": "characters/father_switchman.png"
     },
     {
       "id": "a0_s07",
-      "bg": "backgrounds/home_kitchen_1926.jpg",
+      "bg": "backgrounds/blizzard_night_1928.jpg",
       "speaker": "Лікар Гольдман",
       "pages": [
         "Зима 1928-го.\nЛікар Гольдман жив над аптекою, і світло в його вікні горіло до півночі. Лікував він усіх: євреїв і гуцулів, жандармів і злодіїв. З бідних брав яйцями, з багатих брав подвійно, і в Перевалі це вважалося справедливістю.\nДо Мельничуків він заходив без стуку. Ти знав чому: він приймав тебе на мішках з вугіллям і вважав, що має на тебе деяке право."
@@ -285,7 +289,8 @@
           ]
         }
       ],
-      "ambient": "audio/ambient_home.mp3"
+      "ambient": "audio/ambient_home.mp3",
+      "character": "characters/goldman.png"
     },
     {
       "id": "a0_s08",
@@ -360,7 +365,8 @@
             "humanity": 1
           }
         }
-      ]
+      ],
+      "character": "characters/father_switchman.png"
     }
   ]
 }
