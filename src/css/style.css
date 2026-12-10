@@ -214,3 +214,14 @@ html, body {
 .stat.suspicion.lv3 .ic { color: #ff4a3d; animation: eyeBeat 1.6s ease-in-out infinite; }
 .stat.suspicion.lv3 { box-shadow: 0 0 0 1px #ff4a3d88, 0 0 12px #ff4a3d55; }
 @keyframes eyeBeat { 50% { transform: scale(1.18); } }
+
+/* Фінали й «далі буде» */
+.ending-note { display: grid; gap: 4px; padding: 10px 14px; margin-bottom: 4px; border-radius: 14px; text-align: center;
+  background: rgba(233,196,106,.12); border: 1px solid rgba(233,196,106,.45); color: var(--gold, #e9c46a); font: 500 13px/1.35 var(--sans); }
+.ending-note b { font-weight: 700; letter-spacing: .02em; }
+.ending-note span { font-size: 11px; opacity: .8; letter-spacing: .06em; text-transform: uppercase; }
+.ending-note.beta { background: rgba(150,200,195,.1); border-color: rgba(150,200,195,.35); color: var(--ink, #dfeeea); }
+.endings-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; max-height: 50vh; overflow: auto; text-align: left; }
+.endings-list li { padding: 7px 10px; border-radius: 10px; font: 500 13px var(--sans); opacity: .45; border: 1px dashed currentColor; }
+.endings-list li.on { opacity: 1; border-style: solid; color: var(--gold, #e9c46a); }
+.modal-box p { font: 400 13px/1.4 var(--sans); opacity: .85; }

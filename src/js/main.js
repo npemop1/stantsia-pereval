@@ -1,5 +1,5 @@
 import { CONFIG } from './config.js';
-import { loadManifest, getScene, actTitle, newState, meetsRequires, isHidden, chanceOf, applyChoice, canChoose, redirectOf, fixState, choiceHints, professionLabel, statsMeta } from './engine.js';
+import { loadManifest, getScene, actTitle, newState, meetsRequires, isHidden, chanceOf, applyChoice, canChoose, redirectOf, fixState, choiceHints, professionLabel, statsMeta, endingsMeta } from './engine.js';
 import { initTelegram, haptic, buyWithStars, testPayments } from './tg.js';
 import { icon } from './icons.js';
 import { initAudio, playAmbient, sfx, isMuted, toggleMuted } from './audio.js';
@@ -12,6 +12,15 @@ let currentBg;
 let bgLayer = 0;
 let busy = false;
 const wait = (ms) => new Promise((r) => setTimeout(r, ms));
+
+// Відкриті фінали живуть окремо від збереження: нова гра їх не стирає.
+const ENDINGS_KEY = 'pereval_endings_v1';
+const openedEndings = () => { try { return JSON.parse(localStorage.getItem(ENDINGS_KEY)) || []; } catch { return []; } };
+function markEnding(id) {
+  const list = openedEndings();
+  if (!list.includes(id)) { list.push(id); localStorage.setItem(ENDINGS_KEY, JSON.stringify(list)); }
+}
+const BACK = { text: 'Крок назад: спробувати інакше', back: true };
 
 const save = () => localStorage.setItem(CONFIG.SAVE_KEY, JSON.stringify(state));
 function load() {
@@ -103,14 +112,27 @@ async function show(id, prevStats, intro = false) {
 
   const box = $('choices');
   box.innerHTML = '';
+  const endings = endingsMeta();
+  const canBack = (state.history || []).length > 0;
   if (state.stats.health <= 0) {
     $('speaker').hidden = true;
     $('text').textContent = 'Здоров\'я вичерпано. Твоя історія на Перевалі обірвалася.';
+    markEnding('HEALTH');
+    box.append(note(`Фінал «${endings.HEALTH}»`));
     box.append(card({ text: 'Почати спочатку', nextSceneId: 'END' }, true, 0));
+    if (canBack) box.append(card(BACK, true, 1));
     return;
   }
-  scene.choices.filter((c) => !isHidden(c, state))
-    .forEach((c, i) => box.append(card(c, canChoose(c, state), i)));
+  // Недописана гілка: замість службового «у роботі» — чесне «далі буде».
+  const stub = /у роботі/.test(scene.text);
+  if (stub) {
+    $('text').textContent = scene.text.replace(/\n*Продовження[^\n]*у роботі\.?/, '').trim();
+    box.append(note('Далі буде. Ця гілка ще пишеться: спробуй інший вибір або інший шлях.', 'beta'));
+  }
+  if (endings[id]) { markEnding(id); box.append(note(`Фінал «${endings[id]}»`)); }
+  const list = scene.choices.filter((c) => !isHidden(c, state));
+  list.forEach((c, i) => box.append(card(c, canChoose(c, state), i)));
+  if ((stub || endings[id]) && canBack) box.append(card(BACK, true, list.length));
   await reveal(bgChanged, newAct);
 }
 
@@ -121,6 +143,14 @@ async function reveal(bgChanged, newAct) {
   const dialog = $('dialog');
   dialog.classList.remove('enter'); void dialog.offsetWidth; dialog.classList.add('enter');
   $('app').classList.remove('leaving');
+}
+
+function note(text, cls = '') {
+  const n = document.createElement('div');
+  n.className = 'ending-note ' + cls;
+  const total = Object.keys(endingsMeta()).length;
+  n.innerHTML = `<b>${text}</b>` + (cls ? '' : `<span>Відкрито фіналів: ${openedEndings().length} / ${total}</span>`);
+  return n;
 }
 
 function card(choice, enabled, i) {
@@ -150,10 +180,24 @@ function card(choice, enabled, i) {
   return b;
 }
 
+function stepBack() {
+  const prev = JSON.parse(state.history.pop());
+  prev.history = state.history;
+  prev.purchases = state.purchases; // куплене не відкочується
+  state = fixState(prev);
+  save();
+  return show(state.sceneId, null);
+}
+
 async function choose(choice, btn) {
   if (busy) return;
   haptic();
   sfx('choice');
+  if (choice.back) {
+    busy = true; $('app').classList.add('leaving'); await wait(300);
+    try { await stepBack(); } finally { busy = false; }
+    return;
+  }
   if (choice.premium && !state.purchases.includes(choice.premium.product)) {
     btn.disabled = true;
     const status = await buyWithStars(choice.premium.product, choice.premium.stars);
@@ -165,24 +209,48 @@ async function choose(choice, btn) {
   btn.classList.add('picked');
   $('app').classList.add('leaving');
   const prev = { ...state.stats };
+  const { history = [], ...snap } = state;
+  state.history = [...history, JSON.stringify(snap)].slice(-30);
   applyChoice(choice, state);
   await wait(450); // інші вибори гаснуть, діалог іде вниз
   try { await show(state.sceneId, prev); } finally { busy = false; }
 }
 
-function openMenu() {
+function openMenu(view = 'main') {
   const modal = $('modal');
-  modal.innerHTML = `<div class="modal-box">
+  const endings = endingsMeta();
+  const opened = openedEndings();
+  const total = Object.keys(endings).length;
+  modal.innerHTML = view === 'endings'
+    ? `<div class="modal-box">
+      <div class="modal-title">Фінали · ${opened.length} / ${total}</div>
+      <ul class="endings-list">${Object.entries(endings).map(([id, t]) =>
+        `<li class="${opened.includes(id) ? 'on' : ''}">${opened.includes(id) ? t : 'Ще не відкрито'}</li>`).join('')}</ul>
+      <button data-a="main">Назад</button>
+    </div>`
+    : view === 'confirm'
+    ? `<div class="modal-box">
+      <div class="modal-title">Почати заново?</div>
+      <p>Поточне проходження зникне. Відкриті фінали лишаться.</p>
+      <button data-a="restart" class="pay">Так, нова гра</button>
+      <button data-a="main">Ні</button>
+    </div>`
+    : `<div class="modal-box">
       <div class="modal-title">Меню</div>
       <button data-a="close" class="pay">Продовжити</button>
-      <button data-a="restart">Нова гра</button>
+      ${(state.history || []).length ? '<button data-a="back">Крок назад</button>' : ''}
+      <button data-a="endings">Фінали · ${opened.length} / ${total}</button>
+      <button data-a="confirm">Нова гра</button>
     </div>`;
   modal.hidden = false;
   modal.onclick = (e) => {
     const a = e.target.dataset?.a;
     if (!a && e.target !== modal) return;
+    sfx('click');
+    if (a === 'endings' || a === 'confirm' || a === 'main') return openMenu(a);
     modal.hidden = true; modal.onclick = null;
     if (a === 'restart') { state = newState(); save(); show(state.sceneId, null, true); }
+    if (a === 'back' && !busy) stepBack();
   };
 }
 

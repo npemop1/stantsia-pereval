@@ -107,6 +107,9 @@ for (const [id, { scene, file }] of scenes) {
   if (choices.length && !free) warn(`${file}:${id}: усі вибори мають умови/оплату — гравець може застрягти`);
 }
 
+for (const id of Object.keys(manifest.endings || {})) if (id !== 'HEALTH' && !scenes.has(id)) err(`manifest.endings: сцени "${id}" не існує`);
+for (const [id, { scene, file }] of scenes) if (/Кінець\./.test(scene.text) && !(manifest.endings || {})[id]) warn(`${file}:${id}: схожа на фінал, але немає в manifest.endings`);
+
 // Досяжність від стартової сцени
 const seen = new Set();
 const stack = [manifest.start];

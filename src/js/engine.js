@@ -119,3 +119,4 @@ export function choiceHints(choice) {
 
 export const professionLabel = (p) => manifest.professions[p] ?? p;
 export const statsMeta = () => manifest.stats;
+export const endingsMeta = () => manifest.endings || {};
