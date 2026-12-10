@@ -1,0 +1,121 @@
+{
+  "act": "act1_school",
+  "title": "Акт 1. Гімназія (1930–1934)",
+  "scenes": [
+    {
+      "id": "a1_s01",
+      "bg": "backgrounds/train_carriage_1930.jpg",
+      "ambient": "audio/ambient_station_1928.mp3",
+      "text": "Осінь 1930-го. Ранковий потяг до повітового міста, третій клас, дерев'яні лавки. Тадек розклав латину на колінах. Ліна з дівочої гімназії сидить біля вікна з книжкою. Стефко, як завжди, стоїть на площадці між вагонами, де не можна.",
+      "choices": [
+        { "text": "Сісти до Тадека й списати латину", "nextSceneId": "a1_s02", "effects": { "wits": 1 }, "setFlags": ["tadek_friend"] },
+        { "text": "Сісти навпроти Ліни", "nextSceneId": "a1_s02", "effects": { "humanity": 1 }, "setFlags": ["lina_met"] },
+        { "text": "Вийти до Стефка на площадку", "nextSceneId": "a1_s02", "effects": { "resilience": 1 }, "setFlags": ["stefko_trust"] }
+      ]
+    },
+    {
+      "id": "a1_s02",
+      "bg": "backgrounds/school_class_1932.jpg",
+      "ambient": "audio/ambient_school.mp3",
+      "speaker": "Професор Корчинський",
+      "text": "Урок історії. Професор Корчинський зупиняється біля твоєї парти.\n— Мельничук, поясніть класу, чому ваша «Україна» існує лише в читальнях.\nКлас затихає. Тадек дивиться в підлогу, у нього червоніють вуха.",
+      "choices": [
+        { "text": "Відповісти рівно й по фактах", "nextSceneId": "a1_s03", "effects": { "influence": 1, "resilience": 1 }, "setFlags": ["rebel"] },
+        { "text": "«Не можу знати, пане професоре»", "nextSceneId": "a1_s03", "effects": { "wits": 1 } },
+        { "text": "Мовчати, поки Тадек не підніме руку замість тебе", "nextSceneId": "a1_s03", "requires": { "flags": ["tadek_friend"] }, "effects": { "humanity": 1 } }
+      ]
+    },
+    {
+      "id": "a1_s03",
+      "bg": "backgrounds/prosvita_hall_1931.jpg",
+      "speaker": "Остап Дмитрович",
+      "text": "У читальні «Просвіти» пахне гасом і старим папером. Остап Дмитрович зачиняє вікно, хоч надворі тепло.\n— На Різдво ставимо виставу. Потрібен хтось, хто не боїться сцени. І хтось, хто вміє тримати язик за зубами, бо в залі буде поліція.",
+      "choices": [
+        { "text": "Грати в виставі", "nextSceneId": "a1_s04", "effects": { "influence": 1, "humanity": 1 } },
+        { "text": "Взятися за бібліотеку й каталоги", "nextSceneId": "a1_s04", "effects": { "wits": 1 } },
+        { "text": "Відмовитись: по вечорах ти розвантажуєш вагони за гроші", "nextSceneId": "a1_s04", "effects": { "resilience": 1, "health": -1 } }
+      ]
+    },
+    {
+      "id": "a1_s04",
+      "bg": "backgrounds/depot_1926.jpg",
+      "speaker": "Стефко",
+      "text": "Стефко ловить тебе за депо, під пахвою пачка, загорнута в «Діло».\n— Треба рознести до ранку. Двадцять хат. Ти знаєш, де собаки злі, а я ні.\nВін не каже, що в пачці. Йому й не треба.",
+      "choices": [
+        { "text": "Розносити разом", "nextSceneId": "a1_s05", "effects": { "resilience": 1, "influence": 1 }, "setFlags": ["stefko_trust", "underground_seed"] },
+        { "text": "«Ні. І тобі не раджу»", "nextSceneId": "a1_s05", "effects": { "wits": 1 }, "setFlags": ["stefko_distance"] },
+        { "text": "Сказати, де злі собаки, але не йти", "nextSceneId": "a1_s05", "effects": { "humanity": 1 } }
+      ]
+    },
+    {
+      "id": "a1_s05",
+      "bg": "backgrounds/home_kitchen_1926.jpg",
+      "speaker": "Мама",
+      "text": "Березень 1932-го. Батькові на зчепленні розчавило руку. Він лежить і дивиться в стелю, мама вже двічі ходила до начальника станції. Пенсії не дадуть.\n— Гімназію не кидай, — каже мама. — Щось придумаємо.\nВона не знає що.",
+      "choices": [
+        { "text": "Найнятися на нічні розвантаження", "nextSceneId": "a1_s06", "effects": { "resilience": 1, "health": -1 } },
+        { "text": "Попросити Гофмана взяти тебе учнем у депо на літо", "nextSceneId": "a1_s06", "effects": { "wits": 1 } },
+        { "text": "Піти до Гриценка: кажуть, у поліції «є робота»", "nextSceneId": "a1_s06", "effects": { "influence": 1 }, "setFlags": ["owes_hrytsenko"] }
+      ]
+    },
+    {
+      "id": "a1_s06",
+      "bg": "backgrounds/polonyna_summer_1932.jpg",
+      "ambient": "audio/ambient_mountains.mp3",
+      "speaker": "Ярина",
+      "text": "Літо. Батько посилає тебе до діда Юри на полонину відвезти борг. Діда нема, є його онука — боса, з батогом, сердита на вівцю, яка не хоче йти.\n— Ти міський? То тримай за ріг, міський, і не пищи.",
+      "choices": [
+        { "text": "Лишитися на тиждень помогти з вівцями", "nextSceneId": "a1_s07", "effects": { "resilience": 1, "health": 1 }, "setFlags": ["yaryna_met"] },
+        { "text": "Спитати її про старий тунель", "nextSceneId": "a1_s07", "requires": { "flags": ["saw_tunnel"] }, "effects": { "wits": 1 }, "setFlags": ["yaryna_met", "yaryna_tunnel"] },
+        { "text": "Віддати гроші й одразу вертатися", "nextSceneId": "a1_s07" }
+      ]
+    },
+    {
+      "id": "a1_s07",
+      "bg": "backgrounds/prosvita_hall_1931.jpg",
+      "ambient": "audio/ambient_school.mp3",
+      "text": "Зима 1933-го. Вечір у «Просвіті»: скрипка, пиріжки, тісно й жарко. Ліна прийшла з батьком і стоїть біля дверей, наче не певна, що їй тут раді. Ярина спустилася з гір на ярмарок і ночує в тітки — вона теж тут, у новій хустці.",
+      "choices": [
+        { "text": "Запросити до танцю Ліну", "nextSceneId": "a1_s08", "effects": { "humanity": 1 }, "setFlags": ["lina_love"] },
+        { "text": "Запросити Ярину", "nextSceneId": "a1_s08", "requires": { "flags": ["yaryna_met"] }, "effects": { "resilience": 1 }, "setFlags": ["yaryna_love"] },
+        { "text": "Стояти з хлопцями й удавати, що танці — то дурниці", "nextSceneId": "a1_s08", "effects": { "wits": 1 } }
+      ]
+    },
+    {
+      "id": "a1_s08",
+      "bg": "backgrounds/station_pereval_1928.jpg",
+      "ambient": "audio/ambient_station_1928.mp3",
+      "speaker": "Петрусь",
+      "text": "Петрусь давно кинув школу, стругає дошки на тартаку в дядька. Нова кепка, цигарки, гроші в кишені.\n— Нащо тобі ті книжки? Підеш у пани — тебе й заберуть першим, коли щось почнеться. А мене ніде не чекають. І добре!",
+      "choices": [
+        { "text": "«А може, ти й правий»", "nextSceneId": "a1_s09", "effects": { "influence": 1 }, "setFlags": ["petro_way"] },
+        { "text": "«Чекатимуть, Петрусю. Усіх чекатимуть»", "nextSceneId": "a1_s09", "effects": { "wits": 1 } },
+        { "text": "Позичити в нього грошей для мами", "nextSceneId": "a1_s09", "effects": { "humanity": 1 }, "setFlags": ["owes_petro"] }
+      ]
+    },
+    {
+      "id": "a1_s09",
+      "bg": "backgrounds/school_class_1932.jpg",
+      "ambient": "audio/ambient_school.mp3",
+      "speaker": "Тадек",
+      "text": "Травень 1934-го, матура. Письмовий з польської. Комісія ходить між рядами, годинник на стіні цокає голосніше за серце.\nТадек на сусідній парті блідий як крейда, у нього пустий аркуш.\n— Андрію… перше речення. Тільки перше.",
+      "choices": [
+        { "text": "Посунути свій аркуш так, щоб він бачив", "nextSceneId": "a1_s10", "effects": { "humanity": 1 }, "setFlags": ["tadek_friend", "helped_tadek"] },
+        { "text": "Писати своє й не озиратися", "nextSceneId": "a1_s10", "effects": { "wits": 1 } },
+        { "text": "Попросити води, щоб відволікти комісію", "nextSceneId": "a1_s10", "effects": { "wits": 1, "influence": 1 } }
+      ]
+    },
+    {
+      "id": "a1_s10",
+      "bg": "backgrounds/home_kitchen_1926.jpg",
+      "speaker": "Мама",
+      "text": "Атестат лежить на столі, на ньому стоїть тарілка, щоб не скрутився. Мама вже все вирішила: право, Львів. Батько з перебинтованою рукою мовчить. Ганнуся каже, що лікарем бути краще, бо лікарів усі люблять.\nСтефко йде до військової школи. Петрусь лишається вдома.\nА ти?",
+      "choices": [
+        { "text": "Право у Львові — стати юристом", "nextSceneId": "a2_law_01", "setProfession": "lawyer", "setTitle": "Студент права", "effects": { "influence": 1 } },
+        { "text": "Медичний факультет — стати лікарем", "nextSceneId": "a2_med_01", "setProfession": "medic", "setTitle": "Студент-медик", "effects": { "humanity": 1 } },
+        { "text": "Військова школа разом зі Стефком", "nextSceneId": "a2_mil_01", "setProfession": "military", "setTitle": "Курсант", "effects": { "resilience": 1 } },
+        { "text": "Нікуди не вступати — побути вдома", "nextSceneId": "a2_home_01", "setProfession": "none", "setTitle": "Безробітний", "effects": { "health": 1 } }
+      ]
+    }
+  ]
+}

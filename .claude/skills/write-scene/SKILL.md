@@ -19,11 +19,11 @@ description: Додати або змінити сцени новели в JSON-
   ] }
 ```
 4. Правила:
-   - Стати лише: `resilience influence humanity wits health` + `profession` (`none lawyer medic locksmith`).
+   - Стати лише: `resilience influence humanity wits health` + `profession` (`none lawyer medic military`); посада — `setTitle`.
    - Кожна сцена має ≥1 вибір БЕЗ `requires` (щоб гравець не застряг). Кінцева сцена — вибір з `nextSceneId: "END"`.
    - `effects` зазвичай ±1, рідко ±2. `health` зменшуй за ризик. Підказки на кнопках генеруються самі — не пиши «(+1 Кмітливість)» у `text`.
-   - Вибір фаху: `"setProfession": "lawyer" | "medic" | "locksmith"` (Юрист / Медик / Слюсар).
-   - Гілки війни: військовий (resilience, health), робота за фахом (`requires.profession`), ухиляння/переховування (wits, humanity). Гілки сходяться у спільну сцену-вузол.
+   - Вибір шляху (акт 1): `"setProfession": "lawyer" | "medic" | "military" | "none"` + `setTitle`.
+   - Гілки й перехресні сцени — за STORY_BIBLE.md. Гілки сходяться у спільні сцени-вузли (дім, родина, кохання).
    - Прапорці подій: `"setFlags": ["helped_jew_family"]`, перевірка `requires.flags` / `requires.notFlags`.
    - Premium-вибір — лише як додатковий шлях, ніколи не єдиний.
    - Історична точність: Карпати 1920–1945; без прославлення жодної окупаційної влади.

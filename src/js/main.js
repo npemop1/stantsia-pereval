@@ -1,5 +1,5 @@
 import { CONFIG } from './config.js';
-import { loadManifest, getScene, actTitle, newState, meetsRequires, applyChoice, choiceHints, professionLabel, statsMeta } from './engine.js';
+import { loadManifest, getScene, actTitle, newState, meetsRequires, isHidden, applyChoice, choiceHints, professionLabel, statsMeta } from './engine.js';
 import { initTelegram, haptic, buyWithStars, testPayments } from './tg.js';
 import { icon } from './icons.js';
 import { initAudio, playAmbient, sfx, isMuted, toggleMuted } from './audio.js';
@@ -28,7 +28,8 @@ function renderStats(prev) {
     const delta = d ? `<b class="delta">${d > 0 ? '+' : '−'}${Math.abs(d)}</b>` : '';
     return `<span class="stat ${k} ${cls}" title="${m.label}">${icon(k)}<i>${v}</i>${delta}</span>`;
   }).join('');
-  const prof = state.profession === 'none' ? '' : `<span class="prof">${icon('briefcase')}${professionLabel(state.profession)}</span>`;
+  const role = state.title || (state.profession === 'none' ? '' : professionLabel(state.profession));
+  const prof = role ? `<span class="prof">${icon('briefcase')}${role}</span>` : '';
   $('badge').innerHTML = prof + (testPayments ? '<span class="test">TEST</span>' : '');
 }
 
@@ -102,7 +103,8 @@ async function show(id, prevStats, intro = false) {
     box.append(card({ text: 'Почати спочатку', nextSceneId: 'END' }, true, 0));
     return;
   }
-  scene.choices.forEach((c, i) => box.append(card(c, meetsRequires(c.requires, state), i)));
+  scene.choices.filter((c) => !isHidden(c, state))
+    .forEach((c, i) => box.append(card(c, meetsRequires(c.requires, state), i)));
   await reveal(bgChanged, newAct);
 }
 

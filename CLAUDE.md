@@ -24,18 +24,19 @@ STORY_BIBLE.md             світ, герої, акти, таємниця, ф�
 
 ## Стати (ключі тільки англійською, підписи — у manifest.json)
 `resilience` Стійкість · `influence` Вплив · `humanity` Людяність · `wits` Кмітливість ·
-`health` Здоров'я (0 → кінець гри) · `profession`: `none` | `lawyer` Юрист | `medic` Медик | `locksmith` Слюсар.
+`health` Здоров'я (0 → кінець гри) · `profession`: `none` Без фаху | `lawyer` Юрист | `medic` Медик | `military` Військовий.
+`title` — посада на значку (setTitle): «Студент права», «Суддя», «Поручник», «Ухилянт»…
 Числові стати 0–10, рушій обрізає межі.
 
 ## Сюжет: модульне зберігання
-- Акти: `act0_childhood.json` (a0_), `act1_1939.json` (a1_), далі `act2_1941.json` (a2_)... Префікс id = акт.
+- Акти й роки — у STORY_BIBLE.md («Акти»). Файли `actN_<назва>.json`, префікс id `aN_`.
 - Новий акт: створити файл + додати рядок у `manifest.json` → `acts`. Рушій вантажить акт ліниво.
 - Сцена: `{id, bg?, character?, ambient?, speaker?, text, choices[]}`. `ambient`: "audio/x.mp3" — грати, null — тиша, немає поля — лишити поточний.
-- Вибір: `{text, nextSceneId, effects?, requires?, setProfession?, setFlags?, premium?}`.
+- Вибір: `{text, nextSceneId, effects?, requires?, setProfession?, setTitle?, setFlags?, premium?}`.
   - `effects`: `{"wits":1,"health":-1}`; `requires`: `{"wits":3,"profession":["medic"],"flags":["x"],"notFlags":["y"]}`.
   - `premium`: `{"product":"id","stars":25}` — ціну задає бекенд, тут лише показ.
 - Підказки статів на кнопках рушій генерує сам з `effects`/`requires` — не дублювати в тексті.
-- Гілки війни: військовий / робота за фахом / ухиляння-переховування.
+- Чотири шляхи й перехресні сцени між ними — STORY_BIBLE.md («Чотири шляхи», «Перехресні сцени»).
 
 ## Telegram Stars
 - Бой: бекенд бота робить `createInvoiceLink` (currency `XTR`, provider_token порожній), фронт → `openInvoice`.

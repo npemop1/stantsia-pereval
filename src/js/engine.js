@@ -34,7 +34,7 @@ export async function getScene(id) {
 export function newState() {
   const stats = {};
   for (const [k, v] of Object.entries(manifest.stats)) stats[k] = v.start ?? 0;
-  return { sceneId: manifest.start, stats, profession: 'none', flags: [], purchases: [] };
+  return { sceneId: manifest.start, stats, profession: 'none', title: '', flags: [], purchases: [] };
 }
 
 export function meetsRequires(req, st) {
@@ -47,12 +47,20 @@ export function meetsRequires(req, st) {
   });
 }
 
+/** Вибори з умовою на прапорці — таємні: якщо умова не виконана, їх не видно взагалі. */
+export function isHidden(choice, st) {
+  const r = choice.requires;
+  if (!r || (!r.flags && !r.notFlags)) return false;
+  return !meetsRequires({ flags: r.flags || [], notFlags: r.notFlags || [] }, st);
+}
+
 export function applyChoice(choice, st) {
   const [min, max] = manifest.statRange;
   for (const [k, d] of Object.entries(choice.effects || {})) {
     st.stats[k] = Math.min(max, Math.max(min, (st.stats[k] ?? 0) + d));
   }
   if (choice.setProfession) st.profession = choice.setProfession;
+  if (choice.setTitle !== undefined) st.title = choice.setTitle; // посада: «Суддя», «Поручник»…
   for (const f of choice.setFlags || []) if (!st.flags.includes(f)) st.flags.push(f);
   st.sceneId = choice.nextSceneId;
 }
