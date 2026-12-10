@@ -1147,6 +1147,212 @@
           ]
         }
       ]
+    },
+    {
+      "id": "a3_mil_01",
+      "bg": "backgrounds/trenches_1939.jpg",
+      "ambient": "audio/ambient_station_war.mp3",
+      "text": "Вересень 1939-го, під Яворовом. Німці йдуть не так, як вчили в школі: спершу літаки, потім танки, а піхота аж потім, і то неохоче.\nВаш батальйон тримає міст через річку вже другу добу. По радіо тиша. Від сусідів тиша. Тільки дим на обрії, щоразу ближче.",
+      "choices": [
+        {
+          "text": "Підірвати міст і відвести батальйон, поки не оточили",
+          "nextSceneId": "a3_mil_02",
+          "requires": {
+            "flags": [
+              "path_command"
+            ]
+          },
+          "effects": {
+            "wits": 2,
+            "influence": 1
+          },
+          "setFlags": [
+            "saved_battalion"
+          ]
+        },
+        {
+          "text": "Тримати міст за наказом до останнього",
+          "nextSceneId": "a3_mil_02",
+          "requires": {
+            "flags": [
+              "path_command"
+            ]
+          },
+          "effects": {
+            "resilience": 2,
+            "health": -1
+          },
+          "chance": {
+            "base": 0.3,
+            "bonus": {
+              "resilience": 0.04
+            },
+            "bonusFlags": {
+              "trained": 0.2
+            },
+            "fail": "a3_mil_dead"
+          }
+        },
+        {
+          "text": "Повести взвод у нічну контратаку на їхні танки",
+          "nextSceneId": "a3_mil_02",
+          "requires": {
+            "flags": [
+              "path_assault"
+            ]
+          },
+          "effects": {
+            "resilience": 2,
+            "influence": 1,
+            "health": -1
+          },
+          "setFlags": [
+            "hero_bridge"
+          ],
+          "chance": {
+            "base": 0.35,
+            "bonus": {
+              "resilience": 0.04
+            },
+            "bonusFlags": {
+              "trained": 0.2
+            },
+            "fail": "a3_mil_dead"
+          }
+        },
+        {
+          "text": "Винести поранених з-під мосту під вогнем",
+          "nextSceneId": "a3_mil_02",
+          "requires": {
+            "flags": [
+              "path_assault"
+            ]
+          },
+          "effects": {
+            "humanity": 2,
+            "health": -2
+          },
+          "chance": {
+            "base": 0.5,
+            "bonus": {
+              "resilience": 0.03
+            },
+            "fail": "a3_mil_dead"
+          }
+        },
+        {
+          "text": "Спалити теки «Двійки» з прізвищами українців",
+          "nextSceneId": "a3_mil_02",
+          "requires": {
+            "flags": [
+              "path_intel"
+            ]
+          },
+          "effects": {
+            "humanity": 2,
+            "suspicion": 2
+          },
+          "setFlags": [
+            "burned_intel"
+          ]
+        },
+        {
+          "text": "Забрати теки з собою: знадобляться будь-якій владі",
+          "nextSceneId": "a3_mil_02",
+          "requires": {
+            "flags": [
+              "path_intel"
+            ]
+          },
+          "effects": {
+            "influence": 2,
+            "humanity": -1
+          },
+          "setFlags": [
+            "kept_intel"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "a3_mil_dead",
+      "bg": "backgrounds/trenches_1939.jpg",
+      "ambient": null,
+      "text": "Ти навіть не чуєш вибуху. Просто небо раптом опиняється внизу, а земля вгорі, і хтось далеко кличе тебе на ім'я.\nУ полковій книзі напишуть: «підпоручник Мельничук, поляг 14.IX.1939». З помилкою в прізвищі.\n\nКінець. Андрій Мельничук, 1916–1939.",
+      "choices": [
+        {
+          "text": "Почати спочатку",
+          "nextSceneId": "END"
+        }
+      ]
+    },
+    {
+      "id": "a3_mil_02",
+      "bg": "backgrounds/mountain_hideout_1939.jpg",
+      "ambient": "audio/ambient_mountains.mp3",
+      "text": "17 вересня. Від Червоної армії приходять листівки: «Солдати, вбивайте своїх офіцерів». Деякі солдати читають їх і довго дивляться на тебе.\nДо твого перевалу день ходу. За ним Угорщина, табір для інтернованих, а може, Франція й нова армія. Позаду совіти, а вони вже беруть офіцерів окремо від рядових.",
+      "choices": [
+        {
+          "text": "Вести своїх людей через перевал до Угорщини",
+          "nextSceneId": "a4_hungary_01",
+          "effects": {
+            "resilience": 1,
+            "influence": 1
+          },
+          "setFlags": [
+            "led_to_hungary"
+          ],
+          "setTitle": "Інтернований"
+        },
+        {
+          "text": "Здатися совітам разом із батальйоном",
+          "nextSceneId": "a3_mil_katyn",
+          "effects": {
+            "resilience": -1
+          }
+        },
+        {
+          "text": "Зняти погони, переодягнутися й піти додому",
+          "nextSceneId": "a4_mil_01",
+          "effects": {
+            "wits": 1,
+            "suspicion": 3
+          },
+          "setFlags": [
+            "hid_officer"
+          ],
+          "setTitle": "Колишній офіцер"
+        },
+        {
+          "text": "Знайти Стефка: у лісі вже збираються свої",
+          "nextSceneId": "a4_mil_underground",
+          "requires": {
+            "flags": [
+              "stefko_trust"
+            ]
+          },
+          "effects": {
+            "resilience": 1,
+            "suspicion": 2
+          },
+          "setFlags": [
+            "underground"
+          ],
+          "setTitle": "Підпільник"
+        }
+      ]
+    },
+    {
+      "id": "a3_mil_katyn",
+      "bg": "backgrounds/station_war_1939.jpg",
+      "ambient": null,
+      "text": "Офіцерів відділяють на другий день. Рядових відпускають по домах, а вас вантажать у вагони з написом «Старобільськ». Кажуть, на перевірку. Кажуть, ненадовго.\nТи пишеш мамі одну листівку, навесні 1940-го. Вона дійде. Більше нічого не дійде.\n\nКінець. Андрій Мельничук, підпоручник, 1916–1940.",
+      "choices": [
+        {
+          "text": "Почати спочатку",
+          "nextSceneId": "END"
+        }
+      ]
     }
   ]
 }
