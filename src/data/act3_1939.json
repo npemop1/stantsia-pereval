@@ -1,0 +1,42 @@
+{
+  "act": "act3_1939",
+  "title": "Акт 3. Вересень 1939",
+  "scenes": [
+    {
+      "id": "a3_mob_01",
+      "bg": "backgrounds/station_war_1939.jpg",
+      "ambient": "audio/ambient_station_war.mp3",
+      "text": "Збірний пункт на станції. Тобі дають чужу шинель на два розміри більшу.\n\nПродовження — у роботі.",
+      "choices": [
+        {
+          "text": "Почати спочатку",
+          "nextSceneId": "END"
+        }
+      ]
+    },
+    {
+      "id": "a3_vol_01",
+      "bg": "backgrounds/station_war_1939.jpg",
+      "ambient": "audio/ambient_station_war.mp3",
+      "text": "Ти приходиш сам, і писар уперше дивиться на тебе з повагою.\n\nПродовження — у роботі.",
+      "choices": [
+        {
+          "text": "Почати спочатку",
+          "nextSceneId": "END"
+        }
+      ]
+    },
+    {
+      "id": "a3_hide_01",
+      "bg": "backgrounds/attic_1939.jpg",
+      "ambient": null,
+      "text": "Горище. Пил, сухе листя тютюну, щілина між дошками, через яку видно вулицю. Перший день здається пригодою.\n\nПродовження — у роботі.",
+      "choices": [
+        {
+          "text": "Почати спочатку",
+          "nextSceneId": "END"
+        }
+      ]
+    }
+  ]
+}

@@ -7,28 +7,592 @@
       "bg": "backgrounds/lviv_university_1934.jpg",
       "ambient": null,
       "text": "Львів, жовтень 1934-го. Університет пахне вологим каменем. Тадек займає тобі місце в авдиторії, як колись у потязі.\n\nПродовження гілки юриста — у роботі.",
-      "choices": [ { "text": "Почати спочатку", "nextSceneId": "END" } ]
+      "choices": [
+        {
+          "text": "Почати спочатку",
+          "nextSceneId": "END"
+        }
+      ]
     },
     {
       "id": "a2_med_01",
       "bg": "backgrounds/lviv_university_1934.jpg",
       "ambient": null,
       "text": "Львів, жовтень 1934-го. Анатомічний театр, перше заняття. Ліна стоїть поруч і не відводить очей, коли інші відводять.\n\nПродовження гілки медика — у роботі.",
-      "choices": [ { "text": "Почати спочатку", "nextSceneId": "END" } ]
+      "choices": [
+        {
+          "text": "Почати спочатку",
+          "nextSceneId": "END"
+        }
+      ]
     },
     {
       "id": "a2_mil_01",
       "bg": "backgrounds/military_school_1934.jpg",
       "ambient": null,
       "text": "Жовтень 1934-го. Плац, підйом о п'ятій, чужа мова команд. Стефко шепоче в строю: «Вчимося. Решта потім».\n\nПродовження гілки військового — у роботі.",
-      "choices": [ { "text": "Почати спочатку", "nextSceneId": "END" } ]
+      "choices": [
+        {
+          "text": "Почати спочатку",
+          "nextSceneId": "END"
+        }
+      ]
     },
     {
       "id": "a2_home_01",
       "bg": "backgrounds/station_pereval_1928.jpg",
       "ambient": "audio/ambient_station_1928.mp3",
-      "text": "Осінь 1934-го. Друзі роз'їхалися, а ти висипаєшся. Петрусь кличе на тартак «на пару днів», увечері корчма. Мама не дивиться тобі в очі, але ж ніхто тебе нікуди й не жене.\n\nПродовження гілки «вдома» — у роботі.",
-      "choices": [ { "text": "Почати спочатку", "nextSceneId": "END" } ]
+      "text": "Осінь 1934-го. Друзі роз'їхалися: хто до Львова, хто на плац. А ти вперше за роки висипаєшся. Ніхто не викликає до дошки, ніхто не питає латину.\nПетрусь свистить під вікном: на тартаку бракує рук, платять щоп'ятниці.",
+      "choices": [
+        {
+          "text": "Піти з Петрусем на тартак",
+          "nextSceneId": "a2_home_02",
+          "effects": {
+            "resilience": 1
+          },
+          "setFlags": [
+            "petro_close"
+          ]
+        },
+        {
+          "text": "Ловити пструга в потоці й нікуди не поспішати",
+          "nextSceneId": "a2_home_02",
+          "effects": {
+            "health": 1
+          }
+        },
+        {
+          "text": "Помагати батькові на станції, хоч за це не платять",
+          "nextSceneId": "a2_home_02",
+          "effects": {
+            "humanity": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "a2_home_02",
+      "bg": "backgrounds/tavern_1935.jpg",
+      "ambient": "audio/ambient_school.mp3",
+      "speaker": "Петрусь",
+      "text": "Зима 1935-го. У корчмі тепло, накурено, хтось грає на цимбалах. Петрусь кладе на стіл карти й дві злотівки.\n— Тут люди за вечір більше мають, ніж твій Тадек за місяць у тому Львові.\nЗа сусіднім столом сидять Гриценкові хлопці з поліції й дивляться на ваші гроші.",
+      "choices": [
+        {
+          "text": "Сісти грати",
+          "nextSceneId": "a2_home_03",
+          "effects": {
+            "influence": 1
+          },
+          "setFlags": [
+            "gambler"
+          ]
+        },
+        {
+          "text": "Випити з поліцаями, раз уже дивляться",
+          "nextSceneId": "a2_home_03",
+          "effects": {
+            "influence": 1,
+            "health": -1
+          },
+          "setFlags": [
+            "knows_police"
+          ]
+        },
+        {
+          "text": "Допити пиво й піти додому",
+          "nextSceneId": "a2_home_03",
+          "effects": {
+            "wits": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "a2_home_03",
+      "bg": "backgrounds/draft_board_1935.jpg",
+      "speaker": "Петрусь",
+      "text": "Весна 1935-го. Повітова призовна комісія: черга хлопців у самих підштаниках, лікар-поляк із байдужими руками. Петрусь шепоче:\n— Кашляй. Кажи, що серце. Мене так уже раз відпустили.\nВ кінці коридору курить Гриценко. Він теж тут «по службі».",
+      "choices": [
+        {
+          "text": "Кашляти й скаржитися на серце",
+          "nextSceneId": "a2_home_04",
+          "effects": {
+            "wits": 1
+          },
+          "setFlags": [
+            "fake_ill"
+          ]
+        },
+        {
+          "text": "Підійти до Гриценка: «Може, якось можна?»",
+          "nextSceneId": "a2_home_04",
+          "effects": {
+            "influence": 1
+          },
+          "setFlags": [
+            "owes_hrytsenko"
+          ]
+        },
+        {
+          "text": "Нічого не вигадувати",
+          "nextSceneId": "a2_home_04",
+          "effects": {
+            "resilience": 1
+          },
+          "setFlags": [
+            "on_lists"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "a2_home_04",
+      "bg": "backgrounds/station_pereval_1928.jpg",
+      "ambient": "audio/ambient_station_1928.mp3",
+      "text": "Тебе записують у запас. «Цього року не потрібен». Ти виходиш на сонце й смієшся. Ніхто ніде не чекає — а це, виявляється, свобода.\nЛіто 1936-го. На пероні виходять студенти на канікули: капелюхи, валізи, львівські слова.",
+      "choices": [
+        {
+          "text": "Зустріти Ліну з потяга",
+          "nextSceneId": "a2_home_05",
+          "requires": {
+            "flags": [
+              "lina_love"
+            ]
+          },
+          "effects": {
+            "humanity": 1
+          }
+        },
+        {
+          "text": "Піти на полонину до Ярини",
+          "nextSceneId": "a2_home_05y",
+          "requires": {
+            "flags": [
+              "yaryna_love"
+            ]
+          },
+          "effects": {
+            "health": 1
+          }
+        },
+        {
+          "text": "Не йти на перон: що там тобі робити",
+          "nextSceneId": "a2_home_06",
+          "effects": {
+            "wits": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "a2_home_05",
+      "bg": "backgrounds/station_pereval_1928.jpg",
+      "speaker": "Ліна",
+      "text": "Ліна підстриглася коротко, як у Львові носять. Розповідає про анатомічку, про професора, що курить у моргу, і раптом замовкає.\n— А ти що робиш, Андрію?\nПитання просте. Відповіді в тебе нема.",
+      "choices": [
+        {
+          "text": "«Відпочиваю. Мені добре»",
+          "nextSceneId": "a2_home_06",
+          "effects": {
+            "influence": 1
+          },
+          "setFlags": [
+            "lina_cold"
+          ]
+        },
+        {
+          "text": "«Ще не знаю. Може, ти мені скажеш»",
+          "nextSceneId": "a2_home_06",
+          "effects": {
+            "humanity": 1
+          },
+          "setFlags": [
+            "lina_love"
+          ]
+        },
+        {
+          "text": "Пожартувати й перевести розмову на її батька",
+          "nextSceneId": "a2_home_06",
+          "effects": {
+            "wits": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "a2_home_05y",
+      "bg": "backgrounds/polonyna_summer_1932.jpg",
+      "ambient": "audio/ambient_mountains.mp3",
+      "speaker": "Ярина",
+      "text": "Ярина доїть корову й не обертається.\n— Дід каже, ти цілими днями в корчмі. Каже, такий хлопець і пропадає.\nВона нарешті дивиться на тебе.\n— А я кажу: не пропадає. Просто ще не зрозумів, куди йти.",
+      "choices": [
+        {
+          "text": "Лишитися на полонині до осені",
+          "nextSceneId": "a2_home_06",
+          "effects": {
+            "resilience": 1,
+            "health": 1
+          },
+          "setFlags": [
+            "yaryna_love"
+          ]
+        },
+        {
+          "text": "«Мені ніде не треба. Мені й тут добре»",
+          "nextSceneId": "a2_home_06",
+          "effects": {
+            "influence": 1
+          }
+        },
+        {
+          "text": "Спитати діда Юру, чи потрібна йому поміч «по нічних справах»",
+          "nextSceneId": "a2_home_06",
+          "effects": {
+            "wits": 1
+          },
+          "setFlags": [
+            "asked_yura"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "a2_home_06",
+      "bg": "backgrounds/home_kitchen_1926.jpg",
+      "ambient": "audio/ambient_school.mp3",
+      "speaker": "Мама",
+      "text": "Осінь 1936-го. Мама кладе перед тобою лист від Тадека — нерозпечатаний, він лежить тиждень.\n— Тобі двадцять. Батько однією рукою тягає стрілку, Ганнуся пере чужу білизну. А ти?\nБатько мовчки встає й виходить надвір. Це гірше, ніж якби кричав.",
+      "choices": [
+        {
+          "text": "Накричати у відповідь і грюкнути дверима",
+          "nextSceneId": "a2_home_07",
+          "effects": {
+            "resilience": 1,
+            "humanity": -1
+          },
+          "setFlags": [
+            "mother_quarrel"
+          ]
+        },
+        {
+          "text": "Пообіцяти, що до весни знайдеш роботу",
+          "nextSceneId": "a2_home_07",
+          "effects": {
+            "humanity": 1
+          },
+          "setFlags": [
+            "promised_mother"
+          ]
+        },
+        {
+          "text": "Розпечатати Тадеків лист при ній",
+          "nextSceneId": "a2_home_07",
+          "effects": {
+            "wits": 1
+          },
+          "setFlags": [
+            "tadek_letter"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "a2_home_07",
+      "bg": "backgrounds/sawmill_1937.jpg",
+      "speaker": "Петрусь",
+      "text": "Березень 1937-го. Петрусів дядько закрив тартак: ліс тепер возить пан із Самбора, свої люди йому не потрібні. Петрусь сидить на колоді й крутить нову кепку в руках.\n— Нічого. Гриценко казав, є одна робота. Легка. Тільки треба дивитися, хто ходить до «Просвіти», і йому казати.\nВін не дивиться тобі в очі.",
+      "choices": [
+        {
+          "text": "Піти до Гриценка разом із Петрусем",
+          "nextSceneId": "a2_home_08b",
+          "effects": {
+            "influence": 1
+          },
+          "setFlags": [
+            "informer"
+          ]
+        },
+        {
+          "text": "Піти до діда Юри: кажуть, він водить людей і товар через перевал",
+          "nextSceneId": "a2_home_08a",
+          "effects": {
+            "resilience": 1
+          },
+          "setFlags": [
+            "smuggler"
+          ]
+        },
+        {
+          "text": "Ходити по хатах і питати будь-яку роботу",
+          "nextSceneId": "a2_home_08c",
+          "effects": {
+            "humanity": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "a2_home_08a",
+      "bg": "backgrounds/tunnel_night_1927.jpg",
+      "ambient": "audio/ambient_mountains.mp3",
+      "speaker": "Дід Юра",
+      "text": "Ніч. Дід Юра веде тебе не стежкою через перевал, а до старого тупика. До тієї самої цегли.\n— Ти мене не бачив, я тебе не бачив. Несеш, що дам, мовчиш, що побачиш. Платня — як за тиждень на тартаку.\nЦегла відходить. Із темряви тягне протягом — тунель дихає.",
+      "choices": [
+        {
+          "text": "Нести мішки й мовчати",
+          "nextSceneId": "a2_home_09",
+          "effects": {
+            "resilience": 1,
+            "wits": 1,
+            "health": -1
+          },
+          "setFlags": [
+            "saw_tunnel"
+          ]
+        },
+        {
+          "text": "«Батько теж тут ходить?»",
+          "nextSceneId": "a2_home_09",
+          "requires": {
+            "flags": [
+              "kept_secret"
+            ]
+          },
+          "effects": {
+            "wits": 1
+          },
+          "setFlags": [
+            "saw_tunnel",
+            "yura_trust"
+          ]
+        },
+        {
+          "text": "Злякатися й повернути назад",
+          "nextSceneId": "a2_home_08c",
+          "effects": {
+            "health": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "a2_home_08b",
+      "bg": "backgrounds/tavern_1935.jpg",
+      "speaker": "Гриценко",
+      "text": "Гриценко пригощає, усміхається, питає про сусідів, наче про погоду. Кому Остап Дмитрович дає книжки. Чи не бачив ти Ковальчука-молодшого, Стефка, коли той приїздив на свята.\nНа столі лежать гроші. Їх рівно стільки, скільки бракує мамі на зиму.",
+      "choices": [
+        {
+          "text": "Розповісти щось неважливе й забрати гроші",
+          "nextSceneId": "a2_home_09",
+          "effects": {
+            "wits": 1,
+            "influence": 1
+          }
+        },
+        {
+          "text": "Назвати імена",
+          "nextSceneId": "a2_home_09",
+          "effects": {
+            "influence": 2,
+            "humanity": -2
+          },
+          "setFlags": [
+            "named_names"
+          ]
+        },
+        {
+          "text": "Встати й піти, не торкнувшись грошей",
+          "nextSceneId": "a2_home_08c",
+          "effects": {
+            "humanity": 1,
+            "resilience": 1
+          },
+          "setFlags": [
+            "refused_hrytsenko"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "a2_home_08c",
+      "bg": "backgrounds/station_pereval_1928.jpg",
+      "ambient": "audio/ambient_station_1928.mp3",
+      "text": "Ти рубаєш дрова за обід, розвантажуєш вугілля, пасеш чужих корів. Платять копійки. Хлопці, з якими сидів у корчмі, тепер переходять на другий бік вулиці — їм самим соромно.\nЗа рік ти вперше приносиш додому гроші, зароблені чесно, хоч і мало.",
+      "choices": [
+        {
+          "text": "Віддати все мамі",
+          "nextSceneId": "a2_home_09",
+          "effects": {
+            "humanity": 1
+          }
+        },
+        {
+          "text": "Відкласти на квиток до Львова — може, ще не пізно вчитися",
+          "nextSceneId": "a2_home_09",
+          "effects": {
+            "wits": 1
+          },
+          "setFlags": [
+            "dreams_lviv"
+          ]
+        },
+        {
+          "text": "Купити Ганнусі черевики на весну",
+          "nextSceneId": "a2_home_09",
+          "effects": {
+            "humanity": 1,
+            "influence": 1
+          },
+          "setFlags": [
+            "hannusia_close"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "a2_home_09",
+      "bg": "backgrounds/station_pereval_1928.jpg",
+      "speaker": "Стефко",
+      "text": "Різдво 1938-го. Стефко приїздить додому у шинелі підхорунжого, худий і злий. Ставить тобі горілку й довго дивиться.\n— За горами чехи тріщать, угорці точать зуби. Навесні буде війна, Андрію, а потім ще одна. І тоді питатимуть не «хто ти», а «де ти був».",
+      "choices": [
+        {
+          "text": "«Я був тут. Хтось мав лишитися»",
+          "nextSceneId": "a2_home_10",
+          "effects": {
+            "resilience": 1
+          }
+        },
+        {
+          "text": "Спитати, як потрапити до нього в підпілля",
+          "nextSceneId": "a2_home_10",
+          "effects": {
+            "influence": 1
+          },
+          "setFlags": [
+            "underground_seed",
+            "stefko_trust"
+          ]
+        },
+        {
+          "text": "Мовчки випити й нічого не обіцяти",
+          "nextSceneId": "a2_home_10",
+          "effects": {
+            "wits": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "a2_home_10",
+      "bg": "backgrounds/mountain_hideout_1939.jpg",
+      "ambient": "audio/ambient_mountains.mp3",
+      "text": "Березень 1939-го. Угорці пішли на Карпатську Україну, і через перевал вночі сходять люди: обморожені хлопці у формі Січі, жінка з дитиною, якийсь учитель без чобіт. Польські прикордонники хапають їх і відсилають назад.\nОдин хлопець, твого віку, сидить у вашій повітці й тримається за плече. Від нього пахне кров'ю й снігом.",
+      "choices": [
+        {
+          "text": "Сховати його й покликати лікаря Гольдмана",
+          "nextSceneId": "a2_home_11",
+          "effects": {
+            "humanity": 2,
+            "resilience": 1
+          },
+          "setFlags": [
+            "helped_sich"
+          ]
+        },
+        {
+          "text": "Відвести його вночі до діда Юри",
+          "nextSceneId": "a2_home_11",
+          "requires": {
+            "flags": [
+              "smuggler"
+            ]
+          },
+          "effects": {
+            "humanity": 1,
+            "wits": 1
+          },
+          "setFlags": [
+            "helped_sich",
+            "yura_trust"
+          ]
+        },
+        {
+          "text": "Сказати Гриценкові — так безпечніше для родини",
+          "nextSceneId": "a2_home_11",
+          "effects": {
+            "influence": 1,
+            "humanity": -2
+          },
+          "setFlags": [
+            "gave_sich"
+          ]
+        },
+        {
+          "text": "Дати хліба й попросити піти до ранку",
+          "nextSceneId": "a2_home_11",
+          "effects": {
+            "humanity": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "a2_home_11",
+      "bg": "backgrounds/station_war_1939.jpg",
+      "ambient": "audio/ambient_station_war.mp3",
+      "speaker": "Мама",
+      "text": "Кінець серпня 1939-го. На дверях пошти — оголошення про загальну мобілізацію. На станції стоять ешелони з гарматами, ніхто не спить.\nУвечері мама приносить конверт. Повістка. Вона тримає його обома руками, ніби той гарячий.\n— Синку… Що робитимеш?",
+      "choices": [
+        {
+          "text": "Узяти повістку й завтра йти на збірний пункт",
+          "nextSceneId": "a3_mob_01",
+          "setTitle": "Мобілізований",
+          "effects": {
+            "resilience": 1
+          }
+        },
+        {
+          "text": "Піти самому, ще сьогодні — добровольцем, а не під конвоєм",
+          "nextSceneId": "a3_vol_01",
+          "setTitle": "Доброволець",
+          "effects": {
+            "resilience": 1,
+            "influence": 1
+          },
+          "setFlags": [
+            "volunteer"
+          ]
+        },
+        {
+          "text": "Спалити повістку й сховатися на горищі",
+          "nextSceneId": "a3_hide_01",
+          "setTitle": "Ухилянт",
+          "effects": {
+            "wits": 1
+          },
+          "setFlags": [
+            "evader"
+          ]
+        },
+        {
+          "text": "Тікати вночі в гори до діда Юри",
+          "nextSceneId": "a3_hide_01",
+          "requires": {
+            "flags": [
+              "yura_trust"
+            ]
+          },
+          "setTitle": "Ухилянт",
+          "effects": {
+            "wits": 1,
+            "health": -1
+          },
+          "setFlags": [
+            "evader",
+            "hid_mountains"
+          ]
+        }
+      ]
     }
   ]
 }

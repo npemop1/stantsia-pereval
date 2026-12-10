@@ -50,6 +50,10 @@
     {
       "file": "act2_studies.json",
       "prefix": "a2_"
+    },
+    {
+      "file": "act3_1939.json",
+      "prefix": "a3_"
     }
   ]
 }
