@@ -441,7 +441,736 @@
       "id": "a4_law_01",
       "bg": "backgrounds/soviet_office_1940.jpg",
       "ambient": null,
-      "text": "Жовтень 1939-го. Нова влада, нові закони, старі люди. Тепер на кожного юриста заведено теку, і в кожній теці питання: чий ти?\n\nПродовження гілки юриста — у роботі.",
+      "speaker": "Сєдов",
+      "text": "Жовтень 1939-го. Тимчасове управління юстиції сидить у тому самому будинку, де був суд. Ті самі сходи, той самий швейцар, тільки на місці орла — прямокутник світлішої фарби.\nЗа столом чоловік у гімнастерці, без жодного папірця перед собою. Він усе знає напам'ять.\n— Сєдов. Мельничук Андрій Михайлович, син стрілочника. Пролетарське походження, вища освіта. Рідкісна річ, товаришу. Нам такі потрібні. Або ми вам потрібні — як подивитися.",
+      "choices": [
+        {
+          "text": "Стати народним суддею",
+          "nextSceneId": "a4_law_02",
+          "setTitle": "Народний суддя",
+          "effects": {
+            "rank": 1,
+            "money": 15,
+            "influence": 1
+          },
+          "setFlags": [
+            "role_judge"
+          ]
+        },
+        {
+          "text": "Стати помічником прокурора",
+          "nextSceneId": "a4_law_02",
+          "setTitle": "Помічник прокурора",
+          "effects": {
+            "rank": 1,
+            "money": 20,
+            "humanity": -1
+          },
+          "setFlags": [
+            "role_pros"
+          ]
+        },
+        {
+          "text": "Віддати теку з агентурою і попроситися в прокуратуру",
+          "nextSceneId": "a4_law_02",
+          "requires": {
+            "flags": [
+              "kept_lists"
+            ]
+          },
+          "setTitle": "Помічник прокурора",
+          "effects": {
+            "rank": 1,
+            "money": 20,
+            "influence": 2,
+            "humanity": -3,
+            "suspicion": -5
+          },
+          "setFlags": [
+            "role_pros",
+            "gave_lists"
+          ]
+        },
+        {
+          "text": "Лишитися адвокатом у радянській колегії",
+          "nextSceneId": "a4_law_02",
+          "setTitle": "Радянський адвокат",
+          "effects": {
+            "money": 5,
+            "suspicion": 1
+          },
+          "setFlags": [
+            "role_adv"
+          ]
+        },
+        {
+          "text": "Відмовитися від усього й поїхати в Перевал",
+          "nextSceneId": "a4_home_01",
+          "effects": {
+            "suspicion": 2
+          }
+        }
+      ]
+    },
+    {
+      "id": "a4_law_02",
+      "bg": "backgrounds/lviv_street_1935.jpg",
+      "ambient": null,
+      "text": "Грудень 1939-го. Злоті скасували за одну ніч. Господиня тримає пачку купюр, за які в серпні можна було купити корову, і питає тебе як юриста, чи це законно.\nЧерги за всім: за хлібом, за гасом, за довідкою, що ти стояв у черзі. У кого посада, той має пайок і посвідчення, перед яким міліціонер підносить руку до кашкета.",
+      "choices": [
+        {
+          "text": "Узяти пайок у спецрозподільнику",
+          "nextSceneId": "a4_law_03",
+          "requires": {
+            "rank": 2
+          },
+          "effects": {
+            "money": 10,
+            "humanity": -1
+          }
+        },
+        {
+          "text": "Віддати господині частину платні",
+          "nextSceneId": "a4_law_03",
+          "effects": {
+            "money": -3,
+            "humanity": 1
+          }
+        },
+        {
+          "text": "Продати батьків подарунок, срібний портсигар",
+          "nextSceneId": "a4_law_03",
+          "effects": {
+            "money": 8
+          }
+        },
+        {
+          "text": "Стояти в черзі з усіма",
+          "nextSceneId": "a4_law_03",
+          "effects": {
+            "health": -1,
+            "resilience": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "a4_law_03",
+      "bg": "backgrounds/courtroom_1936.jpg",
+      "ambient": null,
+      "text": "Лютий 1940-го. Тадек сидить на лаві підсудних у чужому пальті, такий худий, що видно, як ходить кадик. Він вернувся з війни пішки й жив під чужим прізвищем. Тепер він «колишній польський офіцер, що приховав своє минуле». За таке висилають далеко. Іноді назавжди.\nВін бачить тебе й ледь помітно хитає головою: не треба.",
+      "redirect": [
+        {
+          "requires": {
+            "suspicion": 8
+          },
+          "to": "a4_law_arrest"
+        }
+      ],
+      "choices": [
+        {
+          "text": "Перекваліфікувати: не офіцер, а резервіст-недоучка",
+          "nextSceneId": "a4_law_tadek_saved",
+          "requires": {
+            "flags": [
+              "role_judge"
+            ],
+            "rank": 2
+          },
+          "effects": {
+            "suspicion": 3,
+            "humanity": 2
+          }
+        },
+        {
+          "text": "Дати найменший строк, який дозволяє стаття",
+          "nextSceneId": "a4_law_tadek_camp",
+          "requires": {
+            "flags": [
+              "role_judge"
+            ]
+          },
+          "effects": {
+            "influence": 1
+          }
+        },
+        {
+          "text": "Вимагати найсуворішого, як чекає Сєдов",
+          "nextSceneId": "a4_law_tadek_lost",
+          "requires": {
+            "flags": [
+              "role_pros"
+            ]
+          },
+          "effects": {
+            "influence": 2,
+            "humanity": -3,
+            "suspicion": -2
+          }
+        },
+        {
+          "text": "«Загубити» з теки його офіцерський квиток",
+          "nextSceneId": "a4_law_tadek_saved",
+          "requires": {
+            "flags": [
+              "role_pros"
+            ]
+          },
+          "effects": {
+            "suspicion": 3,
+            "humanity": 2
+          },
+          "chance": {
+            "base": 0.45,
+            "bonus": {
+              "wits": 0.04
+            },
+            "fail": "a4_law_tadek_lost"
+          }
+        },
+        {
+          "text": "Боронити його, як учив Кузьмич",
+          "nextSceneId": "a4_law_tadek_saved",
+          "requires": {
+            "flags": [
+              "role_adv"
+            ]
+          },
+          "effects": {
+            "suspicion": 1,
+            "humanity": 1
+          },
+          "chance": {
+            "base": 0.15,
+            "bonus": {
+              "wits": 0.04,
+              "humanity": 0.02
+            },
+            "fail": "a4_law_tadek_camp"
+          }
+        },
+        {
+          "text": "Відмовитися від справи: «Ми з ним дружили»",
+          "nextSceneId": "a4_law_tadek_camp"
+        }
+      ]
+    },
+    {
+      "id": "a4_law_tadek_saved",
+      "bg": "backgrounds/courtroom_1936.jpg",
+      "text": "Тадекові дають рік виправних робіт тут-таки, у місті: розбирати руїни на двірці. Не Сибір.\nЧерез тиждень його мати ловить тебе на вулиці й пхає в руки слоїк варення. Нічого не каже. Ти теж.\nА Сєдов на нараді довго дивиться на тебе поверх окулярів, яких зазвичай не носить.",
+      "choices": [
+        {
+          "text": "Далі",
+          "nextSceneId": "a4_law_04",
+          "setFlags": [
+            "tadek_saved"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "a4_law_tadek_camp",
+      "bg": "backgrounds/station_war_1939.jpg",
+      "text": "Вісім років таборів. Ешелон відходить зі станції Підзамче ввечері, без свистка.\nТадек у віконці під самим дахом вагона. Він машинально торкається кишені, де колись носив годинник, і махає тобі. Так махають, коли їдуть на канікули.",
+      "choices": [
+        {
+          "text": "Далі",
+          "nextSceneId": "a4_law_04",
+          "setFlags": [
+            "tadek_camp"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "a4_law_tadek_lost",
+      "bg": "backgrounds/station_war_1939.jpg",
+      "text": "Тадека переводять у справу «польських офіцерів» і відправляють на схід, у якийсь спецтабір. Листів від нього не буде.\nЧерез багато років ти прочитаєш у газеті назву лісу під Смоленськом і довго сидітимеш над нею, не гортаючи сторінку.",
+      "choices": [
+        {
+          "text": "Далі",
+          "nextSceneId": "a4_law_04",
+          "setFlags": [
+            "tadek_dead"
+          ],
+          "effects": {
+            "resilience": -1
+          }
+        }
+      ]
+    },
+    {
+      "id": "a4_law_04",
+      "bg": "backgrounds/home_kitchen_1926.jpg",
+      "ambient": null,
+      "speaker": "Петрусь",
+      "text": "Травень 1940-го. Ти приїхав у Перевал на неділю. Уночі хтось шкрябає у вікно. Петрусь, щоки зарослі, мокрий від роси.\n— Мені повістка в Червону армію. Мама каже ховатися, а де? Ти ж тепер при владі. Зроби якийсь папірець. Хворий, незамінний, мертвий, мені однаково.",
+      "choices": [
+        {
+          "text": "Виписати довідку через свої зв'язки",
+          "nextSceneId": "a4_law_05",
+          "requires": {
+            "rank": 2
+          },
+          "effects": {
+            "suspicion": 2,
+            "humanity": 2
+          },
+          "setFlags": [
+            "petro_saved"
+          ]
+        },
+        {
+          "text": "Дати грошей на хабар у військкоматі",
+          "nextSceneId": "a4_law_05",
+          "effects": {
+            "money": -15,
+            "humanity": 1
+          },
+          "setFlags": [
+            "petro_saved"
+          ]
+        },
+        {
+          "text": "Сховати його на горищі на кілька днів",
+          "nextSceneId": "a4_law_05",
+          "effects": {
+            "suspicion": 1,
+            "humanity": 1
+          },
+          "setFlags": [
+            "petro_hidden"
+          ]
+        },
+        {
+          "text": "Сказати, що нічим не поможеш",
+          "nextSceneId": "a4_law_05",
+          "effects": {
+            "humanity": -1
+          }
+        },
+        {
+          "text": "Повідомити куди слід, бо згорять усі",
+          "nextSceneId": "a4_law_05",
+          "effects": {
+            "suspicion": -3,
+            "humanity": -3,
+            "influence": 1
+          },
+          "setFlags": [
+            "petro_betrayed"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "a4_law_05",
+      "bg": "backgrounds/soviet_office_1940.jpg",
+      "ambient": null,
+      "speaker": "Сєдов",
+      "text": "Жовтень 1940-го. Батька забирають на допит просто зі стрілки, у робочій куфайці. Хтось написав, що стрілочник Мельничук «роками ховає в тунелі майно польських панів».\nСєдов дзвонить тобі сам.\n— Ваш батько впертий, товаришу Мельничук. Може, ви його переконаєте? Або допоможете нам якось інакше.",
+      "choices": [
+        {
+          "text": "Поручитися за батька своєю посадою",
+          "nextSceneId": "a4_law_06",
+          "requires": {
+            "rank": 2
+          },
+          "effects": {
+            "suspicion": 3,
+            "influence": -1
+          },
+          "setFlags": [
+            "father_freed"
+          ]
+        },
+        {
+          "text": "Віднести гроші слідчому",
+          "nextSceneId": "a4_law_06",
+          "effects": {
+            "money": -20
+          },
+          "setFlags": [
+            "father_freed"
+          ]
+        },
+        {
+          "text": "Умовити батька показати тунель",
+          "nextSceneId": "a4_law_06",
+          "effects": {
+            "humanity": -2,
+            "influence": 1,
+            "suspicion": -2
+          },
+          "setFlags": [
+            "father_freed",
+            "tunnel_shown"
+          ]
+        },
+        {
+          "text": "Мовчати й чекати",
+          "nextSceneId": "a4_law_06",
+          "effects": {
+            "resilience": 1
+          },
+          "setFlags": [
+            "father_freed"
+          ],
+          "chance": {
+            "base": 0.4,
+            "bonus": {
+              "resilience": 0.03
+            },
+            "fail": "a4_law_father_jailed"
+          }
+        }
+      ]
+    },
+    {
+      "id": "a4_law_father_jailed",
+      "bg": "backgrounds/home_kitchen_1926.jpg",
+      "text": "Батькові дають п'ять років «за приховування народного майна». Тунель так ніхто й не відкрив: він мовчав на кожному допиті.\nМама тепер ставить на стіл три тарілки замість чотирьох і щоразу якусь мить тримає четверту в руках.",
+      "choices": [
+        {
+          "text": "Далі",
+          "nextSceneId": "a4_law_06",
+          "setFlags": [
+            "father_jailed"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "a4_law_06",
+      "bg": "backgrounds/soviet_office_1940.jpg",
+      "ambient": null,
+      "speaker": "Сєдов",
+      "text": "Січень 1941-го. Сєдов кличе тебе до себе й наливає чаю з лимоном. Лимони тепер бачать хіба в кабінетах.\n— Є думка вас висунути. Тільки спершу невеличка формальність. — Він підсуває аркуш. Прізвища, прізвища, прізвища, і внизу місце для підпису. — Ворожий елемент на виселення. Ви ж місцевий, вам видніше, хто тут хто.",
+      "choices": [
+        {
+          "text": "Підписати список і стати головою районного суду",
+          "nextSceneId": "a4_law_07",
+          "requires": {
+            "flags": [
+              "role_judge"
+            ],
+            "influence": 4
+          },
+          "setTitle": "Голова районного суду",
+          "effects": {
+            "rank": 1,
+            "money": 25,
+            "humanity": -3,
+            "suspicion": -3
+          },
+          "setFlags": [
+            "promoted",
+            "signed_list",
+            "y1941"
+          ]
+        },
+        {
+          "text": "Підписати й стати прокурором району",
+          "nextSceneId": "a4_law_07",
+          "requires": {
+            "flags": [
+              "role_pros"
+            ],
+            "influence": 4
+          },
+          "setTitle": "Прокурор району",
+          "effects": {
+            "rank": 1,
+            "money": 30,
+            "humanity": -3,
+            "suspicion": -3
+          },
+          "setFlags": [
+            "promoted",
+            "signed_list",
+            "y1941"
+          ]
+        },
+        {
+          "text": "Погодитися переказувати, що кажуть клієнти",
+          "nextSceneId": "a4_law_07",
+          "requires": {
+            "flags": [
+              "role_adv"
+            ]
+          },
+          "effects": {
+            "money": 15,
+            "humanity": -3,
+            "suspicion": -4
+          },
+          "setFlags": [
+            "informer",
+            "y1941"
+          ]
+        },
+        {
+          "text": "Тихо викреслити кількох і підписати решту",
+          "nextSceneId": "a4_law_07",
+          "requires": {
+            "rank": 2
+          },
+          "effects": {
+            "humanity": -1,
+            "suspicion": 1
+          },
+          "setFlags": [
+            "signed_list",
+            "crossed_out",
+            "y1941"
+          ]
+        },
+        {
+          "text": "Ввічливо відмовитися: «Я ще не доріс»",
+          "nextSceneId": "a4_law_07",
+          "effects": {
+            "suspicion": 3,
+            "resilience": 1
+          },
+          "setFlags": [
+            "y1941"
+          ]
+        },
+        {
+          "text": "Відмовитися й сказати, що думаєш",
+          "nextSceneId": "a4_law_07",
+          "effects": {
+            "suspicion": 5,
+            "humanity": 1,
+            "resilience": 2
+          },
+          "setFlags": [
+            "y1941"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "a4_law_07",
+      "bg": "backgrounds/lviv_street_1935.jpg",
+      "ambient": null,
+      "text": "Квітень 1941-го. Львів удає, що нічого не чекає. У кінотеатрах «Свинарка і пастух», на Високому Замку цілуються. Про війну говорять тільки пошепки й лише ті, хто нею не командує.\nУ тебе вільний вечір і трохи грошей.",
+      "redirect": [
+        {
+          "requires": {
+            "suspicion": 8
+          },
+          "to": "a4_law_arrest"
+        }
+      ],
+      "choices": [
+        {
+          "text": "Освідчитися Ліні",
+          "nextSceneId": "a4_law_08",
+          "requires": {
+            "flags": [
+              "lina_love"
+            ]
+          },
+          "effects": {
+            "humanity": 1,
+            "resilience": 1
+          },
+          "setFlags": [
+            "engaged_lina"
+          ]
+        },
+        {
+          "text": "Поїхати до Ярини й нарешті сказати те, що треба",
+          "nextSceneId": "a4_law_08",
+          "requires": {
+            "flags": [
+              "yaryna_love"
+            ]
+          },
+          "effects": {
+            "resilience": 1
+          },
+          "setFlags": [
+            "engaged_yaryna"
+          ]
+        },
+        {
+          "text": "Влаштувати Ганнусю в педтехнікум через знайомих",
+          "nextSceneId": "a4_law_08",
+          "requires": {
+            "rank": 2
+          },
+          "effects": {
+            "suspicion": 1,
+            "humanity": 1
+          },
+          "setFlags": [
+            "hannusia_study"
+          ]
+        },
+        {
+          "text": "Відвезти мамі грошей",
+          "nextSceneId": "a4_law_08",
+          "effects": {
+            "money": -5,
+            "humanity": 1
+          }
+        },
+        {
+          "text": "Сидіти вдома й нікому не відчиняти",
+          "nextSceneId": "a4_law_08",
+          "effects": {
+            "health": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "a4_law_08",
+      "bg": "backgrounds/lviv_war_1939.jpg",
+      "ambient": "audio/ambient_station_war.mp3",
+      "speaker": "Сєдов",
+      "text": "22 червня 1941-го, неділя. О четвертій ранку знову гудуть літаки, і цього разу всі знають, чиї.\nСовіти тікають за тиждень. Тікають поспіхом, але найголовніше встигають: у тюремних дворах ночами гудуть мотори вантажівок, щоб не було чути пострілів. Про це ще ніхто не знає напевно. Тільки здогадуються.\nСєдов пакує валізу й кидає тобі через плече:\n— Машина о шостій. Хто не з нами, той лишається з ними.",
+      "choices": [
+        {
+          "text": "Сісти в машину Сєдова й їхати на схід",
+          "nextSceneId": "a4_law_east",
+          "requires": {
+            "rank": 3
+          }
+        },
+        {
+          "text": "Сховатися в господині й перечекати",
+          "nextSceneId": "a5_law_01",
+          "effects": {
+            "health": 1
+          }
+        },
+        {
+          "text": "Піти до тюрми: там можуть бути свої",
+          "nextSceneId": "a5_law_01",
+          "effects": {
+            "humanity": 1,
+            "health": -1
+          },
+          "setFlags": [
+            "saw_prisons"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "a4_law_east",
+      "bg": "backgrounds/station_war_1939.jpg",
+      "ambient": null,
+      "text": "Вантажівки, потім ешелон, потім знову вантажівки. Київ, Харків, Саратов. Ти пишеш накази в евакуйованому наркоматі, і папір той самий, що й у Львові, тільки чорнило гірше.\nУ 1944-му ти вернешся до Львова в погонах, з орденом і новою справою під пахвою. Першими в ній будуть прізвища тих, хто лишився.\n\nКінець. Андрій Мельничук, прокурор області. Додому в Перевал він так і не поїхав.",
+      "choices": [
+        {
+          "text": "Почати спочатку",
+          "nextSceneId": "END"
+        }
+      ]
+    },
+    {
+      "id": "a4_law_arrest",
+      "bg": "backgrounds/prison_corridor_1939.jpg",
+      "ambient": null,
+      "speaker": "Слідчий",
+      "text": "Ніч. Стук у двері о третій, як у них заведено. Двоє в цивільному, один у формі. Господиня в нічній сорочці тримає лампу й не дивиться тобі в очі.\nОбшук недовгий: вони знають, що шукати. Потім машина, двір на Лонцького, коридор, лампочка без абажура. Слідчий молодий, у нього гарний почерк.\n— Ну що, юристе. Розкажете самі чи будемо по-нашому?",
+      "choices": [
+        {
+          "text": "Покласти перед ним конверт",
+          "nextSceneId": "a4_law_released",
+          "effects": {
+            "money": -30,
+            "suspicion": -4
+          }
+        },
+        {
+          "text": "Попросити подзвонити Сєдову",
+          "nextSceneId": "a4_law_released",
+          "requires": {
+            "rank": 3
+          },
+          "effects": {
+            "suspicion": -3,
+            "influence": -2
+          }
+        },
+        {
+          "text": "Вести допит, як юрист: вимагати статтю й докази",
+          "nextSceneId": "a4_law_released",
+          "effects": {
+            "suspicion": -2,
+            "resilience": 1
+          },
+          "chance": {
+            "base": 0.15,
+            "bonus": {
+              "wits": 0.05
+            },
+            "fail": "a4_law_gulag"
+          }
+        },
+        {
+          "text": "Назвати кілька прізвищ, які він хоче почути",
+          "nextSceneId": "a4_law_released",
+          "effects": {
+            "suspicion": -4,
+            "humanity": -4
+          },
+          "setFlags": [
+            "named_names"
+          ]
+        },
+        {
+          "text": "Мовчати",
+          "nextSceneId": "a4_law_gulag",
+          "effects": {
+            "resilience": 2
+          }
+        }
+      ]
+    },
+    {
+      "id": "a4_law_released",
+      "bg": "backgrounds/lviv_street_1935.jpg",
+      "ambient": null,
+      "text": "Тебе випускають на світанку, без паска й шнурків. Ти йдеш через увесь Львів, підтримуючи штани рукою, і всі, хто тебе бачить, відводять очі.\nНа роботі ніхто не питає, де ти був. Просто стілець стоїть трохи далі від столу, ніж ти його лишав.",
+      "choices": [
+        {
+          "text": "Сісти за стіл",
+          "nextSceneId": "a4_law_04",
+          "requires": {
+            "notFlags": [
+              "y1941"
+            ]
+          },
+          "effects": {
+            "health": -1
+          }
+        },
+        {
+          "text": "Сісти за стіл",
+          "nextSceneId": "a4_law_08",
+          "requires": {
+            "flags": [
+              "y1941"
+            ]
+          },
+          "effects": {
+            "health": -1
+          }
+        }
+      ]
+    },
+    {
+      "id": "a4_law_gulag",
+      "bg": "backgrounds/station_war_1939.jpg",
+      "ambient": null,
+      "text": "Десять років за «антирадянську діяльність». Пересилка, ешелон, Котлас, ліс. Твоя освіта стає в пригоді лише раз: ти пишеш за сусіда по нарах листа додому, і цензор пропускає його без жодного викреслення.\nУ 1955-му ти вийдеш із табору й поїдеш у Перевал. Мама впізнає тебе по голосу, а не з лиця.\n\nКінець. Андрій Мельничук, юрист, з/к.",
       "choices": [
         {
           "text": "Почати спочатку",
