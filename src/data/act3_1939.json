@@ -1222,7 +1222,7 @@
         },
         {
           "text": "Винести поранених з-під мосту під вогнем",
-          "nextSceneId": "a3_mil_02",
+          "nextSceneId": "a3_mil_lina",
           "requires": {
             "flags": [
               "path_assault"
@@ -1339,6 +1339,29 @@
             "underground"
           ],
           "setTitle": "Підпільник"
+        },
+        {
+          "text": "Перейти до Червоної армії: їм теж потрібні командири",
+          "nextSceneId": "a4_paid_redarmy_01",
+          "premium": {
+            "product": "mil_redarmy",
+            "stars": 50
+          },
+          "setTitle": "Комвзводу РСЧА",
+          "setFlags": [
+            "paid_redarmy"
+          ]
+        },
+        {
+          "text": "Пройти весь шлях: польська армія, червона, полон, ліс",
+          "nextSceneId": "a4_paid_chain_01",
+          "premium": {
+            "product": "mil_chain",
+            "stars": 120
+          },
+          "setFlags": [
+            "paid_chain"
+          ]
         }
       ]
     },
@@ -1351,6 +1374,47 @@
         {
           "text": "Почати спочатку",
           "nextSceneId": "END"
+        }
+      ]
+    },
+    {
+      "id": "a3_mil_lina",
+      "bg": "backgrounds/field_hospital_1939.jpg",
+      "ambient": null,
+      "speaker": "Ліна",
+      "text": "Тебе приносять на шинелі: осколок у плечі, кров у чоботі. Шпиталь у костелі, ряди нош між лавками. Над тобою схиляється хтось у білому, і ти впізнаєш її раніше, ніж обличчя: по руках, що пахнуть карболкою.\n— Не ворушися, герою, — каже Ліна й не дає тобі побачити, що в неї тремтить підборіддя. — Стояти позаду ти так і не навчився.",
+      "choices": [
+        {
+          "text": "Узяти її за руку",
+          "nextSceneId": "a3_mil_02",
+          "effects": {
+            "humanity": 1,
+            "health": 1
+          },
+          "setFlags": [
+            "lina_close",
+            "met_lina_war"
+          ]
+        },
+        {
+          "text": "Пожартувати, що це лише подряпина",
+          "nextSceneId": "a3_mil_02",
+          "effects": {
+            "resilience": 1
+          },
+          "setFlags": [
+            "met_lina_war"
+          ]
+        },
+        {
+          "text": "Попросити, щоб спершу оглянула твоїх хлопців",
+          "nextSceneId": "a3_mil_02",
+          "effects": {
+            "humanity": 2
+          },
+          "setFlags": [
+            "met_lina_war"
+          ]
         }
       ]
     }
