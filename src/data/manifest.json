@@ -54,6 +54,10 @@
     {
       "file": "act3_1939.json",
       "prefix": "a3_"
+    },
+    {
+      "file": "act4_soviets.json",
+      "prefix": "a4_"
     }
   ]
 }

@@ -29,7 +29,7 @@ if (!manifest) finish();
 const STATS = new Set(Object.keys(manifest.stats || {}));
 const PROFS = new Set(Object.keys(manifest.professions || {}));
 const REQ_EXTRA = new Set(['profession', 'flags', 'notFlags']);
-const CHOICE_KEYS = new Set(['text', 'nextSceneId', 'effects', 'requires', 'setProfession', 'setTitle', 'setFlags', 'premium']);
+const CHOICE_KEYS = new Set(['text', 'nextSceneId', 'effects', 'requires', 'setProfession', 'setTitle', 'setFlags', 'premium', 'chance']);
 const SCENE_KEYS = new Set(['id', 'bg', 'character', 'ambient', 'speaker', 'text', 'choices']);
 
 for (const act of manifest.acts || []) {
@@ -86,6 +86,12 @@ for (const [id, { scene, file }] of scenes) {
     if (c.setProfession !== undefined && !PROFS.has(c.setProfession)) err(`${where}: невідомий фах "${c.setProfession}"`);
     for (const key of ['flags', 'notFlags']) if (c.requires && c.requires[key] && !Array.isArray(c.requires[key])) err(`${where}: requires.${key} має бути масивом`);
     if (c.setFlags && !Array.isArray(c.setFlags)) err(`${where}: setFlags має бути масивом`);
+    if (c.chance) {
+      const ch = c.chance;
+      if (typeof ch.base !== 'number' || ch.base < 0 || ch.base > 1) err(`${where}: chance.base має бути числом 0..1`);
+      if (!ch.fail || (ch.fail !== 'END' && !scenes.has(ch.fail))) err(`${where}: chance.fail "${ch.fail}" не існує`);
+      for (const k of Object.keys(ch.bonus || {})) if (!STATS.has(k)) err(`${where}: chance.bonus — невідомий стат "${k}"`);
+    }
     if (c.premium) {
       if (!c.premium.product) err(`${where}: premium без product`);
       if (!Number.isInteger(c.premium.stars) || c.premium.stars < 1) err(`${where}: premium.stars має бути цілим ≥ 1`);
@@ -102,7 +108,10 @@ while (stack.length) {
   const id = stack.pop();
   if (seen.has(id) || !scenes.has(id)) continue;
   seen.add(id);
-  for (const c of scenes.get(id).scene.choices || []) if (c.nextSceneId) stack.push(c.nextSceneId);
+  for (const c of scenes.get(id).scene.choices || []) {
+    if (c.nextSceneId) stack.push(c.nextSceneId);
+    if (c.chance?.fail) stack.push(c.chance.fail);
+  }
 }
 for (const id of scenes.keys()) if (!seen.has(id)) warn(`${scenes.get(id).file}:${id}: недосяжна сцена`);
 

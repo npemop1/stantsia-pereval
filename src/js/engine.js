@@ -54,7 +54,18 @@ export function isHidden(choice, st) {
   return !meetsRequires({ flags: r.flags || [], notFlags: r.notFlags || [] }, st);
 }
 
+/** Шанс успіху 0..1: base + бонуси за стати (за кожне очко) і за прапорці (вишкіл тощо). */
+export function chanceOf(choice, st) {
+  const c = choice.chance;
+  if (!c) return 1;
+  let p = c.base;
+  for (const [k, per] of Object.entries(c.bonus || {})) p += (st.stats[k] ?? 0) * per;
+  for (const [f, add] of Object.entries(c.bonusFlags || {})) if (st.flags.includes(f)) p += add;
+  return Math.min(0.95, Math.max(0.03, p));
+}
+
 export function applyChoice(choice, st) {
+  const lucky = Math.random() < chanceOf(choice, st); // рахуємо до зміни статів
   const [min, max] = manifest.statRange;
   for (const [k, d] of Object.entries(choice.effects || {})) {
     st.stats[k] = Math.min(max, Math.max(min, (st.stats[k] ?? 0) + d));
@@ -62,7 +73,7 @@ export function applyChoice(choice, st) {
   if (choice.setProfession) st.profession = choice.setProfession;
   if (choice.setTitle !== undefined) st.title = choice.setTitle; // посада: «Суддя», «Поручник»…
   for (const f of choice.setFlags || []) if (!st.flags.includes(f)) st.flags.push(f);
-  st.sceneId = choice.nextSceneId;
+  st.sceneId = lucky ? choice.nextSceneId : choice.chance.fail;
 }
 
 /** Підказки на кнопці: ефекти [{stat, delta}] і умови [{stat, value} | {profession: [..]}]. Приховані flags не показуються. */

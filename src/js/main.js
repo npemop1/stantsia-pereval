@@ -1,5 +1,5 @@
 import { CONFIG } from './config.js';
-import { loadManifest, getScene, actTitle, newState, meetsRequires, isHidden, applyChoice, choiceHints, professionLabel, statsMeta } from './engine.js';
+import { loadManifest, getScene, actTitle, newState, meetsRequires, isHidden, chanceOf, applyChoice, choiceHints, professionLabel, statsMeta } from './engine.js';
 import { initTelegram, haptic, buyWithStars, testPayments } from './tg.js';
 import { icon } from './icons.js';
 import { initAudio, playAmbient, sfx, isMuted, toggleMuted } from './audio.js';
@@ -29,7 +29,7 @@ function renderStats(prev) {
     return `<span class="stat ${k} ${cls}" title="${m.label}">${icon(k)}<i>${v}</i>${delta}</span>`;
   }).join('');
   const role = state.title || (state.profession === 'none' ? '' : professionLabel(state.profession));
-  const prof = role ? `<span class="prof">${icon('briefcase')}${role}</span>` : '';
+  const prof = role ? `<span class="prof">${icon('briefcase')}<span class="role">${role}</span></span>` : '';
   $('badge').innerHTML = prof + (testPayments ? '<span class="test">TEST</span>' : '');
 }
 
@@ -129,6 +129,7 @@ function card(choice, enabled, i) {
     `<span class="chip ${delta > 0 ? 'pos' : 'neg'}">${icon(stat)}<span>${delta > 0 ? '+' : '−'}${Math.abs(delta)}</span><em>${meta[stat].label}</em></span>`);
   const reqText = req.map((r) => (r.profession ? r.profession.join(' / ') : `${meta[r.stat].label} ≥ ${r.value}`)).join(' · ');
   if (reqText) chips.unshift(`<span class="chip req ${enabled ? 'ok' : ''}">${icon(enabled ? 'check' : 'lock')}${reqText}</span>`);
+  if (choice.chance) chips.push(`<span class="chip chance">Шанс ${Math.round(chanceOf(choice, state) * 100)}%</span>`);
   if (choice.premium && !owned) chips.push(`<span class="chip gold">${icon('star')}${choice.premium.stars}</span>`);
 
   b.innerHTML = `<span class="stub">${enabled ? ROMAN[i] || i + 1 : icon('lock')}</span>

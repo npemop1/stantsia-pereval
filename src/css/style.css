@@ -176,6 +176,7 @@ html, body {
 .chip.neg { color: var(--rust); }
 .chip.req { color: var(--paper-dim); }
 .chip.req.ok { color: var(--brass-hi); }
+.chip.chance { color: var(--brass-hi); border: 1px dashed var(--line); }
 .chip.gold { color: #1b1408; background: linear-gradient(135deg, var(--gold), #d99a2b); }
 .chip.gold .ic { fill: currentColor; }
 .choice.premium { border-color: rgba(244, 199, 90, .45); }

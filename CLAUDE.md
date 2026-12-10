@@ -32,7 +32,8 @@ STORY_BIBLE.md             світ, герої, акти, таємниця, ф�
 - Акти й роки — у STORY_BIBLE.md («Акти»). Файли `actN_<назва>.json`, префікс id `aN_`.
 - Новий акт: створити файл + додати рядок у `manifest.json` → `acts`. Рушій вантажить акт ліниво.
 - Сцена: `{id, bg?, character?, ambient?, speaker?, text, choices[]}`. `ambient`: "audio/x.mp3" — грати, null — тиша, немає поля — лишити поточний.
-- Вибір: `{text, nextSceneId, effects?, requires?, setProfession?, setTitle?, setFlags?, premium?}`.
+- Вибір: `{text, nextSceneId, effects?, requires?, setProfession?, setTitle?, setFlags?, premium?, chance?}`.
+  - `chance`: `{"base":0.2,"bonus":{"resilience":0.03},"bonusFlags":{"trained":0.3},"fail":"a3_x_dead"}` — кидок; провал веде на `fail`. Вишкіл: `trained` (військова школа) > `basic_training` (доброволець) > нічого (мобілізований).
   - `effects`: `{"wits":1,"health":-1}`; `requires`: `{"wits":3,"profession":["medic"],"flags":["x"],"notFlags":["y"]}`.
   - `premium`: `{"product":"id","stars":25}` — ціну задає бекенд, тут лише показ.
 - Підказки статів на кнопках рушій генерує сам з `effects`/`requires` — не дублювати в тексті.
