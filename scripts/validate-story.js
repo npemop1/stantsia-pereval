@@ -99,6 +99,10 @@ for (const [id, { scene, file }] of scenes) {
     if (c.currency && (typeof c.currency.name !== 'string' || typeof c.currency.rate !== 'number')) err(`${where}: currency має бути {name, rate}`);
     if (!c.requires && !c.premium) free++;
   });
+  (scene.pages || []).forEach((pg, i) => {
+    if (typeof pg !== 'string' && (typeof pg.text !== 'string' || !pg.requires)) err(`${file}:${id} pages#${i + 1}: має бути рядком або {text, requires}`);
+    if (pg.requires) checkStats(pg.requires, `${file}:${id} pages#${i + 1}`, 'requires');
+  });
   (scene.redirect || []).forEach((r, i) => {
     const where = `${file}:${id} redirect#${i + 1}`;
     if (!r.to || (r.to !== 'END' && !scenes.has(r.to))) err(`${where}: to "${r.to}" не існує`);

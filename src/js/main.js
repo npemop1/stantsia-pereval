@@ -73,6 +73,7 @@ async function curtainIn(title, epigraph = '') {
   $('curtain').innerHTML = (rest.length ? `<small>${kicker}</small><span>${rest.join('. ')}</span>` : `<span>${title}</span>`)
     + (epigraph ? `<em>${epigraph}</em>` : '');
   $('curtain').classList.add('show');
+  sfx('chapter');
   await wait(epigraph ? 4200 : 2200);
 }
 
@@ -81,6 +82,7 @@ function toast(k) {
   const m = statsMeta()[k];
   const t = document.createElement('div');
   t.className = 'toast';
+  sfx('reveal');
   t.innerHTML = `${icon(k)}<span><b>${m.label}</b>${m.about || ''}</span>`;
   $('app').append(t);
   setTimeout(() => t.classList.add('out'), 5200);
@@ -116,7 +118,8 @@ async function show(id, prevStats, intro = false) {
   $('speaker').hidden = !scene.speaker;
   $('speaker').textContent = scene.speaker || '';
   // Сторінки прози перед сценою: читаються по одній, з кнопкою «Далі».
-  const pages = scene.pages || [];
+  // Сторінка може бути умовною {text, requires}: «відлуння» давніх виборів.
+  const pages = (scene.pages || []).filter((pg) => typeof pg === 'string' || meetsRequires(pg.requires, state)).map((pg) => pg.text || pg);
   const reading = state.page < pages.length;
   $('text').textContent = reading ? pages[state.page] : scene.text;
   $('text').classList.toggle('prose', reading);
@@ -152,7 +155,7 @@ async function show(id, prevStats, intro = false) {
     $('text').textContent = scene.text.replace(/\n*Продовження[^\n]*у роботі\.?/, '').trim();
     box.append(note('Далі буде. Ця гілка ще пишеться: спробуй інший вибір або інший шлях.', 'beta'));
   }
-  if (endings[id]) { markEnding(id); box.append(note(`Фінал «${endings[id]}»`)); }
+  if (endings[id]) { markEnding(id); setTimeout(() => sfx('ending'), 700); box.append(note(`Фінал «${endings[id]}»`)); }
   const list = scene.choices.filter((c) => !isHidden(c, state));
   list.forEach((c, i) => box.append(card(c, canChoose(c, state), i)));
   if ((stub || endings[id]) && canBack) box.append(card(BACK, true, list.length));
@@ -215,9 +218,9 @@ function stepBack() {
 async function choose(choice, btn) {
   if (busy) return;
   haptic();
-  sfx('choice');
+  sfx(choice.page ? 'page' : 'choice');
   if (choice.page) { // перегорнути сторінку без зміни сцени
-    busy = true; $('dialog').classList.add('turn'); await wait(250);
+    busy = true; $('dialog').classList.add('turn'); await wait(280);
     state.page++;
     try { await show(state.sceneId, null); } finally { busy = false; $('dialog').classList.remove('turn'); }
     return;
