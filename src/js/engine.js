@@ -96,7 +96,7 @@ export function applyChoice(choice, st) {
     const [min, max] = limits(k);
     st.stats[k] = Math.min(max, Math.max(min, (st.stats[k] ?? 0) + d));
   }
-  if (choice.currency) { // нова влада — нові гроші за поганим курсом
+  if (choice.currency && st.currency !== choice.currency.name) { // нова влада — нові гроші за поганим курсом (лише раз)
     st.stats.money = Math.floor(st.stats.money * choice.currency.rate);
     st.currency = choice.currency.name;
   }
