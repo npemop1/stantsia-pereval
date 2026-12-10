@@ -1,5 +1,5 @@
 import { CONFIG } from './config.js';
-import { loadManifest, getScene, actTitle, newState, meetsRequires, isHidden, chanceOf, applyChoice, canChoose, redirectOf, fixState, choiceHints, professionLabel, statsMeta, endingsMeta } from './engine.js';
+import { loadManifest, getScene, actTitle, actEpigraph, newState, meetsRequires, isHidden, chanceOf, applyChoice, canChoose, redirectOf, fixState, choiceHints, professionLabel, statsMeta, endingsMeta } from './engine.js';
 import { initTelegram, haptic, buyWithStars, testPayments } from './tg.js';
 import { icon } from './icons.js';
 import { initAudio, playAmbient, sfx, isMuted, toggleMuted } from './audio.js';
@@ -30,7 +30,7 @@ function load() {
 /** Стати; prev — значення до вибору, щоб підсвітити зміни. */
 function renderStats(prev) {
   const meta = statsMeta();
-  $('stats').innerHTML = Object.entries(meta).filter(([, m]) => m.hud !== false).map(([k, m]) => {
+  $('stats').innerHTML = Object.entries(meta).filter(([k, m]) => m.hud !== false && (state.known || []).includes(k)).map(([k, m]) => {
     const v = state.stats[k];
     const d = prev ? v - (prev[k] ?? v) : 0;
     const cls = d > 0 ? 'up' : d < 0 ? 'down' : '';
@@ -68,11 +68,23 @@ function setBackground(src) {
   });
 }
 
-async function curtainIn(title) {
+async function curtainIn(title, epigraph = '') {
   const [kicker, ...rest] = title.split('. ');
-  $('curtain').innerHTML = rest.length ? `<small>${kicker}</small><span>${rest.join('. ')}</span>` : `<span>${title}</span>`;
+  $('curtain').innerHTML = (rest.length ? `<small>${kicker}</small><span>${rest.join('. ')}</span>` : `<span>${title}</span>`)
+    + (epigraph ? `<em>${epigraph}</em>` : '');
   $('curtain').classList.add('show');
-  await wait(2200);
+  await wait(epigraph ? 4200 : 2200);
+}
+
+// Коротка підказка, коли гравець уперше бачить новий стат.
+function toast(k) {
+  const m = statsMeta()[k];
+  const t = document.createElement('div');
+  t.className = 'toast';
+  t.innerHTML = `${icon(k)}<span><b>${m.label}</b>${m.about || ''}</span>`;
+  $('app').append(t);
+  setTimeout(() => t.classList.add('out'), 5200);
+  setTimeout(() => t.remove(), 6000);
 }
 
 function setCharacter(src) {
@@ -96,15 +108,22 @@ async function show(id, prevStats, intro = false) {
   const newAct = intro || (currentAct !== null && act !== currentAct);
   currentAct = act;
   $('app').classList.add('leaving');
-  if (newAct) await curtainIn(act);
+  if (newAct) await curtainIn(act, actEpigraph(id));
 
   const bgChanged = setBackground(scene.bg);
   playAmbient(scene.ambient);
   setCharacter(scene.character);
   $('speaker').hidden = !scene.speaker;
   $('speaker').textContent = scene.speaker || '';
-  $('text').textContent = scene.text;
+  // Сторінки прози перед сценою: читаються по одній, з кнопкою «Далі».
+  const pages = scene.pages || [];
+  const reading = state.page < pages.length;
+  $('text').textContent = reading ? pages[state.page] : scene.text;
+  $('text').classList.toggle('prose', reading);
+  if (reading) $('speaker').hidden = true;
   renderStats(prevStats);
+  (state.revealed || []).forEach((k, i) => setTimeout(() => toast(k), 900 + i * 700));
+  state.revealed = [];
 
   setCollapsed(false);
   $('dialog').scrollTop = 0;
@@ -112,6 +131,10 @@ async function show(id, prevStats, intro = false) {
 
   const box = $('choices');
   box.innerHTML = '';
+  if (reading) {
+    box.append(card({ text: state.page + 1 < pages.length ? 'Далі' : 'Далі', page: true }, true, 0));
+    return reveal(bgChanged, newAct);
+  }
   const endings = endingsMeta();
   const canBack = (state.history || []).length > 0;
   if (state.stats.health <= 0) {
@@ -193,6 +216,12 @@ async function choose(choice, btn) {
   if (busy) return;
   haptic();
   sfx('choice');
+  if (choice.page) { // перегорнути сторінку без зміни сцени
+    busy = true; $('dialog').classList.add('turn'); await wait(250);
+    state.page++;
+    try { await show(state.sceneId, null); } finally { busy = false; $('dialog').classList.remove('turn'); }
+    return;
+  }
   if (choice.back) {
     busy = true; $('app').classList.add('leaving'); await wait(300);
     try { await stepBack(); } finally { busy = false; }

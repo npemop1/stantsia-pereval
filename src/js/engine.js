@@ -3,6 +3,7 @@ import { CONFIG } from './config.js';
 let manifest;
 const acts = {}; // file -> {id: scene}
 const titles = {}; // file -> назва акту
+const epigraphs = {}; // file -> епіграф заставки
 
 export async function loadManifest() {
   manifest = await (await fetch(CONFIG.DATA_PATH + 'manifest.json')).json();
@@ -17,6 +18,7 @@ function actFor(id) {
 
 /** Назва акту; доступна після getScene(id). */
 export const actTitle = (id) => titles[actFor(id).file] || '';
+export const actEpigraph = (id) => epigraphs[actFor(id).file] || '';
 
 /** Лінива підвантажка: файл акту вантажиться лише коли потрібна його сцена. */
 export async function getScene(id) {
@@ -25,6 +27,7 @@ export async function getScene(id) {
     const data = await (await fetch(CONFIG.DATA_PATH + act.file)).json();
     acts[act.file] = Object.fromEntries(data.scenes.map((s) => [s.id, s]));
     titles[act.file] = data.title;
+    epigraphs[act.file] = data.epigraph || '';
   }
   const scene = acts[act.file][id];
   if (!scene) throw new Error(`Сцену ${id} не знайдено`);
@@ -34,7 +37,7 @@ export async function getScene(id) {
 export function newState() {
   const stats = {};
   for (const [k, v] of Object.entries(manifest.stats)) stats[k] = v.start ?? 0;
-  return { sceneId: manifest.start, stats, profession: 'none', title: '', flags: [], purchases: [], currency: manifest.currency };
+  return { sceneId: manifest.start, stats, profession: 'none', title: '', flags: [], purchases: [], currency: manifest.currency, known: [], page: 0 };
 }
 
 /** Старі збереження: дописати стати й валюту, яких тоді ще не було. */
@@ -42,6 +45,8 @@ export function fixState(st) {
   const fresh = newState();
   st.stats = { ...fresh.stats, ...st.stats };
   st.currency = st.currency || fresh.currency;
+  st.known = st.known || Object.keys(fresh.stats); // старі збереження бачать усе одразу
+  st.page = st.page || 0;
   return st;
 }
 
@@ -103,6 +108,10 @@ export function applyChoice(choice, st) {
   if (choice.setProfession) st.profession = choice.setProfession;
   if (choice.setTitle !== undefined) st.title = choice.setTitle; // посада: «Суддя», «Поручник»…
   for (const f of choice.setFlags || []) if (!st.flags.includes(f)) st.flags.push(f);
+  // Стат з'являється на панелі, щойно вперше змінився: гра знайомить з ними поступово.
+  st.revealed = Object.keys(choice.effects || {}).filter((k) => !st.known.includes(k) && manifest.stats[k]?.hud !== false);
+  st.known.push(...st.revealed);
+  st.page = 0;
   st.sceneId = lucky ? choice.nextSceneId : choice.chance.fail;
 }
 

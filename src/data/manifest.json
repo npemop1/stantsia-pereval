@@ -1,42 +1,49 @@
 {
   "title": "Станція Перевал. 1939",
-  "start": "a0_s01",
+  "start": "pr_01",
   "stats": {
     "resilience": {
       "label": "Стійкість",
       "icon": "🛡",
-      "start": 1
+      "start": 1,
+      "about": "Уміння витримати, коли болить, страшно чи холодно."
     },
     "influence": {
       "label": "Вплив",
       "icon": "🎩",
-      "start": 1
+      "start": 1,
+      "about": "Наскільки до тебе прислухаються ті, хто має владу."
     },
     "humanity": {
       "label": "Людяність",
       "icon": "🤝",
-      "start": 1
+      "start": 1,
+      "about": "Те, що в тобі лишається, коли робити добро небезпечно."
     },
     "wits": {
       "label": "Кмітливість",
       "icon": "🧠",
-      "start": 1
+      "start": 1,
+      "about": "Голова, що бачить вихід там, де інші бачать стіну."
     },
     "health": {
       "label": "Здоров'я",
       "icon": "❤️",
-      "start": 5
+      "start": 5,
+      "about": "Коли скінчиться, скінчиться й історія."
     },
     "money": {
       "label": "Гроші",
       "start": 5,
       "max": 999,
-      "hud": "money"
+      "hud": "money",
+      "about": "Кожна влада приносить свої гроші й забирає старі."
     },
     "suspicion": {
       "label": "Підозра",
       "start": 0,
-      "hud": "eye"
+      "hud": "eye",
+      "about": "Око влади. Що червоніше, то ближчий нічний стук у двері."
     },
     "rank": {
       "label": "Посада",
@@ -56,6 +63,10 @@
     "military": "Військовий"
   },
   "acts": [
+    {
+      "file": "act_prologue.json",
+      "prefix": "pr_"
+    },
     {
       "file": "act0_childhood.json",
       "prefix": "a0_"
