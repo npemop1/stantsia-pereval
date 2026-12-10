@@ -19,6 +19,7 @@ public/assets/backgrounds/ фони 9:16 (.jpg)  characters/ персонажі 
 scripts/validate-story.js  перевірка сюжету (npm run check)
 scripts/dev-server.js      локальний сервер (npm run dev → http://localhost:8080/?test=1)
 VISUAL_ASSETS.md           черга зображень для генерації в Gemini
+STORY_BIBLE.md             світ, герої, акти, таємниця, фінали (читати лише потрібний розділ)
 ```
 
 ## Стати (ключі тільки англійською, підписи — у manifest.json)
