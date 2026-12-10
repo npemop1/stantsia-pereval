@@ -58,6 +58,10 @@
     {
       "file": "act4_soviets.json",
       "prefix": "a4_"
+    },
+    {
+      "file": "act5_occupation.json",
+      "prefix": "a5_"
     }
   ]
 }
