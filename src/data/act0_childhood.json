@@ -1,0 +1,65 @@
+{
+  "act": "act0_childhood",
+  "title": "Акт 0. Дитинство (1928–1939)",
+  "scenes": [
+    {
+      "id": "a0_s01",
+      "ambient": "audio/ambient_station_1928.mp3",
+      "bg": "backgrounds/station_pereval_1928.jpg",
+      "character": "characters/father_switchman.png",
+      "speaker": "Батько",
+      "text": "Осінь 1928-го. Вузлова станція Перевал гуде паровозами. Батько-стрілочник веде тебе вздовж колій: «Дивись і запам'ятовуй, малий. Залізниця — це серце нашого містечка».",
+      "choices": [
+        { "text": "Допомогти батькові перевести стрілку", "nextSceneId": "a0_s02", "effects": { "wits": 1 } },
+        { "text": "Віддати свій хліб голодному мандрівникові", "nextSceneId": "a0_s02", "effects": { "humanity": 1 }, "setFlags": ["fed_traveler"] },
+        { "text": "Заступитися за меншого хлопця від задирак", "nextSceneId": "a0_s02", "effects": { "resilience": 1, "health": -1 } }
+      ]
+    },
+    {
+      "id": "a0_s02",
+      "ambient": "audio/ambient_school.mp3",
+      "bg": "backgrounds/school_class_1932.jpg",
+      "speaker": "Учитель",
+      "text": "1932 рік. У школі пахне чорнилом і дровами. Учитель ставить перед класом питання: хто сьогодні виступить на шкільному диспуті про справедливість?",
+      "choices": [
+        { "text": "Виступити на диспуті", "nextSceneId": "a0_s03", "effects": { "influence": 1 } },
+        { "text": "Читати книжки з учителевої шафи", "nextSceneId": "a0_s03", "effects": { "wits": 1 } },
+        { "text": "Після уроків бігти допомагати в депо", "nextSceneId": "a0_s03", "effects": { "resilience": 1 } }
+      ]
+    },
+    {
+      "id": "a0_s03",
+      "bg": "backgrounds/school_class_1932.jpg",
+      "speaker": "Лікар Гольдман",
+      "text": "Зима 1934-го. Дифтерія закрила школу. Старий лікар Гольдман шукає помічника, бо сам не встигає обходити хати.",
+      "choices": [
+        { "text": "Носити ліки по хатах разом із лікарем", "nextSceneId": "a0_s04", "effects": { "humanity": 1, "health": -1 }, "setFlags": ["helped_doctor"] },
+        { "text": "Переписувати для лікаря рецепти і списки хворих", "nextSceneId": "a0_s04", "effects": { "wits": 1 }, "requires": { "wits": 2 } },
+        { "text": "Сидіти вдома, як велить мати", "nextSceneId": "a0_s04", "effects": { "health": 1 } }
+      ]
+    },
+    {
+      "id": "a0_s04",
+      "bg": "backgrounds/school_class_1932.jpg",
+      "speaker": "Учитель",
+      "text": "1937 рік. Школа позаду. Учитель питає, ким ти хочеш стати. Від цього залежить, де ти будеш, коли настануть важкі часи.",
+      "choices": [
+        { "text": "Юрист — вчитися праву у Львові", "nextSceneId": "a0_s05", "setProfession": "lawyer", "effects": { "influence": 1 } },
+        { "text": "Медик — іти в науку до лікаря Гольдмана", "nextSceneId": "a0_s05", "setProfession": "medic", "effects": { "humanity": 1 } },
+        { "text": "Слюсар — учнем у паровозне депо", "nextSceneId": "a0_s05", "setProfession": "locksmith", "effects": { "resilience": 1 } }
+      ]
+    },
+    {
+      "id": "a0_s05",
+      "ambient": "audio/ambient_station_1928.mp3",
+      "bg": "backgrounds/station_pereval_1928.jpg",
+      "character": "characters/father_switchman.png",
+      "speaker": "Батько",
+      "text": "Серпень 1939-го. На станції дедалі більше військових ешелонів. Батько довго мовчить, а тоді каже: «Щось насувається. Тримайся свого ремесла — воно прогодує за будь-якої влади».",
+      "choices": [
+        { "text": "«Я впораюся, тату»", "nextSceneId": "a1_s01", "effects": { "resilience": 1 } },
+        { "text": "Розпитати, що чути від машиністів", "nextSceneId": "a1_s01", "effects": { "wits": 1 } }
+      ]
+    }
+  ]
+}

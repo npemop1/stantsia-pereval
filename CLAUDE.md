@@ -1,0 +1,54 @@
+# Станція Перевал. 1939 — Telegram Mini App (візуальна новела)
+
+Карпатське вузлове залізничне містечко, 1920–1945. Вибори, стати, фах, оплата Telegram Stars.
+Мова спілкування з користувачем і всіх текстів гри: українська. Без збірки, без залежностей.
+
+## Структура
+```
+index.html                 точка входу (Telegram WebApp SDK підключено тут)
+src/js/config.js           шляхи, INVOICE_ENDPOINT, режим тестової оплати
+src/js/engine.js           завантаження актів, requires, effects, підказки на кнопках
+src/js/tg.js               Telegram WebApp + Stars (openInvoice) + тестовий інвойс
+src/js/main.js             рендер сцени, анімації, збереження (localStorage)
+src/js/audio.js            звук: ембієнт (цикл, перехід), sfx click/choice, mute, пауза у фоні
+src/js/icons.js            SVG-іконки статів (ключ = назва стату)
+src/css/style.css          базові стилі; src/css/themes/*.css — теми (CONFIG.THEME або ?theme=)
+src/data/manifest.json     ЄДИНЕ джерело: стати, фахи, список актів, стартова сцена
+src/data/actN_*.json       сюжет, один файл на акт
+public/assets/backgrounds/ фони 9:16 (.jpg)  characters/ персонажі (.png)  audio/ звук (.mp3)
+scripts/validate-story.js  перевірка сюжету (npm run check)
+scripts/dev-server.js      локальний сервер (npm run dev → http://localhost:8080/?test=1)
+VISUAL_ASSETS.md           черга зображень для генерації в Gemini
+```
+
+## Стати (ключі тільки англійською, підписи — у manifest.json)
+`resilience` Стійкість · `influence` Вплив · `humanity` Людяність · `wits` Кмітливість ·
+`health` Здоров'я (0 → кінець гри) · `profession`: `none` | `lawyer` Юрист | `medic` Медик | `locksmith` Слюсар.
+Числові стати 0–10, рушій обрізає межі.
+
+## Сюжет: модульне зберігання
+- Акти: `act0_childhood.json` (a0_), `act1_1939.json` (a1_), далі `act2_1941.json` (a2_)... Префікс id = акт.
+- Новий акт: створити файл + додати рядок у `manifest.json` → `acts`. Рушій вантажить акт ліниво.
+- Сцена: `{id, bg?, character?, ambient?, speaker?, text, choices[]}`. `ambient`: "audio/x.mp3" — грати, null — тиша, немає поля — лишити поточний.
+- Вибір: `{text, nextSceneId, effects?, requires?, setProfession?, setFlags?, premium?}`.
+  - `effects`: `{"wits":1,"health":-1}`; `requires`: `{"wits":3,"profession":["medic"],"flags":["x"],"notFlags":["y"]}`.
+  - `premium`: `{"product":"id","stars":25}` — ціну задає бекенд, тут лише показ.
+- Підказки статів на кнопках рушій генерує сам з `effects`/`requires` — не дублювати в тексті.
+- Гілки війни: військовий / робота за фахом / ухиляння-переховування.
+
+## Telegram Stars
+- Бой: бекенд бота робить `createInvoiceLink` (currency `XTR`, provider_token порожній), фронт → `openInvoice`.
+- Тест: поза Telegram або `?test=1` — модалка-імітація оплати, бекенд не потрібен.
+- Бекенд (TODO): POST `INVOICE_ENDPOINT` {product, initData} → {link}; перевіряти initData, обробляти pre_checkout_query.
+
+## Правила економії токенів (ОБОВ'ЯЗКОВО)
+- НЕ читати файли «для огляду». Читати лише файл акту, який редагуєш, і manifest.json за потреби.
+- НЕ читати JS/CSS, якщо задача не про рушій чи UI. Схема сцени — вище, цього досить.
+- Великі JSON актів читати частинами (grep по id), а не цілком.
+- Після змін сюжету — `node scripts/validate-story.js` замість ручної перевірки посилань.
+- Графіку не описувати в чаті: записати у VISUAL_ASSETS.md (скіл visual-request), у чаті — 1–2 рядки.
+- Відповіді користувачу короткі; не переказувати вміст файлів.
+
+## Скіли (.claude/skills/)
+- `write-scene` — додати/змінити сцени.  `visual-request` — замовити графіку.  `check-story` — валідація.
+- `human-craft` — ОБОВ'ЯЗКОВО застосовувати до будь-яких нових/змінених сцен, діалогів, коду та UI: жива мова епохи без AI-кліше, простий код.

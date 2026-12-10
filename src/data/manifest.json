@@ -1,0 +1,17 @@
+{
+  "title": "Станція Перевал. 1939",
+  "start": "a0_s01",
+  "stats": {
+    "resilience": { "label": "Стійкість",   "icon": "🛡", "start": 1 },
+    "influence":  { "label": "Вплив",       "icon": "🎩", "start": 1 },
+    "humanity":   { "label": "Людяність",   "icon": "🤝", "start": 1 },
+    "wits":       { "label": "Кмітливість", "icon": "🧠", "start": 1 },
+    "health":     { "label": "Здоров'я",    "icon": "❤️", "start": 5 }
+  },
+  "statRange": [0, 10],
+  "professions": { "none": "Без фаху", "lawyer": "Юрист", "medic": "Медик", "locksmith": "Слюсар" },
+  "acts": [
+    { "file": "act0_childhood.json", "prefix": "a0_" },
+    { "file": "act1_1939.json",      "prefix": "a1_" }
+  ]
+}

@@ -1,0 +1,57 @@
+import { CONFIG } from './config.js';
+
+export const tg = window.Telegram?.WebApp;
+export const inTelegram = Boolean(tg?.initData);
+export const testPayments = CONFIG.TEST_PAYMENTS ?? (!inTelegram || new URLSearchParams(location.search).has('test'));
+
+export function initTelegram() {
+  if (!tg) return;
+  tg.ready();
+  tg.expand();
+  tg.setHeaderColor?.('#1b1712');
+  tg.setBackgroundColor?.('#1b1712');
+}
+
+export const haptic = (type = 'light') => tg?.HapticFeedback?.impactOccurred(type);
+
+/** Купівля за Stars. Повертає 'paid' | 'cancelled' | 'failed' | 'pending'. */
+export async function buyWithStars(product, stars) {
+  if (testPayments) return fakeInvoice(product, stars);
+  try {
+    const res = await fetch(CONFIG.INVOICE_ENDPOINT, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ product, initData: tg.initData }),
+    });
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    const { link } = await res.json();
+    return await new Promise((resolve) => tg.openInvoice(link, resolve));
+  } catch (e) {
+    console.error('[stars]', e);
+    return 'failed';
+  }
+}
+
+// Локальна імітація інвойсу (без бекенду і без справжніх Stars).
+function fakeInvoice(product, stars) {
+  const modal = document.getElementById('modal');
+  modal.innerHTML = `
+    <div class="modal-box">
+      <div class="modal-title">Тестова оплата</div>
+      <p>Товар: <b>${product}</b><br>Ціна: <b>⭐ ${stars}</b></p>
+      <p class="muted">Справжні Stars не списуються.</p>
+      <button data-r="paid" class="pay">Оплатити (тест)</button>
+      <button data-r="failed" class="ghost">Імітувати помилку</button>
+      <button data-r="cancelled" class="ghost">Скасувати</button>
+    </div>`;
+  modal.hidden = false;
+  return new Promise((resolve) => {
+    modal.onclick = (e) => {
+      const r = e.target.dataset?.r;
+      if (!r) return;
+      modal.hidden = true;
+      modal.onclick = null;
+      resolve(r);
+    };
+  });
+}

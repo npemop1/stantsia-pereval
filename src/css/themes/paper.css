@@ -1,0 +1,67 @@
+/* Тема «Документ»: друкарська машинка, папір із перфорацією, гумові штампи. */
+@import url("https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:ital,wght@0,400;0,500;0,600;1,400&family=PT+Serif:ital,wght@0,400;0,700;1,400&display=swap");
+:root { --ink: #2a2119; --ink-soft: #5d4f40; --stamp: #a3271f; --stamp-blue: #27446e; --sheet: #ebdfc3; }
+.shade { background: linear-gradient(to bottom, rgba(10,8,6,.45), transparent 18%, transparent 40%, rgba(10,8,6,.55) 70%); }
+
+.hud { padding-top: calc(12px + env(safe-area-inset-top)); }
+.stats, .badge > span {
+  background: var(--sheet); color: var(--ink); border: 0; border-radius: 3px; backdrop-filter: none;
+  box-shadow: 0 6px 18px rgba(0,0,0,.45);
+}
+.stats { padding: 6px 8px; gap: 0; }
+.stat { font: 500 14px/1 "IBM Plex Mono", monospace; color: var(--ink); padding: 2px 7px; border-left: 1px dashed rgba(42,33,25,.3); border-radius: 0; }
+.stat:first-child { border-left: 0; }
+.stat .ic { color: var(--ink-soft); }
+.badge > span { font: 600 11px "IBM Plex Mono", monospace; letter-spacing: .1em; }
+.prof { color: var(--stamp-blue); }
+.test { color: var(--stamp); }
+
+.dialog {
+  margin: auto 10px calc(10px + env(safe-area-inset-bottom)); padding: 26px 18px 14px; color: var(--ink);
+  background:
+    radial-gradient(60% 40% at 85% 10%, rgba(160,120,60,.16), transparent 70%),
+    radial-gradient(50% 30% at 10% 90%, rgba(120,90,40,.14), transparent 70%),
+    repeating-linear-gradient(0deg, transparent 0 27px, rgba(42,33,25,.05) 27px 28px),
+    var(--sheet);
+  box-shadow: 0 -10px 40px rgba(0,0,0,.5), 0 1px 0 rgba(255,255,255,.4) inset;
+  -webkit-mask: radial-gradient(circle 6px at 50% 0, transparent 96%, #000) 0 0/16px 100% repeat-x;
+          mask: radial-gradient(circle 6px at 50% 0, transparent 96%, #000) 0 0/16px 100% repeat-x;
+  transform: rotate(-.3deg);
+}
+.speaker {
+  font: 600 12px/1 "IBM Plex Mono", monospace; letter-spacing: .14em; color: var(--stamp);
+  border: 2px solid var(--stamp); border-radius: 3px; padding: 5px 8px; transform: rotate(-2.5deg);
+  opacity: .88; margin-bottom: 12px; mix-blend-mode: multiply;
+}
+.speaker::before { display: none; }
+.text { font: 400 16px/1.65 "IBM Plex Mono", monospace; color: var(--ink); text-shadow: none; }
+
+.choices { gap: 0; border-top: 1.5px solid var(--ink); }
+.choice {
+  background: transparent; border: 0; border-bottom: 1px dashed rgba(42,33,25,.35); border-radius: 0;
+  backdrop-filter: none; color: var(--ink);
+}
+.choice:hover:not(:disabled) { background: rgba(42,33,25,.06); border-color: rgba(42,33,25,.35); }
+.choice.picked { background: rgba(163,39,31,.1); }
+.stub { flex-basis: 38px; font: 600 13px "IBM Plex Mono", monospace; color: var(--stamp); border-right: 0; }
+.body { padding: 12px 6px 12px 0; }
+.label { font: 500 15px/1.45 "PT Serif", serif; }
+.chip {
+  background: transparent; border: 1.5px solid currentColor; border-radius: 2px; padding: 2px 6px;
+  font: 600 11px/1 "IBM Plex Mono", monospace; text-transform: uppercase; transform: rotate(-1.5deg); mix-blend-mode: multiply;
+}
+.chip:nth-child(even) { transform: rotate(1.2deg); }
+.chip.pos { color: #3f6b2e; }
+.chip.neg { color: var(--stamp); }
+.chip.req, .chip.req.ok { color: var(--stamp-blue); }
+.chip.gold { background: transparent; color: #8a5a00; border-style: double; border-width: 3px; }
+.choice.premium { border-color: rgba(42,33,25,.35); }
+.choice.locked { opacity: 1; background: transparent; }
+.choice.locked .label { color: var(--ink-soft); text-decoration: line-through; text-decoration-thickness: 1px; }
+.choice.locked .stub, .choice.locked .chip { opacity: .6; }
+
+.modal-box { background: var(--sheet); color: var(--ink); border: 0; border-radius: 3px; }
+.modal-title { color: var(--stamp); font-family: "IBM Plex Mono", monospace; }
+.modal-box button { color: var(--ink); border-color: rgba(42,33,25,.4); font-family: "IBM Plex Mono", monospace; border-radius: 3px; }
+.modal-box button.pay { background: var(--ink); color: var(--sheet); }
+.muted { color: var(--ink-soft); }

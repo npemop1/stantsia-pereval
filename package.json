@@ -1,0 +1,11 @@
+{
+  "name": "stantsia-pereval-1939",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Візуальна новела «Станція Перевал. 1939» для Telegram Mini App",
+  "scripts": {
+    "dev": "node scripts/dev-server.js 8080",
+    "check": "node scripts/validate-story.js",
+    "check:strict": "node scripts/validate-story.js --strict"
+  }
+}

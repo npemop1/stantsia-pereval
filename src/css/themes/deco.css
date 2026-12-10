@@ -1,0 +1,56 @@
+/* Тема «Ар-деко»: плакат 1930-х, кремовий папір, чорне й червоне, скошені кути. */
+@import url("https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Lora:ital,wght@0,400;0,500;1,400&display=swap");
+:root { --cream: #efe3c6; --black: #141110; --red: #b3261e; --cut: 12px; }
+.shade { background: linear-gradient(to bottom, rgba(20,17,16,.35), transparent 20%, transparent 42%, rgba(20,17,16,.6) 62%); }
+
+.hud { padding: calc(10px + env(safe-area-inset-top)) 10px 0; }
+.stats, .badge > span { border-radius: 0; backdrop-filter: none; border: 0; }
+.stats { background: var(--black); padding: 7px 4px; gap: 0; box-shadow: 4px 4px 0 var(--red);
+  clip-path: polygon(8px 0, 100% 0, 100% calc(100% - 8px), calc(100% - 8px) 100%, 0 100%, 0 8px); }
+.stat { font: 600 15px/1 Oswald, sans-serif; color: var(--cream); padding: 0 8px; border-left: 1px solid rgba(239,227,198,.25); border-radius: 0; }
+.stat:first-child { border-left: 0; }
+.stat .ic { color: #d9b57a; }
+.badge > span { background: var(--red); color: var(--cream); font: 600 12px Oswald, sans-serif; letter-spacing: .14em; padding: 8px 12px;
+  clip-path: polygon(6px 0, 100% 0, calc(100% - 6px) 100%, 0 100%); }
+
+.dialog {
+  margin: auto 10px calc(10px + env(safe-area-inset-bottom)); padding: 22px 16px 16px; color: var(--black); background: var(--cream);
+  clip-path: polygon(var(--cut) 0, calc(100% - var(--cut)) 0, 100% var(--cut), 100% calc(100% - var(--cut)), calc(100% - var(--cut)) 100%, var(--cut) 100%, 0 calc(100% - var(--cut)), 0 var(--cut));
+  box-shadow: inset 0 0 0 5px var(--cream), inset 0 0 0 6.5px var(--black), inset 0 0 0 9px var(--cream), inset 0 0 0 10px var(--black);
+  max-height: 64%;
+}
+.speaker {
+  font: 700 14px/1 Oswald, sans-serif; letter-spacing: .2em; color: var(--cream); background: var(--red); padding: 8px 22px 8px 14px; margin: 0 0 12px -16px;
+  clip-path: polygon(0 0, 100% 0, calc(100% - 12px) 100%, 0 100%);
+}
+.speaker::before { display: none; }
+.text { font: 400 16.5px/1.55 Lora, serif; color: var(--black); text-shadow: none; }
+
+.choices { gap: 8px; }
+.choice {
+  background: var(--black); color: var(--cream); border: 0; border-radius: 0; backdrop-filter: none;
+  clip-path: polygon(0 0, calc(100% - 14px) 0, 100% 14px, 100% 100%, 0 100%);
+  transition: transform .15s, background .2s;
+}
+.choice:hover:not(:disabled) { background: #2a2320; }
+.choice.picked { background: var(--red); }
+.stub { flex-basis: 44px; background: var(--red); color: var(--cream); border: 0; font: 700 17px Oswald, sans-serif; }
+.choice.picked .stub { background: var(--black); }
+.body { padding: 11px 14px; }
+.label { font: 500 15.5px/1.35 Lora, serif; }
+.chip { background: none; border: 1px solid rgba(239,227,198,.4); border-radius: 0; font: 600 11px/1 Oswald, sans-serif; letter-spacing: .08em; padding: 3px 7px 3px 5px; }
+.chip.pos { color: #b7d49b; }
+.chip.neg { color: #ff9a85; }
+.chip.req { color: rgba(239,227,198,.7); }
+.chip.req.ok { color: #e7c98d; }
+.chip.gold { background: #e7b84a; color: var(--black); border: 0; }
+.choice.premium .stub { background: #c48a1c; }
+.choice.locked { opacity: 1; background: #5b524a; }
+.choice.locked .stub { background: #7a6f64; }
+.choice.locked .label { color: rgba(239,227,198,.6); }
+
+.modal-box { background: var(--cream); color: var(--black); border: 0; border-radius: 0; box-shadow: 6px 6px 0 var(--red); }
+.modal-title { color: var(--red); font-family: Oswald, sans-serif; }
+.modal-box button { color: var(--black); border: 2px solid var(--black); border-radius: 0; font-family: Oswald, sans-serif; letter-spacing: .1em; text-transform: uppercase; }
+.modal-box button.pay { background: var(--black); color: var(--cream); }
+.muted { color: #5d5248; }
