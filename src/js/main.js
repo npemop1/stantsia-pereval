@@ -92,6 +92,7 @@ async function show(id, prevStats, intro = false) {
 
   setCollapsed(false);
   $('dialog').scrollTop = 0;
+  $('dialog').classList.remove('scrolled');
 
   const box = $('choices');
   box.innerHTML = '';
@@ -190,6 +191,7 @@ function applyTheme() {
 
 (async function start() {
   applyTheme();
+  $('dialog').addEventListener('scroll', (e) => e.target.classList.toggle('scrolled', e.target.scrollTop > 4), { passive: true });
   initAudio();
   renderSoundBtn();
   $('soundBtn').onclick = () => { toggleMuted(); renderSoundBtn(); sfx('click'); };

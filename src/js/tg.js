@@ -8,6 +8,11 @@ export function initTelegram() {
   if (!tg) return;
   tg.ready();
   tg.expand();
+  // На телефоні — на весь екран (Bot API 8.0+), і щоб прокрутка діалогу не закривала гру свайпом.
+  if (['ios', 'android'].includes(tg.platform)) {
+    try { tg.requestFullscreen?.(); } catch { /* старий клієнт */ }
+  }
+  try { tg.disableVerticalSwipes?.(); } catch { /* старий клієнт */ }
   tg.setHeaderColor?.('#1b1712');
   tg.setBackgroundColor?.('#1b1712');
 }

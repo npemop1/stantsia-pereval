@@ -11,6 +11,9 @@
   --glass: rgba(24, 19, 14, 0.62);
   --line: rgba(201, 160, 99, 0.28);
   --vh: var(--tg-viewport-stable-height, 100dvh);
+  /* У повноекранному Telegram зверху ще й його кнопки — їх висоту дає SDK. */
+  --safe-top: max(env(safe-area-inset-top), calc(var(--tg-safe-area-inset-top, 0px) + var(--tg-content-safe-area-inset-top, 0px)));
+  --safe-bottom: max(env(safe-area-inset-bottom), var(--tg-safe-area-inset-bottom, 0px));
   --serif: "Alegreya", Georgia, "Times New Roman", serif;
   --sans: "Oswald", "Arial Narrow", system-ui, sans-serif;
 }
@@ -56,7 +59,7 @@ html, body {
 .brand, .menu-btn, .chip em { display: none; }
 .hud {
   position: relative; z-index: 3; display: flex; align-items: center; gap: 8px;
-  padding: calc(10px + env(safe-area-inset-top)) 12px 0;
+  padding: calc(10px + var(--safe-top)) 12px 0;
 }
 .stats, .badge > span {
   display: flex; align-items: center; background: var(--glass); border: 1px solid var(--line);
@@ -118,7 +121,7 @@ html, body {
   backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
 }
 .toggle svg { width: 18px; height: 18px; transition: transform .35s; }
-.collapsed .panel { transform: translateY(calc(100% - 32px - env(safe-area-inset-bottom))); }
+.collapsed .panel { transform: translateY(calc(100% - 32px - var(--safe-bottom))); }
 .collapsed .toggle svg { transform: rotate(180deg); }
 .collapsed .dialog { pointer-events: none; }
 .shade { transition: opacity .45s; }
@@ -128,9 +131,11 @@ html, body {
 /* --- Діалог --- */
 .dialog {
   position: relative; z-index: 2; margin-top: auto; max-height: 66%; overflow-y: auto; scrollbar-width: none;
-  padding: 20px 16px calc(16px + env(safe-area-inset-bottom));
+  padding: 20px 16px calc(16px + var(--safe-bottom));
 }
 .dialog::-webkit-scrollbar { display: none; }
+/* Коли діалог прокручено, верх не обрізається різко, а тане. */
+.dialog.scrolled { -webkit-mask-image: linear-gradient(transparent, #000 28px); mask-image: linear-gradient(transparent, #000 28px); }
 .speaker {
   display: inline-flex; align-items: center; gap: 10px; margin-bottom: 8px;
   font: 500 13px/1 var(--sans); letter-spacing: .18em; text-transform: uppercase; color: var(--brass-hi);
