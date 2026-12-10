@@ -151,3 +151,15 @@ body { background: #071413; font-family: var(--sans); }
 .modal-box button { border-radius: 14px; border-color: var(--edge); color: var(--ink); font: 600 14px var(--sans); letter-spacing: .04em; }
 .modal-box button.pay { background: linear-gradient(135deg, #e2c58c, #b98f4b); color: #10201f; }
 .muted { color: var(--ink-dim); }
+
+/* HUD у два рядки: угорі звук · посада · меню, нижче — усі стати (з грошима й оком). */
+.brand { display: none; }
+.badge { order: -1; flex: 1 0 100%; justify-content: center; padding: 0 84px 0 40px; min-height: 30px; }
+.stats { flex: 1 0 100%; justify-content: center; }
+.menu-btn { position: absolute; top: calc(8px + var(--safe-top)); right: 14px; height: 30px; padding: 0 12px; }
+@media (max-height: 820px) { .menu-btn { top: calc(6px + var(--safe-top)); } }
+.badge .test { top: auto; right: auto; left: 46px; position: absolute; }
+.stat.money { gap: 5px; }
+.stat.money i { display: inline; font: 700 13px/1 var(--sans); color: var(--ink); }
+.stat.money small { font-size: 10px; color: var(--ink-dim); }
+.badge .test { left: auto; right: 14px; top: calc(46px + var(--safe-top)); }

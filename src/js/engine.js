@@ -34,7 +34,33 @@ export async function getScene(id) {
 export function newState() {
   const stats = {};
   for (const [k, v] of Object.entries(manifest.stats)) stats[k] = v.start ?? 0;
-  return { sceneId: manifest.start, stats, profession: 'none', title: '', flags: [], purchases: [] };
+  return { sceneId: manifest.start, stats, profession: 'none', title: '', flags: [], purchases: [], currency: manifest.currency };
+}
+
+/** Старі збереження: дописати стати й валюту, яких тоді ще не було. */
+export function fixState(st) {
+  const fresh = newState();
+  st.stats = { ...fresh.stats, ...st.stats };
+  st.currency = st.currency || fresh.currency;
+  return st;
+}
+
+/** Межі стату: свої min/max з manifest або загальний statRange. */
+function limits(k) {
+  const [min, max] = manifest.statRange;
+  const m = manifest.stats[k] || {};
+  return [m.min ?? min, m.max ?? max];
+}
+
+/** Вибір доступний: виконані умови і вистачає грошей на витрату. */
+export function canChoose(choice, st) {
+  const cost = -(choice.effects?.money ?? 0);
+  return meetsRequires(choice.requires, st) && (cost <= 0 || st.stats.money >= cost);
+}
+
+/** Сцена може одразу перекинути далі, якщо виконано умову (напр. підозра ≥ 8 → арешт). */
+export function redirectOf(scene, st) {
+  return (scene.redirect || []).find((r) => meetsRequires(r.requires, st))?.to;
 }
 
 export function meetsRequires(req, st) {
@@ -66,9 +92,13 @@ export function chanceOf(choice, st) {
 
 export function applyChoice(choice, st) {
   const lucky = Math.random() < chanceOf(choice, st); // рахуємо до зміни статів
-  const [min, max] = manifest.statRange;
   for (const [k, d] of Object.entries(choice.effects || {})) {
+    const [min, max] = limits(k);
     st.stats[k] = Math.min(max, Math.max(min, (st.stats[k] ?? 0) + d));
+  }
+  if (choice.currency) { // нова влада — нові гроші за поганим курсом
+    st.stats.money = Math.floor(st.stats.money * choice.currency.rate);
+    st.currency = choice.currency.name;
   }
   if (choice.setProfession) st.profession = choice.setProfession;
   if (choice.setTitle !== undefined) st.title = choice.setTitle; // посада: «Суддя», «Поручник»…

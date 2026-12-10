@@ -47,7 +47,8 @@
           "text": "Переписувати папери в адвоката Кузьмича, що боронить селян",
           "nextSceneId": "a2_law_03",
           "effects": {
-            "humanity": 1
+            "humanity": 1,
+            "money": 3
           },
           "setFlags": [
             "mentor_kuzmych"
@@ -57,7 +58,8 @@
           "text": "Носити теки в прокуратуру до пана Ружицького",
           "nextSceneId": "a2_law_03",
           "effects": {
-            "influence": 1
+            "influence": 1,
+            "money": 8
           },
           "setFlags": [
             "mentor_rozycki"
@@ -67,7 +69,8 @@
           "text": "Вчити латини онука судді Абрагамовича",
           "nextSceneId": "a2_law_03",
           "effects": {
-            "wits": 1
+            "wits": 1,
+            "money": 5
           },
           "setFlags": [
             "mentor_abrahamowicz"
@@ -80,13 +83,24 @@
       "bg": "backgrounds/home_kitchen_1926.jpg",
       "ambient": "audio/ambient_station_1928.mp3",
       "speaker": "Петрусь",
-      "text": "Великдень 1935-го, ти вдома. Мама поставила на стіл усе, що мала, і ще трохи позичила в сусідки. Батько розпитує про Львів так, ніби там живуть самі міністри.\nПо обіді приходить Петрусь і мне в руках шапку.\n— Ти ж тепер учений… Лісничий виписав нам штраф за хмиз. Сорок злотих. Таких грошей у нас нема й не буде.",
+      "text": "Великдень 1935-го, ти вдома. Мама поставила на стіл усе, що мала, і ще трохи позичила в сусідки. Батько розпитує про Львів так, ніби там живуть самі міністри.\nПо обіді приходить Петрусь і мне в руках шапку.\n— Ти ж тепер учений… Лісничий виписав нам штраф за хмиз. Вісім злотих. Таких грошей у нас нема й не буде.",
       "choices": [
         {
           "text": "Сісти й написати скаргу до староства задурно",
           "nextSceneId": "a2_law_04",
           "effects": {
             "humanity": 1
+          },
+          "setFlags": [
+            "petro_helped"
+          ]
+        },
+        {
+          "text": "Віддати Петрусеві свої заощадження",
+          "nextSceneId": "a2_law_04",
+          "effects": {
+            "money": -8,
+            "humanity": 2
           },
           "setFlags": [
             "petro_helped"
@@ -191,7 +205,8 @@
           "nextSceneId": "a2_law_06",
           "effects": {
             "resilience": 1,
-            "influence": -1
+            "influence": -1,
+            "suspicion": 2
           },
           "setFlags": [
             "state_eye"
@@ -240,7 +255,8 @@
           "nextSceneId": "a2_law_07",
           "effects": {
             "humanity": 2,
-            "health": -1
+            "health": -1,
+            "suspicion": 2
           },
           "setFlags": [
             "stood_with_lina",
@@ -333,7 +349,9 @@
           "nextSceneId": "a2_law_09a",
           "setTitle": "Помічник адвоката",
           "effects": {
-            "humanity": 1
+            "humanity": 1,
+            "money": 3,
+            "rank": 1
           },
           "setFlags": [
             "path_advocate"
@@ -345,7 +363,9 @@
           "setTitle": "Аплікант прокуратури",
           "effects": {
             "influence": 2,
-            "humanity": -1
+            "humanity": -1,
+            "money": 15,
+            "rank": 1
           },
           "setFlags": [
             "path_prosecutor"
@@ -360,7 +380,9 @@
           },
           "setTitle": "Аплікант суду",
           "effects": {
-            "wits": 1
+            "wits": 1,
+            "money": 10,
+            "rank": 1
           },
           "setFlags": [
             "path_judge"
@@ -429,7 +451,8 @@
           "text": "Тихо попросити слідчого перевірити страховку",
           "nextSceneId": "a2_law_case_free",
           "effects": {
-            "humanity": 1
+            "humanity": 1,
+            "suspicion": 2
           },
           "setFlags": [
             "state_eye"
@@ -472,7 +495,8 @@
           "nextSceneId": "a2_law_case_free",
           "effects": {
             "humanity": 1,
-            "resilience": 1
+            "resilience": 1,
+            "suspicion": 2
           },
           "setFlags": [
             "state_eye"

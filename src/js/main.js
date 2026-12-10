@@ -1,5 +1,5 @@
 import { CONFIG } from './config.js';
-import { loadManifest, getScene, actTitle, newState, meetsRequires, isHidden, chanceOf, applyChoice, choiceHints, professionLabel, statsMeta } from './engine.js';
+import { loadManifest, getScene, actTitle, newState, meetsRequires, isHidden, chanceOf, applyChoice, canChoose, redirectOf, fixState, choiceHints, professionLabel, statsMeta } from './engine.js';
 import { initTelegram, haptic, buyWithStars, testPayments } from './tg.js';
 import { icon } from './icons.js';
 import { initAudio, playAmbient, sfx, isMuted, toggleMuted } from './audio.js';
@@ -21,12 +21,16 @@ function load() {
 /** Стати; prev — значення до вибору, щоб підсвітити зміни. */
 function renderStats(prev) {
   const meta = statsMeta();
-  $('stats').innerHTML = Object.entries(meta).map(([k, m]) => {
+  $('stats').innerHTML = Object.entries(meta).filter(([, m]) => m.hud !== false).map(([k, m]) => {
     const v = state.stats[k];
-    const d = prev ? v - prev[k] : 0;
+    const d = prev ? v - (prev[k] ?? v) : 0;
     const cls = d > 0 ? 'up' : d < 0 ? 'down' : '';
-    const delta = d ? `<b class="delta">${d > 0 ? '+' : '−'}${Math.abs(d)}</b>` : '';
-    return `<span class="stat ${k} ${cls}" title="${m.label}">${icon(k)}<i>${v}</i>${delta}</span>`;
+    // Підозру не показуємо числом: лише око, що червоніє (рівні 0–3).
+    const eye = m.hud === 'eye';
+    const delta = d ? `<b class="delta">${d > 0 ? '+' : '−'}${eye ? '' : Math.abs(d)}</b>` : '';
+    const val = eye ? '' : `<i>${v}${m.hud === 'money' ? ` <small>${state.currency}</small>` : ''}</i>`;
+    const lv = eye ? ` lv${v >= 8 ? 3 : v >= 5 ? 2 : v >= 2 ? 1 : 0}` : '';
+    return `<span class="stat ${k} ${cls}${lv}" title="${m.label}">${icon(k)}${val}${delta}</span>`;
   }).join('');
   const role = state.title || (state.profession === 'none' ? '' : professionLabel(state.profession));
   const prof = role ? `<span class="prof">${icon('briefcase')}<span class="role">${role}</span></span>` : '';
@@ -74,6 +78,8 @@ function setCharacter(src) {
 async function show(id, prevStats, intro = false) {
   if (id === 'END') { state = newState(); save(); return show(state.sceneId, null, true); }
   const scene = await getScene(id);
+  const jump = redirectOf(scene, state);
+  if (jump) return show(jump, prevStats, intro);
   state.sceneId = id;
   save();
 
@@ -104,7 +110,7 @@ async function show(id, prevStats, intro = false) {
     return;
   }
   scene.choices.filter((c) => !isHidden(c, state))
-    .forEach((c, i) => box.append(card(c, meetsRequires(c.requires, state), i)));
+    .forEach((c, i) => box.append(card(c, canChoose(c, state), i)));
   await reveal(bgChanged, newAct);
 }
 
@@ -125,8 +131,13 @@ function card(choice, enabled, i) {
   const { fx, req } = choiceHints(choice);
   const owned = choice.premium && state.purchases.includes(choice.premium.product);
 
-  const chips = fx.map(({ stat, delta }) =>
-    `<span class="chip ${delta > 0 ? 'pos' : 'neg'}">${icon(stat)}<span>${delta > 0 ? '+' : '−'}${Math.abs(delta)}</span><em>${meta[stat].label}</em></span>`);
+  const chips = fx.map(({ stat, delta }) => {
+    const m = meta[stat];
+    // Для підозри «погано» — це ріст; число не показуємо.
+    const good = m.hud === 'eye' ? delta < 0 : delta > 0;
+    const num = m.hud === 'eye' ? '' : Math.abs(delta) + (m.hud === 'money' ? ' ' + state.currency : '');
+    return `<span class="chip ${good ? 'pos' : 'neg'}">${icon(stat)}<span>${delta > 0 ? '+' : '−'}${num}</span><em>${m.label}</em></span>`;
+  });
   const reqText = req.map((r) => (r.profession ? r.profession.join(' / ') : `${meta[r.stat].label} ≥ ${r.value}`)).join(' · ');
   if (reqText) chips.unshift(`<span class="chip req ${enabled ? 'ok' : ''}">${icon(enabled ? 'check' : 'lock')}${reqText}</span>`);
   if (choice.chance) chips.push(`<span class="chip chance">Шанс ${Math.round(chanceOf(choice, state) * 100)}%</span>`);
@@ -207,7 +218,7 @@ function applyTheme() {
   initTelegram();
   await loadManifest();
   const saved = new URLSearchParams(location.search).has('reset') ? null : load();
-  state = saved || newState();
+  state = saved ? fixState(saved) : newState();
   try { await show(state.sceneId, null, !saved); }
   catch (e) { console.error(e); state = newState(); await show(state.sceneId, null, true); }
 })();

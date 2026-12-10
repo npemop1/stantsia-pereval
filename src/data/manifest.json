@@ -26,6 +26,23 @@
       "label": "Здоров'я",
       "icon": "❤️",
       "start": 5
+    },
+    "money": {
+      "label": "Гроші",
+      "start": 5,
+      "max": 999,
+      "hud": "money"
+    },
+    "suspicion": {
+      "label": "Підозра",
+      "start": 0,
+      "hud": "eye"
+    },
+    "rank": {
+      "label": "Посада",
+      "start": 0,
+      "max": 5,
+      "hud": false
     }
   },
   "statRange": [
@@ -63,5 +80,6 @@
       "file": "act5_occupation.json",
       "prefix": "a5_"
     }
-  ]
+  ],
+  "currency": "зл."
 }

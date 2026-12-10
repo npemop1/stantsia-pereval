@@ -53,7 +53,11 @@
           },
           "setFlags": [
             "registered"
-          ]
+          ],
+          "currency": {
+            "name": "руб.",
+            "rate": 0.5
+          }
         },
         {
           "text": "Сказати, що прийдеш завтра, і більше не приходити",
@@ -63,7 +67,11 @@
           },
           "setFlags": [
             "no_papers"
-          ]
+          ],
+          "currency": {
+            "name": "руб.",
+            "rate": 0.5
+          }
         },
         {
           "text": "Ходити з дідом Юрою через новий кордон, на Угорщину",
@@ -80,7 +88,11 @@
           "setFlags": [
             "no_papers",
             "border_runner"
-          ]
+          ],
+          "currency": {
+            "name": "руб.",
+            "rate": 0.5
+          }
         }
       ]
     },

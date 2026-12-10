@@ -203,3 +203,14 @@ html, body {
 .muted { color: var(--paper-dim); font-size: 14px; }
 
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+
+/* Гроші — пігулка з сумою; підозра — око без числа, червоніє з рівнем */
+.stat.money { width: auto; padding: 0 9px 0 7px; border-radius: 999px; gap: 4px; }
+.stat.money i { position: static; box-shadow: none; background: none; color: var(--ink, inherit); padding: 0; font-weight: 700; }
+.stat.money small { font-size: .8em; opacity: .75; font-weight: 600; }
+.stat.suspicion.lv0 .ic { opacity: .45; }
+.stat.suspicion.lv1 .ic { color: #e8c46a; }
+.stat.suspicion.lv2 .ic { color: #ff8a4c; }
+.stat.suspicion.lv3 .ic { color: #ff4a3d; animation: eyeBeat 1.6s ease-in-out infinite; }
+.stat.suspicion.lv3 { box-shadow: 0 0 0 1px #ff4a3d88, 0 0 12px #ff4a3d55; }
+@keyframes eyeBeat { 50% { transform: scale(1.18); } }

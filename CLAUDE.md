@@ -26,7 +26,8 @@ STORY_BIBLE.md             світ, герої, акти, таємниця, ф�
 `resilience` Стійкість · `influence` Вплив · `humanity` Людяність · `wits` Кмітливість ·
 `health` Здоров'я (0 → кінець гри) · `profession`: `none` Без фаху | `lawyer` Юрист | `medic` Медик | `military` Військовий.
 `title` — посада на значку (setTitle): «Студент права», «Суддя», «Поручник», «Ухилянт»…
-Числові стати 0–10, рушій обрізає межі.
+Числові стати 0–10, рушій обрізає межі (свій `max` у manifest). Системні: `money` Гроші (0–999, підпис валюти `state.currency`; витрата `effects.money:-N` сама блокує вибір, якщо не вистачає) ·
+`suspicion` Підозра влади (0–10, гравцю — лише око: 2/5/8 червоніє) · `rank` Посада 0–5 (у HUD не видно; `requires.rank` — права високих посад).
 
 ## Сюжет: модульне зберігання
 - Акти й роки — у STORY_BIBLE.md («Акти»). Файли `actN_<назва>.json`, префікс id `aN_`.
@@ -35,6 +36,8 @@ STORY_BIBLE.md             світ, герої, акти, таємниця, ф�
 - Вибір: `{text, nextSceneId, effects?, requires?, setProfession?, setTitle?, setFlags?, premium?, chance?}`.
   - `chance`: `{"base":0.2,"bonus":{"resilience":0.03},"bonusFlags":{"trained":0.3},"fail":"a3_x_dead"}` — кидок; провал веде на `fail`. Вишкіл: `trained` (військова школа) > `basic_training` (доброволець) > нічого (мобілізований).
   - `effects`: `{"wits":1,"health":-1}`; `requires`: `{"wits":3,"profession":["medic"],"flags":["x"],"notFlags":["y"]}`.
+  - `currency`: `{"name":"руб.","rate":0.5}` — нова влада: гроші × rate, нова валюта.
+  - Сцена `redirect`: `[{"requires":{"suspicion":8},"to":"a4_arrest"}]` — одразу перекидає, якщо умова виконана.
   - `premium`: `{"product":"id","stars":25}` — ціну задає бекенд, тут лише показ.
 - Підказки статів на кнопках рушій генерує сам з `effects`/`requires` — не дублювати в тексті.
 - Чотири шляхи й перехресні сцени між ними — STORY_BIBLE.md («Чотири шляхи», «Перехресні сцени»).

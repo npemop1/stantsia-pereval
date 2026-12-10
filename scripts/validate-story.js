@@ -29,8 +29,8 @@ if (!manifest) finish();
 const STATS = new Set(Object.keys(manifest.stats || {}));
 const PROFS = new Set(Object.keys(manifest.professions || {}));
 const REQ_EXTRA = new Set(['profession', 'flags', 'notFlags']);
-const CHOICE_KEYS = new Set(['text', 'nextSceneId', 'effects', 'requires', 'setProfession', 'setTitle', 'setFlags', 'premium', 'chance']);
-const SCENE_KEYS = new Set(['id', 'bg', 'character', 'ambient', 'speaker', 'text', 'choices']);
+const CHOICE_KEYS = new Set(['text', 'nextSceneId', 'effects', 'requires', 'setProfession', 'setTitle', 'setFlags', 'premium', 'chance', 'currency']);
+const SCENE_KEYS = new Set(['id', 'bg', 'character', 'ambient', 'speaker', 'text', 'choices', 'redirect']);
 
 for (const act of manifest.acts || []) {
   const file = path.join(DATA, act.file);
@@ -96,7 +96,13 @@ for (const [id, { scene, file }] of scenes) {
       if (!c.premium.product) err(`${where}: premium без product`);
       if (!Number.isInteger(c.premium.stars) || c.premium.stars < 1) err(`${where}: premium.stars має бути цілим ≥ 1`);
     }
+    if (c.currency && (typeof c.currency.name !== 'string' || typeof c.currency.rate !== 'number')) err(`${where}: currency має бути {name, rate}`);
     if (!c.requires && !c.premium) free++;
+  });
+  (scene.redirect || []).forEach((r, i) => {
+    const where = `${file}:${id} redirect#${i + 1}`;
+    if (!r.to || (r.to !== 'END' && !scenes.has(r.to))) err(`${where}: to "${r.to}" не існує`);
+    checkStats(r.requires, where, 'requires');
   });
   if (choices.length && !free) warn(`${file}:${id}: усі вибори мають умови/оплату — гравець може застрягти`);
 }
@@ -112,6 +118,7 @@ while (stack.length) {
     if (c.nextSceneId) stack.push(c.nextSceneId);
     if (c.chance?.fail) stack.push(c.chance.fail);
   }
+  for (const r of scenes.get(id).scene.redirect || []) stack.push(r.to);
 }
 for (const id of scenes.keys()) if (!seen.has(id)) warn(`${scenes.get(id).file}:${id}: недосяжна сцена`);
 
