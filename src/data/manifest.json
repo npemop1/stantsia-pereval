@@ -142,7 +142,8 @@
     "a6_end_kolhosp": "Бляшанка з-під монпансьє",
     "HEALTH": "Сили скінчилися",
     "a2_drv_end": "Колія забрала своє",
-    "a6_end_rail": "Що хотів сказати Мирон"
+    "a6_end_rail": "Що хотів сказати Мирон",
+    "a2_cu_dead": "Красне Поле"
   },
   "relations": {
     "lina": {
@@ -171,7 +172,9 @@
         "lina_semaphore": 1,
         "capsule_notes": 1,
         "cinema_fight": 1,
-        "fortune_lina": 1
+        "fortune_lina": 1,
+        "told_lina_stay": 1,
+        "heart_lina": 2
       }
     },
     "yaryna": {
@@ -185,7 +188,8 @@
         "yaryna_love": 2,
         "yaryna_xmas": 2,
         "yaryna_forest": 2,
-        "haivka41": 1
+        "haivka41": 1,
+        "heart_yaryna": 2
       }
     },
     "tadek": {
@@ -219,7 +223,9 @@
         "in_upa43": 1,
         "stefko_alibi": 2,
         "shared_blame": 2,
-        "stefko_silent": 1
+        "stefko_silent": 1,
+        "cu_went": 2,
+        "cu_helped": 1
       }
     },
     "petro": {
