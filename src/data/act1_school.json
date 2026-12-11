@@ -43,7 +43,8 @@
             "stefko_trust"
           ]
         }
-      ]
+      ],
+      "date": "Осінь 1930"
     },
     {
       "id": "a1_s02",
@@ -218,7 +219,8 @@
         }
       ],
       "ambient": "audio/ambient_home.mp3",
-      "character": "characters/mother.png"
+      "character": "characters/mother.png",
+      "date": "Березень 1932"
     },
     {
       "id": "a1_s06",
@@ -262,7 +264,8 @@
           "nextSceneId": "a1_s07"
         }
       ],
-      "character": "characters/yaryna.png"
+      "character": "characters/yaryna.png",
+      "date": "Літо 1932"
     },
     {
       "id": "a1_s07",
@@ -302,7 +305,8 @@
             "wits": 1
           }
         }
-      ]
+      ],
+      "date": "Зима 1933"
     },
     {
       "id": "a1_s08",
@@ -398,7 +402,8 @@
           ]
         }
       ],
-      "character": "characters/tadek.png"
+      "character": "characters/tadek.png",
+      "date": "Травень 1934"
     },
     {
       "id": "a1_s10",

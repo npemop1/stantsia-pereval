@@ -38,7 +38,8 @@
       ],
       "pages": [
         "Львів у 1934-му — найбільше місто, яке ти бачив. Тут трамваї, кав'ярні, неонова реклама «Бачевських» над Ринком і полісмени в білих рукавичках. Тут на одній вулиці чути польську, ідиш, українську й вірменську, і всі вони сперечаються.\nТи винаймаєш перший у житті «кут» і першої ж ночі не спиш, бо за стіною хтось грає на скрипці. Грає погано, але до ранку."
-      ]
+      ],
+      "date": "1934"
     },
     {
       "id": "a2_law_02",
@@ -79,7 +80,8 @@
             "mentor_abrahamowicz"
           ]
         }
-      ]
+      ],
+      "date": "Зима 1935"
     },
     {
       "id": "a2_law_03",
@@ -144,7 +146,8 @@
           ]
         }
       ],
-      "character": "characters/petro.png"
+      "character": "characters/petro.png",
+      "date": "Великдень 1935"
     },
     {
       "id": "a2_law_04",
@@ -198,7 +201,8 @@
           }
         }
       ],
-      "character": "characters/lina.png"
+      "character": "characters/lina.png",
+      "date": "Осінь 1935"
     },
     {
       "id": "a2_law_05",
@@ -248,7 +252,8 @@
           ]
         }
       ],
-      "ambient": "audio/ambient_office.mp3"
+      "ambient": "audio/ambient_office.mp3",
+      "date": "Травень 1936"
     },
     {
       "id": "a2_law_06",
@@ -304,7 +309,8 @@
             "humanity": -1
           }
         }
-      ]
+      ],
+      "date": "Жовтень 1937"
     },
     {
       "id": "a2_law_07",
@@ -343,7 +349,8 @@
           }
         }
       ],
-      "character": "characters/father_switchman.png"
+      "character": "characters/father_switchman.png",
+      "date": "Літо 1937"
     },
     {
       "id": "a2_law_08",
@@ -395,7 +402,8 @@
             "path_judge"
           ]
         }
-      ]
+      ],
+      "date": "Червень 1938"
     },
     {
       "id": "a2_law_09a",
@@ -435,7 +443,8 @@
           }
         }
       ],
-      "character": "characters/kuzmych.png"
+      "character": "characters/kuzmych.png",
+      "date": "Зима 1938"
     },
     {
       "id": "a2_law_09b",
@@ -482,7 +491,8 @@
           }
         }
       ],
-      "character": "characters/rozycki.png"
+      "character": "characters/rozycki.png",
+      "date": "Зима 1938"
     },
     {
       "id": "a2_law_09c",
@@ -530,7 +540,8 @@
             "balance"
           ]
         }
-      ]
+      ],
+      "date": "Зима 1938"
     },
     {
       "id": "a2_law_case_free",
@@ -549,7 +560,8 @@
           ]
         }
       ],
-      "ambient": "audio/ambient_office.mp3"
+      "ambient": "audio/ambient_office.mp3",
+      "date": "Березень 1939"
     },
     {
       "id": "a2_law_case_prison",
@@ -576,7 +588,8 @@
           ]
         }
       ],
-      "ambient": "audio/ambient_office.mp3"
+      "ambient": "audio/ambient_office.mp3",
+      "date": "Березень 1939"
     },
     {
       "id": "a2_law_case_deal",
@@ -591,7 +604,8 @@
           ]
         }
       ],
-      "ambient": "audio/ambient_office.mp3"
+      "ambient": "audio/ambient_office.mp3",
+      "date": "Березень 1939"
     },
     {
       "id": "a2_law_10",
@@ -640,7 +654,8 @@
             "wits": 1
           }
         }
-      ]
+      ],
+      "date": "Липень 1939"
     },
     {
       "id": "a2_law_11",
@@ -676,7 +691,8 @@
           "nextSceneId": "a3_law_01"
         }
       ],
-      "character": "characters/tadek.png"
+      "character": "characters/tadek.png",
+      "date": "Серпень 1939"
     },
     {
       "id": "a2_med_01",
@@ -760,7 +776,8 @@
             "mentor_ostrowski"
           ]
         }
-      ]
+      ],
+      "date": "Зима 1935"
     },
     {
       "id": "a2_med_03",
@@ -806,7 +823,8 @@
           ]
         }
       ],
-      "character": "characters/goldman.png"
+      "character": "characters/goldman.png",
+      "date": "Великдень 1935"
     },
     {
       "id": "a2_med_03b",
@@ -855,7 +873,8 @@
             "health": -1
           }
         }
-      ]
+      ],
+      "date": "Лютий 1936"
     },
     {
       "id": "a2_med_05",
@@ -910,7 +929,8 @@
             "humanity": -1
           }
         }
-      ]
+      ],
+      "date": "Жовтень 1937"
     },
     {
       "id": "a2_med_06",
@@ -946,7 +966,8 @@
             "resilience": 1
           }
         }
-      ]
+      ],
+      "date": "Весна 1938"
     },
     {
       "id": "a2_med_07",
@@ -994,7 +1015,8 @@
             "basic_training"
           ]
         }
-      ]
+      ],
+      "date": "Червень 1938"
     },
     {
       "id": "a2_med_08",
@@ -1079,7 +1101,8 @@
           ]
         }
       ],
-      "character": "characters/stefko.png"
+      "character": "characters/stefko.png",
+      "date": "Березень 1939"
     },
     {
       "id": "a2_med_08b",
@@ -1153,7 +1176,8 @@
             "health": 2
           }
         }
-      ]
+      ],
+      "date": "Липень 1939"
     },
     {
       "id": "a2_med_10",
@@ -1196,7 +1220,8 @@
           ]
         }
       ],
-      "character": "characters/lina.png"
+      "character": "characters/lina.png",
+      "date": "Серпень 1939"
     },
     {
       "id": "a2_mil_01",
@@ -1268,7 +1293,8 @@
             "humanity": -1
           }
         }
-      ]
+      ],
+      "date": "Лютий 1935"
     },
     {
       "id": "a2_mil_03",
@@ -1304,7 +1330,8 @@
             "wits": 1
           }
         }
-      ]
+      ],
+      "date": "Осінь 1935"
     },
     {
       "id": "a2_mil_04",
@@ -1349,7 +1376,8 @@
           ]
         }
       ],
-      "character": "characters/stefko.png"
+      "character": "characters/stefko.png",
+      "date": "Травень 1936"
     },
     {
       "id": "a2_mil_05",
@@ -1398,7 +1426,8 @@
             "influence": 1
           }
         }
-      ]
+      ],
+      "date": "Серпень 1937"
     },
     {
       "id": "a2_mil_06",
@@ -1450,7 +1479,8 @@
             "trained"
           ]
         }
-      ]
+      ],
+      "date": "Жовтень 1937"
     },
     {
       "id": "a2_mil_07",
@@ -1566,7 +1596,8 @@
             "gave_sich"
           ]
         }
-      ]
+      ],
+      "date": "Березень 1939"
     },
     {
       "id": "a2_mil_07b",
@@ -1619,7 +1650,8 @@
           ]
         }
       ],
-      "character": "characters/stefko.png"
+      "character": "characters/stefko.png",
+      "date": "Серпень 1939"
     },
     {
       "id": "a2_home_01",
@@ -1692,7 +1724,8 @@
           }
         }
       ],
-      "character": "characters/petro.png"
+      "character": "characters/petro.png",
+      "date": "Зима 1935"
     },
     {
       "id": "a2_home_03",
@@ -1732,7 +1765,8 @@
         }
       ],
       "ambient": "audio/ambient_office.mp3",
-      "character": "characters/petro.png"
+      "character": "characters/petro.png",
+      "date": "Весна 1935"
     },
     {
       "id": "a2_home_04",
@@ -1771,7 +1805,8 @@
             "wits": 1
           }
         }
-      ]
+      ],
+      "date": "Літо 1936"
     },
     {
       "id": "a2_home_05",
@@ -1887,7 +1922,8 @@
           ]
         }
       ],
-      "character": "characters/mother.png"
+      "character": "characters/mother.png",
+      "date": "Осінь 1936"
     },
     {
       "id": "a2_home_07",
@@ -1924,7 +1960,8 @@
         }
       ],
       "ambient": "audio/ambient_forest.mp3",
-      "character": "characters/petro.png"
+      "character": "characters/petro.png",
+      "date": "Березень 1937"
     },
     {
       "id": "a2_home_08a",
@@ -2079,7 +2116,8 @@
         }
       ],
       "ambient": "audio/ambient_station_1928.mp3",
-      "character": "characters/stefko.png"
+      "character": "characters/stefko.png",
+      "date": "Різдво 1938"
     },
     {
       "id": "a2_home_10",
@@ -2133,7 +2171,8 @@
             "humanity": 1
           }
         }
-      ]
+      ],
+      "date": "Березень 1939"
     },
     {
       "id": "a2_home_11",
@@ -2195,7 +2234,8 @@
       "pages": [
         "Літо 1939-го видається гарячим і тривожним. По радіо говорять про Гданськ, про «коридор», про гарантії Англії. У корчмі пан Шапіро відмовляється брати злоті «в борг до війни», бо «після війни, панове, буде вже інша валюта».\nНа станції щодня проходять ешелони з гарматами під брезентом. Батько стоїть на стрілці по дванадцять годин і приходить додому такий сірий, що Ганнуся боїться до нього підходити."
       ],
-      "character": "characters/mother.png"
+      "character": "characters/mother.png",
+      "date": "Літо 1939"
     }
   ]
 }

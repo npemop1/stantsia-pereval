@@ -6,7 +6,7 @@ const MUTE_KEY = 'pereval_muted';
 const FADE = 1.5;          // сек, перехід між ембієнтами
 const AMBIENT_VOL = 0.5;
 const SFX_VOL = 0.7;
-const SFX = { click: 'audio/sfx_click.mp3', choice: 'audio/sfx_choice.mp3', page: 'audio/sfx_page.mp3', reveal: 'audio/sfx_reveal.mp3', ending: 'audio/sfx_ending.mp3', chapter: 'audio/sfx_chapter.mp3' };
+const SFX = { click: 'audio/sfx_click.mp3', choice: 'audio/sfx_choice.mp3', page: 'audio/sfx_page.mp3', reveal: 'audio/sfx_reveal.mp3', ending: 'audio/sfx_ending.mp3', chapter: 'audio/sfx_chapter.mp3', cry: 'audio/sfx_cry.mp3' };
 
 let ctx = null;
 let master = null;

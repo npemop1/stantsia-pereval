@@ -33,6 +33,8 @@ STORY_BIBLE.md             світ, герої, акти, таємниця, ф�
 - Акти й роки — у STORY_BIBLE.md («Акти»). Файли `actN_<назва>.json`, префікс id `aN_`.
 - Новий акт: створити файл + додати рядок у `manifest.json` → `acts`. Рушій вантажить акт ліниво.
 - Сцена: `{id, bg?, character?, ambient?, speaker?, pages?, text, choices[]}`. `pages`: ["проза",…] — сторінки-передісторії з кнопкою «Далі» перед text. Акт може мати `epigraph` (на заставці). Стат з'являється в HUD, коли вперше змінився (з поясненням `about` з manifest).
+- `date`: "Осінь 1926" — дата в HUD, тримається до наступної сцени з датою. Сторінка `pages` може бути `{text, requires?, sfx?, ambient?}` (`sfx:"cry"` — звук на сторінці; `ambient` діє до кінця сцени).
+- Стосунки: `manifest.relations` {id: {name, flags:{прапорець: вага}, love?, dead?}} — рушій сам показує на кнопці «Ліна запам'ятає» і рахує статус у меню «Стосунки». Новий прапорець людини — додати сюди з вагою.
 - Пролог: act_prologue.json, префікс `pr_`, старт гри `pr_01`. Стиль — книжкова новела: багато прози між виборами. `ambient`: "audio/x.mp3" — грати, null — тиша, немає поля — лишити поточний.
 - Вибір: `{text, nextSceneId, effects?, requires?, setProfession?, setTitle?, setFlags?, premium?, chance?}`.
   - `chance`: `{"base":0.2,"bonus":{"resilience":0.03},"bonusFlags":{"trained":0.3},"fail":"a3_x_dead"}` — кидок; провал веде на `fail`. Вишкіл: `trained` (військова школа) > `basic_training` (доброволець) > нічого (мобілізований).

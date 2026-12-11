@@ -46,7 +46,8 @@
           ]
         }
       ],
-      "character": "characters/father_switchman.png"
+      "character": "characters/father_switchman.png",
+      "date": "Осінь 1926"
     },
     {
       "id": "a0_s02",
@@ -290,7 +291,8 @@
         }
       ],
       "ambient": "audio/ambient_home.mp3",
-      "character": "characters/goldman.png"
+      "character": "characters/goldman.png",
+      "date": "Зима 1928"
     },
     {
       "id": "a0_s08",
@@ -366,7 +368,8 @@
           }
         }
       ],
-      "character": "characters/father_switchman.png"
+      "character": "characters/father_switchman.png",
+      "date": "Весна 1929"
     }
   ]
 }

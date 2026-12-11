@@ -40,7 +40,8 @@ html, body {
 @keyframes drift { from { transform: scale(1.03); } to { transform: scale(1.09) translate(-1.5%, -1%); } }
 .character {
   position: absolute; left: 50%; bottom: 30%; transform: translateX(-50%);
-  height: 58%; max-width: 92%; object-fit: contain; pointer-events: none;
+  /* Портрет починається під HUD, щоб стати не лягали на обличчя. */
+  height: calc(70% - 150px - var(--safe-top)); max-width: 92%; object-fit: contain; pointer-events: none;
   filter: drop-shadow(0 12px 24px rgba(0, 0, 0, .55)); animation: charIn .8s ease-out both;
 }
 @keyframes charIn { from { opacity: 0; transform: translate(-50%, 12px); } to { opacity: 1; transform: translate(-50%, 0); } }
@@ -126,7 +127,7 @@ html, body {
 .collapsed .dialog { pointer-events: none; }
 .shade { transition: opacity .45s; }
 .collapsed .shade { opacity: .25; }
-.collapsed .character { bottom: 6%; height: 70%; transition: all .45s; }
+.collapsed .character { bottom: 6%; height: calc(94% - 150px - var(--safe-top)); transition: all .45s; }
 
 /* --- Діалог --- */
 .dialog {
@@ -246,3 +247,13 @@ html, body {
 .toast.out { opacity: 0; }
 .toast .ic { flex: none; width: 26px; height: 26px; color: var(--gold, #e9c46a); }
 .toast b { display: block; font-weight: 700; color: var(--gold, #e9c46a); letter-spacing: .04em; }
+
+/* Дата сцени під посадою */
+.date { flex: 1 0 100%; order: -1; text-align: center; font: 500 11px/1 'Oswald', sans-serif; letter-spacing: .16em;
+  text-transform: uppercase; color: var(--brass-hi); opacity: .8; margin-top: -4px; text-shadow: 0 1px 4px rgba(0,0,0,.8); }
+.date:empty { display: none; }
+.chip.rel { color: var(--brass-hi); border: 1px solid var(--line); background: rgba(0,0,0,.15); }
+.chip.rel.neg { color: var(--rust); }
+.rel-list li { display: flex; justify-content: space-between; gap: 12px; }
+.rel-list b { color: var(--brass-hi); font-weight: 500; }
+.rel-list b.neg { color: var(--rust); }

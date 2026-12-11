@@ -30,7 +30,7 @@ const STATS = new Set(Object.keys(manifest.stats || {}));
 const PROFS = new Set(Object.keys(manifest.professions || {}));
 const REQ_EXTRA = new Set(['profession', 'flags', 'notFlags']);
 const CHOICE_KEYS = new Set(['text', 'nextSceneId', 'effects', 'requires', 'setProfession', 'setTitle', 'setFlags', 'premium', 'chance', 'currency']);
-const SCENE_KEYS = new Set(['id', 'bg', 'character', 'ambient', 'speaker', 'text', 'choices', 'redirect', 'pages']);
+const SCENE_KEYS = new Set(['id', 'bg', 'character', 'ambient', 'speaker', 'text', 'choices', 'redirect', 'pages', 'date']);
 
 for (const act of manifest.acts || []) {
   const file = path.join(DATA, act.file);
@@ -100,7 +100,7 @@ for (const [id, { scene, file }] of scenes) {
     if (!c.requires && !c.premium) free++;
   });
   (scene.pages || []).forEach((pg, i) => {
-    if (typeof pg !== 'string' && (typeof pg.text !== 'string' || !pg.requires)) err(`${file}:${id} pages#${i + 1}: має бути рядком або {text, requires}`);
+    if (typeof pg !== 'string' && typeof pg.text !== 'string') err(`${file}:${id} pages#${i + 1}: має бути рядком або {text, requires?, sfx?}`);
     if (pg.requires) checkStats(pg.requires, `${file}:${id} pages#${i + 1}`, 'requires');
   });
   (scene.redirect || []).forEach((r, i) => {

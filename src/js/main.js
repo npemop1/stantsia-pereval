@@ -1,5 +1,5 @@
 import { CONFIG } from './config.js';
-import { loadManifest, getScene, actTitle, actEpigraph, newState, meetsRequires, isHidden, chanceOf, applyChoice, canChoose, redirectOf, fixState, choiceHints, professionLabel, statsMeta, endingsMeta } from './engine.js';
+import { loadManifest, getScene, actTitle, actEpigraph, newState, meetsRequires, isHidden, chanceOf, applyChoice, canChoose, redirectOf, fixState, choiceHints, professionLabel, statsMeta, endingsMeta, choiceRelations, relationsOf } from './engine.js';
 import { initTelegram, haptic, buyWithStars, testPayments } from './tg.js';
 import { icon } from './icons.js';
 import { initAudio, playAmbient, sfx, isMuted, toggleMuted } from './audio.js';
@@ -20,6 +20,9 @@ function markEnding(id) {
   const list = openedEndings();
   if (!list.includes(id)) { list.push(id); localStorage.setItem(ENDINGS_KEY, JSON.stringify(list)); }
 }
+// Підказки статів на кнопках можна вимкнути в меню (для тих, хто хоче грати «наосліп»).
+const HINTS_KEY = 'pereval_hints_off';
+let hintsOff = localStorage.getItem(HINTS_KEY) === '1';
 const BACK = { text: 'Крок назад: спробувати інакше', back: true };
 
 const save = () => localStorage.setItem(CONFIG.SAVE_KEY, JSON.stringify(state));
@@ -113,14 +116,21 @@ async function show(id, prevStats, intro = false) {
   if (newAct) await curtainIn(act, actEpigraph(id));
 
   const bgChanged = setBackground(scene.bg);
-  playAmbient(scene.ambient);
   setCharacter(scene.character);
   $('speaker').hidden = !scene.speaker;
   $('speaker').textContent = scene.speaker || '';
   // Сторінки прози перед сценою: читаються по одній, з кнопкою «Далі».
   // Сторінка може бути умовною {text, requires}: «відлуння» давніх виборів.
-  const pages = (scene.pages || []).filter((pg) => typeof pg === 'string' || meetsRequires(pg.requires, state)).map((pg) => pg.text || pg);
+  const pageList = (scene.pages || []).filter((pg) => typeof pg === 'string' || meetsRequires(pg.requires, state));
+  const pages = pageList.map((pg) => pg.text || pg);
   const reading = state.page < pages.length;
+  // Сторінка може мати свій звук (sfx) і свій фон звуку (ambient, діє і далі в цій сцені).
+  const pg = reading ? pageList[state.page] : null;
+  const pgAmb = pageList.slice(0, reading ? state.page + 1 : pageList.length).filter((p) => typeof p === 'object' && 'ambient' in p).pop();
+  playAmbient(pgAmb ? pgAmb.ambient : scene.ambient);
+  if (pg?.sfx) setTimeout(() => sfx(pg.sfx), 700);
+  if (scene.date) state.date = scene.date;
+  $('date').textContent = state.date || '';
   $('text').textContent = reading ? pages[state.page] : scene.text;
   $('text').classList.toggle('prose', reading);
   if (reading) $('speaker').hidden = true;
@@ -187,7 +197,7 @@ function card(choice, enabled, i) {
   const { fx, req } = choiceHints(choice);
   const owned = choice.premium && state.purchases.includes(choice.premium.product);
 
-  const chips = fx.map(({ stat, delta }) => {
+  const chips = (hintsOff ? [] : fx).map(({ stat, delta }) => {
     const m = meta[stat];
     // Для підозри «погано» — це ріст; число не показуємо.
     const good = m.hud === 'eye' ? delta < 0 : delta > 0;
@@ -196,7 +206,9 @@ function card(choice, enabled, i) {
   });
   const reqText = req.map((r) => (r.profession ? r.profession.join(' / ') : `${meta[r.stat].label} ≥ ${r.value}`)).join(' · ');
   if (reqText) chips.unshift(`<span class="chip req ${enabled ? 'ok' : ''}">${icon(enabled ? 'check' : 'lock')}${reqText}</span>`);
-  if (choice.chance) chips.push(`<span class="chip chance">Шанс ${Math.round(chanceOf(choice, state) * 100)}%</span>`);
+  choiceRelations(choice).forEach(({ name, delta }) => chips.push(
+    `<span class="chip rel ${delta > 0 ? 'pos' : 'neg'}">${icon('bond')}<span>${name} ${delta > 0 ? 'запам\'ятає' : 'не забуде'}</span></span>`));
+  if (choice.chance && !hintsOff) chips.push(`<span class="chip chance">Шанс ${Math.round(chanceOf(choice, state) * 100)}%</span>`);
   if (choice.premium && !owned) chips.push(`<span class="chip gold">${icon('star')}${choice.premium.stars}</span>`);
 
   b.innerHTML = `<span class="stub">${enabled ? ROMAN[i] || i + 1 : icon('lock')}</span>
@@ -260,6 +272,13 @@ function openMenu(view = 'main') {
         `<li class="${opened.includes(id) ? 'on' : ''}">${opened.includes(id) ? t : 'Ще не відкрито'}</li>`).join('')}</ul>
       <button data-a="main">Назад</button>
     </div>`
+    : view === 'rel'
+    ? `<div class="modal-box">
+      <div class="modal-title">Стосунки</div>
+      <ul class="endings-list rel-list">${relationsOf(state).map((r) =>
+        `<li class="on"><span>${r.name}</span><b class="${r.score < 0 ? 'neg' : ''}">${r.word}</b></li>`).join('') || '<li>Поки що ти ні з ким не зблизився.</li>'}</ul>
+      <button data-a="main">Назад</button>
+    </div>`
     : view === 'confirm'
     ? `<div class="modal-box">
       <div class="modal-title">Почати заново?</div>
@@ -271,7 +290,9 @@ function openMenu(view = 'main') {
       <div class="modal-title">Меню</div>
       <button data-a="close" class="pay">Продовжити</button>
       ${(state.history || []).length ? '<button data-a="back">Крок назад</button>' : ''}
+      <button data-a="rel">Стосунки</button>
       <button data-a="endings">Фінали · ${opened.length} / ${total}</button>
+      <button data-a="hints">Підказки статів: ${hintsOff ? 'вимкнено' : 'увімкнено'}</button>
       <button data-a="confirm">Нова гра</button>
     </div>`;
   modal.hidden = false;
@@ -279,7 +300,13 @@ function openMenu(view = 'main') {
     const a = e.target.dataset?.a;
     if (!a && e.target !== modal) return;
     sfx('click');
-    if (a === 'endings' || a === 'confirm' || a === 'main') return openMenu(a);
+    if (a === 'hints') {
+      hintsOff = !hintsOff;
+      localStorage.setItem(HINTS_KEY, hintsOff ? '1' : '0');
+      show(state.sceneId, null); // перемалювати кнопки
+      return openMenu('main');
+    }
+    if (['endings', 'confirm', 'main', 'rel'].includes(a)) return openMenu(a);
     modal.hidden = true; modal.onclick = null;
     if (a === 'restart') { state = newState(); save(); show(state.sceneId, null, true); }
     if (a === 'back' && !busy) stepBack();

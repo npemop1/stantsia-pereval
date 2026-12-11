@@ -114,5 +114,111 @@
     "a4_hungary_france": "Единбург",
     "a4_redarmy_dead": "Папірець у Біблії",
     "HEALTH": "Сили скінчилися"
+  },
+  "relations": {
+    "lina": {
+      "name": "Ліна",
+      "love": "lina_love",
+      "flags": {
+        "lina_met": 1,
+        "lina_close": 2,
+        "lina_kiss": 1,
+        "lina_love": 2,
+        "lina_promise": 1,
+        "lina_engaged": 2,
+        "lina_saved_me": 1,
+        "lina_risk": 1,
+        "lina_cold": -4
+      }
+    },
+    "yaryna": {
+      "name": "Ярина",
+      "love": "yaryna_love",
+      "flags": {
+        "yaryna_met": 1,
+        "yaryna_dance": 1,
+        "yaryna_tunnel": 1,
+        "yaryna_close": 2,
+        "yaryna_love": 2
+      }
+    },
+    "tadek": {
+      "name": "Тадек",
+      "dead": "tadek_dead",
+      "flags": {
+        "tadek_friend": 2,
+        "tadek_stood_up": 1,
+        "tadek_advice": 1,
+        "tadek_saved": 2,
+        "tadek_defended": 2,
+        "tadek_letter": 1,
+        "tadek_debt": 1,
+        "tadek_warned": 1
+      }
+    },
+    "stefko": {
+      "name": "Стефко",
+      "flags": {
+        "stefko_trust": 2,
+        "stefko_saved": 2,
+        "stefko_distance": -2,
+        "stefko_reported": -4,
+        "stefko_betrayed": -4
+      }
+    },
+    "petro": {
+      "name": "Петрусь",
+      "dead": "petro_dead",
+      "flags": {
+        "petro_close": 2,
+        "petro_helped": 1,
+        "petro_saved": 2,
+        "petro_hidden": 2,
+        "petro_debt": 1,
+        "petro_way": 1,
+        "petro_angry": -2,
+        "petro_refused": -2,
+        "petro_betrayed": -4
+      }
+    },
+    "hannusia": {
+      "name": "Ганнуся",
+      "flags": {
+        "hannusia_close": 2,
+        "hannusia_study": 1
+      }
+    },
+    "mother": {
+      "name": "Мама",
+      "flags": {
+        "mother_quarrel": -2
+      }
+    },
+    "yura": {
+      "name": "Дід Юра",
+      "flags": {
+        "godfather_yura": 2,
+        "yura_trust": 2
+      }
+    },
+    "hoffman": {
+      "name": "Гофман",
+      "flags": {
+        "godfather_hoffman": 2,
+        "hoffman_apprentice": 2
+      }
+    },
+    "goldman": {
+      "name": "Доктор Гольдман",
+      "flags": {
+        "goldman_trust": 2
+      }
+    },
+    "vyshnevsky": {
+      "name": "Пан Вишневський",
+      "flags": {
+        "godfather_vyshnevsky": 2
+      }
+    }
   }
 }

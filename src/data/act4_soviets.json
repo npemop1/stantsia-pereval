@@ -68,7 +68,8 @@
             ]
           }
         }
-      ]
+      ],
+      "date": "Зима 1940"
     },
     {
       "id": "a4_hide_02",
@@ -101,7 +102,8 @@
             "hannusia_quarrel"
           ]
         }
-      ]
+      ],
+      "date": "Лютий 1940"
     },
     {
       "id": "a4_hide_03",
@@ -138,7 +140,8 @@
         }
       ],
       "ambient": "audio/ambient_office.mp3",
-      "character": "characters/tadek.png"
+      "character": "characters/tadek.png",
+      "date": "Осінь 1940"
     },
     {
       "id": "a4_hide_04",
@@ -320,7 +323,8 @@
         }
       ],
       "ambient": "audio/ambient_home.mp3",
-      "character": "characters/mother.png"
+      "character": "characters/mother.png",
+      "date": "Весна 1941"
     },
     {
       "id": "a4_hide_dead1",
@@ -375,7 +379,8 @@
             "humanity": 1
           }
         }
-      ]
+      ],
+      "date": "Червень 1941"
     },
     {
       "id": "a4_hide_dragged",
@@ -539,7 +544,8 @@
             "resilience": 1
           }
         }
-      ]
+      ],
+      "date": "Грудень 1939"
     },
     {
       "id": "a4_law_03",
@@ -640,7 +646,8 @@
           "text": "Відмовитися від справи: «Ми з ним дружили»",
           "nextSceneId": "a4_law_tadek_camp"
         }
-      ]
+      ],
+      "date": "Лютий 1940"
     },
     {
       "id": "a4_law_tadek_saved",
@@ -753,7 +760,8 @@
           ]
         }
       ],
-      "character": "characters/petro.png"
+      "character": "characters/petro.png",
+      "date": "Травень 1940"
     },
     {
       "id": "a4_law_05",
@@ -817,7 +825,8 @@
           }
         }
       ],
-      "character": "characters/sedov.png"
+      "character": "characters/sedov.png",
+      "date": "Жовтень 1940"
     },
     {
       "id": "a4_law_father_jailed",
@@ -943,7 +952,8 @@
           ]
         }
       ],
-      "character": "characters/sedov.png"
+      "character": "characters/sedov.png",
+      "date": "Січень 1941"
     },
     {
       "id": "a4_law_07",
@@ -1019,7 +1029,8 @@
             "health": 1
           }
         }
-      ]
+      ],
+      "date": "Квітень 1941"
     },
     {
       "id": "a4_law_08",
@@ -1054,7 +1065,8 @@
           ]
         }
       ],
-      "character": "characters/sedov.png"
+      "character": "characters/sedov.png",
+      "date": "Червень 1941"
     },
     {
       "id": "a4_law_east",
@@ -1254,7 +1266,8 @@
           }
         }
       ],
-      "character": "characters/rubtsova.png"
+      "character": "characters/rubtsova.png",
+      "date": "Жовтень 1939"
     },
     {
       "id": "a4_med_01b",
@@ -1327,7 +1340,8 @@
             "suspicion": 2
           }
         }
-      ]
+      ],
+      "date": "Лютий 1940"
     },
     {
       "id": "a4_med_02b",
@@ -1404,7 +1418,8 @@
           }
         }
       ],
-      "character": "characters/petro.png"
+      "character": "characters/petro.png",
+      "date": "Квітень 1940"
     },
     {
       "id": "a4_med_04",
@@ -1451,7 +1466,8 @@
           ]
         }
       ],
-      "character": "characters/investigator.png"
+      "character": "characters/investigator.png",
+      "date": "Жовтень 1940"
     },
     {
       "id": "a4_med_05",
@@ -1502,7 +1518,8 @@
           }
         }
       ],
-      "character": "characters/lina.png"
+      "character": "characters/lina.png",
+      "date": "Травень 1941"
     },
     {
       "id": "a4_med_06",
@@ -1554,7 +1571,8 @@
             "humanity": 1
           }
         }
-      ]
+      ],
+      "date": "Червень 1941"
     },
     {
       "id": "a4_med_east",
@@ -1762,7 +1780,8 @@
             "supply_underground"
           ]
         }
-      ]
+      ],
+      "date": "Зима 1940"
     },
     {
       "id": "a4_mil_03",
@@ -1811,7 +1830,8 @@
           ],
           "setTitle": "Ухилянт"
         }
-      ]
+      ],
+      "date": "Весна 1941"
     },
     {
       "id": "a4_mil_arrest",
@@ -1873,7 +1893,8 @@
           "text": "Почати спочатку",
           "nextSceneId": "END"
         }
-      ]
+      ],
+      "date": "Серпень 1941"
     },
     {
       "id": "a4_mil_underground",
@@ -1919,7 +1940,8 @@
           }
         }
       ],
-      "character": "characters/stefko.png"
+      "character": "characters/stefko.png",
+      "date": "Жовтень 1939"
     },
     {
       "id": "a4_mil_u2",
@@ -1965,7 +1987,8 @@
             "petro_dead"
           ]
         }
-      ]
+      ],
+      "date": "Березень 1940"
     },
     {
       "id": "a4_mil_u3",
@@ -2017,7 +2040,8 @@
           ]
         }
       ],
-      "character": "characters/stefko.png"
+      "character": "characters/stefko.png",
+      "date": "Червень 1941"
     },
     {
       "id": "a4_mil_u_dead",
@@ -2041,7 +2065,8 @@
           "text": "Почати спочатку",
           "nextSceneId": "END"
         }
-      ]
+      ],
+      "date": "Жовтень 1939"
     },
     {
       "id": "a4_paid_chain_01",
@@ -2053,7 +2078,8 @@
           "text": "Почати спочатку",
           "nextSceneId": "END"
         }
-      ]
+      ],
+      "date": "Вересень 1939"
     },
     {
       "id": "a4_home_01",
@@ -2157,7 +2183,8 @@
           }
         }
       ],
-      "character": "characters/hrytsenko.png"
+      "character": "characters/hrytsenko.png",
+      "date": "Листопад 1939"
     },
     {
       "id": "a4_home_03",
@@ -2210,7 +2237,8 @@
             "looted_vyshnevsky"
           ]
         }
-      ]
+      ],
+      "date": "Лютий 1940"
     },
     {
       "id": "a4_home_04",
@@ -2266,7 +2294,8 @@
           }
         }
       ],
-      "character": "characters/yaryna.png"
+      "character": "characters/yaryna.png",
+      "date": "Літо 1940"
     },
     {
       "id": "a4_home_05",
@@ -2328,7 +2357,8 @@
             "bought_exemption"
           ]
         }
-      ]
+      ],
+      "date": "Весна 1941"
     },
     {
       "id": "a4_home_arrest",
@@ -2440,7 +2470,8 @@
             "pow_polish"
           ]
         }
-      ]
+      ],
+      "date": "Жовтень 1939"
     },
     {
       "id": "a4_pow_01b",
@@ -2498,7 +2529,8 @@
             "wits": 1
           }
         }
-      ]
+      ],
+      "date": "Березень 1940"
     },
     {
       "id": "a4_pow_03",
@@ -2547,7 +2579,8 @@
             "influence": 1
           }
         }
-      ]
+      ],
+      "date": "Травень 1940"
     },
     {
       "id": "a4_pow_caught",
@@ -2625,7 +2658,8 @@
             "wits": 1
           }
         }
-      ]
+      ],
+      "date": "Січень 1940"
     },
     {
       "id": "a4_hungary_03",
@@ -2655,7 +2689,8 @@
             "humanity": 1
           }
         }
-      ]
+      ],
+      "date": "Літо 1940"
     },
     {
       "id": "a4_hungary_stay",
@@ -2766,7 +2801,8 @@
             "fail": "a4_redarmy_02b"
           }
         }
-      ]
+      ],
+      "date": "Травень 1941"
     },
     {
       "id": "a4_redarmy_02b",
@@ -2842,7 +2878,8 @@
             "resilience": -1
           }
         }
-      ]
+      ],
+      "date": "Червень 1941"
     },
     {
       "id": "a4_redarmy_dead",

@@ -129,3 +129,24 @@ export function choiceHints(choice) {
 export const professionLabel = (p) => manifest.professions[p] ?? p;
 export const statsMeta = () => manifest.stats;
 export const endingsMeta = () => manifest.endings || {};
+const relationsMeta = () => manifest.relations || {};
+
+/** Хто з людей помітить цей вибір: [{name, delta}] за прапорцями з manifest.relations. */
+export function choiceRelations(choice) {
+  return Object.values(relationsMeta()).map((r) => ({
+    name: r.name,
+    delta: (choice.setFlags || []).reduce((s, f) => s + (r.flags[f] || 0), 0),
+  })).filter((r) => r.delta);
+}
+
+/** Стосунки для меню: лише люди, з якими вже щось сталося. */
+export function relationsOf(st) {
+  const flags = st.flags || [];
+  return Object.values(relationsMeta()).filter((r) => flags.some((f) => f in r.flags)).map((r) => {
+    const score = flags.reduce((s, f) => s + (r.flags[f] || 0), 0);
+    let word = score <= -3 ? 'Ворожнеча' : score < 0 ? 'Холодно' : score <= 2 ? 'Знайомі' : score <= 4 ? 'Близькі' : 'Найрідніші';
+    if (r.love && flags.includes(r.love) && score > 0) word = 'Кохання';
+    if (r.dead && flags.includes(r.dead)) word = 'Загинув';
+    return { name: r.name, score, word };
+  });
+}
