@@ -2552,7 +2552,40 @@
       "choices": [
         {
           "text": "Зустрічати їх",
-          "nextSceneId": "a6_01"
+          "nextSceneId": "a6_01",
+          "requires": {
+            "flags": [
+              "cellar44"
+            ],
+            "notFlags": [
+              "father_dead"
+            ]
+          },
+          "hideLocked": true,
+          "setFlags": [
+            "father_dead"
+          ]
+        },
+        {
+          "text": "Зустрічати їх",
+          "nextSceneId": "a6_01",
+          "requires": {
+            "notFlags": [
+              "cellar44"
+            ]
+          },
+          "hideLocked": true
+        },
+        {
+          "text": "Зустрічати їх",
+          "nextSceneId": "a6_01",
+          "requires": {
+            "flags": [
+              "cellar44",
+              "father_dead"
+            ]
+          },
+          "hideLocked": true
         }
       ]
     },

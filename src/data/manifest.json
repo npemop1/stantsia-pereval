@@ -124,6 +124,18 @@
     "a5_dead_cross": "Біля похиленого хреста",
     "a5_dead_kovpak": "Поганий брехун",
     "a5_dead_station": "Четверта колія",
+    "a6_dead_dukla": "Дукля",
+    "a6_end_judge": "Суддя Гриценка",
+    "a6_end_siberia": "Сибір",
+    "a6_dead_germany": "Дванадцята",
+    "a6_end_dp": "Прерії Манітоби",
+    "a6_end_guide": "Провідник",
+    "a6_end_ash": "Попіл над тунелем",
+    "a6_end_list": "Заслужений залізничник",
+    "a6_end_tree": "Дерево в Єрусалимі",
+    "a6_end_bunker": "Схрон під буком",
+    "a6_end_wedding": "Весілля на полонині",
+    "a6_end_kolhosp": "Бляшанка з-під монпансьє",
     "HEALTH": "Сили скінчилися"
   },
   "relations": {
@@ -146,7 +158,8 @@
         "lina_attic": 2,
         "promise_lina": 2,
         "lina_taken": -2,
-        "lina_disguise": 1
+        "lina_disguise": 1,
+        "found_voice": 3
       }
     },
     "yaryna": {
@@ -270,8 +283,12 @@
         "told_szabo": 2,
         "post_szabo": 1,
         "szabo_pass": 1,
-        "refused_szabo": -1
-      }
+        "refused_szabo": -1,
+        "szabo_pow": 1,
+        "szabo_free": 3,
+        "szabo_dead": -3
+      },
+      "dead": "szabo_dead"
     },
     "sydoruk": {
       "name": "Сидорук",
