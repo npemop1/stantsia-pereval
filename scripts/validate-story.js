@@ -29,7 +29,7 @@ if (!manifest) finish();
 const STATS = new Set(Object.keys(manifest.stats || {}));
 const PROFS = new Set(Object.keys(manifest.professions || {}));
 const REQ_EXTRA = new Set(['profession', 'flags', 'notFlags']);
-const CHOICE_KEYS = new Set(['text', 'nextSceneId', 'effects', 'requires', 'setProfession', 'setTitle', 'setFlags', 'premium', 'chance', 'currency']);
+const CHOICE_KEYS = new Set(['text', 'nextSceneId', 'effects', 'requires', 'setProfession', 'setTitle', 'setFlags', 'premium', 'chance', 'currency', 'hideLocked']);
 const SCENE_KEYS = new Set(['id', 'bg', 'character', 'ambient', 'speaker', 'text', 'choices', 'redirect', 'pages', 'date']);
 
 for (const act of manifest.acts || []) {
@@ -78,7 +78,7 @@ for (const [id, { scene, file }] of scenes) {
     for (const k of Object.keys(c)) if (!CHOICE_KEYS.has(k)) warn(`${where}: невідоме поле "${k}"`);
     if (!c.text) err(`${where}: порожній text`);
     if (!c.nextSceneId) err(`${where}: немає nextSceneId`);
-    else if (c.nextSceneId !== 'END' && !scenes.has(c.nextSceneId)) err(`${where}: nextSceneId "${c.nextSceneId}" не існує`);
+    else if (c.nextSceneId !== 'END' && c.nextSceneId !== 'RETURN' && !scenes.has(c.nextSceneId)) err(`${where}: nextSceneId "${c.nextSceneId}" не існує`);
     checkStats(c.effects, where, 'effects');
     checkStats(c.requires, where, 'requires');
     const rp = c.requires && c.requires.profession;

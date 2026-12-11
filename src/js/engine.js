@@ -65,7 +65,7 @@ export function canChoose(choice, st) {
 
 /** Сцена може одразу перекинути далі, якщо виконано умову (напр. підозра ≥ 8 → арешт). */
 export function redirectOf(scene, st) {
-  return (scene.redirect || []).find((r) => meetsRequires(r.requires, st))?.to;
+  return (scene.redirect || []).find((r) => meetsRequires(r.requires, st));
 }
 
 export function meetsRequires(req, st) {
@@ -81,7 +81,9 @@ export function meetsRequires(req, st) {
 /** Вибори з умовою на прапорці — таємні: якщо умова не виконана, їх не видно взагалі. */
 export function isHidden(choice, st) {
   const r = choice.requires;
-  if (!r || (!r.flags && !r.notFlags)) return false;
+  if (!r) return false;
+  if (choice.hideLocked) return !meetsRequires(r, st); // вибір не для цієї лінії — не показувати навіть замкненим
+  if (!r.flags && !r.notFlags) return false;
   return !meetsRequires({ flags: r.flags || [], notFlags: r.notFlags || [] }, st);
 }
 

@@ -128,7 +128,9 @@
         "lina_engaged": 2,
         "lina_saved_me": 1,
         "lina_risk": 1,
-        "lina_cold": -4
+        "lina_cold": -4,
+        "goldman_xmas": 1,
+        "lina_xmas": 2
       }
     },
     "yaryna": {
@@ -139,7 +141,10 @@
         "yaryna_dance": 1,
         "yaryna_tunnel": 1,
         "yaryna_close": 2,
-        "yaryna_love": 2
+        "yaryna_love": 2,
+        "yaryna_xmas": 2,
+        "yaryna_forest": 2,
+        "haivka41": 1
       }
     },
     "tadek": {
@@ -153,7 +158,8 @@
         "tadek_defended": 2,
         "tadek_letter": 1,
         "tadek_debt": 1,
-        "tadek_warned": 1
+        "tadek_warned": 1,
+        "friends_xmas": 1
       }
     },
     "stefko": {
@@ -163,7 +169,9 @@
         "stefko_saved": 2,
         "stefko_distance": -2,
         "stefko_reported": -4,
-        "stefko_betrayed": -4
+        "stefko_betrayed": -4,
+        "friends_xmas": 1,
+        "stefko_vertep": 2
       }
     },
     "petro": {
@@ -178,7 +186,9 @@
         "petro_way": 1,
         "petro_angry": -2,
         "petro_refused": -2,
-        "petro_betrayed": -4
+        "petro_betrayed": -4,
+        "petro_xmas": 1,
+        "friends_xmas": 1
       }
     },
     "hannusia": {
@@ -191,14 +201,17 @@
     "mother": {
       "name": "Мама",
       "flags": {
-        "mother_quarrel": -2
+        "mother_quarrel": -2,
+        "mother_xmas": 2,
+        "mother_shield": 1
       }
     },
     "yura": {
       "name": "Дід Юра",
       "flags": {
         "godfather_yura": 2,
-        "yura_trust": 2
+        "yura_trust": 2,
+        "yura_xmas": 2
       }
     },
     "hoffman": {
@@ -211,7 +224,8 @@
     "goldman": {
       "name": "Доктор Гольдман",
       "flags": {
-        "goldman_trust": 2
+        "goldman_trust": 2,
+        "goldman_xmas": 1
       }
     },
     "vyshnevsky": {

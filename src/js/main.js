@@ -103,9 +103,14 @@ function setCharacter(src) {
 /** intro = true — показати заставку акту навіть без зміни акту (нова гра). */
 async function show(id, prevStats, intro = false) {
   if (id === 'END') { state = newState(); save(); return show(state.sceneId, null, true); }
+  // RETURN — повернутися зі спільної сцени (свята) туди, звідки гравця перекинуло.
+  if (id === 'RETURN') { id = state.ret || state.sceneId; state.ret = null; }
   const scene = await getScene(id);
   const jump = redirectOf(scene, state);
-  if (jump) return show(jump, prevStats, intro);
+  if (jump) {
+    if (jump.ret) state.ret = id;
+    return show(jump.to, prevStats, intro);
+  }
   state.sceneId = id;
   save();
 
