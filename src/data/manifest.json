@@ -368,6 +368,20 @@
         "david_ball": 2,
         "left_ball": 1
       }
+    },
+    "witek": {
+      "name": "Вітек",
+      "flags": {
+        "witek_friend": 2,
+        "beat_witek": 1
+      }
+    },
+    "oles": {
+      "name": "Олесь",
+      "flags": {
+        "oles_friend": 2,
+        "carol_barracks": 1
+      }
     }
   }
 }
