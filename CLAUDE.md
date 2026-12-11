@@ -15,7 +15,7 @@ src/js/icons.js            SVG-іконки статів (ключ = назва 
 src/css/style.css          базові стилі; src/css/themes/*.css — теми (CONFIG.THEME або ?theme=)
 src/data/manifest.json     ЄДИНЕ джерело: стати, фахи, список актів, стартова сцена
 src/data/actN_*.json       сюжет, один файл на акт
-public/assets/backgrounds/ фони 9:16 (.jpg)  characters/ персонажі (.png)  audio/ звук (.mp3)
+public/assets/backgrounds/ фони 9:16 (.jpg)  characters/ персонажі (.webp, прозоре тло)  audio/ звук (.mp3)
 scripts/validate-story.js  перевірка сюжету (npm run check)
 scripts/dev-server.js      локальний сервер (npm run dev → http://localhost:8080/?test=1)
 VISUAL_ASSETS.md           черга зображень для генерації в Gemini

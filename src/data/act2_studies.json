@@ -43,7 +43,7 @@
     },
     {
       "id": "a2_law_02",
-      "bg": "backgrounds/lviv_street_1935.jpg",
+      "bg": "backgrounds/lviv_room_winter_1935.jpg",
       "ambient": "audio/ambient_city.mp3",
       "text": "Зима 1935-го. Ти наймаєш куток у вдови на Личакові: ліжко за шафою, вікно на подвір'я, де до ночі рубають дрова. Батько присилає двадцять злотих на місяць і в кожному листі пише «не голодуй», ніби від того стане ситніше.\nНа дошці в деканаті три папірці про роботу.",
       "choices": [
@@ -146,7 +146,7 @@
           ]
         }
       ],
-      "character": "characters/petro.png",
+      "character": "characters/petro.webp",
       "date": "Великдень 1935"
     },
     {
@@ -201,7 +201,7 @@
           }
         }
       ],
-      "character": "characters/lina.png",
+      "character": "characters/lina.webp",
       "date": "Осінь 1935"
     },
     {
@@ -349,7 +349,7 @@
           }
         }
       ],
-      "character": "characters/father_switchman.png",
+      "character": "characters/father_switchman.webp",
       "date": "Літо 1937"
     },
     {
@@ -443,7 +443,7 @@
           }
         }
       ],
-      "character": "characters/kuzmych.png",
+      "character": "characters/kuzmych.webp",
       "date": "Зима 1938"
     },
     {
@@ -491,7 +491,7 @@
           }
         }
       ],
-      "character": "characters/rozycki.png",
+      "character": "characters/rozycki.webp",
       "date": "Зима 1938"
     },
     {
@@ -609,7 +609,7 @@
     },
     {
       "id": "a2_law_10",
-      "bg": "backgrounds/lviv_street_1935.jpg",
+      "bg": "backgrounds/lviv_cafe_1936.jpg",
       "ambient": "audio/ambient_city.mp3",
       "text": "Липень 1939-го. Львів спекотний і нервовий. У кав'ярнях сперечаються про Гданськ, на Ринку продають протигази в картонних коробках. У тебе вперше власна візитівка, хоч і з написом «аплікант».\nНеділя вільна. Одна на все літо.",
       "choices": [
@@ -659,7 +659,7 @@
     },
     {
       "id": "a2_law_11",
-      "bg": "backgrounds/station_war_1939.jpg",
+      "bg": "backgrounds/lviv_station_1939.jpg",
       "ambient": "audio/ambient_station_war.mp3",
       "speaker": "Тадек",
       "text": "Кінець серпня 1939-го. Головний двірець у Львові забитий: резервісти з клунками, матері, жандарми. Тадек у новенькій формі підхорунжого стоїть біля вагона й курить, хоч ніколи не курив.\n— Тобі повістки не буде, — каже він. — Аплікантів беруть в останню чергу. Пощастило.\nНа того, кому пощастило, він не схожий.",
@@ -691,7 +691,7 @@
           "nextSceneId": "a3_law_01"
         }
       ],
-      "character": "characters/tadek.png",
+      "character": "characters/tadek.webp",
       "date": "Серпень 1939"
     },
     {
@@ -823,7 +823,7 @@
           ]
         }
       ],
-      "character": "characters/goldman.png",
+      "character": "characters/goldman.webp",
       "date": "Великдень 1935"
     },
     {
@@ -842,7 +842,7 @@
           }
         }
       ],
-      "character": "characters/goldman.png"
+      "character": "characters/goldman.webp"
     },
     {
       "id": "a2_med_04",
@@ -1101,7 +1101,7 @@
           ]
         }
       ],
-      "character": "characters/stefko.png",
+      "character": "characters/stefko.webp",
       "date": "Березень 1939"
     },
     {
@@ -1220,7 +1220,7 @@
           ]
         }
       ],
-      "character": "characters/lina.png",
+      "character": "characters/lina.webp",
       "date": "Серпень 1939"
     },
     {
@@ -1259,7 +1259,7 @@
     },
     {
       "id": "a2_mil_02",
-      "bg": "backgrounds/forest_1939.jpg",
+      "bg": "backgrounds/forest_dark_1940.jpg",
       "ambient": "audio/ambient_forest.mp3",
       "text": "Лютий 1935-го. Нічний марш, тридцять кілометрів, мороз такий, що гвинтівка липне до рукавиці. Віткові Заремба, міському хлопцеві з Кракова, на двадцятому кілометрі підкошуються ноги. Він сідає в сніг і сміється, а це найгірше.\nХто відстав, того відраховують.",
       "choices": [
@@ -1376,7 +1376,7 @@
           ]
         }
       ],
-      "character": "characters/stefko.png",
+      "character": "characters/stefko.webp",
       "date": "Травень 1936"
     },
     {
@@ -1650,7 +1650,7 @@
           ]
         }
       ],
-      "character": "characters/stefko.png",
+      "character": "characters/stefko.webp",
       "date": "Серпень 1939"
     },
     {
@@ -1724,7 +1724,7 @@
           }
         }
       ],
-      "character": "characters/petro.png",
+      "character": "characters/petro.webp",
       "date": "Зима 1935"
     },
     {
@@ -1765,7 +1765,7 @@
         }
       ],
       "ambient": "audio/ambient_office.mp3",
-      "character": "characters/petro.png",
+      "character": "characters/petro.webp",
       "date": "Весна 1935"
     },
     {
@@ -1843,7 +1843,7 @@
         }
       ],
       "ambient": "audio/ambient_station_1928.mp3",
-      "character": "characters/lina.png"
+      "character": "characters/lina.webp"
     },
     {
       "id": "a2_home_05y",
@@ -1881,7 +1881,7 @@
           ]
         }
       ],
-      "character": "characters/yaryna.png"
+      "character": "characters/yaryna.webp"
     },
     {
       "id": "a2_home_06",
@@ -1922,7 +1922,7 @@
           ]
         }
       ],
-      "character": "characters/mother.png",
+      "character": "characters/mother.webp",
       "date": "Осінь 1936"
     },
     {
@@ -1960,7 +1960,7 @@
         }
       ],
       "ambient": "audio/ambient_forest.mp3",
-      "character": "characters/petro.png",
+      "character": "characters/petro.webp",
       "date": "Березень 1937"
     },
     {
@@ -2045,7 +2045,7 @@
         }
       ],
       "ambient": "audio/ambient_home.mp3",
-      "character": "characters/hrytsenko.png"
+      "character": "characters/hrytsenko.webp"
     },
     {
       "id": "a2_home_08c",
@@ -2116,7 +2116,7 @@
         }
       ],
       "ambient": "audio/ambient_station_1928.mp3",
-      "character": "characters/stefko.png",
+      "character": "characters/stefko.webp",
       "date": "Різдво 1938"
     },
     {
@@ -2234,7 +2234,7 @@
       "pages": [
         "Літо 1939-го видається гарячим і тривожним. По радіо говорять про Гданськ, про «коридор», про гарантії Англії. У корчмі пан Шапіро відмовляється брати злоті «в борг до війни», бо «після війни, панове, буде вже інша валюта».\nНа станції щодня проходять ешелони з гарматами під брезентом. Батько стоїть на стрілці по дванадцять годин і приходить додому такий сірий, що Ганнуся боїться до нього підходити."
       ],
-      "character": "characters/mother.png",
+      "character": "characters/mother.webp",
       "date": "Літо 1939"
     }
   ]

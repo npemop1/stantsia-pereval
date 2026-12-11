@@ -73,7 +73,7 @@
     },
     {
       "id": "a4_hide_02",
-      "bg": "backgrounds/home_kitchen_1926.jpg",
+      "bg": "backgrounds/home_kitchen_winter.jpg",
       "ambient": "audio/ambient_home.mp3",
       "speaker": "Ганнуся",
       "text": "Лютий 1940-го. Уночі під'їжджають вантажівки, і вранці на вулиці вже немає Вишневських. Немає поштаря-поляка з родиною. Кажуть, у Сибір.\nТи перестаєш виходити навіть удень. Ганнуся пішла працювати в їдальню для військових, приносить недоїдки й мовчить, звідки в неї нова хустка.\n— Не дивись так. Хтось у цій хаті мусить заробляти.",
@@ -140,7 +140,7 @@
         }
       ],
       "ambient": "audio/ambient_office.mp3",
-      "character": "characters/tadek.png",
+      "character": "characters/tadek.webp",
       "date": "Осінь 1940"
     },
     {
@@ -200,7 +200,7 @@
         }
       ],
       "ambient": "audio/ambient_home.mp3",
-      "character": "characters/tadek.png"
+      "character": "characters/tadek.webp"
     },
     {
       "id": "a4_hide_05",
@@ -323,7 +323,7 @@
         }
       ],
       "ambient": "audio/ambient_home.mp3",
-      "character": "characters/mother.png",
+      "character": "characters/mother.webp",
       "date": "Весна 1941"
     },
     {
@@ -502,11 +502,11 @@
           }
         }
       ],
-      "character": "characters/sedov.png"
+      "character": "characters/sedov.webp"
     },
     {
       "id": "a4_law_02",
-      "bg": "backgrounds/lviv_street_1935.jpg",
+      "bg": "backgrounds/lviv_room_winter_1935.jpg",
       "ambient": "audio/ambient_city.mp3",
       "text": "Грудень 1939-го. Злоті скасували за одну ніч. Господиня тримає пачку купюр, за які в серпні можна було купити корову, і питає тебе як юриста, чи це законно.\nЧерги за всім: за хлібом, за гасом, за довідкою, що ти стояв у черзі. У кого посада, той має пайок і посвідчення, перед яким міліціонер підносить руку до кашкета.",
       "choices": [
@@ -760,12 +760,12 @@
           ]
         }
       ],
-      "character": "characters/petro.png",
+      "character": "characters/petro.webp",
       "date": "Травень 1940"
     },
     {
       "id": "a4_law_05",
-      "bg": "backgrounds/soviet_office_1940.jpg",
+      "bg": "backgrounds/office_safe_1940.jpg",
       "ambient": "audio/ambient_office.mp3",
       "speaker": "Сєдов",
       "text": "Жовтень 1940-го. Батька забирають на допит просто зі стрілки, у робочій куфайці. Хтось написав, що стрілочник Мельничук «роками ховає в тунелі майно польських панів».\nСєдов дзвонить тобі сам.\n— Ваш батько впертий, товаришу Мельничук. Може, ви його переконаєте? Або допоможете нам якось інакше.",
@@ -825,7 +825,7 @@
           }
         }
       ],
-      "character": "characters/sedov.png",
+      "character": "characters/sedov.webp",
       "date": "Жовтень 1940"
     },
     {
@@ -952,12 +952,12 @@
           ]
         }
       ],
-      "character": "characters/sedov.png",
+      "character": "characters/sedov.webp",
       "date": "Січень 1941"
     },
     {
       "id": "a4_law_07",
-      "bg": "backgrounds/lviv_street_1935.jpg",
+      "bg": "backgrounds/lviv_night_rain_1937.jpg",
       "ambient": "audio/ambient_city.mp3",
       "text": "Квітень 1941-го. Львів удає, що нічого не чекає. У кінотеатрах «Свинарка і пастух», на Високому Замку цілуються. Про війну говорять тільки пошепки й лише ті, хто нею не командує.\nУ тебе вільний вечір і трохи грошей.",
       "redirect": [
@@ -1065,7 +1065,7 @@
           ]
         }
       ],
-      "character": "characters/sedov.png",
+      "character": "characters/sedov.webp",
       "date": "Червень 1941"
     },
     {
@@ -1140,7 +1140,7 @@
           }
         }
       ],
-      "character": "characters/investigator.png"
+      "character": "characters/investigator.webp"
     },
     {
       "id": "a4_law_released",
@@ -1266,7 +1266,7 @@
           }
         }
       ],
-      "character": "characters/rubtsova.png",
+      "character": "characters/rubtsova.webp",
       "date": "Жовтень 1939"
     },
     {
@@ -1284,11 +1284,11 @@
           }
         }
       ],
-      "character": "characters/rubtsova.png"
+      "character": "characters/rubtsova.webp"
     },
     {
       "id": "a4_med_02",
-      "bg": "backgrounds/deportation_train_1940.jpg",
+      "bg": "backgrounds/station_winter_1940.jpg",
       "ambient": "audio/ambient_station_war.mp3",
       "text": "10 лютого 1940-го, мороз під тридцять. Тебе піднімають о четвертій: супроводжувати ешелон як лікар. На станції товарні вагони, у кожному пічка-буржуйка й відро. Везуть осадників, лісників, залізничників-поляків. Кажуть, «на нове місце проживання».\nУ третьому вагоні пані Вишневська, Тадекова мати, у капелюшку, ніби на прогулянку. Вона тебе впізнає й відвертається, щоб не підвести.",
       "choices": [
@@ -1418,12 +1418,12 @@
           }
         }
       ],
-      "character": "characters/petro.png",
+      "character": "characters/petro.webp",
       "date": "Квітень 1940"
     },
     {
       "id": "a4_med_04",
-      "bg": "backgrounds/prison_corridor_1939.jpg",
+      "bg": "backgrounds/prison_cell_1940.jpg",
       "ambient": "audio/ambient_prison.mp3",
       "speaker": "Слідчий",
       "text": "Жовтень 1940-го. Нічний дзвінок: «Лікаря до тюрми, терміново». У камері на підлозі чоловік років сорока, обличчя не видно за синцями. Він не дихає вже з годину.\nСлідчий подає тобі бланк і ручку.\n— Серцева недостатність. Пишіть. Він був старий і нервовий.",
@@ -1466,12 +1466,12 @@
           ]
         }
       ],
-      "character": "characters/investigator.png",
+      "character": "characters/investigator.webp",
       "date": "Жовтень 1940"
     },
     {
       "id": "a4_med_05",
-      "bg": "backgrounds/lviv_street_1935.jpg",
+      "bg": "backgrounds/rented_room_1936.jpg",
       "ambient": "audio/ambient_city.mp3",
       "speaker": "Ліна",
       "text": "Травень 1941-го. Ліна стоїть на балконі лікарняного гуртожитку й курить, хоча ніколи не курила.\n— Тато каже, якщо прийдуть німці, нам кінець. Ти чув, що вони роблять у Кракові? Тато не вірить. Ніхто не вірить.\nВона говорить про це спокійно, і від того страшніше.",
@@ -1518,7 +1518,7 @@
           }
         }
       ],
-      "character": "characters/lina.png",
+      "character": "characters/lina.webp",
       "date": "Травень 1941"
     },
     {
@@ -1635,7 +1635,7 @@
           }
         }
       ],
-      "character": "characters/investigator.png"
+      "character": "characters/investigator.webp"
     },
     {
       "id": "a4_med_released",
@@ -1731,7 +1731,7 @@
       "pages": [
         "Мундир ти закопав у городі під грушею, загорнувши в клейонку, як ховають щось дороге, а не небезпечне. Мама стояла поруч і хрестилася, ніби над могилою.\nУ першу ніч удома ти прокидаєшся тричі. Двічі від тиші. Раз від того, що мама стоїть над тобою з лампою й дивиться, чи дихаєш."
       ],
-      "character": "characters/hrytsenko.png"
+      "character": "characters/hrytsenko.webp"
     },
     {
       "id": "a4_mil_02",
@@ -1881,7 +1881,7 @@
           ]
         }
       ],
-      "character": "characters/tadek.png"
+      "character": "characters/tadek.webp"
     },
     {
       "id": "a4_mil_camp",
@@ -1940,7 +1940,7 @@
           }
         }
       ],
-      "character": "characters/stefko.png",
+      "character": "characters/stefko.webp",
       "date": "Жовтень 1939"
     },
     {
@@ -2040,7 +2040,7 @@
           ]
         }
       ],
-      "character": "characters/stefko.png",
+      "character": "characters/stefko.webp",
       "date": "Червень 1941"
     },
     {
@@ -2129,7 +2129,7 @@
       "pages": [
         "Дорога додому займає дванадцять днів. Ти йдеш уночі, вдень спиш у копицях. Міняєш шинель на селянську свиту, а чоботи — на хліб і постоли. У кожному селі нова влада: десь червоний прапор, десь синьо-жовтий, десь іще польський, а десь уже жодного, тільки повішений на вербі.\nКоли ти бачиш з пагорба станцію Перевал, то сідаєш просто на дорогу й довго не можеш піднятися."
       ],
-      "character": "characters/mother.png"
+      "character": "characters/mother.webp"
     },
     {
       "id": "a4_home_02",
@@ -2183,12 +2183,12 @@
           }
         }
       ],
-      "character": "characters/hrytsenko.png",
+      "character": "characters/hrytsenko.webp",
       "date": "Листопад 1939"
     },
     {
       "id": "a4_home_03",
-      "bg": "backgrounds/deportation_train_1940.jpg",
+      "bg": "backgrounds/station_winter_1940.jpg",
       "ambient": "audio/ambient_station_war.mp3",
       "text": "10 лютого 1940-го, мороз. На станцію зганяють підводи з лісниками, осадниками, залізничниками-поляками. Товарні вагони, пічки-буржуйки, відро. Пан Вишневський, начальник станції, стоїть біля вагона в шубі поверх піжами.\nБатько чергує на стрілці. Ешелон піде через його стрілку, і він це знає.",
       "redirect": [
@@ -2294,7 +2294,7 @@
           }
         }
       ],
-      "character": "characters/yaryna.png",
+      "character": "characters/yaryna.webp",
       "date": "Літо 1940"
     },
     {
@@ -2409,7 +2409,7 @@
           }
         }
       ],
-      "character": "characters/investigator.png"
+      "character": "characters/investigator.webp"
     },
     {
       "id": "a4_home_gulag",
@@ -2534,7 +2534,7 @@
     },
     {
       "id": "a4_pow_03",
-      "bg": "backgrounds/forest_1939.jpg",
+      "bg": "backgrounds/river_crossing_1939.jpg",
       "ambient": "audio/ambient_forest.mp3",
       "text": "Травень 1940-го. Сян уночі широкий і чорний. На тому березі совітський прикордонний пост, прожектор ходить по воді раз на дві хвилини. Провідник бере двадцять злотих і показує на брід: далі сам.\nЗа рікою дім. Перед рікою Краків, де ти вже знайшов хоч якесь життя.",
       "choices": [
@@ -2599,7 +2599,7 @@
     },
     {
       "id": "a4_hungary_01",
-      "bg": "backgrounds/mountain_hideout_1939.jpg",
+      "bg": "backgrounds/retreat_pass_1939.jpg",
       "ambient": "audio/ambient_mountains.mp3",
       "text": "Перевал у снігу. Угорський прикордонник забирає гвинтівку й дає кухоль гарячого чаю. Війна для тебе тимчасово скінчилася.\nТабір для інтернованих біля Еґера: бараки, солома, чесні угорські пайки. Поляки тут гомінкі й певні: до весни будуть у Франції, у новій армії. Українців тут мало, і вони тримаються купки.",
       "choices": [

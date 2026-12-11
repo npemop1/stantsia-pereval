@@ -46,7 +46,7 @@
           ]
         }
       ],
-      "character": "characters/father_switchman.png",
+      "character": "characters/father_switchman.webp",
       "date": "Осінь 1926"
     },
     {
@@ -99,7 +99,7 @@
         }
       ],
       "ambient": "audio/ambient_home.mp3",
-      "character": "characters/mother.png"
+      "character": "characters/mother.webp"
     },
     {
       "id": "a0_s03",
@@ -141,7 +141,7 @@
     },
     {
       "id": "a0_s04",
-      "bg": "backgrounds/depot_1926.jpg",
+      "bg": "backgrounds/depot_inside_1936.jpg",
       "speaker": "Майстер Гофман",
       "text": "Гофман виростає з-за тендера, наче з-під землі. Стефко встигає дременути через паркан. Тадек ні. Петрусь давиться яблуком.\n— So. — Майстер витирає руки ганчіркою, повільно, палець за пальцем. — Чия була ідея? Мені однаково, кого вести до батька. Але когось поведу.",
       "choices": [
@@ -178,11 +178,11 @@
         }
       ],
       "ambient": "audio/ambient_station_1928.mp3",
-      "character": "characters/hoffman.png"
+      "character": "characters/hoffman.webp"
     },
     {
       "id": "a0_s05",
-      "bg": "backgrounds/tunnel_night_1927.jpg",
+      "bg": "backgrounds/tunnel_wagon_1927.jpg",
       "ambient": "audio/ambient_rain.mp3",
       "pages": [
         "Про старий тунель на Перевалі говорили пошепки. Що там лишилися сорок душ і вони досі кладуть колію в нікуди. Що контрабандисти носять крізь гору спирт і тютюн з Угорщини. Що пан Вишневський знає більше, ніж каже.\nБатько про тунель не говорив ніколи. Коли хтось за столом його згадував, батько вставав і йшов курити на ґанок."
@@ -248,7 +248,7 @@
         }
       ],
       "ambient": "audio/ambient_rain.mp3",
-      "character": "characters/father_switchman.png"
+      "character": "characters/father_switchman.webp"
     },
     {
       "id": "a0_s07",
@@ -291,12 +291,12 @@
         }
       ],
       "ambient": "audio/ambient_home.mp3",
-      "character": "characters/goldman.png",
+      "character": "characters/goldman.webp",
       "date": "Зима 1928"
     },
     {
       "id": "a0_s08",
-      "bg": "backgrounds/station_pereval_1928.jpg",
+      "bg": "backgrounds/station_evening_1930.jpg",
       "ambient": "audio/ambient_station_1928.mp3",
       "speaker": "Батько",
       "pages": [
@@ -368,7 +368,7 @@
           }
         }
       ],
-      "character": "characters/father_switchman.png",
+      "character": "characters/father_switchman.webp",
       "date": "Весна 1929"
     }
   ]

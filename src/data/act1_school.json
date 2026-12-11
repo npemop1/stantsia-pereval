@@ -91,7 +91,7 @@
           ]
         }
       ],
-      "character": "characters/korczynski.png"
+      "character": "characters/korczynski.webp"
     },
     {
       "id": "a1_s03",
@@ -134,7 +134,7 @@
           }
         }
       ],
-      "character": "characters/ostap.png"
+      "character": "characters/ostap.webp"
     },
     {
       "id": "a1_s04",
@@ -174,7 +174,7 @@
           }
         }
       ],
-      "character": "characters/stefko.png"
+      "character": "characters/stefko.webp"
     },
     {
       "id": "a1_s05",
@@ -219,7 +219,7 @@
         }
       ],
       "ambient": "audio/ambient_home.mp3",
-      "character": "characters/mother.png",
+      "character": "characters/mother.webp",
       "date": "Березень 1932"
     },
     {
@@ -264,7 +264,7 @@
           "nextSceneId": "a1_s07"
         }
       ],
-      "character": "characters/yaryna.png",
+      "character": "characters/yaryna.webp",
       "date": "Літо 1932"
     },
     {
@@ -344,7 +344,7 @@
           ]
         }
       ],
-      "character": "characters/petro.png"
+      "character": "characters/petro.webp"
     },
     {
       "id": "a1_s09",
@@ -402,7 +402,7 @@
           ]
         }
       ],
-      "character": "characters/tadek.png",
+      "character": "characters/tadek.webp",
       "date": "Травень 1934"
     },
     {
@@ -452,7 +452,7 @@
           }
         }
       ],
-      "character": "characters/father_switchman.png"
+      "character": "characters/father_switchman.webp"
     }
   ]
 }

@@ -141,7 +141,7 @@
           ]
         }
       ],
-      "character": "characters/stefko.png"
+      "character": "characters/stefko.webp"
     },
     {
       "id": "a3_vol_04",
@@ -206,7 +206,7 @@
         }
       ],
       "ambient": "audio/ambient_battle.mp3",
-      "character": "characters/stefko.png"
+      "character": "characters/stefko.webp"
     },
     {
       "id": "a3_vol_wounded",
@@ -296,7 +296,7 @@
           "setTitle": "Полонений"
         }
       ],
-      "character": "characters/stefko.png"
+      "character": "characters/stefko.webp"
     },
     {
       "id": "a3_mob_01",
@@ -345,7 +345,7 @@
         },
         "Збірний пункт пахне мокрими шинелями, ваксою і страхом, який ніхто не називає. Хтось сміється надто голосно. Хтось молиться пошепки. Мами стоять за парканом, і жандарм уже тричі просив їх розійтися."
       ],
-      "character": "characters/petro.png"
+      "character": "characters/petro.webp"
     },
     {
       "id": "a3_mob_caught",
@@ -406,7 +406,7 @@
         }
       ],
       "ambient": "audio/ambient_station_war.mp3",
-      "character": "characters/petro.png"
+      "character": "characters/petro.webp"
     },
     {
       "id": "a3_mob_dead1",
@@ -486,7 +486,7 @@
           }
         }
       ],
-      "character": "characters/petro.png"
+      "character": "characters/petro.webp"
     },
     {
       "id": "a3_mob_dead2",
@@ -641,7 +641,7 @@
         }
       ],
       "ambient": "audio/ambient_rain.mp3",
-      "character": "characters/mother.png"
+      "character": "characters/mother.webp"
     },
     {
       "id": "a3_hide_caught",
@@ -703,7 +703,7 @@
           }
         }
       ],
-      "character": "characters/mother.png"
+      "character": "characters/mother.webp"
     },
     {
       "id": "a3_hide_04",
@@ -741,7 +741,7 @@
           ]
         }
       ],
-      "character": "characters/mother.png"
+      "character": "characters/mother.webp"
     },
     {
       "id": "a3_law_01",
@@ -874,7 +874,7 @@
           }
         }
       ],
-      "character": "characters/kuzmych.png"
+      "character": "characters/kuzmych.webp"
     },
     {
       "id": "a3_law_pros",
@@ -910,7 +910,7 @@
           ]
         }
       ],
-      "character": "characters/rozycki.png"
+      "character": "characters/rozycki.webp"
     },
     {
       "id": "a3_law_romania",
@@ -962,7 +962,7 @@
           ]
         }
       ],
-      "character": "characters/abrahamowicz.png"
+      "character": "characters/abrahamowicz.webp"
     },
     {
       "id": "a3_law_03",
@@ -1488,7 +1488,7 @@
           ]
         }
       ],
-      "character": "characters/lina.png"
+      "character": "characters/lina.webp"
     }
   ]
 }
