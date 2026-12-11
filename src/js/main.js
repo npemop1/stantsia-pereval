@@ -138,6 +138,7 @@ async function show(id, prevStats, intro = false) {
   if (pg?.sfx) setTimeout(() => sfx(pg.sfx), 700);
   if (scene.date) { state.date = scene.date; save(); }
   $('date').textContent = state.date || '';
+  document.body.dataset.season = seasonOf(state.date);
   $('text').textContent = reading ? pages[state.page] : scene.text;
   $('text').classList.toggle('prose', reading);
   if (reading) $('speaker').hidden = true;
@@ -483,4 +484,12 @@ function heroPortraits() {
   }
   if (look && !/^(pr_|a0_|a1_)/.test(id)) list.unshift(look[1]);
   return [...list, 'andriy_student'].filter(Boolean).map((n) => `${CONFIG.ASSET_PATH}characters/${n}.webp`);
+}
+
+// Пора року з дати сцени — від неї колір інтерфейсу (скін light).
+function seasonOf(date = '') {
+  if (/Зима|Грудень|Січень|Лютий|Різдво|Святвечір|Новий рік/.test(date)) return 'winter';
+  if (/Осінь|Вересень|Жовтень|Листопад/.test(date)) return 'autumn';
+  if (/Весна|Літо|Березень|Квітень|Травень|Червень|Липень|Серпень|Великдень/.test(date)) return 'summer';
+  return 'autumn';
 }
