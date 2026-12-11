@@ -423,6 +423,15 @@ function heroPortraits() {
   const f = new Set(state.flags || []);
   const prof = state.profession;
   const byProf = { lawyer: 'andriy_lawyer', medic: 'andriy_medic', military: 'andriy_officer', none: 'andriy_student' };
+  // Посада важливіша за фах: голова суду, трибунал, червоноармієць — кожен має свій вигляд.
+  const LOOKS = [
+    [/Голова|Народний суддя/, 'andriy_court_head'], [/Прокурор|прокурора/, 'andriy_prosecutor'],
+    [/трибунал/, 'andriy_tribunal'], [/Червоноармієць|РСЧА/, 'andriy_redarmy'], [/^Лейтенант/, 'andriy_lieutenant44'],
+    [/Стрілець-доброволець|^Доброволець|Мобілізований/, 'andriy_volunteer'], [/штабу|Двійки|Командир взводу|Курсант/, 'andriy_staff'],
+    [/Підпоручник-лікар|шпиталю/, 'andriy_army_doctor'], [/Полонений|Інтернований/, 'andriy_pow'],
+    [/Перекладач|Секретар/, 'andriy_interpreter'], [/Сотенний|Хорунжий|Підпільник/, 'andriy_forest'],
+  ];
+  const look = LOOKS.find(([re]) => re.test(state.title || ''));
   let list;
   if (/^(pr_|a0_)/.test(id)) list = ['andriy_kid'];
   else if (id.startsWith('a1_')) list = ['andriy_gymnasist', 'andriy_student'];
@@ -435,5 +444,6 @@ function heroPortraits() {
     if (prof === 'none') list.push('andriy_evader');
     list.push(byProf[prof]);
   }
+  if (look && !/^(pr_|a0_|a1_)/.test(id)) list.unshift(look[1]);
   return [...list, 'andriy_student'].filter(Boolean).map((n) => `${CONFIG.ASSET_PATH}characters/${n}.webp`);
 }
