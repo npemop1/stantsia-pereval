@@ -345,6 +345,29 @@
         "sydoruk_silent": 1,
         "sydoruk_shot": -3
       }
+    },
+    "irena": {
+      "name": "Ірена",
+      "flags": {
+        "irena_friend": 2,
+        "irena_walk": 1,
+        "irena_dance": 2
+      }
+    },
+    "slavko": {
+      "name": "Славко",
+      "flags": {
+        "slavko_friend": 2,
+        "walked_out": 1
+      }
+    },
+    "david": {
+      "name": "Давид",
+      "flags": {
+        "david_friend": 2,
+        "david_ball": 2,
+        "left_ball": 1
+      }
     }
   }
 }
