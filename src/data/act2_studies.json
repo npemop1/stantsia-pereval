@@ -1543,7 +1543,7 @@
         "Професор Корнацький заходить хвилина в хвилину, низенький, з борідкою клинцем, і шапку з черепа знімає, не дивлячись, як знімають із вішака власний капелюх.\n— У дорослої людини двісті шість кісток, панове. У новонародженої близько трьохсот: з роками вони зростаються. Найдовша — стегнова, найменша — стремінце у вусі, менша за рисове зерно. Хто з вас забуде цифру двісті шість, той забуде і своє прізвище на ригорозі. Перевірено.",
         "Він говорить швидко, без папірця, і крейда в його руці кришиться, не встигаючи за словом. Хребців тридцять три або тридцять чотири, бо куприк у всіх різний. Ребер дванадцять пар, і в чоловіків стільки ж, скільки в жінок, хоч би що казав парох про Адама. Аудиторія регоче, а професор навіть не всміхається: він це казав уже двадцять років поспіль."
       ],
-      "text": "На перерві до тебе підсідає старшокурсник Остап Вальницький, худий, у халаті з пропаленою кишенею. Він тут усіх знає, і всі знають його: третій рік поспіль він перескладає фармакологію.\n— Новенький? Слухай пораду задурно. Через два роки перший ригорозум: анатомія, фізіологія, хімія. Через рік другий, а перед дипломом третій. Питають не те, що в підручнику, а те, що професор сказав мимохідь, між жартами. Записуй усе. І слухай, що люди кажуть у бурсі та що пишуть у газетах: професори теж газети читають.",
+      "text": "На перерві до тебе підсідає старшокурсник Мар'ян Вальницький, худий, у халаті з пропаленою кишенею. Він тут усіх знає, і всі знають його: третій рік поспіль він перескладає фармакологію.\n— Новенький? Слухай пораду задурно. Через два роки перший ригорозум: анатомія, фізіологія, хімія. Через рік другий, а перед дипломом третій. Питають не те, що в підручнику, а те, що професор сказав мимохідь, між жартами. Записуй усе. І слухай, що люди кажуть у бурсі та що пишуть у газетах: професори теж газети читають.",
       "choices": [
         {
           "text": "Пересісти в перший ряд і записувати кожне слово",
@@ -1556,13 +1556,13 @@
           ]
         },
         {
-          "text": "Позичити в Остапа торішні конспекти",
+          "text": "Позичити в Мар'яна торішні конспекти",
           "nextSceneId": "a2_mst_01b",
           "effects": {
             "influence": 1
           },
           "setFlags": [
-            "ostap_notes"
+            "marian_notes"
           ]
         },
         {
@@ -1572,16 +1572,17 @@
             "humanity": 1
           },
           "setFlags": [
-            "ostap_friend"
+            "marian_friend"
           ]
         }
-      ]
+      ],
+      "character": "characters/prof_kornacki.webp"
     },
     {
       "id": "a2_mst_01b",
       "bg": "backgrounds/med_lecture_hall_1934.jpg",
       "ambient": "audio/ambient_school.mp3",
-      "speaker": "Остап",
+      "speaker": "Мар'ян",
       "pages": [
         {
           "text": "Перший ряд — це крейдяний пил на рукавах і професорове «ви, пане, з першого ряду, повторіть». Ти повторюєш. Корнацький кривиться, але запам'ятовує твоє обличчя.",
@@ -1592,23 +1593,23 @@
           }
         },
         {
-          "text": "Конспекти в Остапа пожовклі, з плямами від кави й чужими віршиками на полях. Але між віршиками все: кістки, м'язи, навіть професорові жарти, підкреслені двічі. «Жарти теж питають», — написано збоку червоним.",
+          "text": "Конспекти в Мар'яна пожовклі, з плямами від кави й чужими віршиками на полях. Але між віршиками все: кістки, м'язи, навіть професорові жарти, підкреслені двічі. «Жарти теж питають», — написано збоку червоним.",
           "requires": {
             "flags": [
-              "ostap_notes"
+              "marian_notes"
             ]
           }
         },
         {
-          "text": "Остап довго дивиться на свої руки.\n— Бо я на третьому курсі ходив годувати воші до Вайґля. За гроші. Підхопив тиф, пів року пролежав. Відтоді фармакологія в голову не лізе, хоч убий.",
+          "text": "Мар'ян довго дивиться на свої руки.\n— Бо я на третьому курсі ходив годувати воші до Вайґля. За гроші. Підхопив тиф, пів року пролежав. Відтоді фармакологія в голову не лізе, хоч убий.",
           "requires": {
             "flags": [
-              "ostap_friend"
+              "marian_friend"
             ]
           }
         }
       ],
-      "text": "— І ще, — каже Остап, уже встаючи. — Не бійся мерців. Бійся живих професорів.",
+      "text": "— І ще, — каже Мар'ян, уже встаючи. — Не бійся мерців. Бійся живих професорів.",
       "choices": [
         {
           "text": "Засміятися",
@@ -1627,7 +1628,8 @@
             "mst1"
           ]
         }
-      ]
+      ],
+      "character": "characters/marian.webp"
     },
     {
       "id": "a2_mst_02",
@@ -1666,7 +1668,8 @@
           "text": "Пригнутися за спиною сусіда",
           "nextSceneId": "a2_mst_02b"
         }
-      ]
+      ],
+      "character": "characters/prof_benkowski.webp"
     },
     {
       "id": "a2_mst_02b",
@@ -1722,7 +1725,7 @@
         "Перед колоквіумом Казьо видумує віршика, щоб запам'ятати черепні нерви. Віршик такий непристойний, що Юрко двічі хреститься, але повторює. Дванадцять пар, від нюхового до під'язикового: дванадцять рядків, і в кожному про пані з Личакова. Ти ще роками не зможеш почути слово «блукаючий», щоб не засміятися.",
         "Вночі Юрко раптом говорить у темряву, не спитавши, чи хтось не спить:\n— У нас у селі брат мій помер від дифтериту. Мав сім років. Плівки сірі в горлі, і хрипів, як міх. Фельдшер приїхав з сироваткою на день пізніше. Один день.\nНіхто нічого не відповідає. Казьо перестає наспівувати."
       ],
-      "text": "Уранці Казьо розмахує оголошенням:\n— Хлопці, Вайґль платить! Годувати воші. Прив'язуєш до ноги коробочку, сорок хвилин сидиш, читаєш, а вони п'ють. З тих вош він робить щеплення від висипного тифу, бо тиф переносить саме воша. Платять, як за тиждень у ресторані!\nЮрко дивиться на тебе. Остап колись теж годував.",
+      "text": "Уранці Казьо розмахує оголошенням:\n— Хлопці, Вайґль платить! Годувати воші. Прив'язуєш до ноги коробочку, сорок хвилин сидиш, читаєш, а вони п'ють. З тих вош він робить щеплення від висипного тифу, бо тиф переносить саме воша. Платять, як за тиждень у ресторані!\nЮрко дивиться на тебе. Мар'ян колись теж годував.",
       "choices": [
         {
           "text": "Піти годувати воші: гроші потрібні",
@@ -1736,7 +1739,7 @@
           ]
         },
         {
-          "text": "Відмовитися: тиф не жарт, Остап знає",
+          "text": "Відмовитися: тиф не жарт, Мар'ян знає",
           "nextSceneId": "a2_mst_03b",
           "effects": {
             "wits": 1
@@ -1752,7 +1755,8 @@
             "yurko_friend"
           ]
         }
-      ]
+      ],
+      "character": "characters/kazio.webp"
     },
     {
       "id": "a2_mst_03b",
@@ -1785,7 +1789,8 @@
             "mst3"
           ]
         }
-      ]
+      ],
+      "character": "characters/yurko.webp"
     },
     {
       "id": "a2_mst_04",
@@ -1880,7 +1885,8 @@
             "yurko_trip"
           ]
         }
-      ]
+      ],
+      "character": "characters/docent_schuster.webp"
     },
     {
       "id": "a2_mst_06",
@@ -1888,8 +1894,8 @@
       "bg": "backgrounds/pharmacy_shelves_1937.jpg",
       "ambient": "audio/ambient_school.mp3",
       "pages": [
-        "Фармакологію читає професор Ґрабовський, той, що третій рік валить Остапа. Він приносить на лекцію живу рослину в горщику: високу, з фіолетовими дзвониками.\n— Наперстянка, — каже. — Digitalis. Англієць Візерінг двісті років тому вкрав рецепт у сільської знахарки: вона лікувала нею водянку. Наперстянка змушує слабке серце битися сильніше й рідше. Одна крапля — ліки. П'ять крапель — похорон. Різниця між лікарем і отруйником — в одній краплі.",
-        "Аспірин — з кори верби, ще давні греки жували її від гарячки. Хінін — з кори хінного дерева, від малярії. Морфій — з опійного маку, від болю. Морфій, каже Ґрабовський, найкращий друг лікаря і найгірший друг лікаря, який має ключ від шафи.\nНа цих словах кілька голів обертаються до Остапа. Остап дивиться у вікно.",
+        "Фармакологію читає професор Ґрабовський, той, що третій рік валить Мар'яна. Він приносить на лекцію живу рослину в горщику: високу, з фіолетовими дзвониками.\n— Наперстянка, — каже. — Digitalis. Англієць Візерінг двісті років тому вкрав рецепт у сільської знахарки: вона лікувала нею водянку. Наперстянка змушує слабке серце битися сильніше й рідше. Одна крапля — ліки. П'ять крапель — похорон. Різниця між лікарем і отруйником — в одній краплі.",
+        "Аспірин — з кори верби, ще давні греки жували її від гарячки. Хінін — з кори хінного дерева, від малярії. Морфій — з опійного маку, від болю. Морфій, каже Ґрабовський, найкращий друг лікаря і найгірший друг лікаря, який має ключ від шафи.\nНа цих словах кілька голів обертаються до Мар'яна. Мар'ян дивиться у вікно.",
         "Після лекції Ліна в коридорі тицяє тобі під ніс німецький журнал, свіжий, з Берліна.\n— Дивися! Червона фарба, пронтозил. Німець Домаґк вилікував нею власну доньку від зараження крові, коли хірурги вже хотіли відрізати руку. Стрептокок гине! Ґрабовський ще й не чув, а в Англії вже лікують породіль. Це ж кінець гарячкам, розумієш?"
       ],
       "text": "Ліна така щаслива, ніби це вона відкрила. Поруч Казьо питає, чи та фарба не червонить пацієнтів. Виявляється, червонить, ще й як.",
@@ -1917,17 +1923,18 @@
           ]
         },
         {
-          "text": "Спитати Остапа, що з ним насправді",
+          "text": "Спитати Мар'яна, що з ним насправді",
           "nextSceneId": "RETURN",
           "effects": {
             "humanity": 1
           },
           "setFlags": [
             "mst6",
-            "ostap_truth"
+            "marian_truth"
           ]
         }
-      ]
+      ],
+      "character": "characters/prof_grabowski.webp"
     },
     {
       "id": "a2_mst_07",
@@ -1972,7 +1979,8 @@
             "mst7"
           ]
         }
-      ]
+      ],
+      "character": "characters/prof_monczak.webp"
     },
     {
       "id": "a2_mst_08",
@@ -2034,12 +2042,13 @@
             "night_surgery"
           ]
         }
-      ]
+      ],
+      "character": "characters/prof_ostrowski.webp"
     },
     {
       "id": "a2_mex1_00",
       "date": "Червень 1936",
-      "bg": "backgrounds/exam_corridor_1936.jpg",
+      "bg": "backgrounds/exam_corridor_med_1936.jpg",
       "ambient": "audio/ambient_school.mp3",
       "pages": [
         {
@@ -2060,11 +2069,12 @@
             "score": -10
           }
         }
-      ]
+      ],
+      "character": "characters/kazio.webp"
     },
     {
       "id": "a2_mex1_res",
-      "bg": "backgrounds/exam_hall_1936.jpg",
+      "bg": "backgrounds/exam_hall_med_1936.jpg",
       "ambient": null,
       "redirect": [
         {
@@ -2104,11 +2114,12 @@
           },
           "hideLocked": true
         }
-      ]
+      ],
+      "character": "characters/prof_kornacki.webp"
     },
     {
       "id": "a2_mex1_pass",
-      "bg": "backgrounds/exam_hall_1936.jpg",
+      "bg": "backgrounds/exam_hall_med_1936.jpg",
       "ambient": "audio/ambient_city.mp3",
       "pages": [
         {
@@ -2155,7 +2166,7 @@
     },
     {
       "id": "a2_mex1_q1",
-      "bg": "backgrounds/exam_hall_1936.jpg",
+      "bg": "backgrounds/exam_hall_med_1936.jpg",
       "ambient": "audio/ambient_school.mp3",
       "speaker": "Професор Корнацький",
       "exam": true,
@@ -2178,11 +2189,12 @@
           "text": "Близько трьохсот",
           "nextSceneId": "a2_mex1_q2"
         }
-      ]
+      ],
+      "character": "characters/prof_kornacki.webp"
     },
     {
       "id": "a2_mex1_q2",
-      "bg": "backgrounds/exam_hall_1936.jpg",
+      "bg": "backgrounds/exam_hall_med_1936.jpg",
       "ambient": "audio/ambient_school.mp3",
       "speaker": "Професор Беньковський",
       "exam": true,
@@ -2205,11 +2217,12 @@
           },
           "correct": true
         }
-      ]
+      ],
+      "character": "characters/prof_benkowski.webp"
     },
     {
       "id": "a2_mex1_q3",
-      "bg": "backgrounds/exam_hall_1936.jpg",
+      "bg": "backgrounds/exam_hall_med_1936.jpg",
       "ambient": "audio/ambient_school.mp3",
       "speaker": "Професор Корнацький",
       "exam": true,
@@ -2232,11 +2245,12 @@
           "text": "Тридцять одна",
           "nextSceneId": "a2_mex1_q4"
         }
-      ]
+      ],
+      "character": "characters/prof_kornacki.webp"
     },
     {
       "id": "a2_mex1_q4",
-      "bg": "backgrounds/exam_hall_1936.jpg",
+      "bg": "backgrounds/exam_hall_med_1936.jpg",
       "ambient": "audio/ambient_school.mp3",
       "speaker": "Професор Беньковський",
       "exam": true,
@@ -2259,11 +2273,12 @@
           },
           "correct": true
         }
-      ]
+      ],
+      "character": "characters/prof_benkowski.webp"
     },
     {
       "id": "a2_mex1_q5",
-      "bg": "backgrounds/exam_hall_1936.jpg",
+      "bg": "backgrounds/exam_hall_med_1936.jpg",
       "ambient": "audio/ambient_school.mp3",
       "speaker": "Професор Беньковський",
       "exam": true,
@@ -2297,11 +2312,12 @@
           },
           "nextSceneId": "a2_mex1_res"
         }
-      ]
+      ],
+      "character": "characters/prof_benkowski.webp"
     },
     {
       "id": "a2_mex1_caught",
-      "bg": "backgrounds/exam_hall_1936.jpg",
+      "bg": "backgrounds/exam_hall_med_1936.jpg",
       "ambient": null,
       "speaker": "Професор Корнацький",
       "text": "— Пан Новак показує пальцями «залізо», а пан Мельничук читає, — Корнацький навіть не підводить голови. — Гарна дружба. Обидва за двері.",
@@ -2313,12 +2329,13 @@
             "score": -10
           }
         }
-      ]
+      ],
+      "character": "characters/prof_kornacki.webp"
     },
     {
       "id": "a2_mex2_00",
       "date": "Червень 1937",
-      "bg": "backgrounds/exam_corridor_1936.jpg",
+      "bg": "backgrounds/exam_corridor_med_1936.jpg",
       "ambient": "audio/ambient_school.mp3",
       "pages": [
         {
@@ -2330,7 +2347,7 @@
           }
         }
       ],
-      "text": "Червень 1937-го. Другий ригорозум: патологія, мікробіологія, фармакологія. Голова комісії — Ґрабовський. Остап, який складає з вами вже вчетверте, стоїть біля вікна й курить у кватирку, хоч курити тут суворо заборонено.\n— Як завалюся і цього разу, піду в санітари, — каже він тобі. — Не дивись так. Санітари теж люди.",
+      "text": "Червень 1937-го. Другий ригорозум: патологія, мікробіологія, фармакологія. Голова комісії — Ґрабовський. Мар'ян, який складає з вами вже вчетверте, стоїть біля вікна й курить у кватирку, хоч курити тут суворо заборонено.\n— Як завалюся і цього разу, піду в санітари, — каже він тобі. — Не дивись так. Санітари теж люди.",
       "choices": [
         {
           "text": "Увійти до зали",
@@ -2339,11 +2356,12 @@
             "score": -10
           }
         }
-      ]
+      ],
+      "character": "characters/marian.webp"
     },
     {
       "id": "a2_mex2_res",
-      "bg": "backgrounds/exam_hall_1936.jpg",
+      "bg": "backgrounds/exam_hall_med_1936.jpg",
       "ambient": null,
       "redirect": [
         {
@@ -2383,11 +2401,12 @@
           },
           "hideLocked": true
         }
-      ]
+      ],
+      "character": "characters/prof_grabowski.webp"
     },
     {
       "id": "a2_mex2_pass",
-      "bg": "backgrounds/exam_hall_1936.jpg",
+      "bg": "backgrounds/exam_hall_med_1936.jpg",
       "ambient": "audio/ambient_city.mp3",
       "pages": [
         {
@@ -2434,7 +2453,7 @@
     },
     {
       "id": "a2_mex2_q1",
-      "bg": "backgrounds/exam_hall_1936.jpg",
+      "bg": "backgrounds/exam_hall_med_1936.jpg",
       "ambient": "audio/ambient_school.mp3",
       "speaker": "Доцент Шустер",
       "exam": true,
@@ -2457,11 +2476,12 @@
           "text": "Берінґ",
           "nextSceneId": "a2_mex2_q2"
         }
-      ]
+      ],
+      "character": "characters/docent_schuster.webp"
     },
     {
       "id": "a2_mex2_q2",
-      "bg": "backgrounds/exam_hall_1936.jpg",
+      "bg": "backgrounds/exam_hall_med_1936.jpg",
       "ambient": "audio/ambient_school.mp3",
       "speaker": "Доцент Шустер",
       "exam": true,
@@ -2484,11 +2504,12 @@
           },
           "correct": true
         }
-      ]
+      ],
+      "character": "characters/docent_schuster.webp"
     },
     {
       "id": "a2_mex2_q3",
-      "bg": "backgrounds/exam_hall_1936.jpg",
+      "bg": "backgrounds/exam_hall_med_1936.jpg",
       "ambient": "audio/ambient_school.mp3",
       "speaker": "Професор Ґрабовський",
       "exam": true,
@@ -2511,11 +2532,12 @@
           "text": "Хінне дерево. Від малярії",
           "nextSceneId": "a2_mex2_q4"
         }
-      ]
+      ],
+      "character": "characters/prof_grabowski.webp"
     },
     {
       "id": "a2_mex2_q4",
-      "bg": "backgrounds/exam_hall_1936.jpg",
+      "bg": "backgrounds/exam_hall_med_1936.jpg",
       "ambient": "audio/ambient_school.mp3",
       "speaker": "Професор Ґрабовський",
       "exam": true,
@@ -2539,11 +2561,12 @@
           },
           "correct": true
         }
-      ]
+      ],
+      "character": "characters/prof_grabowski.webp"
     },
     {
       "id": "a2_mex2_q5",
-      "bg": "backgrounds/exam_hall_1936.jpg",
+      "bg": "backgrounds/exam_hall_med_1936.jpg",
       "ambient": "audio/ambient_school.mp3",
       "speaker": "Професор Ґрабовський",
       "exam": true,
@@ -2581,12 +2604,13 @@
           "hideLocked": true,
           "nextSceneId": "a2_mex2_res"
         }
-      ]
+      ],
+      "character": "characters/prof_grabowski.webp"
     },
     {
       "id": "a2_mex3_00",
       "date": "Травень 1938",
-      "bg": "backgrounds/exam_corridor_1936.jpg",
+      "bg": "backgrounds/exam_corridor_med_1936.jpg",
       "ambient": "audio/ambient_school.mp3",
       "pages": [
         {
@@ -2607,11 +2631,12 @@
             "score": -10
           }
         }
-      ]
+      ],
+      "character": "characters/prof_ostrowski.webp"
     },
     {
       "id": "a2_mex3_res",
-      "bg": "backgrounds/exam_hall_1936.jpg",
+      "bg": "backgrounds/exam_hall_med_1936.jpg",
       "ambient": null,
       "redirect": [
         {
@@ -2651,11 +2676,12 @@
           },
           "hideLocked": true
         }
-      ]
+      ],
+      "character": "characters/prof_ostrowski.webp"
     },
     {
       "id": "a2_mex3_pass",
-      "bg": "backgrounds/exam_hall_1936.jpg",
+      "bg": "backgrounds/exam_hall_med_1936.jpg",
       "ambient": "audio/ambient_city.mp3",
       "pages": [
         {
@@ -2702,7 +2728,7 @@
     },
     {
       "id": "a2_mex3_q1",
-      "bg": "backgrounds/exam_hall_1936.jpg",
+      "bg": "backgrounds/exam_hall_med_1936.jpg",
       "ambient": "audio/ambient_school.mp3",
       "speaker": "Професор Островський",
       "exam": true,
@@ -2725,11 +2751,12 @@
           "text": "Апендицит. Лід на живіт і чекати тиждень",
           "nextSceneId": "a2_mex3_q2"
         }
-      ]
+      ],
+      "character": "characters/prof_ostrowski.webp"
     },
     {
       "id": "a2_mex3_q2",
-      "bg": "backgrounds/exam_hall_1936.jpg",
+      "bg": "backgrounds/exam_hall_med_1936.jpg",
       "ambient": "audio/ambient_school.mp3",
       "speaker": "Професор Мончак",
       "exam": true,
@@ -2752,11 +2779,12 @@
           "text": "Студенти давали забагато ефіру",
           "nextSceneId": "a2_mex3_q3"
         }
-      ]
+      ],
+      "character": "characters/prof_monczak.webp"
     },
     {
       "id": "a2_mex3_q3",
-      "bg": "backgrounds/exam_hall_1936.jpg",
+      "bg": "backgrounds/exam_hall_med_1936.jpg",
       "ambient": "audio/ambient_school.mp3",
       "speaker": "Професор Островський",
       "exam": true,
@@ -2780,11 +2808,12 @@
           "text": "Морфій, щоб не мучилася",
           "nextSceneId": "a2_mex3_q4"
         }
-      ]
+      ],
+      "character": "characters/prof_ostrowski.webp"
     },
     {
       "id": "a2_mex3_q4",
-      "bg": "backgrounds/exam_hall_1936.jpg",
+      "bg": "backgrounds/exam_hall_med_1936.jpg",
       "ambient": "audio/ambient_school.mp3",
       "speaker": "Професор Островський",
       "exam": true,
@@ -2810,11 +2839,12 @@
           "text": "Того, хто прийшов першим",
           "nextSceneId": "a2_mex3_q5"
         }
-      ]
+      ],
+      "character": "characters/prof_ostrowski.webp"
     },
     {
       "id": "a2_mex3_q5",
-      "bg": "backgrounds/exam_hall_1936.jpg",
+      "bg": "backgrounds/exam_hall_med_1936.jpg",
       "ambient": "audio/ambient_school.mp3",
       "speaker": "Професор Островський",
       "exam": true,
@@ -2837,7 +2867,8 @@
           "text": "Палити ялівець у хатах",
           "nextSceneId": "a2_mex3_res"
         }
-      ]
+      ],
+      "character": "characters/prof_ostrowski.webp"
     },
     {
       "id": "a2_med_expelled",
@@ -5384,7 +5415,7 @@
     {
       "id": "a2_ex1_00",
       "date": "Червень 1936",
-      "bg": "backgrounds/exam_corridor_1936.jpg",
+      "bg": "backgrounds/exam_corridor_law_1936.jpg",
       "ambient": "audio/ambient_school.mp3",
       "pages": [
         {
@@ -5405,11 +5436,12 @@
             "score": -10
           }
         }
-      ]
+      ],
+      "character": "characters/zenek.webp"
     },
     {
       "id": "a2_ex1_res",
-      "bg": "backgrounds/exam_hall_1936.jpg",
+      "bg": "backgrounds/exam_hall_law_1936.jpg",
       "ambient": null,
       "redirect": [
         {
@@ -5449,11 +5481,12 @@
           },
           "hideLocked": true
         }
-      ]
+      ],
+      "character": "characters/prof_lipski.webp"
     },
     {
       "id": "a2_ex1_pass",
-      "bg": "backgrounds/exam_hall_1936.jpg",
+      "bg": "backgrounds/exam_hall_law_1936.jpg",
       "ambient": "audio/ambient_city.mp3",
       "pages": [
         {
@@ -5499,7 +5532,7 @@
     },
     {
       "id": "a2_ex1_q1",
-      "bg": "backgrounds/exam_hall_1936.jpg",
+      "bg": "backgrounds/exam_hall_law_1936.jpg",
       "ambient": "audio/ambient_school.mp3",
       "speaker": "Професор Ліпський",
       "text": "— Почнімо з простого, пане Мельничук. Котрого року Львів отримав магдебурзьке право?",
@@ -5522,11 +5555,12 @@
           "correct": true
         }
       ],
-      "exam": true
+      "exam": true,
+      "character": "characters/prof_lipski.webp"
     },
     {
       "id": "a2_ex1_q2",
-      "bg": "backgrounds/exam_hall_1936.jpg",
+      "bg": "backgrounds/exam_hall_law_1936.jpg",
       "ambient": "audio/ambient_school.mp3",
       "speaker": "Професор Ліпський",
       "text": "— Що таке «pacta conventa»?",
@@ -5549,11 +5583,12 @@
           "nextSceneId": "a2_ex1_q3"
         }
       ],
-      "exam": true
+      "exam": true,
+      "character": "characters/prof_lipski.webp"
     },
     {
       "id": "a2_ex1_q3",
-      "bg": "backgrounds/exam_hall_1936.jpg",
+      "bg": "backgrounds/exam_hall_law_1936.jpg",
       "ambient": "audio/ambient_school.mp3",
       "speaker": "Професор Ліпський",
       "text": "Професор гортає твою залікову, бачить «гр.-кат.» і ледь помітно всміхається.\n— Пан, бачу, русин. Тоді поясніть комісії, чому Галичина споконвіку польська земля.",
@@ -5586,11 +5621,12 @@
           }
         }
       ],
-      "exam": true
+      "exam": true,
+      "character": "characters/prof_lipski.webp"
     },
     {
       "id": "a2_ex1_q4",
-      "bg": "backgrounds/exam_hall_1936.jpg",
+      "bg": "backgrounds/exam_hall_law_1936.jpg",
       "ambient": "audio/ambient_school.mp3",
       "speaker": "Професор Ліпський",
       "text": "— Литовський статут — це…",
@@ -5613,11 +5649,12 @@
           "correct": true
         }
       ],
-      "exam": true
+      "exam": true,
+      "character": "characters/prof_lipski.webp"
     },
     {
       "id": "a2_ex1_q5",
-      "bg": "backgrounds/exam_hall_1936.jpg",
+      "bg": "backgrounds/exam_hall_law_1936.jpg",
       "ambient": "audio/ambient_school.mp3",
       "speaker": "Професор Ліпський",
       "text": "— І останнє. Конституцію 3 травня ухвалено котрого року?\nСусід по лаві, рудий Зенек, ледь посуває до тебе долоню. На ній чорнилом щось написано.",
@@ -5651,11 +5688,12 @@
           }
         }
       ],
-      "exam": true
+      "exam": true,
+      "character": "characters/prof_lipski.webp"
     },
     {
       "id": "a2_ex1_caught",
-      "bg": "backgrounds/exam_hall_1936.jpg",
+      "bg": "backgrounds/exam_hall_law_1936.jpg",
       "ambient": null,
       "speaker": "Професор Ліпський",
       "text": "Монокль професора Ліпського повертається до тебе повільно, як гармата.\n— Пан Мельничук списує в пана Зенека. А пан Зенек, як бачу, з пам'яттю на долоні. Обидва вийдуть.\nЗенек червоніє до вух. Ти теж.",
@@ -5667,12 +5705,13 @@
             "score": -10
           }
         }
-      ]
+      ],
+      "character": "characters/zenek.webp"
     },
     {
       "id": "a2_ex2_00",
       "date": "Травень 1938",
-      "bg": "backgrounds/exam_corridor_1936.jpg",
+      "bg": "backgrounds/exam_corridor_law_1936.jpg",
       "ambient": "audio/ambient_school.mp3",
       "pages": [
         {
@@ -5697,7 +5736,7 @@
     },
     {
       "id": "a2_ex2_res",
-      "bg": "backgrounds/exam_hall_1936.jpg",
+      "bg": "backgrounds/exam_hall_law_1936.jpg",
       "ambient": null,
       "redirect": [
         {
@@ -5737,11 +5776,12 @@
           },
           "hideLocked": true
         }
-      ]
+      ],
+      "character": "characters/abrahamowicz.webp"
     },
     {
       "id": "a2_ex2_pass",
-      "bg": "backgrounds/exam_hall_1936.jpg",
+      "bg": "backgrounds/exam_hall_law_1936.jpg",
       "ambient": "audio/ambient_city.mp3",
       "pages": [
         {
@@ -5787,7 +5827,7 @@
     },
     {
       "id": "a2_ex2_q1",
-      "bg": "backgrounds/exam_hall_1936.jpg",
+      "bg": "backgrounds/exam_hall_law_1936.jpg",
       "ambient": "audio/ambient_school.mp3",
       "speaker": "Суддя Абрагамович",
       "text": "— Хто в карному процесі підтримує обвинувачення в суді?",
@@ -5810,11 +5850,12 @@
           "nextSceneId": "a2_ex2_q2"
         }
       ],
-      "exam": true
+      "exam": true,
+      "character": "characters/abrahamowicz.webp"
     },
     {
       "id": "a2_ex2_q2",
-      "bg": "backgrounds/exam_hall_1936.jpg",
+      "bg": "backgrounds/exam_hall_law_1936.jpg",
       "ambient": "audio/ambient_school.mp3",
       "speaker": "Суддя Абрагамович",
       "text": "— Чиїм ім'ям у Львові називають новий Карний кодекс 1932 року?",
@@ -5837,11 +5878,12 @@
           "correct": true
         }
       ],
-      "exam": true
+      "exam": true,
+      "character": "characters/abrahamowicz.webp"
     },
     {
       "id": "a2_ex2_q3",
-      "bg": "backgrounds/exam_hall_1936.jpg",
+      "bg": "backgrounds/exam_hall_law_1936.jpg",
       "ambient": "audio/ambient_school.mp3",
       "speaker": "Суддя Абрагамович",
       "text": "— Казус. Підпал стодоли. Свідок бачив підсудного вночі біля плоту, у кишені в нього знайшли сірники. Більше доказів нема. Ваш вирок?",
@@ -5867,11 +5909,12 @@
           "nextSceneId": "a2_ex2_q4"
         }
       ],
-      "exam": true
+      "exam": true,
+      "character": "characters/abrahamowicz.webp"
     },
     {
       "id": "a2_ex2_q4",
-      "bg": "backgrounds/exam_hall_1936.jpg",
+      "bg": "backgrounds/exam_hall_law_1936.jpg",
       "ambient": "audio/ambient_school.mp3",
       "speaker": "Радник",
       "text": "Ти починаєш відповідати, і член комісії праворуч, молодий радник з напомадженим проділом, перебиває:\n— Proszę mówić po ludzku. Пане кандидате, говоріть по-людськи, без цього вашого співу.",
@@ -5909,11 +5952,12 @@
           }
         }
       ],
-      "exam": true
+      "exam": true,
+      "character": "characters/councillor_exam.webp"
     },
     {
       "id": "a2_ex2_q5",
-      "bg": "backgrounds/exam_hall_1936.jpg",
+      "bg": "backgrounds/exam_hall_law_1936.jpg",
       "ambient": "audio/ambient_school.mp3",
       "speaker": "Суддя Абрагамович",
       "text": "Абрагамович дивиться на радника довгим поглядом, і той замовкає.\n— Останнє, пане Мельничук. Що означає «in dubio pro reo»?",
@@ -5936,12 +5980,13 @@
           "correct": true
         }
       ],
-      "exam": true
+      "exam": true,
+      "character": "characters/abrahamowicz.webp"
     },
     {
       "id": "a2_ex3_00",
       "date": "Червень 1938",
-      "bg": "backgrounds/exam_corridor_1936.jpg",
+      "bg": "backgrounds/exam_corridor_law_1936.jpg",
       "ambient": "audio/ambient_school.mp3",
       "pages": [
         {
@@ -5966,7 +6011,7 @@
     },
     {
       "id": "a2_ex3_res",
-      "bg": "backgrounds/exam_hall_1936.jpg",
+      "bg": "backgrounds/exam_hall_law_1936.jpg",
       "ambient": null,
       "redirect": [
         {
@@ -6006,11 +6051,12 @@
           },
           "hideLocked": true
         }
-      ]
+      ],
+      "character": "characters/prof_wolski.webp"
     },
     {
       "id": "a2_ex3_pass",
-      "bg": "backgrounds/exam_hall_1936.jpg",
+      "bg": "backgrounds/exam_hall_law_1936.jpg",
       "ambient": "audio/ambient_city.mp3",
       "pages": [
         {
@@ -6056,7 +6102,7 @@
     },
     {
       "id": "a2_ex3_q1",
-      "bg": "backgrounds/exam_hall_1936.jpg",
+      "bg": "backgrounds/exam_hall_law_1936.jpg",
       "ambient": "audio/ambient_school.mp3",
       "speaker": "Професор Вольський",
       "text": "— Яку валюту запровадив уряд у 1924 році замість польської марки?",
@@ -6079,11 +6125,12 @@
           "nextSceneId": "a2_ex3_q2"
         }
       ],
-      "exam": true
+      "exam": true,
+      "character": "characters/prof_wolski.webp"
     },
     {
       "id": "a2_ex3_q2",
-      "bg": "backgrounds/exam_hall_1936.jpg",
+      "bg": "backgrounds/exam_hall_law_1936.jpg",
       "ambient": "audio/ambient_school.mp3",
       "speaker": "Професор Вольський",
       "text": "— З чого почалася велика криза 1929 року?",
@@ -6106,11 +6153,12 @@
           "correct": true
         }
       ],
-      "exam": true
+      "exam": true,
+      "character": "characters/prof_wolski.webp"
     },
     {
       "id": "a2_ex3_q3",
-      "bg": "backgrounds/exam_hall_1936.jpg",
+      "bg": "backgrounds/exam_hall_law_1936.jpg",
       "ambient": "audio/ambient_school.mp3",
       "speaker": "Професор Вольський",
       "text": "— А тепер скажіть, як пан оцінює політику уряду щодо національних меншин?\nПрофесор кладе олівець і чекає.",
@@ -6146,11 +6194,12 @@
           }
         }
       ],
-      "exam": true
+      "exam": true,
+      "character": "characters/prof_wolski.webp"
     },
     {
       "id": "a2_ex3_q4",
-      "bg": "backgrounds/exam_hall_1936.jpg",
+      "bg": "backgrounds/exam_hall_law_1936.jpg",
       "ambient": "audio/ambient_school.mp3",
       "speaker": "Асистент",
       "text": "Професор Вольський виходить на перерву. Асистент, молодий, у дорогому костюмі, нахиляється до тебе, ніби поправити папери:\n— Двадцять злотих, пане кандидате, і в протоколі буде «bardzo dobry». Ніхто не дізнається. Усі так роблять.",
@@ -6185,11 +6234,12 @@
             "reported_bribe"
           ]
         }
-      ]
+      ],
+      "character": "characters/assistant_wolski.webp"
     },
     {
       "id": "a2_ex3_q5",
-      "bg": "backgrounds/exam_hall_1936.jpg",
+      "bg": "backgrounds/exam_hall_law_1936.jpg",
       "ambient": "audio/ambient_school.mp3",
       "speaker": "Професор Вольський",
       "text": "— Останнє. Що таке «Маслосоюз»?",
@@ -6212,7 +6262,8 @@
           "nextSceneId": "a2_ex3_res"
         }
       ],
-      "exam": true
+      "exam": true,
+      "character": "characters/prof_wolski.webp"
     },
     {
       "id": "a2_law_expelled",
