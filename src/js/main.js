@@ -373,6 +373,9 @@ function applyTheme() {
   const q = new URLSearchParams(location.search);
   const t = q.get('theme') ?? CONFIG.THEME;
   if (t) { $('theme-css').href = `src/css/themes/${t}.css`; document.body.dataset.theme = t; }
+  // Скін поверх теми: amber (тепле скло) | light (тепле й легке, менше закриває картинку).
+  const s = q.get('skin') ?? CONFIG.SKIN;
+  if (s) { const l = document.createElement('link'); l.rel = 'stylesheet'; l.href = `src/css/skins/${s}.css`; document.head.append(l); document.body.dataset.skin = s; }
   const f = q.get('font') ?? CONFIG.FONT;
   if (f && FONTS[f]) {
     const l = document.createElement('link');

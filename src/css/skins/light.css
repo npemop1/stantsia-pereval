@@ -1,0 +1,21 @@
+/* Скін «Легкий»: бурштинові кольори + менше перекриває картинку.
+   Розповідь без коробки — текст просто на темному низу кадру, вибори тонші й прозоріші. */
+@import url("amber.css");
+.panel { max-height: 62%; }
+.shade {
+  background:
+    linear-gradient(to bottom, rgba(18,11,6,.75) 0%, transparent 13%, transparent 36%, rgba(18,11,6,.82) 50%, rgba(14,9,5,.95) 64%, rgba(12,8,4,.98) 100%);
+}
+.narration { background: none !important; border: 0 !important; box-shadow: none !important;
+  backdrop-filter: none !important; -webkit-backdrop-filter: none !important; padding: 6px 6px 4px; text-align: left; }
+.narration .text { text-shadow: 0 1px 2px rgba(0,0,0,.9), 0 0 18px rgba(0,0,0,.8); }
+.narration:has(.speaker:not([hidden])) .text::before { display: none; }
+.speaker { justify-content: flex-start; }
+.speaker::before { display: none; }
+.speaker::after { max-width: 60px; }
+.choice { background: rgba(26,16,9,.45); border-color: rgba(240,180,120,.22); box-shadow: none;
+  backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); padding: 6px 10px 6px 8px; }
+.stub { flex-basis: 32px; height: 32px; font-size: 14px; box-shadow: 0 0 0 1px var(--gold-dim); background: rgba(40,25,14,.8); }
+.label { font-size: 14px; }
+.chip { padding: 3px 8px; font-size: 11px; }
+.stats { background: rgba(26,16,9,.35); }

@@ -10,4 +10,6 @@ export const CONFIG = {
   THEME: 'glass',
   // Шрифт тексту: 'cormorant' | 'lora' | 'ebgaramond' | 'literata' | 'ptserif' | 'alegreya' | 'spectral'. Перевизначається ?font=...
   FONT: 'lora',
+  // Скін: '' (бірюзове скло) | 'amber' | 'light'. Перевизначається ?skin=...
+  SKIN: '',
 };
