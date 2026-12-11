@@ -8,4 +8,6 @@ export const CONFIG = {
   TEST_PAYMENTS: null,
   // Тема інтерфейсу: 'glass' | '' (латунь) | 'paper' | 'noir' | 'board' | 'deco'. Перевизначається ?theme=...
   THEME: 'glass',
+  // Шрифт тексту: 'cormorant' | 'lora' | 'ebgaramond' | 'literata' | 'ptserif' | 'alegreya' | 'spectral'. Перевизначається ?font=...
+  FONT: 'cormorant',
 };

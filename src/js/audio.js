@@ -38,17 +38,33 @@ function unlock() {
     Object.values(SFX).forEach(load);
     if (wanted) playAmbient(wanted);
   }
-  if (ctx.state === 'suspended' && !document.hidden) ctx.resume();
+  if (ctx.state !== 'running' && !document.hidden) resume();
 }
 
 const pause = () => ctx?.suspend();
-const resume = () => { if (ctx && !document.hidden) ctx.resume(); };
+
+// Після згортання iOS/Telegram часто лишає контекст «interrupted» назавжди.
+// Тоді будуємо його заново (буфери вже декодовані — береться з кешу) і знову вмикаємо ембієнт.
+function resume() {
+  if (!ctx || document.hidden) return;
+  ctx.resume().catch(() => {});
+  setTimeout(() => {
+    if (!ctx || document.hidden || ctx.state === 'running') return;
+    const path = ambient?.path ?? wanted;
+    try { ctx.close(); } catch {}
+    ctx = null; ambient = null; buffers.clear();
+    wanted = path;
+    unlock(); // спрацює одразу або на наступному дотику
+  }, 400);
+}
 
 export function initAudio() {
   for (const ev of ['pointerdown', 'touchend', 'keydown']) {
     window.addEventListener(ev, unlock, { capture: true, passive: true });
   }
   document.addEventListener('visibilitychange', () => (document.hidden ? pause() : resume()));
+  window.addEventListener('pageshow', resume);
+  window.addEventListener('focus', resume);
   // Telegram 8.0+: міні-апку згорнули / повернули.
   const tg = window.Telegram?.WebApp;
   tg?.onEvent?.('deactivated', pause);

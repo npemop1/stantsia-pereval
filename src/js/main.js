@@ -178,9 +178,19 @@ async function show(id, prevStats, intro = false) {
 }
 
 // Діалог повертається, коли нова картинка вже почала проявлятися.
+// Нове місце: спершу кілька секунд лише картинка, потім текст. Дотик — показати текст одразу.
+const SCENERY_MS = 2600;
+function waitOrTap(ms) {
+  return new Promise((r) => {
+    const done = () => { clearTimeout(tm); $('app').removeEventListener('pointerdown', done); r(); };
+    const tm = setTimeout(done, ms);
+    $('app').addEventListener('pointerdown', done);
+  });
+}
+
 async function reveal(bgChanged, newAct) {
-  if (newAct) { await bgChanged; $('curtain').classList.remove('show'); await wait(900); }
-  else if (await bgChanged) await wait(650);
+  if (newAct) { await bgChanged; $('curtain').classList.remove('show'); await wait(900); await waitOrTap(SCENERY_MS - 900); }
+  else if (await bgChanged) await waitOrTap(SCENERY_MS);
   const dialog = $('dialog');
   dialog.classList.remove('enter'); void dialog.offsetWidth; dialog.classList.add('enter');
   $('app').classList.remove('leaving');
@@ -344,9 +354,24 @@ function setCollapsed(on) {
   $('toggleBtn').setAttribute('aria-label', on ? 'Розгорнути діалог' : 'Згорнути діалог');
 }
 
+// Шрифт тексту: CONFIG.FONT або ?font=lora (для порівняння варіантів).
+const FONTS = {
+  cormorant: 'Cormorant Garamond:wght@500;600;700', lora: 'Lora:ital,wght@0,400;0,500;0,600;1,400',
+  ebgaramond: 'EB Garamond:ital,wght@0,400;0,500;0,600;1,400', literata: 'Literata:ital,opsz,wght@0,7..72,400;0,7..72,500;0,7..72,600;1,7..72,400',
+  ptserif: 'PT Serif:ital,wght@0,400;0,700;1,400', alegreya: 'Alegreya:ital,wght@0,400;0,500;0,700;1,400', spectral: 'Spectral:ital,wght@0,400;0,500;0,600;1,400',
+};
 function applyTheme() {
-  const t = new URLSearchParams(location.search).get('theme') ?? CONFIG.THEME;
+  const q = new URLSearchParams(location.search);
+  const t = q.get('theme') ?? CONFIG.THEME;
   if (t) { $('theme-css').href = `src/css/themes/${t}.css`; document.body.dataset.theme = t; }
+  const f = q.get('font') ?? CONFIG.FONT;
+  if (f && FONTS[f]) {
+    const l = document.createElement('link');
+    l.rel = 'stylesheet'; l.href = `https://fonts.googleapis.com/css2?family=${FONTS[f].replace(/ /g, '+')}&display=swap`;
+    document.head.append(l);
+    document.documentElement.style.setProperty('--serif', `"${FONTS[f].split(':')[0]}", Georgia, serif`);
+    document.body.dataset.font = f;
+  }
 }
 
 (async function start() {
