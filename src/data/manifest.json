@@ -90,6 +90,10 @@
     {
       "file": "act5_occupation.json",
       "prefix": "a5_"
+    },
+    {
+      "file": "act6_front.json",
+      "prefix": "a6_"
     }
   ],
   "currency": "зл.",
@@ -113,6 +117,13 @@
     "a4_hungary_stay": "Хутір у Пусті",
     "a4_hungary_france": "Единбург",
     "a4_redarmy_dead": "Папірець у Біблії",
+    "a5_redarmy_east": "Шинель до Берліна",
+    "a5_pow_dead": "Дріт у полі",
+    "a5_dead_tunnel": "Сорок перший",
+    "a5_end_budapest": "Через гору",
+    "a5_dead_cross": "Біля похиленого хреста",
+    "a5_dead_kovpak": "Поганий брехун",
+    "a5_dead_station": "Четверта колія",
     "HEALTH": "Сили скінчилися"
   },
   "relations": {
@@ -130,7 +141,12 @@
         "lina_risk": 1,
         "lina_cold": -4,
         "goldman_xmas": 1,
-        "lina_xmas": 2
+        "lina_xmas": 2,
+        "lina_saved": 3,
+        "lina_attic": 2,
+        "promise_lina": 2,
+        "lina_taken": -2,
+        "lina_disguise": 1
       }
     },
     "yaryna": {
@@ -171,7 +187,8 @@
         "stefko_reported": -4,
         "stefko_betrayed": -4,
         "friends_xmas": 1,
-        "stefko_vertep": 2
+        "stefko_vertep": 2,
+        "in_upa43": 1
       }
     },
     "petro": {
@@ -195,7 +212,10 @@
       "name": "Ганнуся",
       "flags": {
         "hannusia_close": 2,
-        "hannusia_study": 1
+        "hannusia_study": 1,
+        "hannusia_home": 3,
+        "hannusia_ost": -2,
+        "andriy_ost": 3
       }
     },
     "mother": {
@@ -211,27 +231,54 @@
       "flags": {
         "godfather_yura": 2,
         "yura_trust": 2,
-        "yura_xmas": 2
-      }
+        "yura_xmas": 2,
+        "yura_beam": 2
+      },
+      "dead": "yura_dead"
     },
     "hoffman": {
       "name": "Гофман",
       "flags": {
         "godfather_hoffman": 2,
-        "hoffman_apprentice": 2
-      }
+        "hoffman_apprentice": 2,
+        "hoffman_watch": 2
+      },
+      "dead": "hoffman_dead"
     },
     "goldman": {
       "name": "Доктор Гольдман",
       "flags": {
         "goldman_trust": 2,
-        "goldman_xmas": 1
+        "goldman_xmas": 1,
+        "stood_goldman": 2,
+        "goldman_hidden41": 3,
+        "goldmans_saved": 3,
+        "promise_goldmans": 1,
+        "goldman_bag": 1,
+        "early_goldman": 1
       }
     },
     "vyshnevsky": {
       "name": "Пан Вишневський",
       "flags": {
         "godfather_vyshnevsky": 2
+      }
+    },
+    "szabo": {
+      "name": "Майор Сабо",
+      "flags": {
+        "told_szabo": 2,
+        "post_szabo": 1,
+        "szabo_pass": 1,
+        "refused_szabo": -1
+      }
+    },
+    "sydoruk": {
+      "name": "Сидорук",
+      "flags": {
+        "saved_sydoruk": 3,
+        "sydoruk_silent": 1,
+        "sydoruk_shot": -3
       }
     }
   }

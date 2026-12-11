@@ -1,0 +1,32 @@
+{
+  "act": "act6_front",
+  "title": "Акт 6. Фронт (1944–1945)",
+  "scenes": [
+    {
+      "id": "a6_01",
+      "date": "Серпень 1944",
+      "bg": "backgrounds/carpathian_storm_1944.jpg",
+      "ambient": "audio/ambient_battle.mp3",
+      "text": "Фронт стоїть на перевалі, і через станцію він пройде двічі: туди й назад. Твоя історія тут не кінчається.\n\nАкт 6 — у роботі.",
+      "choices": [
+        {
+          "text": "Почати спочатку",
+          "nextSceneId": "END"
+        }
+      ]
+    },
+    {
+      "id": "a6_germany_01",
+      "date": "Весна 1943",
+      "bg": "backgrounds/ost_train_1943.jpg",
+      "ambient": "audio/ambient_rain.mp3",
+      "text": "Товарний вагон, на дверях крейдою: «Ost». Ти поїхав замість сестри. Куди саме — ніхто не каже.\n\nЦя гілка — у роботі.",
+      "choices": [
+        {
+          "text": "Почати спочатку",
+          "nextSceneId": "END"
+        }
+      ]
+    }
+  ]
+}
