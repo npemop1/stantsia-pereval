@@ -124,6 +124,8 @@ async function show(id, prevStats, intro = false) {
   setCharacter(scene.character);
   $('speaker').hidden = !scene.speaker;
   $('speaker').textContent = scene.speaker || '';
+  // «Голос» мовця: родина, друзі, влада — свій шрифт імені й свій колір рамки.
+  document.querySelector('.narration').dataset.voice = voiceOf(scene.speaker);
   // Сторінки прози перед сценою: читаються по одній, з кнопкою «Далі».
   // Сторінка може бути умовною {text, requires}: «відлуння» давніх виборів.
   const pageList = (scene.pages || []).filter((pg) => typeof pg === 'string' || meetsRequires(pg.requires, state));
@@ -354,6 +356,13 @@ function setCollapsed(on) {
   $('toggleBtn').setAttribute('aria-label', on ? 'Розгорнути діалог' : 'Згорнути діалог');
 }
 
+const VOICES = [
+  ['family', /^(Мама|Батько|Тато|Ганнуся|Дід Юра)$/],
+  ['friend', /Стефко|Петрусь|Ліна|Тадек|Ярина|Гольдман|Гофман|Остап|Кузьмич/],
+  ['power', /Сєдов|Гриценко|Слідчий|Сабо|Ружицький|Рубцова|Капрал|Фельдфебель|Сержант|Професор|Політрук|Офіцер|Командир|Голова суду|Ад'ютант|Абрагамович|Островський|Писар/],
+];
+const voiceOf = (name) => (name ? (VOICES.find(([, re]) => re.test(name))?.[0] || 'other') : '');
+
 // Шрифт тексту: CONFIG.FONT або ?font=lora (для порівняння варіантів).
 const FONTS = {
   cormorant: 'Cormorant Garamond:wght@500;600;700', lora: 'Lora:ital,wght@0,400;0,500;0,600;1,400',
@@ -369,7 +378,7 @@ function applyTheme() {
     const l = document.createElement('link');
     l.rel = 'stylesheet'; l.href = `https://fonts.googleapis.com/css2?family=${FONTS[f].replace(/ /g, '+')}&display=swap`;
     document.head.append(l);
-    document.documentElement.style.setProperty('--serif', `"${FONTS[f].split(':')[0]}", Georgia, serif`);
+    document.documentElement.style.setProperty('--read', `"${FONTS[f].split(':')[0]}", Georgia, serif`);
     document.body.dataset.font = f;
   }
 }
