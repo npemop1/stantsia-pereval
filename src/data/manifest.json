@@ -50,6 +50,18 @@
       "start": 0,
       "max": 5,
       "hud": false
+    },
+    "score": {
+      "label": "Бали на іспиті",
+      "start": 0,
+      "max": 10,
+      "hud": false
+    },
+    "grade": {
+      "label": "Оцінки",
+      "start": 0,
+      "max": 30,
+      "hud": false
     }
   },
   "statRange": [

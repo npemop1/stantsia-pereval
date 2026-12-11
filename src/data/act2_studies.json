@@ -37,7 +37,15 @@
         }
       ],
       "pages": [
-        "Львів у 1934-му — найбільше місто, яке ти бачив. Тут трамваї, кав'ярні, неонова реклама «Бачевських» над Ринком і полісмени в білих рукавичках. Тут на одній вулиці чути польську, ідиш, українську й вірменську, і всі вони сперечаються.\nТи винаймаєш перший у житті «кут» і першої ж ночі не спиш, бо за стіною хтось грає на скрипці. Грає погано, але до ранку."
+        "Львів у 1934-му — найбільше місто, яке ти бачив. Тут трамваї, кав'ярні, неонова реклама «Бачевських» над Ринком і полісмени в білих рукавичках. Тут на одній вулиці чути польську, ідиш, українську й вірменську, і всі вони сперечаються.\nТи винаймаєш перший у житті «кут» і першої ж ночі не спиш, бо за стіною хтось грає на скрипці. Грає погано, але до ранку.",
+        {
+          "text": "На ратуші, під годинником, мідна табличка: «1356». Того року Львів отримав магдебурзьке право, пояснює тобі старий екскурсовод, хоч ти нічого не питав. Ти чомусь запам'ятовуєш.",
+          "requires": {
+            "flags": [
+              "mode_real"
+            ]
+          }
+        }
       ],
       "date": "1934"
     },
@@ -81,7 +89,17 @@
           ]
         }
       ],
-      "date": "Зима 1935"
+      "date": "Зима 1935",
+      "pages": [
+        {
+          "text": "Професор Макаревич, той самий, що написав новий Карний кодекс, і його так і називають, «кодекс Макаревича», читає кримінальне право так, що студенти стоять у проходах.\n— In dubio pro reo, панове, — повторює він. — Сумнів на користь обвинуваченого. Краще відпустити десятьох винних, ніж покарати одного невинного.\nКорпоранти в задніх рядах позіхають.",
+          "requires": {
+            "flags": [
+              "mode_real"
+            ]
+          }
+        }
+      ]
     },
     {
       "id": "a2_law_03",
@@ -147,7 +165,17 @@
         }
       ],
       "character": "characters/petro.webp",
-      "date": "Великдень 1935"
+      "date": "Великдень 1935",
+      "pages": [
+        {
+          "text": "Батько хвалиться, що тепер здає молоко в «Маслосоюз», українську кооперативу, а не перекупникові, і там платять чесно, хоч і пізно.",
+          "requires": {
+            "flags": [
+              "mode_real"
+            ]
+          }
+        }
+      ]
     },
     {
       "id": "a2_law_04",
@@ -325,6 +353,18 @@
       "redirect": [
         {
           "requires": {
+            "flags": [
+              "mode_real"
+            ],
+            "notFlags": [
+              "ex1_done"
+            ]
+          },
+          "to": "a2_ex1_00",
+          "ret": true
+        },
+        {
+          "requires": {
             "notFlags": [
               "summer37"
             ]
@@ -405,14 +445,16 @@
           },
           "setFlags": [
             "path_prosecutor"
-          ]
+          ],
+          "requires": {
+            "grade": 9
+          }
         },
         {
           "text": "До суду: шукати рівновагу",
           "nextSceneId": "a2_law_09c",
           "requires": {
-            "humanity": 3,
-            "influence": 3
+            "grade": 12
           },
           "setTitle": "Аплікант суду",
           "effects": {
@@ -427,6 +469,30 @@
       ],
       "date": "Червень 1938",
       "redirect": [
+        {
+          "requires": {
+            "flags": [
+              "mode_real"
+            ],
+            "notFlags": [
+              "ex2_done"
+            ]
+          },
+          "to": "a2_ex2_00",
+          "ret": true
+        },
+        {
+          "requires": {
+            "flags": [
+              "mode_real"
+            ],
+            "notFlags": [
+              "ex3_done"
+            ]
+          },
+          "to": "a2_ex3_00",
+          "ret": true
+        },
         {
           "requires": {
             "notFlags": [
@@ -721,7 +787,21 @@
           }
         }
       ],
-      "date": "Липень 1939"
+      "date": "Липень 1939",
+      "redirect": [
+        {
+          "requires": {
+            "flags": [
+              "path_judge"
+            ],
+            "notFlags": [
+              "jex_done"
+            ]
+          },
+          "to": "a2_jex_01",
+          "ret": true
+        }
+      ]
     },
     {
       "id": "a2_law_11",
@@ -3815,6 +3895,1035 @@
           "effects": {
             "wits": 1
           }
+        }
+      ]
+    },
+    {
+      "id": "a2_ex1_00",
+      "date": "Червень 1936",
+      "bg": "backgrounds/lviv_university_1934.jpg",
+      "ambient": "audio/ambient_school.mp3",
+      "pages": [
+        {
+          "text": "Перескладання. Та сама аудиторія, той самий стіл під зеленим сукном, тільки тепер на тебе дивляться інакше: як на того, хто вже раз не зміг. Другого перескладання не буде.",
+          "requires": {
+            "flags": [
+              "ex1_failed"
+            ]
+          }
+        }
+      ],
+      "text": "Червень 1936-го. Перший державний іспит, історико-правовий, після другого курсу. У коридорі пахне валеріаною й страхом. Хтось молиться польською, хтось українською, хтось просто дивиться у вікно, ніби хоче в нього вистрибнути.\nКомісія: троє професорів за довгим столом. Посередині професор Ліпський, сивий, з моноклем. П'ять питань. Щоб скласти, треба відповісти хоча б на три.",
+      "choices": [
+        {
+          "text": "Увійти до аудиторії",
+          "nextSceneId": "a2_ex1_q1",
+          "effects": {
+            "score": -10
+          }
+        }
+      ]
+    },
+    {
+      "id": "a2_ex1_res",
+      "bg": "backgrounds/lviv_university_1934.jpg",
+      "ambient": null,
+      "redirect": [
+        {
+          "requires": {
+            "score": 3
+          },
+          "to": "a2_ex1_pass"
+        }
+      ],
+      "speaker": "Професор Ліпський",
+      "text": "— Недостатньо, пане Мельничук.\nГолова комісії ставить у заліковій коротке слово, і ти бачиш його догори дриґом: «niedostateczny». Історико-правовий іспит не складено.",
+      "choices": [
+        {
+          "text": "Записатися на перескладання",
+          "nextSceneId": "a2_ex1_00",
+          "effects": {
+            "grade": -2,
+            "resilience": 1
+          },
+          "setFlags": [
+            "ex1_failed"
+          ],
+          "requires": {
+            "notFlags": [
+              "ex1_failed"
+            ]
+          },
+          "hideLocked": true
+        },
+        {
+          "text": "Вийти в коридор. Це кінець",
+          "nextSceneId": "a2_law_expelled",
+          "requires": {
+            "flags": [
+              "ex1_failed"
+            ]
+          },
+          "hideLocked": true
+        }
+      ]
+    },
+    {
+      "id": "a2_ex1_pass",
+      "bg": "backgrounds/lviv_university_1934.jpg",
+      "ambient": "audio/ambient_city.mp3",
+      "pages": [
+        {
+          "text": "— Bardzo dobry, — каже голова комісії й уперше дивиться на тебе з цікавістю. Відмінно, усі п'ять.",
+          "requires": {
+            "score": 5
+          }
+        }
+      ],
+      "text": "Історико-правовий іспит складено. Ти виходиш на сходи, і Львів унизу шумить так само, як учора, ніби нічого не сталося. Для нього й не сталося.",
+      "choices": [
+        {
+          "text": "Купити собі каву у «Віденській», хоч це й дорого",
+          "nextSceneId": "RETURN",
+          "effects": {
+            "money": -1
+          },
+          "setFlags": [
+            "ex1_done"
+          ]
+        },
+        {
+          "text": "Написати додому листівку",
+          "nextSceneId": "RETURN",
+          "effects": {
+            "humanity": 1
+          },
+          "setFlags": [
+            "ex1_done"
+          ]
+        },
+        {
+          "text": "Одразу сісти за наступні підручники",
+          "nextSceneId": "RETURN",
+          "effects": {
+            "wits": 1
+          },
+          "setFlags": [
+            "ex1_done"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "a2_ex1_q1",
+      "bg": "backgrounds/lviv_university_1934.jpg",
+      "ambient": "audio/ambient_school.mp3",
+      "speaker": "Професор Ліпський",
+      "text": "— Почнімо з простого, пане Мельничук. Котрого року Львів отримав магдебурзьке право?",
+      "choices": [
+        {
+          "text": "1569",
+          "nextSceneId": "a2_ex1_q2"
+        },
+        {
+          "text": "1772",
+          "nextSceneId": "a2_ex1_q2"
+        },
+        {
+          "text": "1356",
+          "nextSceneId": "a2_ex1_q2",
+          "effects": {
+            "score": 1,
+            "grade": 1
+          },
+          "correct": true
+        }
+      ],
+      "exam": true
+    },
+    {
+      "id": "a2_ex1_q2",
+      "bg": "backgrounds/lviv_university_1934.jpg",
+      "ambient": "audio/ambient_school.mp3",
+      "speaker": "Професор Ліпський",
+      "text": "— Що таке «pacta conventa»?",
+      "choices": [
+        {
+          "text": "Угода, яку шляхта укладала з новообраним королем",
+          "nextSceneId": "a2_ex1_q3",
+          "effects": {
+            "score": 1,
+            "grade": 1
+          },
+          "correct": true
+        },
+        {
+          "text": "Мирний договір з Москвою",
+          "nextSceneId": "a2_ex1_q3"
+        },
+        {
+          "text": "Церковна унія з Римом",
+          "nextSceneId": "a2_ex1_q3"
+        }
+      ],
+      "exam": true
+    },
+    {
+      "id": "a2_ex1_q3",
+      "bg": "backgrounds/lviv_university_1934.jpg",
+      "ambient": "audio/ambient_school.mp3",
+      "speaker": "Професор Ліпський",
+      "text": "Професор гортає твою залікову, бачить «гр.-кат.» і ледь помітно всміхається.\n— Пан, бачу, русин. Тоді поясніть комісії, чому Галичина споконвіку польська земля.",
+      "choices": [
+        {
+          "text": "Мовчати й дивитися професорові в монокль",
+          "nextSceneId": "a2_ex1_q4",
+          "effects": {
+            "resilience": 1
+          }
+        },
+        {
+          "text": "«Галичина — це Галицько-Волинське князівство, пане професоре. Польською вона стала в 1340-х»",
+          "nextSceneId": "a2_ex1_q4",
+          "effects": {
+            "score": 1,
+            "grade": 1,
+            "suspicion": 1,
+            "resilience": 1
+          },
+          "correct": true
+        },
+        {
+          "text": "«Як пан професор навчає, так воно і є»",
+          "nextSceneId": "a2_ex1_q4",
+          "effects": {
+            "score": 1,
+            "grade": 1,
+            "humanity": -1
+          }
+        }
+      ],
+      "exam": true
+    },
+    {
+      "id": "a2_ex1_q4",
+      "bg": "backgrounds/lviv_university_1934.jpg",
+      "ambient": "audio/ambient_school.mp3",
+      "speaker": "Професор Ліпський",
+      "text": "— Литовський статут — це…",
+      "choices": [
+        {
+          "text": "Указ російського царя про Литву",
+          "nextSceneId": "a2_ex1_q5"
+        },
+        {
+          "text": "Статут Віленського університету",
+          "nextSceneId": "a2_ex1_q5"
+        },
+        {
+          "text": "Звід законів Великого князівства Литовського",
+          "nextSceneId": "a2_ex1_q5",
+          "effects": {
+            "score": 1,
+            "grade": 1
+          },
+          "correct": true
+        }
+      ],
+      "exam": true
+    },
+    {
+      "id": "a2_ex1_q5",
+      "bg": "backgrounds/lviv_university_1934.jpg",
+      "ambient": "audio/ambient_school.mp3",
+      "speaker": "Професор Ліпський",
+      "text": "— І останнє. Конституцію 3 травня ухвалено котрого року?\nСусід по лаві, рудий Зенек, ледь посуває до тебе долоню. На ній чорнилом щось написано.",
+      "choices": [
+        {
+          "text": "1791",
+          "nextSceneId": "a2_ex1_res",
+          "effects": {
+            "score": 1,
+            "grade": 1
+          },
+          "correct": true
+        },
+        {
+          "text": "1795",
+          "nextSceneId": "a2_ex1_res"
+        },
+        {
+          "text": "Глянути в долоню Зенека",
+          "nextSceneId": "a2_ex1_res",
+          "effects": {
+            "score": 1,
+            "grade": 1
+          },
+          "chance": {
+            "base": 0.6,
+            "bonus": {
+              "wits": 0.03
+            },
+            "fail": "a2_ex1_caught"
+          }
+        }
+      ],
+      "exam": true
+    },
+    {
+      "id": "a2_ex1_caught",
+      "bg": "backgrounds/lviv_university_1934.jpg",
+      "ambient": null,
+      "speaker": "Професор Ліпський",
+      "text": "Монокль професора Ліпського повертається до тебе повільно, як гармата.\n— Пан Мельничук списує в пана Зенека. А пан Зенек, як бачу, з пам'яттю на долоні. Обидва вийдуть.\nЗенек червоніє до вух. Ти теж.",
+      "choices": [
+        {
+          "text": "Вийти",
+          "nextSceneId": "a2_ex1_res",
+          "effects": {
+            "score": -10
+          }
+        }
+      ]
+    },
+    {
+      "id": "a2_ex2_00",
+      "date": "Травень 1938",
+      "bg": "backgrounds/lviv_university_1934.jpg",
+      "ambient": "audio/ambient_school.mp3",
+      "pages": [
+        {
+          "text": "Перескладання. Та сама аудиторія, той самий стіл під зеленим сукном, тільки тепер на тебе дивляться інакше: як на того, хто вже раз не зміг. Другого перескладання не буде.",
+          "requires": {
+            "flags": [
+              "ex2_failed"
+            ]
+          }
+        }
+      ],
+      "text": "Травень 1938-го. Судовий іспит, найважчий з трьох. Комісія засідає в старій залі з портретом маршала на стіні. Голова комісії суддя Абрагамович, старий вірменин з бородою, як у пророка. Він дивиться на всіх однаково, і від цього ще страшніше.\nП'ять питань. Три правильні відповіді, і ти юрист.",
+      "choices": [
+        {
+          "text": "Увійти до аудиторії",
+          "nextSceneId": "a2_ex2_q1",
+          "effects": {
+            "score": -10
+          }
+        }
+      ]
+    },
+    {
+      "id": "a2_ex2_res",
+      "bg": "backgrounds/lviv_university_1934.jpg",
+      "ambient": null,
+      "redirect": [
+        {
+          "requires": {
+            "score": 3
+          },
+          "to": "a2_ex2_pass"
+        }
+      ],
+      "speaker": "Суддя Абрагамович",
+      "text": "— Недостатньо, пане Мельничук.\nГолова комісії ставить у заліковій коротке слово, і ти бачиш його догори дриґом: «niedostateczny». Судовий іспит не складено.",
+      "choices": [
+        {
+          "text": "Записатися на перескладання",
+          "nextSceneId": "a2_ex2_00",
+          "effects": {
+            "grade": -2,
+            "resilience": 1
+          },
+          "setFlags": [
+            "ex2_failed"
+          ],
+          "requires": {
+            "notFlags": [
+              "ex2_failed"
+            ]
+          },
+          "hideLocked": true
+        },
+        {
+          "text": "Вийти в коридор. Це кінець",
+          "nextSceneId": "a2_law_expelled",
+          "requires": {
+            "flags": [
+              "ex2_failed"
+            ]
+          },
+          "hideLocked": true
+        }
+      ]
+    },
+    {
+      "id": "a2_ex2_pass",
+      "bg": "backgrounds/lviv_university_1934.jpg",
+      "ambient": "audio/ambient_city.mp3",
+      "pages": [
+        {
+          "text": "— Bardzo dobry, — каже голова комісії й уперше дивиться на тебе з цікавістю. Відмінно, усі п'ять.",
+          "requires": {
+            "score": 5
+          }
+        }
+      ],
+      "text": "Судовий іспит складено. Ти виходиш на сходи, і Львів унизу шумить так само, як учора, ніби нічого не сталося. Для нього й не сталося.",
+      "choices": [
+        {
+          "text": "Купити собі каву у «Віденській», хоч це й дорого",
+          "nextSceneId": "RETURN",
+          "effects": {
+            "money": -1
+          },
+          "setFlags": [
+            "ex2_done"
+          ]
+        },
+        {
+          "text": "Написати додому листівку",
+          "nextSceneId": "RETURN",
+          "effects": {
+            "humanity": 1
+          },
+          "setFlags": [
+            "ex2_done"
+          ]
+        },
+        {
+          "text": "Одразу сісти за наступні підручники",
+          "nextSceneId": "RETURN",
+          "effects": {
+            "wits": 1
+          },
+          "setFlags": [
+            "ex2_done"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "a2_ex2_q1",
+      "bg": "backgrounds/lviv_university_1934.jpg",
+      "ambient": "audio/ambient_school.mp3",
+      "speaker": "Суддя Абрагамович",
+      "text": "— Хто в карному процесі підтримує обвинувачення в суді?",
+      "choices": [
+        {
+          "text": "Потерпілий особисто",
+          "nextSceneId": "a2_ex2_q2"
+        },
+        {
+          "text": "Прокурор",
+          "nextSceneId": "a2_ex2_q2",
+          "effects": {
+            "score": 1,
+            "grade": 1
+          },
+          "correct": true
+        },
+        {
+          "text": "Слідчий суддя",
+          "nextSceneId": "a2_ex2_q2"
+        }
+      ],
+      "exam": true
+    },
+    {
+      "id": "a2_ex2_q2",
+      "bg": "backgrounds/lviv_university_1934.jpg",
+      "ambient": "audio/ambient_school.mp3",
+      "speaker": "Суддя Абрагамович",
+      "text": "— Чиїм ім'ям у Львові називають новий Карний кодекс 1932 року?",
+      "choices": [
+        {
+          "text": "Наполеона",
+          "nextSceneId": "a2_ex2_q3"
+        },
+        {
+          "text": "Маршала Пілсудського",
+          "nextSceneId": "a2_ex2_q3"
+        },
+        {
+          "text": "Професора Макаревича",
+          "nextSceneId": "a2_ex2_q3",
+          "effects": {
+            "score": 1,
+            "grade": 1
+          },
+          "correct": true
+        }
+      ],
+      "exam": true
+    },
+    {
+      "id": "a2_ex2_q3",
+      "bg": "backgrounds/lviv_university_1934.jpg",
+      "ambient": "audio/ambient_school.mp3",
+      "speaker": "Суддя Абрагамович",
+      "text": "— Казус. Підпал стодоли. Свідок бачив підсудного вночі біля плоту, у кишені в нього знайшли сірники. Більше доказів нема. Ваш вирок?",
+      "choices": [
+        {
+          "text": "Виправдати: самих непрямих доказів замало",
+          "nextSceneId": "a2_ex2_q4",
+          "effects": {
+            "score": 1,
+            "grade": 1
+          },
+          "correct": true
+        },
+        {
+          "text": "Відкласти справу й шукати нових свідків",
+          "nextSceneId": "a2_ex2_q4",
+          "effects": {
+            "wits": 1
+          }
+        },
+        {
+          "text": "Засудити: картина ясна",
+          "nextSceneId": "a2_ex2_q4"
+        }
+      ],
+      "exam": true
+    },
+    {
+      "id": "a2_ex2_q4",
+      "bg": "backgrounds/lviv_university_1934.jpg",
+      "ambient": "audio/ambient_school.mp3",
+      "speaker": "Радник",
+      "text": "Ти починаєш відповідати, і член комісії праворуч, молодий радник з напомадженим проділом, перебиває:\n— Proszę mówić po ludzku. Пане кандидате, говоріть по-людськи, без цього вашого співу.",
+      "choices": [
+        {
+          "text": "Перейти на бездоганну польську, ніби нічого не сталося",
+          "nextSceneId": "a2_ex2_q5",
+          "effects": {
+            "score": 1,
+            "grade": 1
+          },
+          "correct": true
+        },
+        {
+          "text": "Мовчки дочекатися, що скаже голова комісії",
+          "nextSceneId": "a2_ex2_q5",
+          "effects": {
+            "humanity": 1
+          }
+        },
+        {
+          "text": "«Я говорю державною мовою, пане раднику. З акцентом, але державною»",
+          "nextSceneId": "a2_ex2_q5",
+          "effects": {
+            "score": 1,
+            "grade": 1,
+            "resilience": 1
+          },
+          "chance": {
+            "base": 0.45,
+            "bonus": {
+              "wits": 0.05
+            },
+            "fail": "a2_ex2_q5"
+          }
+        }
+      ],
+      "exam": true
+    },
+    {
+      "id": "a2_ex2_q5",
+      "bg": "backgrounds/lviv_university_1934.jpg",
+      "ambient": "audio/ambient_school.mp3",
+      "speaker": "Суддя Абрагамович",
+      "text": "Абрагамович дивиться на радника довгим поглядом, і той замовкає.\n— Останнє, пане Мельничук. Що означає «in dubio pro reo»?",
+      "choices": [
+        {
+          "text": "Хто мовчить, той погоджується",
+          "nextSceneId": "a2_ex2_res"
+        },
+        {
+          "text": "Закон суворий, але це закон",
+          "nextSceneId": "a2_ex2_res"
+        },
+        {
+          "text": "Сумнів тлумачиться на користь обвинуваченого",
+          "nextSceneId": "a2_ex2_res",
+          "effects": {
+            "score": 1,
+            "grade": 1
+          },
+          "correct": true
+        }
+      ],
+      "exam": true
+    },
+    {
+      "id": "a2_ex3_00",
+      "date": "Червень 1938",
+      "bg": "backgrounds/lviv_university_1934.jpg",
+      "ambient": "audio/ambient_school.mp3",
+      "pages": [
+        {
+          "text": "Перескладання. Та сама аудиторія, той самий стіл під зеленим сукном, тільки тепер на тебе дивляться інакше: як на того, хто вже раз не зміг. Другого перескладання не буде.",
+          "requires": {
+            "flags": [
+              "ex3_failed"
+            ]
+          }
+        }
+      ],
+      "text": "Червень 1938-го. Останній державний іспит, економічно-політичний. Тут не так важливо, що ти знаєш, як те, що ти думаєш. Принаймні так кажуть у коридорі ті, хто вже складав.\nЕкзаменує професор Вольський, худий, у сірому, з голосом, як у сповідника.",
+      "choices": [
+        {
+          "text": "Увійти до аудиторії",
+          "nextSceneId": "a2_ex3_q1",
+          "effects": {
+            "score": -10
+          }
+        }
+      ]
+    },
+    {
+      "id": "a2_ex3_res",
+      "bg": "backgrounds/lviv_university_1934.jpg",
+      "ambient": null,
+      "redirect": [
+        {
+          "requires": {
+            "score": 3
+          },
+          "to": "a2_ex3_pass"
+        }
+      ],
+      "speaker": "Професор Вольський",
+      "text": "— Недостатньо, пане Мельничук.\nГолова комісії ставить у заліковій коротке слово, і ти бачиш його догори дриґом: «niedostateczny». Економічно-політичний іспит не складено.",
+      "choices": [
+        {
+          "text": "Записатися на перескладання",
+          "nextSceneId": "a2_ex3_00",
+          "effects": {
+            "grade": -2,
+            "resilience": 1
+          },
+          "setFlags": [
+            "ex3_failed"
+          ],
+          "requires": {
+            "notFlags": [
+              "ex3_failed"
+            ]
+          },
+          "hideLocked": true
+        },
+        {
+          "text": "Вийти в коридор. Це кінець",
+          "nextSceneId": "a2_law_expelled",
+          "requires": {
+            "flags": [
+              "ex3_failed"
+            ]
+          },
+          "hideLocked": true
+        }
+      ]
+    },
+    {
+      "id": "a2_ex3_pass",
+      "bg": "backgrounds/lviv_university_1934.jpg",
+      "ambient": "audio/ambient_city.mp3",
+      "pages": [
+        {
+          "text": "— Bardzo dobry, — каже голова комісії й уперше дивиться на тебе з цікавістю. Відмінно, усі п'ять.",
+          "requires": {
+            "score": 5
+          }
+        }
+      ],
+      "text": "Економічно-політичний іспит складено. Ти виходиш на сходи, і Львів унизу шумить так само, як учора, ніби нічого не сталося. Для нього й не сталося.",
+      "choices": [
+        {
+          "text": "Купити собі каву у «Віденській», хоч це й дорого",
+          "nextSceneId": "RETURN",
+          "effects": {
+            "money": -1
+          },
+          "setFlags": [
+            "ex3_done"
+          ]
+        },
+        {
+          "text": "Написати додому листівку",
+          "nextSceneId": "RETURN",
+          "effects": {
+            "humanity": 1
+          },
+          "setFlags": [
+            "ex3_done"
+          ]
+        },
+        {
+          "text": "Одразу сісти за наступні підручники",
+          "nextSceneId": "RETURN",
+          "effects": {
+            "wits": 1
+          },
+          "setFlags": [
+            "ex3_done"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "a2_ex3_q1",
+      "bg": "backgrounds/lviv_university_1934.jpg",
+      "ambient": "audio/ambient_school.mp3",
+      "speaker": "Професор Вольський",
+      "text": "— Яку валюту запровадив уряд у 1924 році замість польської марки?",
+      "choices": [
+        {
+          "text": "Крону",
+          "nextSceneId": "a2_ex3_q2"
+        },
+        {
+          "text": "Злотий",
+          "nextSceneId": "a2_ex3_q2",
+          "effects": {
+            "score": 1,
+            "grade": 1
+          },
+          "correct": true
+        },
+        {
+          "text": "Рубль",
+          "nextSceneId": "a2_ex3_q2"
+        }
+      ],
+      "exam": true
+    },
+    {
+      "id": "a2_ex3_q2",
+      "bg": "backgrounds/lviv_university_1934.jpg",
+      "ambient": "audio/ambient_school.mp3",
+      "speaker": "Професор Вольський",
+      "text": "— З чого почалася велика криза 1929 року?",
+      "choices": [
+        {
+          "text": "З неврожаю в Галичині",
+          "nextSceneId": "a2_ex3_q3"
+        },
+        {
+          "text": "З війни з більшовиками",
+          "nextSceneId": "a2_ex3_q3"
+        },
+        {
+          "text": "З обвалу біржі в Нью-Йорку",
+          "nextSceneId": "a2_ex3_q3",
+          "effects": {
+            "score": 1,
+            "grade": 1
+          },
+          "correct": true
+        }
+      ],
+      "exam": true
+    },
+    {
+      "id": "a2_ex3_q3",
+      "bg": "backgrounds/lviv_university_1934.jpg",
+      "ambient": "audio/ambient_school.mp3",
+      "speaker": "Професор Вольський",
+      "text": "— А тепер скажіть, як пан оцінює політику уряду щодо національних меншин?\nПрофесор кладе олівець і чекає.",
+      "choices": [
+        {
+          "text": "«Пацифікація й Береза — не політика, а помилка»",
+          "nextSceneId": "a2_ex3_q4",
+          "effects": {
+            "resilience": 1,
+            "suspicion": 2
+          }
+        },
+        {
+          "text": "«Держава має право на порядок, пане професоре»",
+          "nextSceneId": "a2_ex3_q4",
+          "effects": {
+            "score": 1,
+            "grade": 1,
+            "humanity": -1
+          },
+          "correct": true
+        },
+        {
+          "text": "Говорити довго й академічно про статтю конституції про права меншин",
+          "nextSceneId": "a2_ex3_q4",
+          "effects": {
+            "score": 1,
+            "grade": 1,
+            "wits": 1
+          },
+          "requires": {
+            "wits": 5
+          }
+        }
+      ],
+      "exam": true
+    },
+    {
+      "id": "a2_ex3_q4",
+      "bg": "backgrounds/lviv_university_1934.jpg",
+      "ambient": "audio/ambient_school.mp3",
+      "speaker": "Асистент",
+      "text": "Професор Вольський виходить на перерву. Асистент, молодий, у дорогому костюмі, нахиляється до тебе, ніби поправити папери:\n— Двадцять злотих, пане кандидате, і в протоколі буде «bardzo dobry». Ніхто не дізнається. Усі так роблять.",
+      "choices": [
+        {
+          "text": "Дати двадцять злотих",
+          "nextSceneId": "a2_ex3_q5",
+          "effects": {
+            "money": -20,
+            "score": 2,
+            "grade": 2
+          },
+          "setFlags": [
+            "bribed"
+          ]
+        },
+        {
+          "text": "Відмовитися",
+          "nextSceneId": "a2_ex3_q5",
+          "effects": {
+            "humanity": 1
+          }
+        },
+        {
+          "text": "«Я передам декану ваші слова, пане асистенте»",
+          "nextSceneId": "a2_ex3_q5",
+          "effects": {
+            "resilience": 1,
+            "suspicion": 1
+          },
+          "setFlags": [
+            "reported_bribe"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "a2_ex3_q5",
+      "bg": "backgrounds/lviv_university_1934.jpg",
+      "ambient": "audio/ambient_school.mp3",
+      "speaker": "Професор Вольський",
+      "text": "— Останнє. Що таке «Маслосоюз»?",
+      "choices": [
+        {
+          "text": "Українська кооператива, що скуповує молоко й масло в селян",
+          "nextSceneId": "a2_ex3_res",
+          "effects": {
+            "score": 1,
+            "grade": 1
+          },
+          "correct": true
+        },
+        {
+          "text": "Польське товариство осадників",
+          "nextSceneId": "a2_ex3_res"
+        },
+        {
+          "text": "Державна монополія на масло",
+          "nextSceneId": "a2_ex3_res"
+        }
+      ],
+      "exam": true
+    },
+    {
+      "id": "a2_law_expelled",
+      "bg": "backgrounds/lviv_street_1935.jpg",
+      "ambient": "audio/ambient_rain.mp3",
+      "text": "У деканаті тобі мовчки віддають документи. Секретарка не дивиться в очі: їй таке доводиться робити щочервня, і вона так і не звикла.\nНа сходах університету ти стоїш довго. Студентів права з тебе більше не буде. Попереду потяг до Перевалу, мамині очі й батькова мовчанка, яка гірша за будь-який крик.",
+      "choices": [
+        {
+          "text": "Їхати додому",
+          "nextSceneId": "a2_home_06",
+          "setFlags": [
+            "law_expelled"
+          ],
+          "requires": {
+            "notFlags": [
+              "ex2_failed",
+              "ex3_failed"
+            ]
+          },
+          "hideLocked": true,
+          "setProfession": "none",
+          "setTitle": "Безробітний"
+        },
+        {
+          "text": "Їхати додому",
+          "nextSceneId": "a2_home_09",
+          "setFlags": [
+            "law_expelled"
+          ],
+          "requires": {
+            "flags": [
+              "ex2_failed"
+            ]
+          },
+          "hideLocked": true,
+          "setProfession": "none",
+          "setTitle": "Безробітний"
+        },
+        {
+          "text": "Їхати додому",
+          "nextSceneId": "a2_home_09",
+          "setFlags": [
+            "law_expelled"
+          ],
+          "requires": {
+            "flags": [
+              "ex3_failed"
+            ],
+            "notFlags": [
+              "ex2_failed"
+            ]
+          },
+          "hideLocked": true,
+          "setProfession": "none",
+          "setTitle": "Безробітний"
+        }
+      ]
+    },
+    {
+      "id": "a2_jex_01",
+      "date": "Червень 1939",
+      "bg": "backgrounds/courtroom_1936.jpg",
+      "ambient": "audio/ambient_office.mp3",
+      "speaker": "Суддя Абрагамович",
+      "pages": [
+        "Червень 1939-го. Рік аплікації позаду, і Абрагамович записує тебе на суддівський іспит раніше строку: «Восени, пане колего, може бути вже не до іспитів»."
+      ],
+      "text": "Іспит письмовий. Чотири години, одна справа: спадщина, за яку судяться осадник-легіонер і українська вдова з трьома дітьми. Закон на боці осадника, бо вдова не оформила папери вчасно. Правда, здається, на боці вдови.\nКомісія з трьох суддів. Абрагамовича серед них нема: він сам так вирішив.",
+      "choices": [
+        {
+          "text": "Писати суворо за буквою закону",
+          "nextSceneId": "a2_jex_pass",
+          "effects": {
+            "influence": 1
+          },
+          "setFlags": [
+            "jex_done"
+          ],
+          "chance": {
+            "base": 0.45,
+            "bonus": {
+              "wits": 0.04,
+              "grade": 0.015
+            },
+            "fail": "a2_jex_fail"
+          }
+        },
+        {
+          "text": "Шукати справедливість між рядків закону",
+          "nextSceneId": "a2_jex_pass",
+          "effects": {
+            "humanity": 1
+          },
+          "setFlags": [
+            "jex_done",
+            "jex_mercy"
+          ],
+          "chance": {
+            "base": 0.35,
+            "bonus": {
+              "humanity": 0.05,
+              "grade": 0.015
+            },
+            "fail": "a2_jex_fail"
+          }
+        },
+        {
+          "text": "Попросити Абрагамовича замовити за тебе слово",
+          "nextSceneId": "a2_jex_pass",
+          "effects": {
+            "influence": 1,
+            "humanity": -1
+          },
+          "setFlags": [
+            "jex_done",
+            "owes_abrahamowicz"
+          ],
+          "chance": {
+            "base": 0.75,
+            "fail": "a2_jex_fail"
+          }
+        }
+      ]
+    },
+    {
+      "id": "a2_jex_pass",
+      "bg": "backgrounds/courtroom_1936.jpg",
+      "ambient": "audio/ambient_office.mp3",
+      "pages": [
+        {
+          "text": "Абрагамович слухає тебе, не перебиваючи, а тоді каже лише: «Добре. Але пам'ятайте, пане колего: ви мені тепер винні, а я вам нічого не винен». Ти так і не дізнаєшся, кому і що він сказав.",
+          "requires": {
+            "flags": [
+              "owes_abrahamowicz"
+            ]
+          }
+        },
+        {
+          "text": "Комісія довго сперечається через твоє рішення: двоє проти одного. Але склали. Голова потім скаже Абрагамовичу в коридорі: «Цей ваш русин пише вироки, як поет. Це небезпечно». Абрагамович буде задоволений.",
+          "requires": {
+            "flags": [
+              "jex_mercy"
+            ]
+          }
+        }
+      ],
+      "text": "Іспит складено. Тепер ти асесор суду, найнижча суддівська посада, але вже не аплікант. Наступна сходинка — суддя. Абрагамович тисне тобі руку в коридорі, сухо, по-військовому.\n— Вітаю, пане асесоре. Тепер вас можна і звільнити, і посадити. Раніше не було за що.",
+      "choices": [
+        {
+          "text": "«Дякую, пане судде»",
+          "nextSceneId": "RETURN",
+          "effects": {
+            "rank": 1,
+            "money": 10
+          },
+          "setTitle": "Асесор суду"
+        },
+        {
+          "text": "Мовчки потиснути руку",
+          "nextSceneId": "RETURN",
+          "effects": {
+            "rank": 1,
+            "resilience": 1
+          },
+          "setTitle": "Асесор суду"
+        }
+      ]
+    },
+    {
+      "id": "a2_jex_fail",
+      "bg": "backgrounds/courtroom_1936.jpg",
+      "ambient": null,
+      "text": "Не склав. Комісія пише в протоколі сухе «niedostateczny» і дозволяє перескладати у вересні.\nУ вересні перескладати не буде кому: ні тобі, ні комісії, ні суду.",
+      "choices": [
+        {
+          "text": "Повернутися до справ",
+          "nextSceneId": "RETURN",
+          "effects": {
+            "resilience": 1
+          },
+          "setFlags": [
+            "jex_done"
+          ]
+        },
+        {
+          "text": "Напитися з Тадеком у «Шкоцькій»",
+          "nextSceneId": "RETURN",
+          "effects": {
+            "health": -1,
+            "humanity": 1
+          },
+          "setFlags": [
+            "jex_done"
+          ]
         }
       ]
     }

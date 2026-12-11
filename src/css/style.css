@@ -186,7 +186,7 @@ html, body {
 
 /* --- Модалка тестової оплати --- */
 .modal {
-  position: absolute; inset: 0; z-index: 10; display: grid; place-items: center; padding: 20px;
+  position: absolute; inset: 0; z-index: 50; display: grid; place-items: center; padding: 20px;
   background: rgba(5, 4, 3, .7); backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px);
 }
 .modal[hidden] { display: none; }
@@ -286,3 +286,13 @@ html, body {
   background: rgba(0,0,0,.25); border: 1px solid var(--line, rgba(233,196,106,.35)); }
 .hero-card b { display: block; font: 700 18px/1.2 var(--serif); }
 .hero-card span { display: block; margin-top: 6px; font: 400 13px/1.4 var(--sans); opacity: .85; }
+
+/* Режими гри */
+.modal-box button.mode-opt { display: flex; flex-direction: column; gap: 4px; text-align: left; padding: 12px 14px; }
+.modal-box button.mode-opt b { font-size: 16px; }
+.modal-box button.mode-opt small { font-size: 12.5px; line-height: 1.35; opacity: .8; font-weight: 400; }
+.modal-box.warn { border: 2px solid #e0604c; }
+.modal-box.warn .modal-title { color: #f08a6c; font-size: 19px; }
+.modal-box button.danger { background: #b8402f; color: #fff; border: 0; }
+.choice.hinted { box-shadow: 0 0 0 2px #9fdc7a, 0 0 18px rgba(159,220,122,.45) !important; }
+.real-star { color: var(--gold); }

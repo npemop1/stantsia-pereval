@@ -19,6 +19,22 @@ const openedEndings = () => { try { return JSON.parse(localStorage.getItem(ENDIN
 function markEnding(id) {
   const list = openedEndings();
   if (!list.includes(id)) { list.push(id); localStorage.setItem(ENDINGS_KEY, JSON.stringify(list)); }
+  if (isReal()) {
+    const real = realEndings();
+    if (!real.includes(id)) { real.push(id); localStorage.setItem(REAL_ENDINGS_KEY, JSON.stringify(real)); }
+  }
+}
+// Режими: «Історія» (підказки, вільний крок назад) і «Реалістичний» (іспити-квізи, без підказок, крок назад за зірки).
+const REAL_ENDINGS_KEY = 'pereval_endings_real_v1';
+const realEndings = () => { try { return JSON.parse(localStorage.getItem(REAL_ENDINGS_KEY)) || []; } catch { return []; } };
+const PRICES = { undo: 3, hint: 2 }; // ціни ще погоджуємо
+const isReal = () => state?.mode === 'real';
+// Нова гра в обраному режимі. В «Історії» іспитів нема, тож оцінки одразу максимальні (усі дороги відкриті).
+function freshState(mode = 'story') {
+  const st = newState();
+  st.mode = mode;
+  if (mode === 'real') st.flags.push('mode_real'); else st.stats.grade = 30;
+  return st;
 }
 // Підказки статів на кнопках можна вимкнути в меню (для тих, хто хоче грати «наосліп»).
 const HINTS_KEY = 'pereval_hints_off';
@@ -102,7 +118,7 @@ function setCharacter(src) {
 
 /** intro = true — показати заставку акту навіть без зміни акту (нова гра). */
 async function show(id, prevStats, intro = false) {
-  if (id === 'END') { state = newState(); save(); return show(state.sceneId, null, true); }
+  if (id === 'END') { state = freshState(state.mode); save(); return show(state.sceneId, null, true); }
   // RETURN — повернутися зі спільної сцени (свята) туди, звідки гравця перекинуло.
   if (id === 'RETURN') { id = state.ret || state.sceneId; state.ret = null; }
   const scene = await getScene(id);
@@ -176,6 +192,7 @@ async function show(id, prevStats, intro = false) {
   if (endings[id]) { markEnding(id); setTimeout(() => sfx('ending'), 700); box.append(note(`Фінал «${endings[id]}»`)); }
   const list = scene.choices.filter((c) => !isHidden(c, state));
   list.forEach((c, i) => box.append(card(c, canChoose(c, state), i)));
+  if (scene.exam && isReal() && state.hintShown !== id) box.append(card({ text: 'Підказка: яка відповідь правильна', hint: true }, true, list.length));
   if ((stub || endings[id]) && canBack) box.append(card(BACK, true, list.length));
   await reveal(bgChanged, newAct);
 }
@@ -215,7 +232,7 @@ function card(choice, enabled, i) {
   const { fx, req } = choiceHints(choice);
   const owned = choice.premium && state.purchases.includes(choice.premium.product);
 
-  const chips = (hintsOff ? [] : fx).map(({ stat, delta }) => {
+  const chips = (hintsOff || isReal() ? [] : fx).map(({ stat, delta }) => {
     const m = meta[stat];
     // Для підозри «погано» — це ріст; число не показуємо.
     const good = m.hud === 'eye' ? delta < 0 : delta > 0;
@@ -226,8 +243,10 @@ function card(choice, enabled, i) {
   if (reqText) chips.unshift(`<span class="chip req ${enabled ? 'ok' : ''}">${icon(enabled ? 'check' : 'lock')}${reqText}</span>`);
   choiceRelations(choice).forEach(({ name, delta }) => chips.push(
     `<span class="chip rel ${delta > 0 ? 'pos' : 'neg'}">${icon('bond')}<span>${name} ${delta > 0 ? 'запам\'ятає' : 'не забуде'}</span></span>`));
-  if (choice.chance && !hintsOff) chips.push(`<span class="chip chance">Шанс ${Math.round(chanceOf(choice, state) * 100)}%</span>`);
+  if (choice.chance && !hintsOff && !isReal()) chips.push(`<span class="chip chance">Шанс ${Math.round(chanceOf(choice, state) * 100)}%</span>`);
   if (choice.premium && !owned) chips.push(`<span class="chip gold">${icon('star')}${choice.premium.stars}</span>`);
+  if ((choice.back && isReal()) || choice.hint) chips.push(`<span class="chip gold">${icon('star')}${choice.hint ? PRICES.hint : PRICES.undo}</span>`);
+  if (choice.correct && state.hintShown === state.sceneId) { b.classList.add('hinted'); chips.unshift('<span class="chip pos">Правильна відповідь</span>'); }
 
   b.innerHTML = `<span class="stub">${enabled ? ROMAN[i] || i + 1 : icon('lock')}</span>
     <span class="body"><span class="label">${choice.text}</span>${chips.length ? `<span class="chips">${chips.join('')}</span>` : ''}</span>`;
@@ -236,10 +255,18 @@ function card(choice, enabled, i) {
   return b;
 }
 
+async function paidBack() {
+  if (isReal() && await buyWithStars('undo', PRICES.undo) !== 'paid') return false;
+  await stepBack();
+  return true;
+}
+
 function stepBack() {
   const prev = JSON.parse(state.history.pop());
   prev.history = state.history;
   prev.purchases = state.purchases; // куплене не відкочується
+  prev.mode = state.mode; // режим теж не відкочується: з «Історії» назад у реалістичний не можна
+  if (prev.mode !== 'real') prev.flags = prev.flags.filter((f) => f !== 'mode_real');
   state = fixState(prev);
   save();
   return show(state.sceneId, null);
@@ -256,9 +283,15 @@ async function choose(choice, btn) {
     return;
   }
   if (choice.back) {
+    if (isReal() && await buyWithStars('undo', PRICES.undo) !== 'paid') return;
     busy = true; $('app').classList.add('leaving'); await wait(300);
     try { await stepBack(); } finally { busy = false; }
     return;
+  }
+  if (choice.hint) {
+    if (await buyWithStars('hint', PRICES.hint) !== 'paid') return;
+    state.hintShown = state.sceneId; save();
+    return show(state.sceneId, null);
   }
   if (choice.premium && !state.purchases.includes(choice.premium.product)) {
     btn.disabled = true;
@@ -287,7 +320,7 @@ function openMenu(view = 'main') {
     ? `<div class="modal-box">
       <div class="modal-title">Фінали · ${opened.length} / ${total}</div>
       <ul class="endings-list">${Object.entries(endings).map(([id, t]) =>
-        `<li class="${opened.includes(id) ? 'on' : ''}">${opened.includes(id) ? t : 'Ще не відкрито'}</li>`).join('')}</ul>
+        `<li class="${opened.includes(id) ? 'on' : ''}">${opened.includes(id) ? t + (realEndings().includes(id) ? ' <b class="real-star">★</b>' : '') : 'Ще не відкрито'}</li>`).join('')}</ul>
       <button data-a="main">Назад</button>
     </div>`
     : view === 'rel'
@@ -303,6 +336,21 @@ function openMenu(view = 'main') {
         <div><b>Андрій Мельничук</b><span>${state.title || (state.profession && state.profession !== 'none' ? professionLabel(state.profession) : 'Син стрілочника')}</span><span>${state.date || ''}</span><span>Народився у вересні 1916-го, у льоху, під гарматами.</span></div></div>
       <button data-a="main">Назад</button>
     </div>`
+    : view === 'mode'
+    ? `<div class="modal-box">
+      <div class="modal-title">Як грати?</div>
+      <button data-a="mode_story" class="mode-opt"><b>Історія</b><small>Просто обираєш свій шлях. На кнопках видно, що змінить вибір, і шанси. Крок назад безкоштовний.</small></button>
+      <button data-a="mode_real" class="mode-opt"><b>Реалістичний</b><small>Іспити-квізи в університеті й школі. Наслідки вибору сховані, шансів не видно. Рішення остаточні: крок назад лише за зірки. Фінали отримують ★.</small></button>
+      <p class="muted">З реалістичного можна перейти на історію посеред гри. Навпаки — ні.</p>
+    </div>`
+    : view === 'easywarn'
+    ? `<div class="modal-box warn">
+      <div class="modal-title">⚠ Перейти на режим «Історія»?</div>
+      <p><b>Повернутися до реалістичного режиму в цьому проходженні буде неможливо.</b></p>
+      <p>Іспити стануть простим вибором, з'являться підказки й шанси, а фінали цього проходження вже не отримають ★.</p>
+      <button data-a="toeasy" class="danger">Так, перейти назавжди</button>
+      <button data-a="main" class="pay">Ні, лишаюся в реалістичному</button>
+    </div>`
     : view === 'confirm'
     ? `<div class="modal-box">
       <div class="modal-title">Почати заново?</div>
@@ -313,11 +361,12 @@ function openMenu(view = 'main') {
     : `<div class="modal-box">
       <div class="modal-title">Меню</div>
       <button data-a="close" class="pay">Продовжити</button>
-      ${(state.history || []).length ? '<button data-a="back">Крок назад</button>' : ''}
+      ${(state.history || []).length ? `<button data-a="back">Крок назад${isReal() ? ` · ⭐${PRICES.undo}` : ''}</button>` : ''}
       <button data-a="hero">Герой</button>
       <button data-a="rel">Стосунки</button>
       <button data-a="endings">Фінали · ${opened.length} / ${total}</button>
-      <button data-a="hints">Підказки статів: ${hintsOff ? 'вимкнено' : 'увімкнено'}</button>
+      ${isReal() ? '<button data-a="easywarn">Режим: реалістичний · перейти на «Історію»</button>'
+        : `<button data-a="hints">Підказки статів: ${hintsOff ? 'вимкнено' : 'увімкнено'}</button>`}
       <button data-a="confirm">Нова гра</button>
     </div>`;
   modal.hidden = false;
@@ -327,7 +376,7 @@ function openMenu(view = 'main') {
     img.src = srcs[0];
   }
   modal.onclick = (e) => {
-    const a = e.target.dataset?.a;
+    const a = e.target.closest('[data-a]')?.dataset.a;
     if (!a && e.target !== modal) return;
     sfx('click');
     if (a === 'hints') {
@@ -338,10 +387,21 @@ function openMenu(view = 'main') {
     }
     const onTitle = !$('title').hidden && !$('title').classList.contains('out');
     if (onTitle && (a === 'main' || (!a && e.target === modal))) { modal.hidden = true; return; }
-    if (['endings', 'confirm', 'main', 'rel', 'hero'].includes(a)) return openMenu(a);
+    if (['endings', 'confirm', 'main', 'rel', 'hero', 'easywarn'].includes(a)) return openMenu(a);
+    if (a === 'restart') return openMenu('mode');
+    if (!a && view === 'mode') return; // режим треба вибрати
     modal.hidden = true; modal.onclick = null;
-    if (a === 'restart') { if (onTitle) leaveTitle(); state = newState(); save(); show(state.sceneId, null, true); }
-    if (a === 'back' && !busy) stepBack();
+    if (a === 'mode_story' || a === 'mode_real') {
+      if (onTitle) leaveTitle();
+      state = freshState(a === 'mode_real' ? 'real' : 'story');
+      save(); show(state.sceneId, null, true);
+    }
+    if (a === 'toeasy') {
+      state.mode = 'story'; state.wasReal = true; state.stats.grade = 30;
+      state.flags = state.flags.filter((f) => f !== 'mode_real');
+      save(); show(state.sceneId, null);
+    }
+    if (a === 'back' && !busy) paidBack();
   };
 }
 
@@ -402,7 +462,8 @@ function applyTheme() {
   initTelegram();
   await loadManifest();
   const saved = new URLSearchParams(location.search).has('reset') ? null : load();
-  state = saved ? fixState(saved) : newState();
+  state = saved ? fixState(saved) : freshState();
+  if (state.mode !== 'real') state.stats.grade = 30; // старі збереження — це «Історія»
   titleScreen(saved);
 })();
 
@@ -423,8 +484,8 @@ function titleScreen(saved) {
     sfx('click'); haptic();
     if (a === 'endings') return openMenu('endings');
     if (a === 'new' && cont) return openMenu('confirm');
+    if (a === 'new') return openMenu('mode');
     leaveTitle(stopSnow);
-    if (a === 'new') state = newState();
     try { await show(state.sceneId, null, true); }
     catch (err) { console.error(err); state = newState(); await show(state.sceneId, null, true); }
   };
