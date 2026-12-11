@@ -69,7 +69,45 @@
           }
         }
       ],
-      "date": "Зима 1940"
+      "date": "Зима 1940",
+      "redirect": [
+        {
+          "requires": {
+            "flags": [
+              "hnat_hidden"
+            ],
+            "notFlags": [
+              "hnat39"
+            ]
+          },
+          "to": "a4_hnat_01",
+          "ret": true
+        },
+        {
+          "requires": {
+            "flags": [
+              "hnat_prosvita"
+            ],
+            "notFlags": [
+              "hnat39"
+            ]
+          },
+          "to": "a4_hnat_01",
+          "ret": true
+        },
+        {
+          "requires": {
+            "flags": [
+              "hnat_returned"
+            ],
+            "notFlags": [
+              "hnat39"
+            ]
+          },
+          "to": "a4_hnat_01",
+          "ret": true
+        }
+      ]
     },
     {
       "id": "a4_hide_02",
@@ -524,7 +562,45 @@
           }
         }
       ],
-      "character": "characters/sedov.webp"
+      "character": "characters/sedov.webp",
+      "redirect": [
+        {
+          "requires": {
+            "flags": [
+              "hnat_hidden"
+            ],
+            "notFlags": [
+              "hnat39"
+            ]
+          },
+          "to": "a4_hnat_01",
+          "ret": true
+        },
+        {
+          "requires": {
+            "flags": [
+              "hnat_prosvita"
+            ],
+            "notFlags": [
+              "hnat39"
+            ]
+          },
+          "to": "a4_hnat_01",
+          "ret": true
+        },
+        {
+          "requires": {
+            "flags": [
+              "hnat_returned"
+            ],
+            "notFlags": [
+              "hnat39"
+            ]
+          },
+          "to": "a4_hnat_01",
+          "ret": true
+        }
+      ]
     },
     {
       "id": "a4_law_02",
@@ -1309,7 +1385,45 @@
         }
       ],
       "character": "characters/rubtsova.webp",
-      "date": "Жовтень 1939"
+      "date": "Жовтень 1939",
+      "redirect": [
+        {
+          "requires": {
+            "flags": [
+              "hnat_hidden"
+            ],
+            "notFlags": [
+              "hnat39"
+            ]
+          },
+          "to": "a4_hnat_01",
+          "ret": true
+        },
+        {
+          "requires": {
+            "flags": [
+              "hnat_prosvita"
+            ],
+            "notFlags": [
+              "hnat39"
+            ]
+          },
+          "to": "a4_hnat_01",
+          "ret": true
+        },
+        {
+          "requires": {
+            "flags": [
+              "hnat_returned"
+            ],
+            "notFlags": [
+              "hnat39"
+            ]
+          },
+          "to": "a4_hnat_01",
+          "ret": true
+        }
+      ]
     },
     {
       "id": "a4_med_01b",
@@ -1791,7 +1905,45 @@
       "pages": [
         "Мундир ти закопав у городі під грушею, загорнувши в клейонку, як ховають щось дороге, а не небезпечне. Мама стояла поруч і хрестилася, ніби над могилою.\nУ першу ніч удома ти прокидаєшся тричі. Двічі від тиші. Раз від того, що мама стоїть над тобою з лампою й дивиться, чи дихаєш."
       ],
-      "character": "characters/hrytsenko.webp"
+      "character": "characters/hrytsenko.webp",
+      "redirect": [
+        {
+          "requires": {
+            "flags": [
+              "hnat_hidden"
+            ],
+            "notFlags": [
+              "hnat39"
+            ]
+          },
+          "to": "a4_hnat_01",
+          "ret": true
+        },
+        {
+          "requires": {
+            "flags": [
+              "hnat_prosvita"
+            ],
+            "notFlags": [
+              "hnat39"
+            ]
+          },
+          "to": "a4_hnat_01",
+          "ret": true
+        },
+        {
+          "requires": {
+            "flags": [
+              "hnat_returned"
+            ],
+            "notFlags": [
+              "hnat39"
+            ]
+          },
+          "to": "a4_hnat_01",
+          "ret": true
+        }
+      ]
     },
     {
       "id": "a4_mil_02",
@@ -2227,7 +2379,45 @@
       "pages": [
         "Дорога додому займає дванадцять днів. Ти йдеш уночі, вдень спиш у копицях. Міняєш шинель на селянську свиту, а чоботи — на хліб і постоли. У кожному селі нова влада: десь червоний прапор, десь синьо-жовтий, десь іще польський, а десь уже жодного, тільки повішений на вербі.\nКоли ти бачиш з пагорба станцію Перевал, то сідаєш просто на дорогу й довго не можеш піднятися."
       ],
-      "character": "characters/mother.webp"
+      "character": "characters/mother.webp",
+      "redirect": [
+        {
+          "requires": {
+            "flags": [
+              "hnat_hidden"
+            ],
+            "notFlags": [
+              "hnat39"
+            ]
+          },
+          "to": "a4_hnat_01",
+          "ret": true
+        },
+        {
+          "requires": {
+            "flags": [
+              "hnat_prosvita"
+            ],
+            "notFlags": [
+              "hnat39"
+            ]
+          },
+          "to": "a4_hnat_01",
+          "ret": true
+        },
+        {
+          "requires": {
+            "flags": [
+              "hnat_returned"
+            ],
+            "notFlags": [
+              "hnat39"
+            ]
+          },
+          "to": "a4_hnat_01",
+          "ret": true
+        }
+      ]
     },
     {
       "id": "a4_home_02",
@@ -3559,6 +3749,107 @@
           "setFlags": [
             "asked_neighbors"
           ]
+        }
+      ]
+    },
+    {
+      "id": "a4_hnat_01",
+      "date": "Жовтень 1939",
+      "bg": "backgrounds/soviet_office_1940.jpg",
+      "ambient": "audio/ambient_office.mp3",
+      "pages": [
+        "Жовтень 1939-го. Нова влада переписує всіх: хто, звідки, скільки землі, хто де служив. Списки складають молоді хлопці у формі, які говорять по-нашому, тільки по-східному."
+      ],
+      "text": "Одного з них ти впізнаєш одразу, хоч він тепер удвічі ширший у плечах. Тонке, ніби паперове обличчя. Гнат з-під Проскурова. На ньому кобура, а в руках товста папка з прізвищами.",
+      "choices": [
+        {
+          "text": "Чекати, що буде",
+          "nextSceneId": "a4_hnat_02",
+          "setFlags": [
+            "hnat39"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "a4_hnat_02",
+      "bg": "backgrounds/soviet_office_1940.jpg",
+      "ambient": "audio/ambient_office.mp3",
+      "pages": [
+        {
+          "text": "Він заходить до вас без стуку, сідає на лаву й каже мамі:\n— Тітко, а паски ви й досі печете такі великі?\nПотім гортає папку, знаходить ваше прізвище й довго дивиться. Бере олівець і щось виправляє.\n— Бідняки, робітнича родина. Так і запишемо.\nБільше він до вас не заходить ніколи.",
+          "requires": {
+            "flags": [
+              "hnat_hidden"
+            ]
+          }
+        },
+        {
+          "text": "Він питає про Остапа Дмитровича. Ти кажеш, що не знаєш, де той. Гнат киває:\n— Добре. Хай і далі ніхто не знає. І хай сюди не їде.\nЦе все, що він може для нього зробити. Або все, що хоче.",
+          "requires": {
+            "flags": [
+              "hnat_prosvita"
+            ]
+          }
+        },
+        {
+          "text": "Він знаходить тебе очима одразу, у натовпі на площі, й усміхається.\n— Таких повертають, — каже голосно, щоб чули всі. — Такий закон. Пам'ятаєш?\nУ папці біля вашого прізвища з'являється знак питання. Олівцем, але ти знаєш, що олівець у них не стирається.",
+          "requires": {
+            "flags": [
+              "hnat_returned"
+            ]
+          }
+        }
+      ],
+      "text": "Того вечора мама довго стоїть біля вікна, хоч на вулиці нікого нема.",
+      "choices": [
+        {
+          "text": "Далі",
+          "nextSceneId": "RETURN",
+          "effects": {
+            "suspicion": -2
+          },
+          "requires": {
+            "flags": [
+              "hnat_hidden"
+            ]
+          },
+          "hideLocked": true
+        },
+        {
+          "text": "Далі",
+          "nextSceneId": "RETURN",
+          "requires": {
+            "flags": [
+              "hnat_prosvita"
+            ]
+          },
+          "hideLocked": true
+        },
+        {
+          "text": "Далі",
+          "nextSceneId": "RETURN",
+          "effects": {
+            "suspicion": 2
+          },
+          "requires": {
+            "flags": [
+              "hnat_returned"
+            ]
+          },
+          "hideLocked": true
+        },
+        {
+          "text": "Далі",
+          "nextSceneId": "RETURN",
+          "requires": {
+            "notFlags": [
+              "hnat_hidden",
+              "hnat_prosvita",
+              "hnat_returned"
+            ]
+          },
+          "hideLocked": true
         }
       ]
     }

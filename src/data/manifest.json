@@ -169,7 +169,9 @@
         "lina_wave": 1,
         "lina_notes": 2,
         "lina_semaphore": 1,
-        "capsule_notes": 1
+        "capsule_notes": 1,
+        "cinema_fight": 1,
+        "fortune_lina": 1
       }
     },
     "yaryna": {
@@ -200,7 +202,8 @@
         "tadek_warned": 1,
         "friends_xmas": 1,
         "tadek_carol": 1,
-        "tadek_fair": 1
+        "tadek_fair": 1,
+        "cinema_tadek": 1
       }
     },
     "stefko": {
@@ -213,7 +216,10 @@
         "stefko_betrayed": -4,
         "friends_xmas": 1,
         "stefko_vertep": 2,
-        "in_upa43": 1
+        "in_upa43": 1,
+        "stefko_alibi": 2,
+        "shared_blame": 2,
+        "stefko_silent": 1
       }
     },
     "petro": {
@@ -289,7 +295,9 @@
         "promise_goldmans": 1,
         "goldman_bag": 1,
         "early_goldman": 1,
-        "goldman_carol": 1
+        "goldman_carol": 1,
+        "carried_bag": 2,
+        "asked_goldman": 1
       }
     },
     "vyshnevsky": {
