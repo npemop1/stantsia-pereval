@@ -140,7 +140,8 @@
     "a6_end_bunker": "Схрон під буком",
     "a6_end_wedding": "Весілля на полонині",
     "a6_end_kolhosp": "Бляшанка з-під монпансьє",
-    "HEALTH": "Сили скінчилися"
+    "HEALTH": "Сили скінчилися",
+    "a2_drv_end": "Колія забрала своє"
   },
   "relations": {
     "lina": {
@@ -163,7 +164,11 @@
         "promise_lina": 2,
         "lina_taken": -2,
         "lina_disguise": 1,
-        "found_voice": 3
+        "found_voice": 3,
+        "lina_wave": 1,
+        "lina_notes": 2,
+        "lina_semaphore": 1,
+        "capsule_notes": 1
       }
     },
     "yaryna": {
@@ -192,7 +197,9 @@
         "tadek_letter": 1,
         "tadek_debt": 1,
         "tadek_warned": 1,
-        "friends_xmas": 1
+        "friends_xmas": 1,
+        "tadek_carol": 1,
+        "tadek_fair": 1
       }
     },
     "stefko": {
@@ -222,7 +229,8 @@
         "petro_refused": -2,
         "petro_betrayed": -4,
         "petro_xmas": 1,
-        "friends_xmas": 1
+        "friends_xmas": 1,
+        "gave_boots": 2
       }
     },
     "hannusia": {
@@ -249,7 +257,9 @@
         "godfather_yura": 2,
         "yura_trust": 2,
         "yura_xmas": 2,
-        "yura_beam": 2
+        "yura_beam": 2,
+        "told_police": 2,
+        "yura_jailed": 1
       },
       "dead": "yura_dead"
     },
@@ -258,7 +268,12 @@
       "flags": {
         "godfather_hoffman": 2,
         "hoffman_apprentice": 2,
-        "hoffman_watch": 2
+        "hoffman_watch": 2,
+        "hoffman_cab": 1,
+        "hoffman_tunnel": 1,
+        "drove_alone": 1,
+        "hoffman_saved": 2,
+        "want_driver": 1
       },
       "dead": "hoffman_dead"
     },
@@ -272,13 +287,15 @@
         "goldmans_saved": 3,
         "promise_goldmans": 1,
         "goldman_bag": 1,
-        "early_goldman": 1
+        "early_goldman": 1,
+        "goldman_carol": 1
       }
     },
     "vyshnevsky": {
       "name": "Пан Вишневський",
       "flags": {
-        "godfather_vyshnevsky": 2
+        "godfather_vyshnevsky": 2,
+        "vyshnevsky_fixed": 1
       }
     },
     "szabo": {
