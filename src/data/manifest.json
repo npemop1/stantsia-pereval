@@ -1,6 +1,6 @@
 {
   "title": "Станція Перевал. 1939",
-  "start": "pr_01",
+  "start": "co_01",
   "stats": {
     "resilience": {
       "label": "Стійкість",
@@ -63,6 +63,10 @@
     "military": "Військовий"
   },
   "acts": [
+    {
+      "file": "act_coldopen.json",
+      "prefix": "co_"
+    },
     {
       "file": "act_prologue.json",
       "prefix": "pr_"

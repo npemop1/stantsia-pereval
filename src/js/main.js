@@ -134,7 +134,7 @@ async function show(id, prevStats, intro = false) {
   const pgAmb = pageList.slice(0, reading ? state.page + 1 : pageList.length).filter((p) => typeof p === 'object' && 'ambient' in p).pop();
   playAmbient(pgAmb ? pgAmb.ambient : scene.ambient);
   if (pg?.sfx) setTimeout(() => sfx(pg.sfx), 700);
-  if (scene.date) state.date = scene.date;
+  if (scene.date) { state.date = scene.date; save(); }
   $('date').textContent = state.date || '';
   $('text').textContent = reading ? pages[state.page] : scene.text;
   $('text').classList.toggle('prose', reading);
@@ -284,6 +284,12 @@ function openMenu(view = 'main') {
         `<li class="on"><span>${r.name}</span><b class="${r.score < 0 ? 'neg' : ''}">${r.word}</b></li>`).join('') || '<li>Поки що ти ні з ким не зблизився.</li>'}</ul>
       <button data-a="main">Назад</button>
     </div>`
+    : view === 'hero'
+    ? `<div class="modal-box">
+      <div class="hero-card"><img id="heroImg" alt="">
+        <div><b>Андрій Мельничук</b><span>${state.title || (state.profession && state.profession !== 'none' ? professionLabel(state.profession) : 'Син стрілочника')}</span><span>${state.date || ''}</span><span>Народився у вересні 1916-го, у льоху, під гарматами.</span></div></div>
+      <button data-a="main">Назад</button>
+    </div>`
     : view === 'confirm'
     ? `<div class="modal-box">
       <div class="modal-title">Почати заново?</div>
@@ -295,12 +301,18 @@ function openMenu(view = 'main') {
       <div class="modal-title">Меню</div>
       <button data-a="close" class="pay">Продовжити</button>
       ${(state.history || []).length ? '<button data-a="back">Крок назад</button>' : ''}
+      <button data-a="hero">Герой</button>
       <button data-a="rel">Стосунки</button>
       <button data-a="endings">Фінали · ${opened.length} / ${total}</button>
       <button data-a="hints">Підказки статів: ${hintsOff ? 'вимкнено' : 'увімкнено'}</button>
       <button data-a="confirm">Нова гра</button>
     </div>`;
   modal.hidden = false;
+  if (view === 'hero') {
+    const srcs = heroPortraits(); const img = $('heroImg');
+    img.onerror = () => { srcs.shift(); if (srcs.length) img.src = srcs[0]; else img.hidden = true; };
+    img.src = srcs[0];
+  }
   modal.onclick = (e) => {
     const a = e.target.dataset?.a;
     if (!a && e.target !== modal) return;
@@ -311,9 +323,11 @@ function openMenu(view = 'main') {
       show(state.sceneId, null); // перемалювати кнопки
       return openMenu('main');
     }
-    if (['endings', 'confirm', 'main', 'rel'].includes(a)) return openMenu(a);
+    const onTitle = !$('title').hidden && !$('title').classList.contains('out');
+    if (onTitle && (a === 'main' || (!a && e.target === modal))) { modal.hidden = true; return; }
+    if (['endings', 'confirm', 'main', 'rel', 'hero'].includes(a)) return openMenu(a);
     modal.hidden = true; modal.onclick = null;
-    if (a === 'restart') { state = newState(); save(); show(state.sceneId, null, true); }
+    if (a === 'restart') { if (onTitle) leaveTitle(); state = newState(); save(); show(state.sceneId, null, true); }
     if (a === 'back' && !busy) stepBack();
   };
 }
@@ -351,6 +365,75 @@ function applyTheme() {
   await loadManifest();
   const saved = new URLSearchParams(location.search).has('reset') ? null : load();
   state = saved ? fixState(saved) : newState();
-  try { await show(state.sceneId, null, !saved); }
-  catch (e) { console.error(e); state = newState(); await show(state.sceneId, null, true); }
+  titleScreen(saved);
 })();
+
+// Заставка: сніг над Перевалом і меню. Перший дотик заодно «будить» звук у браузері.
+function titleScreen(saved) {
+  const stopSnow = snow($('snow'));
+  const opened = openedEndings().length;
+  const total = Object.keys(endingsMeta()).length;
+  const cont = saved && saved.sceneId !== 'co_01';
+  $('titleBtns').innerHTML = (cont
+    ? `<button data-t="continue" class="main">Продовжити<small>${[state.date, state.title].filter(Boolean).join(' · ')}</small></button>
+       <button data-t="new">Нова гра</button>`
+    : '<button data-t="new" class="main">Почати історію</button>')
+    + (opened ? `<button data-t="endings">Фінали · ${opened} / ${total}</button>` : '');
+  $('titleBtns').onclick = async (e) => {
+    const a = e.target.closest('button')?.dataset.t;
+    if (!a) return;
+    sfx('click'); haptic();
+    if (a === 'endings') return openMenu('endings');
+    if (a === 'new' && cont) return openMenu('confirm');
+    leaveTitle(stopSnow);
+    if (a === 'new') state = newState();
+    try { await show(state.sceneId, null, true); }
+    catch (err) { console.error(err); state = newState(); await show(state.sceneId, null, true); }
+  };
+  titleScreen.stop = stopSnow;
+}
+
+function leaveTitle(stopSnow = titleScreen.stop) {
+  $('title').classList.add('out');
+  setTimeout(() => { stopSnow?.(); $('title').hidden = true; }, 1300);
+}
+
+function snow(canvas) {
+  const ctx = canvas.getContext('2d');
+  let w, h, raf;
+  const resize = () => { w = canvas.width = canvas.offsetWidth; h = canvas.height = canvas.offsetHeight; };
+  resize(); addEventListener('resize', resize);
+  const flakes = Array.from({ length: 90 }, () => ({ x: Math.random() * w, y: Math.random() * h, r: Math.random() * 2.2 + .4, s: Math.random() * .6 + .25, d: Math.random() * 6.28 }));
+  (function tick() {
+    ctx.clearRect(0, 0, w, h);
+    ctx.fillStyle = 'rgba(255,255,255,.75)';
+    for (const f of flakes) {
+      f.y += f.s; f.d += .01; f.x += Math.sin(f.d) * .35;
+      if (f.y > h) { f.y = -4; f.x = Math.random() * w; }
+      ctx.beginPath(); ctx.arc(f.x, f.y, f.r, 0, 6.28); ctx.fill();
+    }
+    raf = requestAnimationFrame(tick);
+  })();
+  return () => { cancelAnimationFrame(raf); removeEventListener('resize', resize); };
+}
+
+// Портрет героя залежить від віку, фаху й того, куди його закинуло. Немає файлу — береться наступний.
+function heroPortraits() {
+  const id = state.sceneId || '';
+  const f = new Set(state.flags || []);
+  const prof = state.profession;
+  const byProf = { lawyer: 'andriy_lawyer', medic: 'andriy_medic', military: 'andriy_officer', none: 'andriy_student' };
+  let list;
+  if (/^(pr_|a0_)/.test(id)) list = ['andriy_kid'];
+  else if (id.startsWith('a1_')) list = ['andriy_gymnasist', 'andriy_student'];
+  else if (id.startsWith('a2_')) list = [byProf[prof]];
+  else {
+    list = [];
+    if (/^a6_(germany|dp|dead_germany|end_dp)/.test(id)) list.push('andriy_ost');
+    if (f.has('forest44') || f.has('in_upa43')) list.push('andriy_forest');
+    if (f.has('front44')) list.push('andriy_soldier');
+    if (prof === 'none') list.push('andriy_evader');
+    list.push(byProf[prof]);
+  }
+  return [...list, 'andriy_student'].filter(Boolean).map((n) => `${CONFIG.ASSET_PATH}characters/${n}.webp`);
+}
