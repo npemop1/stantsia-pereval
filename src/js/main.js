@@ -429,7 +429,7 @@ function heroPortraits() {
     [/трибунал/, 'andriy_tribunal'], [/Червоноармієць|РСЧА/, 'andriy_redarmy'], [/^Лейтенант/, 'andriy_lieutenant44'],
     [/Стрілець-доброволець|^Доброволець|Мобілізований/, 'andriy_volunteer'], [/штабу|Двійки|Командир взводу|Курсант/, 'andriy_staff'],
     [/Підпоручник-лікар|шпиталю/, 'andriy_army_doctor'], [/Полонений|Інтернований/, 'andriy_pow'],
-    [/Перекладач|Секретар/, 'andriy_interpreter'], [/Сотенний|Хорунжий|Підпільник/, 'andriy_forest'],
+    [/Перекладач|Секретар/, 'andriy_interpreter'], [/Залізничник|Майстер станції/, 'andriy_railway'], [/Сотенний|Хорунжий|Підпільник/, 'andriy_forest'],
   ];
   const look = LOOKS.find(([re]) => re.test(state.title || ''));
   let list;
