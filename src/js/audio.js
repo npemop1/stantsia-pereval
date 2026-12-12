@@ -11,7 +11,7 @@ const SFX = { click: 'audio/sfx_click.mp3', choice: 'audio/sfx_choice.mp3', page
   whistle: 'audio/sfx_whistle.mp3', siren: 'audio/sfx_siren.mp3', bell: 'audio/sfx_bell.mp3',
   clank: 'audio/sfx_clank.mp3', cry_church: 'audio/sfx_cry_church.mp3', carol: 'audio/sfx_carol.mp3' }; // carol — чекаємо справжній запис
 // Решта звуків: ключ = файл audio/sfx_<ключ>.mp3 (поки файлу нема — просто тиша).
-['explosion', 'shot', 'mg', 'cannon', 'plane', 'tank', 'engine', 'thunder', 'knock', 'dogs', 'applause', 'whisper', 'laugh', 'crowd', 'glass',
+['flag', 'rooster', 'explosion', 'shot', 'mg', 'cannon', 'plane', 'tank', 'engine', 'thunder', 'knock', 'dogs', 'applause', 'whisper', 'laugh', 'crowd', 'glass',
   'train', 'brakes', 'sleigh', 'horse', 'trembita', 'accordion', 'violin', 'orchestra', 'gramophone', 'radio', 'typewriter', 'telegraph', 'phone',
   'clock', 'fire', 'axe', 'chalk', 'door_cell', 'cough', 'water', 'wind', 'pen', 'coins', 'steps', 'whistle_mil'].forEach((k) => { SFX[k] = `audio/sfx_${k}.mp3`; });
 const LOOPED = new Set(['click', 'choice', 'page', 'reveal', 'ending', 'chapter']); // ці вантажимо одразу, решту — коли знадобляться

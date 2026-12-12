@@ -17,9 +17,12 @@ function actFor(id) {
   return act;
 }
 
+// Платна гілка — свій «акт» із власною назвою й епіграфом (поля title/epigraph у файлі товару).
+const actKey = (id) => (id.startsWith('pd:') ? id.split(':', 2).join(':') : actFor(id).file);
+
 /** Назва акту; доступна після getScene(id). */
-export const actTitle = (id) => titles[actFor(id).file] || '';
-export const actEpigraph = (id) => epigraphs[actFor(id).file] || '';
+export const actTitle = (id) => titles[actKey(id)] || '';
+export const actEpigraph = (id) => epigraphs[actKey(id)] || '';
 
 /** Лінива підвантажка: файл акту вантажиться лише коли потрібна його сцена. */
 export async function getScene(id) {
@@ -41,8 +44,14 @@ const paid = {}; // товар -> {id: scene}
 async function paidScene(id) {
   const product = id.split(':')[1];
   if (!paid[product]) {
-    const data = await paidContent(product);
-    if (data?.scenes) paid[product] = Object.fromEntries(data.scenes.map((s) => [s.id, s]));
+    // ?paiddev — локальна перевірка: файл з приватного репо, покладений у paid-dev/ (не комітиться).
+    const data = (await paidContent(product)) || (new URLSearchParams(location.search).has('paiddev')
+      ? await fetch(`paid-dev/${product}.json`).then((r) => (r.ok ? r.json() : null)).catch(() => null) : null);
+    if (data?.scenes) {
+      paid[product] = Object.fromEntries(data.scenes.map((s) => [s.id, s]));
+      titles['pd:' + product] = data.title || '';
+      epigraphs['pd:' + product] = data.epigraph || '';
+    }
   }
   // Не куплено, сервер недоступний або гілка ще пишеться — показуємо «Далі буде».
   return paid[product]?.[id] || { id, text: 'Продовження у роботі.', choices: [] };

@@ -55,3 +55,5 @@ music_holiday.mp3 | Carol Of The Bells - Christmas Piano Music | PT2M7S | https:
 music_tension.mp3 | Saxophone Dark Jazz | PT4M | https://pixabay.com/music/traditional-jazz-saxophone-dark-jazz-412385/
 sfx_shot.mp3 | обрав користувач | | 
 sfx_typewriter.mp3 | обрав користувач | | 
+- sfx_rooster — Pixabay «Rooster crow» (https://cdn.pixabay.com/audio/2022/03/24/audio_da1470bfc0.mp3)
+- sfx_flag — Pixabay «flag wind flapping» (https://cdn.pixabay.com/audio/2026/08/25/audio_b6f7de2c59.mp3)

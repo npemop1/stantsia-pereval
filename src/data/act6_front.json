@@ -2489,6 +2489,17 @@
       "text": "Гриценка розстрілюють о четвертій ранку за водокачкою, біля тієї колії, де в сорок першому стояв вагон із дошками для гетто. Конвой із наших, місцевих, і жоден не промахується.\nСєдов приходить до тебе о восьмій. Довго мовчить, курить. Потім каже: «Ти зробив мені велику прикрість, Мельничук». І йде.\nТебе не саджають. Тебе переводять суддею в Нижні Ворота, сорок кілометрів у гори, де за рік буває дві справи про крадіжку кози. Ти там і лишаєшся, до сімдесятого року, до пенсії. Ти чесний суддя. Може, єдиний чесний суддя на всю область, тільки ніхто про це не знає, бо кози не пишуть у газети.\nУ шухляді стола в тебе лежить записка: «Гриценко наш. Виправдати. С.». Ти іноді її перечитуєш.\n\nКінець.",
       "choices": [
         {
+          "text": "Епілог. 1991: через сорок шість років",
+          "nextSceneId": "pd:epilogue_1991:01",
+          "premium": {
+            "product": "epilogue_1991",
+            "stars": 50
+          },
+          "setFlags": [
+            "ep91_judge"
+          ]
+        },
+        {
           "text": "Почати спочатку",
           "nextSceneId": "END"
         }
@@ -2808,6 +2819,17 @@
           "hideLocked": true
         },
         {
+          "text": "Епілог. 1991: через сорок шість років",
+          "nextSceneId": "pd:epilogue_1991:01",
+          "premium": {
+            "product": "epilogue_1991",
+            "stars": 50
+          },
+          "setFlags": [
+            "ep91_siberia"
+          ]
+        },
+        {
           "text": "Почати спочатку",
           "nextSceneId": "END"
         }
@@ -3077,6 +3099,17 @@
             ]
           },
           "hideLocked": true
+        },
+        {
+          "text": "Епілог. 1991: через сорок шість років",
+          "nextSceneId": "pd:epilogue_1991:01",
+          "premium": {
+            "product": "epilogue_1991",
+            "stars": 50
+          },
+          "setFlags": [
+            "ep91_dp"
+          ]
         },
         {
           "text": "Почати спочатку",
@@ -3683,14 +3716,6 @@
               "character": null
             }
           ]
-        },
-        {
-          "text": "Епілог: 1991. Прочитати, чим скінчилася історія Перевалу",
-          "nextSceneId": "a6_paid_1991",
-          "premium": {
-            "product": "epilogue_1991",
-            "stars": 50
-          }
         }
       ],
       "textBg": "backgrounds/carpathian_ridge_dawn.webp"
@@ -3804,6 +3829,17 @@
           "hideLocked": true
         },
         {
+          "text": "Епілог. 1991: через сорок шість років",
+          "nextSceneId": "pd:epilogue_1991:01",
+          "premium": {
+            "product": "epilogue_1991",
+            "stars": 50
+          },
+          "setFlags": [
+            "ep91_guide"
+          ]
+        },
+        {
           "text": "Почати спочатку",
           "nextSceneId": "END"
         }
@@ -3849,6 +3885,17 @@
           "hideLocked": true
         },
         {
+          "text": "Епілог. 1991: через сорок шість років",
+          "nextSceneId": "pd:epilogue_1991:01",
+          "premium": {
+            "product": "epilogue_1991",
+            "stars": 50
+          },
+          "setFlags": [
+            "ep91_ash"
+          ]
+        },
+        {
           "text": "Почати спочатку",
           "nextSceneId": "END"
         }
@@ -3882,6 +3929,17 @@
             ]
           },
           "hideLocked": true
+        },
+        {
+          "text": "Епілог. 1991: через сорок шість років",
+          "nextSceneId": "pd:epilogue_1991:01",
+          "premium": {
+            "product": "epilogue_1991",
+            "stars": 50
+          },
+          "setFlags": [
+            "ep91_list"
+          ]
         },
         {
           "text": "Почати спочатку",
@@ -3937,6 +3995,17 @@
             ]
           },
           "hideLocked": true
+        },
+        {
+          "text": "Епілог. 1991: через сорок шість років",
+          "nextSceneId": "pd:epilogue_1991:01",
+          "premium": {
+            "product": "epilogue_1991",
+            "stars": 50
+          },
+          "setFlags": [
+            "ep91_tree"
+          ]
         },
         {
           "text": "Почати спочатку",
@@ -4012,6 +4081,17 @@
           "hideLocked": true
         },
         {
+          "text": "Епілог. 1991: через сорок шість років",
+          "nextSceneId": "pd:epilogue_1991:01",
+          "premium": {
+            "product": "epilogue_1991",
+            "stars": 50
+          },
+          "setFlags": [
+            "ep91_wedding"
+          ]
+        },
+        {
           "text": "Почати спочатку",
           "nextSceneId": "END"
         }
@@ -4060,24 +4140,22 @@
           "hideLocked": true
         },
         {
+          "text": "Епілог. 1991: бляшанку знайдено",
+          "nextSceneId": "pd:epilogue_1991:01",
+          "premium": {
+            "product": "epilogue_1991",
+            "stars": 50
+          },
+          "setFlags": [
+            "ep91_kolhosp"
+          ]
+        },
+        {
           "text": "Почати спочатку",
           "nextSceneId": "END"
         }
       ],
       "textBg": "backgrounds/pereval_winter_fog.webp"
-    },
-    {
-      "id": "a6_paid_1991",
-      "date": "Серпень 1991",
-      "bg": "backgrounds/flag_station_1941.webp",
-      "ambient": "audio/ambient_bells.mp3",
-      "text": "Серпень 1991-го. Тобі сімдесят п'ять. На станції Перевал хтось уночі вивішує синьо-жовтий прапор. На той самий гак.\n\nПлатний епілог — у роботі.",
-      "choices": [
-        {
-          "text": "Почати спочатку",
-          "nextSceneId": "END"
-        }
-      ]
     },
     {
       "id": "a6_rail_01",
