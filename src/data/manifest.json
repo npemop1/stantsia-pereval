@@ -251,7 +251,8 @@
         "shkas_forest": 1,
         "vis_forest": 2,
         "ammo_taken": 1,
-        "ammo_forest": -1
+        "ammo_forest": -1,
+        "ma43_signal": 1
       }
     },
     "petro": {
@@ -358,7 +359,9 @@
         "early_goldman": 1,
         "goldman_carol": 1,
         "carried_bag": 2,
-        "asked_goldman": 1
+        "asked_goldman": 1,
+        "goldman_return": 2,
+        "goldman_scope": 1
       }
     },
     "vyshnevsky": {
@@ -520,6 +523,23 @@
         "abr_3": 2,
         "abr_10": -3,
         "saved_gown": 1
+      }
+    },
+    "solomiya": {
+      "name": "Соломія",
+      "love": "solomiya_wed",
+      "flags": {
+        "solomiya_kiss": 2,
+        "ms45_solomiya": 2,
+        "solomiya_wed": 3
+      }
+    },
+    "katya": {
+      "name": "Катя",
+      "love": "katya_love",
+      "flags": {
+        "katya_kiss": 1,
+        "katya_love": 3
       }
     }
   }
