@@ -3259,18 +3259,6 @@
         {
           "requires": {
             "flags": [
-              "evader"
-            ],
-            "notFlags": [
-              "ev43"
-            ]
-          },
-          "to": "a5_ev_x43",
-          "ret": true
-        },
-        {
-          "requires": {
-            "flags": [
               "role_adv"
             ],
             "notFlags": [
@@ -3362,6 +3350,18 @@
             ]
           },
           "to": "a5_mc_weigl",
+          "ret": true
+        },
+        {
+          "requires": {
+            "flags": [
+              "evader"
+            ],
+            "notFlags": [
+              "ev43"
+            ]
+          },
+          "to": "a5_ev_x43",
           "ret": true
         },
         {
