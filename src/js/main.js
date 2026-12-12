@@ -410,7 +410,7 @@ function setCollapsed(on) {
 
 const VOICES = [
   ['family', /^(Мама|Батько|Тато|Ганнуся|Дід Юра)$/],
-  ['friend', /Стефко|Петрусь|Ліна|Тадек|Ярина|Гольдман|Гофман|Остап|Кузьмич|Казьо|Юрко|Мар'ян|Славко|Ірена|Давид|Зенек|Вітек|Олесь/],
+  ['friend', /Стефко|Петрусь|Ліна|Тадек|Ярина|Гольдман|Гофман|Остап|Кузьмич|Казьо|Юрко|Мар'ян|Славко|Ірена|Давид|Зенек|Вітек|Олесь|Вуйко Дмитро/],
   ['power', /Сєдов|Гриценко|Слідчий|Сабо|Ружицький|Рубцова|Капрал|Фельдфебель|Сержант|Професор|Політрук|Офіцер|Командир|Голова суду|Ад'ютант|Абрагамович|Островський|Писар|Возняк|Доцент|Асистент|Радник|Педель|Суддя|Майор|Капітан|Поручник|Хорунжий|Полковник/],
 ];
 const voiceOf = (name) => (name ? (VOICES.find(([, re]) => re.test(name))?.[0] || 'other') : '');
@@ -460,8 +460,8 @@ function applyTheme() {
 
 // Заставка: сніг над Перевалом і меню. Перший дотик заодно «будить» звук у браузері.
 function titleScreen(saved) {
+  const stopSnow = snow($('snow'));
   const opened = openedEndings().filter((id) => id in endingsMeta()).length;
-  const opened = openedEndings().length;
   const total = Object.keys(endingsMeta()).length;
   const cont = saved && saved.sceneId !== 'co_01';
   $('titleBtns').innerHTML = (cont

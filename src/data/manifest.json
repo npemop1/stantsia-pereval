@@ -200,7 +200,9 @@
         "yaryna_xmas": 2,
         "yaryna_forest": 2,
         "haivka41": 1,
-        "heart_yaryna": 2
+        "heart_yaryna": 2,
+        "saved_dmytro": 1,
+        "jumped_river": 1
       }
     },
     "tadek": {
@@ -254,7 +256,16 @@
         "petro_betrayed": -4,
         "petro_xmas": 1,
         "friends_xmas": 1,
-        "gave_boots": 2
+        "gave_boots": 2,
+        "paid_petro_ticket": 2,
+        "kept_petro": 1,
+        "sat_with_petro": 1,
+        "drank_petro": 1,
+        "returned_money": 1,
+        "mail_in": 1,
+        "mail_police": -4,
+        "petro_jail_visit": 2,
+        "petro_jail_left": -1
       }
     },
     "hannusia": {
@@ -272,7 +283,8 @@
       "flags": {
         "mother_quarrel": -2,
         "mother_xmas": 2,
-        "mother_shield": 1
+        "mother_shield": 1,
+        "raft": 1
       }
     },
     "yura": {
@@ -283,7 +295,9 @@
         "yura_xmas": 2,
         "yura_beam": 2,
         "told_police": 2,
-        "yura_jailed": 1
+        "yura_jailed": 1,
+        "border_ok": 1,
+        "refused_yura": -1
       },
       "dead": "yura_dead"
     },
@@ -297,7 +311,9 @@
         "hoffman_tunnel": 1,
         "drove_alone": 1,
         "hoffman_saved": 2,
-        "want_driver": 1
+        "want_driver": 1,
+        "depot_boy": 2,
+        "hid_ostap": 1
       },
       "dead": "hoffman_dead"
     },
