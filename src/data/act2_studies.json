@@ -3510,7 +3510,7 @@
     },
     {
       "id": "a2_mex1_res",
-      "bg": "backgrounds/exam_hall_med_1936.webp",
+      "bg": "backgrounds/exam_gradebook_1936.webp",
       "ambient": null,
       "redirect": [
         {
@@ -3602,7 +3602,7 @@
     },
     {
       "id": "a2_mex1_q1",
-      "bg": "backgrounds/exam_hall_med_1936.webp",
+      "bg": "backgrounds/exam_specimens_1936.webp",
       "ambient": "audio/ambient_school.mp3",
       "speaker": "Професор Корнацький",
       "exam": true,
@@ -3630,7 +3630,7 @@
     },
     {
       "id": "a2_mex1_q2",
-      "bg": "backgrounds/exam_hall_med_1936.webp",
+      "bg": "backgrounds/exam_desk_med_1936.webp",
       "ambient": "audio/ambient_school.mp3",
       "speaker": "Професор Беньковський",
       "exam": true,
@@ -3686,7 +3686,7 @@
     },
     {
       "id": "a2_mex1_q4",
-      "bg": "backgrounds/exam_hall_med_1936.webp",
+      "bg": "backgrounds/exam_desk_med_1936.webp",
       "ambient": "audio/ambient_school.mp3",
       "speaker": "Професор Беньковський",
       "exam": true,
@@ -3753,7 +3753,7 @@
     },
     {
       "id": "a2_mex1_caught",
-      "bg": "backgrounds/exam_hall_med_1936.webp",
+      "bg": "backgrounds/exam_desk_med_1936.webp",
       "ambient": null,
       "speaker": "Професор Корнацький",
       "text": "— Пан Новак показує пальцями «залізо», а пан Мельничук читає, — Корнацький навіть не підводить голови. — Гарна дружба. Обидва за двері.",
@@ -3797,7 +3797,7 @@
     },
     {
       "id": "a2_mex2_res",
-      "bg": "backgrounds/exam_hall_med_1936.webp",
+      "bg": "backgrounds/exam_gradebook_1936.webp",
       "ambient": null,
       "redirect": [
         {
@@ -3889,7 +3889,7 @@
     },
     {
       "id": "a2_mex2_q1",
-      "bg": "backgrounds/exam_hall_med_1936.webp",
+      "bg": "backgrounds/exam_desk_med_1936.webp",
       "ambient": "audio/ambient_school.mp3",
       "speaker": "Доцент Шустер",
       "exam": true,
@@ -3917,7 +3917,7 @@
     },
     {
       "id": "a2_mex2_q2",
-      "bg": "backgrounds/exam_hall_med_1936.webp",
+      "bg": "backgrounds/exam_specimens_1936.webp",
       "ambient": "audio/ambient_school.mp3",
       "speaker": "Доцент Шустер",
       "exam": true,
@@ -3945,7 +3945,7 @@
     },
     {
       "id": "a2_mex2_q3",
-      "bg": "backgrounds/exam_hall_med_1936.webp",
+      "bg": "backgrounds/exam_foxglove_1937.webp",
       "ambient": "audio/ambient_school.mp3",
       "speaker": "Професор Ґрабовський",
       "exam": true,
@@ -4002,7 +4002,7 @@
     },
     {
       "id": "a2_mex2_q5",
-      "bg": "backgrounds/exam_hall_med_1936.webp",
+      "bg": "backgrounds/exam_desk_med_1936.webp",
       "ambient": "audio/ambient_school.mp3",
       "speaker": "Професор Ґрабовський",
       "exam": true,
@@ -4072,7 +4072,7 @@
     },
     {
       "id": "a2_mex3_res",
-      "bg": "backgrounds/exam_hall_med_1936.webp",
+      "bg": "backgrounds/exam_gradebook_1936.webp",
       "ambient": null,
       "redirect": [
         {
@@ -4164,7 +4164,7 @@
     },
     {
       "id": "a2_mex3_q1",
-      "bg": "backgrounds/exam_hall_med_1936.webp",
+      "bg": "backgrounds/exam_desk_med_1936.webp",
       "ambient": "audio/ambient_school.mp3",
       "speaker": "Професор Островський",
       "exam": true,
@@ -4220,7 +4220,7 @@
     },
     {
       "id": "a2_mex3_q3",
-      "bg": "backgrounds/exam_hall_med_1936.webp",
+      "bg": "backgrounds/exam_specimens_1936.webp",
       "ambient": "audio/ambient_school.mp3",
       "speaker": "Професор Островський",
       "exam": true,
@@ -4280,7 +4280,7 @@
     },
     {
       "id": "a2_mex3_q5",
-      "bg": "backgrounds/exam_hall_med_1936.webp",
+      "bg": "backgrounds/exam_desk_med_1936.webp",
       "ambient": "audio/ambient_school.mp3",
       "speaker": "Професор Островський",
       "exam": true,
@@ -6723,7 +6723,7 @@
     },
     {
       "id": "a2_xex1_res",
-      "bg": "backgrounds/exam_hall_mil_1935.webp",
+      "bg": "backgrounds/exam_gradebook_1936.webp",
       "ambient": null,
       "character": "characters/major_strzelecki.webp",
       "redirect": [
@@ -6768,7 +6768,7 @@
     },
     {
       "id": "a2_xex1_pass",
-      "bg": "backgrounds/exam_hall_mil_1935.webp",
+      "bg": "backgrounds/military_school_1934.webp",
       "ambient": "audio/ambient_station_1928.mp3",
       "character": "characters/major_strzelecki.webp",
       "pages": [
@@ -6816,7 +6816,7 @@
     },
     {
       "id": "a2_xex1_q1",
-      "bg": "backgrounds/exam_hall_mil_1935.webp",
+      "bg": "backgrounds/exam_carbine_1935.webp",
       "ambient": "audio/ambient_school.mp3",
       "speaker": "Сержант Мруз",
       "exam": true,
@@ -6844,7 +6844,7 @@
     },
     {
       "id": "a2_xex1_q2",
-      "bg": "backgrounds/exam_hall_mil_1935.webp",
+      "bg": "backgrounds/exam_carbine_1935.webp",
       "ambient": "audio/ambient_school.mp3",
       "speaker": "Сержант Мруз",
       "exam": true,
@@ -6900,7 +6900,7 @@
     },
     {
       "id": "a2_xex1_q4",
-      "bg": "backgrounds/exam_hall_mil_1935.webp",
+      "bg": "backgrounds/exam_map_table_1935.webp",
       "ambient": "audio/ambient_school.mp3",
       "speaker": "Майор Стшелецький",
       "exam": true,
@@ -6928,7 +6928,7 @@
     },
     {
       "id": "a2_xex1_q5",
-      "bg": "backgrounds/exam_hall_mil_1935.webp",
+      "bg": "backgrounds/exam_desk_mil_1935.webp",
       "ambient": "audio/ambient_school.mp3",
       "speaker": "Майор Стшелецький",
       "exam": true,
@@ -6998,7 +6998,7 @@
     },
     {
       "id": "a2_xex2_res",
-      "bg": "backgrounds/exam_hall_mil_1935.webp",
+      "bg": "backgrounds/exam_gradebook_1936.webp",
       "ambient": null,
       "character": "characters/major_strzelecki.webp",
       "redirect": [
@@ -7043,7 +7043,7 @@
     },
     {
       "id": "a2_xex2_pass",
-      "bg": "backgrounds/exam_hall_mil_1935.webp",
+      "bg": "backgrounds/military_school_1934.webp",
       "ambient": "audio/ambient_station_1928.mp3",
       "character": "characters/major_strzelecki.webp",
       "pages": [
@@ -7091,7 +7091,7 @@
     },
     {
       "id": "a2_xex2_q1",
-      "bg": "backgrounds/exam_hall_mil_1935.webp",
+      "bg": "backgrounds/exam_map_table_1935.webp",
       "ambient": "audio/ambient_school.mp3",
       "speaker": "Майор Стшелецький",
       "exam": true,
@@ -7119,7 +7119,7 @@
     },
     {
       "id": "a2_xex2_q2",
-      "bg": "backgrounds/exam_hall_mil_1935.webp",
+      "bg": "backgrounds/exam_map_table_1935.webp",
       "ambient": "audio/ambient_school.mp3",
       "speaker": "Майор Стшелецький",
       "exam": true,
@@ -7175,7 +7175,7 @@
     },
     {
       "id": "a2_xex2_q4",
-      "bg": "backgrounds/exam_hall_mil_1935.webp",
+      "bg": "backgrounds/exam_desk_mil_1935.webp",
       "ambient": "audio/ambient_school.mp3",
       "speaker": "Майор Стшелецький",
       "exam": true,
@@ -7203,7 +7203,7 @@
     },
     {
       "id": "a2_xex2_q5",
-      "bg": "backgrounds/exam_hall_mil_1935.webp",
+      "bg": "backgrounds/exam_sandtable_1937.webp",
       "ambient": "audio/ambient_school.mp3",
       "speaker": "Майор Стшелецький",
       "exam": true,
@@ -7258,7 +7258,7 @@
     },
     {
       "id": "a2_xex3_res",
-      "bg": "backgrounds/exam_hall_mil_1935.webp",
+      "bg": "backgrounds/exam_gradebook_1936.webp",
       "ambient": null,
       "character": "characters/colonel_exam.webp",
       "redirect": [
@@ -7303,7 +7303,7 @@
     },
     {
       "id": "a2_xex3_pass",
-      "bg": "backgrounds/exam_hall_mil_1935.webp",
+      "bg": "backgrounds/military_school_1934.webp",
       "ambient": "audio/ambient_station_1928.mp3",
       "character": "characters/colonel_exam.webp",
       "pages": [
@@ -7351,7 +7351,7 @@
     },
     {
       "id": "a2_xex3_q1",
-      "bg": "backgrounds/exam_hall_mil_1935.webp",
+      "bg": "backgrounds/exam_desk_mil_1935.webp",
       "ambient": "audio/ambient_school.mp3",
       "speaker": "Полковник",
       "exam": true,
@@ -7407,7 +7407,7 @@
     },
     {
       "id": "a2_xex3_q3",
-      "bg": "backgrounds/exam_hall_mil_1935.webp",
+      "bg": "backgrounds/exam_desk_mil_1935.webp",
       "ambient": "audio/ambient_school.mp3",
       "speaker": "Хорунжий Бжоза",
       "exam": true,
@@ -7485,7 +7485,7 @@
     },
     {
       "id": "a2_xex3_q5",
-      "bg": "backgrounds/exam_hall_mil_1935.webp",
+      "bg": "backgrounds/exam_sandtable_1937.webp",
       "ambient": "audio/ambient_school.mp3",
       "speaker": "Полковник",
       "exam": true,
@@ -11461,7 +11461,7 @@
     },
     {
       "id": "a2_ex1_res",
-      "bg": "backgrounds/exam_hall_law_1936.webp",
+      "bg": "backgrounds/exam_gradebook_1936.webp",
       "ambient": null,
       "redirect": [
         {
@@ -11506,7 +11506,7 @@
     },
     {
       "id": "a2_ex1_pass",
-      "bg": "backgrounds/exam_hall_law_1936.webp",
+      "bg": "backgrounds/exam_steps_lviv_1936.webp",
       "ambient": "audio/ambient_city.mp3",
       "pages": [
         {
@@ -11552,7 +11552,7 @@
     },
     {
       "id": "a2_ex1_q1",
-      "bg": "backgrounds/exam_hall_law_1936.webp",
+      "bg": "backgrounds/exam_charter_1936.webp",
       "ambient": "audio/ambient_school.mp3",
       "speaker": "Професор Ліпський",
       "text": "— Почнімо з простого, пане Мельничук. Котрого року Львів отримав магдебурзьке право?",
@@ -11580,7 +11580,7 @@
     },
     {
       "id": "a2_ex1_q2",
-      "bg": "backgrounds/exam_hall_law_1936.webp",
+      "bg": "backgrounds/exam_desk_law_1936.webp",
       "ambient": "audio/ambient_school.mp3",
       "speaker": "Професор Ліпський",
       "text": "— Що таке «pacta conventa»?",
@@ -11646,7 +11646,7 @@
     },
     {
       "id": "a2_ex1_q4",
-      "bg": "backgrounds/exam_hall_law_1936.webp",
+      "bg": "backgrounds/exam_desk_law_1936.webp",
       "ambient": "audio/ambient_school.mp3",
       "speaker": "Професор Ліпський",
       "text": "— Литовський статут — це…",
@@ -11713,7 +11713,7 @@
     },
     {
       "id": "a2_ex1_caught",
-      "bg": "backgrounds/exam_hall_law_1936.webp",
+      "bg": "backgrounds/exam_desk_law_1936.webp",
       "ambient": null,
       "speaker": "Професор Ліпський",
       "text": "Монокль професора Ліпського повертається до тебе повільно, як гармата.\n— Пан Мельничук списує в пана Зенека. А пан Зенек, як бачу, з пам'яттю на долоні. Обидва вийдуть.\nЗенек червоніє до вух. Ти теж.",
@@ -11756,7 +11756,7 @@
     },
     {
       "id": "a2_ex2_res",
-      "bg": "backgrounds/exam_hall_law_1936.webp",
+      "bg": "backgrounds/exam_gradebook_1936.webp",
       "ambient": null,
       "redirect": [
         {
@@ -11801,7 +11801,7 @@
     },
     {
       "id": "a2_ex2_pass",
-      "bg": "backgrounds/exam_hall_law_1936.webp",
+      "bg": "backgrounds/exam_steps_lviv_1936.webp",
       "ambient": "audio/ambient_city.mp3",
       "pages": [
         {
@@ -11847,7 +11847,7 @@
     },
     {
       "id": "a2_ex2_q1",
-      "bg": "backgrounds/exam_hall_law_1936.webp",
+      "bg": "backgrounds/exam_desk_law_1936.webp",
       "ambient": "audio/ambient_school.mp3",
       "speaker": "Суддя Абрагамович",
       "text": "— Хто в карному процесі підтримує обвинувачення в суді?",
@@ -11903,7 +11903,7 @@
     },
     {
       "id": "a2_ex2_q3",
-      "bg": "backgrounds/exam_hall_law_1936.webp",
+      "bg": "backgrounds/exam_case_files_1938.webp",
       "ambient": "audio/ambient_school.mp3",
       "speaker": "Суддя Абрагамович",
       "text": "— Казус. Підпал стодоли. Свідок бачив підсудного вночі біля плоту, у кишені в нього знайшли сірники. Більше доказів нема. Ваш вирок?",
@@ -11977,7 +11977,7 @@
     },
     {
       "id": "a2_ex2_q5",
-      "bg": "backgrounds/exam_hall_law_1936.webp",
+      "bg": "backgrounds/exam_desk_law_1936.webp",
       "ambient": "audio/ambient_school.mp3",
       "speaker": "Суддя Абрагамович",
       "text": "Абрагамович дивиться на радника довгим поглядом, і той замовкає.\n— Останнє, пане Мельничук. Що означає «in dubio pro reo»?",
@@ -12031,7 +12031,7 @@
     },
     {
       "id": "a2_ex3_res",
-      "bg": "backgrounds/exam_hall_law_1936.webp",
+      "bg": "backgrounds/exam_gradebook_1936.webp",
       "ambient": null,
       "redirect": [
         {
@@ -12076,7 +12076,7 @@
     },
     {
       "id": "a2_ex3_pass",
-      "bg": "backgrounds/exam_hall_law_1936.webp",
+      "bg": "backgrounds/exam_steps_lviv_1936.webp",
       "ambient": "audio/ambient_city.mp3",
       "pages": [
         {
@@ -12150,7 +12150,7 @@
     },
     {
       "id": "a2_ex3_q2",
-      "bg": "backgrounds/exam_hall_law_1936.webp",
+      "bg": "backgrounds/exam_desk_law_1936.webp",
       "ambient": "audio/ambient_school.mp3",
       "speaker": "Професор Вольський",
       "text": "— З чого почалася велика криза 1929 року?",
@@ -12219,7 +12219,7 @@
     },
     {
       "id": "a2_ex3_q4",
-      "bg": "backgrounds/exam_hall_law_1936.webp",
+      "bg": "backgrounds/exam_case_files_1938.webp",
       "ambient": "audio/ambient_school.mp3",
       "speaker": "Асистент",
       "text": "Професор Вольський виходить на перерву. Асистент, молодий, у дорогому костюмі, нахиляється до тебе, ніби поправити папери:\n— Двадцять злотих, пане кандидате, і в протоколі буде «bardzo dobry». Ніхто не дізнається. Усі так роблять.",
