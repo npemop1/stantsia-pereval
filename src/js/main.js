@@ -1,5 +1,5 @@
 import { CONFIG } from './config.js';
-import { loadManifest, getScene, actTitle, actEpigraph, newState, meetsRequires, isHidden, chanceOf, applyChoice, canChoose, redirectOf, fixState, choiceHints, professionLabel, statsMeta, endingsMeta, choiceRelations, relationsOf } from './engine.js';
+import { loadManifest, getScene, actTitle, actEpigraph, newState, meetsRequires, isHidden, chanceOf, applyChoice, canChoose, redirectOf, fixState, choiceHints, professionLabel, statsMeta, endingsMeta, choiceRelations, relationsOf, endingHints } from './engine.js';
 import { initTelegram, haptic, buyWithStars, testPayments } from './tg.js';
 import { icon } from './icons.js';
 import { initAudio, playAmbient, sfx, isMuted, toggleMuted } from './audio.js';
@@ -37,6 +37,15 @@ function freshState(mode = 'story') {
   return st;
 }
 // Підказки статів на кнопках можна вимкнути в меню (для тих, хто хоче грати «наосліп»).
+// Налаштування читання: розмір тексту й пауза на картинці перед текстом.
+const UI_KEY = 'pereval_ui_v1';
+const FS = [0.9, 1, 1.12, 1.25];
+const PAUSES = [[2600, 'Довга'], [1300, 'Коротка'], [0, 'Без паузи']];
+const ui = (() => { try { return { fs: 1, pause: 0, ...JSON.parse(localStorage.getItem(UI_KEY)) }; } catch { return { fs: 1, pause: 0 }; } })();
+function applyUi() {
+  document.documentElement.style.setProperty('--fs', FS[ui.fs]);
+  localStorage.setItem(UI_KEY, JSON.stringify(ui));
+}
 const HINTS_KEY = 'pereval_hints_off';
 let hintsOff = localStorage.getItem(HINTS_KEY) === '1';
 const BACK = { text: 'Крок назад: спробувати інакше', back: true };
@@ -183,9 +192,12 @@ async function show(id, prevStats, intro = false) {
 
   const act = actTitle(id);
   const newAct = intro || (currentAct !== null && act !== currentAct);
+  const prevAct = currentAct;
   currentAct = act;
   $('app').classList.add('leaving');
   if (newAct) {
+    if (!intro && prevAct && state.page === 0) await actSummary(prevAct);
+    if (!state.actStart) state.actStart = { ...state.stats };
     if (!isReal() && state.page === 0) writeSlot('auto');
     await curtainIn(act, actEpigraph(id));
   }
@@ -245,7 +257,7 @@ async function show(id, prevStats, intro = false) {
 
 // Діалог повертається, коли нова картинка вже почала проявлятися.
 // Нове місце: спершу кілька секунд лише картинка, потім текст. Дотик — показати текст одразу.
-const SCENERY_MS = 2600;
+const sceneryMs = () => PAUSES[ui.pause][0];
 function waitOrTap(ms) {
   return new Promise((r) => {
     const done = () => { clearTimeout(tm); $('app').removeEventListener('pointerdown', done); r(); };
@@ -255,11 +267,43 @@ function waitOrTap(ms) {
 }
 
 async function reveal(bgChanged, newAct) {
-  if (newAct) { await bgChanged; $('curtain').classList.remove('show'); await wait(900); await waitOrTap(SCENERY_MS - 900); }
-  else if (await bgChanged) await waitOrTap(SCENERY_MS);
+  if (newAct) { await bgChanged; $('curtain').classList.remove('show'); await wait(900); await waitOrTap(Math.max(0, sceneryMs() - 900)); }
+  else if ((await bgChanged) && sceneryMs()) await waitOrTap(sceneryMs());
   const dialog = $('dialog');
   dialog.classList.remove('enter'); void dialog.offsetWidth; dialog.classList.add('enter');
   $('app').classList.remove('leaving');
+}
+
+// Підсумок акту: що вирішив, з ким ти тепер, як змінився. Стати порівнюємо зі знімком на початку акту.
+function actSummary(act) {
+  const was = state.actStart || {};
+  state.actStart = { ...state.stats };
+  const picks = (state.log || []).filter((e) => e.a === act && e.c && e.c.length > 8); // «Далі» не рахуємо
+  const key = picks.filter((e) => e.k);
+  const shown = (key.length ? key : picks).slice(-6);
+  const meta = statsMeta();
+  const diffs = Object.entries(state.stats)
+    .filter(([k, v]) => was[k] !== undefined && v !== was[k] && meta[k] && meta[k].hud !== false && meta[k].hud !== 'eye' && meta[k].hud !== 'money' && (state.known || []).includes(k))
+    .map(([k, v]) => `<span class="chip ${v > was[k] ? 'pos' : 'neg'}">${icon(k)}<span>${v > was[k] ? '+' : '−'}${Math.abs(v - was[k])}</span><em>${meta[k].label}</em></span>`);
+  const rel = relationsOf(state);
+  const [kicker, ...rest] = act.split('. ');
+  const modal = $('modal');
+  modal.innerHTML = `<div class="modal-box summary">
+    <div class="modal-title">Кінець акту ${kicker.replace(/^Акт\s*/, '')}</div>
+    <div class="sum-act">${rest.join('. ') || act}</div>
+    ${shown.length ? `<div class="sum-h">Твої рішення</div><ul class="sum-list">${shown.map((e) => `<li>${esc(e.c)}</li>`).join('')}</ul>` : ''}
+    ${diffs.length ? `<div class="sum-h">Ти змінився</div><div class="chips">${diffs.join('')}</div>` : ''}
+    ${rel.length ? `<div class="sum-h">Люди поруч</div><ul class="endings-list rel-list">${rel.map((r) => `<li class="on"><span>${r.name}</span><b class="${r.score < 0 ? 'neg' : ''}">${r.word}</b></li>`).join('')}</ul>` : ''}
+    <button data-a="go" class="pay">Далі</button>
+  </div>`;
+  modal.hidden = false;
+  sfx('chapter');
+  return new Promise((done) => {
+    modal.onclick = (e) => {
+      if (e.target.closest('[data-a]')?.dataset.a !== 'go') return;
+      sfx('click'); modal.hidden = true; modal.onclick = null; done();
+    };
+  });
 }
 
 function note(text, cls = '') {
@@ -358,7 +402,7 @@ async function choose(choice, btn) {
   const { history = [], log = [], ...snap } = state;
   const before = JSON.stringify(snap);
   state.history = [...history, before].slice(-30);
-  logPush({ s: $('speaker').hidden ? '' : $('speaker').textContent, t: $('text').textContent, c: choice.text });
+  logPush({ s: $('speaker').hidden ? '' : $('speaker').textContent, t: $('text').textContent, c: choice.text, a: currentAct, k: !!(choice.setFlags?.length || choice.setProfession || choice.setTitle) });
   applyChoice(choice, state);
   await wait(450); // інші вибори гаснуть, діалог іде вниз
   try { await show(state.sceneId, prev); }
@@ -383,7 +427,7 @@ function openMenu(view = 'main') {
     ? `<div class="modal-box">
       <div class="modal-title">Фінали · ${opened.length} / ${total}</div>
       <ul class="endings-list">${Object.entries(endings).map(([id, t]) =>
-        `<li class="${opened.includes(id) ? 'on' : ''}">${opened.includes(id) ? t + (realEndings().includes(id) ? ' <b class="real-star">★</b>' : '') : 'Ще не відкрито'}</li>`).join('')}</ul>
+        `<li class="${opened.includes(id) ? 'on' : ''}">${opened.includes(id) ? t + (realEndings().includes(id) ? ' <b class="real-star">★</b>' : '') : `Ще не відкрито${endingHints()[id] ? `<small>${endingHints()[id]}</small>` : ''}`}</li>`).join('')}</ul>
       <button data-a="main">Назад</button>
     </div>`
     : view === 'rel'
@@ -431,6 +475,15 @@ function openMenu(view = 'main') {
       <div class="log-list" id="logList">${(state.log || []).map((e) => `<div class="log-item">${e.s ? `<b>${esc(e.s)}</b>` : ''}<p>${esc(e.t)}</p>${e.c ? `<div class="log-choice">→ ${esc(e.c)}</div>` : ''}</div>`).join('') || '<p class="muted">Тут з\'являться прочитані сторінки й твої вибори.</p>'}</div>
       <button data-a="main">Назад</button>
     </div>`
+    : view === 'settings'
+    ? `<div class="modal-box">
+      <div class="modal-title">Налаштування</div>
+      <div class="set-row"><span>Розмір тексту</span><div class="seg">${FS.map((_, i) => `<button data-a="fs_${i}" class="${ui.fs === i ? 'on' : ''}" style="font-size:${12 + i * 2}px">А</button>`).join('')}</div></div>
+      <div class="set-row"><span>Пауза на картинці перед текстом</span><div class="seg">${PAUSES.map(([, l], i) => `<button data-a="pause_${i}" class="${ui.pause === i ? 'on' : ''}">${l}</button>`).join('')}</div></div>
+      ${isReal() ? '' : `<button data-a="hints">Підказки статів: ${hintsOff ? 'вимкнено' : 'увімкнено'}</button>`}
+      <p class="set-sample">Сніг ліг на колію ще звечора, і стрілочник Мельничук довго стояв на ґанку, курив і слухав, чи не йде товарний.</p>
+      <button data-a="${onTitleNow() ? 'close' : 'main'}">Назад</button>
+    </div>`
     : view === 'confirm'
     ? `<div class="modal-box">
       <div class="modal-title">Почати заново?</div>
@@ -447,8 +500,8 @@ function openMenu(view = 'main') {
       <button data-a="hero">Герой</button>
       <button data-a="rel">Стосунки</button>
       <button data-a="endings">Фінали · ${opened.length} / ${total}</button>
-      ${isReal() ? '<button data-a="easywarn">Режим: реалістичний · перейти на «Історію»</button>'
-        : `<button data-a="hints">Підказки статів: ${hintsOff ? 'вимкнено' : 'увімкнено'}</button>`}
+      <button data-a="settings">Налаштування</button>
+      ${isReal() ? '<button data-a="easywarn">Режим: реалістичний · перейти на «Історію»</button>' : ''}
       <button data-a="confirm">Нова гра</button>
     </div>`;
   modal.hidden = false;
@@ -465,12 +518,16 @@ function openMenu(view = 'main') {
     if (a === 'hints') {
       hintsOff = !hintsOff;
       localStorage.setItem(HINTS_KEY, hintsOff ? '1' : '0');
-      show(state.sceneId, null); // перемалювати кнопки
-      return openMenu('main');
+      if (!onTitleNow()) show(state.sceneId, null); // перемалювати кнопки
+      return openMenu('settings');
+    }
+    if (a?.startsWith('fs_') || a?.startsWith('pause_')) {
+      const [k, v] = a.split('_'); ui[k] = +v; applyUi();
+      return openMenu('settings');
     }
     const onTitle = !$('title').hidden && !$('title').classList.contains('out');
     if (onTitle && (a === 'main' || (!a && e.target === modal))) { modal.hidden = true; return; }
-    if (['endings', 'confirm', 'main', 'rel', 'hero', 'easywarn', 'saves', 'log'].includes(a)) return openMenu(a);
+    if (['endings', 'confirm', 'main', 'rel', 'hero', 'easywarn', 'saves', 'log', 'settings'].includes(a)) return openMenu(a);
     if (a?.startsWith('put_')) { writeSlot(a.slice(4)); return openMenu('saves'); }
     if (a?.startsWith('get_')) {
       const sl = readSlots()[a.slice(4)];
@@ -541,6 +598,7 @@ function applyTheme() {
 
 (async function start() {
   applyTheme();
+  applyUi();
   $('dialog').addEventListener('scroll', (e) => e.target.classList.toggle('scrolled', e.target.scrollTop > 4), { passive: true });
   initAudio();
   renderSoundBtn();
@@ -572,13 +630,14 @@ function titleScreen(saved) {
        <button data-t="new">Нова гра</button>`
     : '<button data-t="new" class="main">Почати історію</button>')
     + (Object.keys(readSlots()).length ? '<button data-t="saves">Збереження</button>' : '')
+    + '<button data-t="settings">Налаштування</button>'
     + (opened ? `<button data-t="endings">Фінали · ${opened} / ${total}</button>` : '');
   $('titleBtns').onclick = async (e) => {
     const a = e.target.closest('button')?.dataset.t;
     if (!a) return;
     sfx('click'); haptic();
     if (a === 'endings') return openMenu('endings');
-    if (a === 'saves') return openMenu('saves');
+    if (a === 'saves' || a === 'settings') return openMenu(a);
     if (a === 'new' && cont) return openMenu('confirm');
     if (a === 'new') return openMenu('mode');
     leaveTitle(stopSnow);

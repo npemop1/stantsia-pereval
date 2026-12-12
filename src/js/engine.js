@@ -135,6 +135,7 @@ export function choiceHints(choice) {
 export const professionLabel = (p) => manifest.professions[p] ?? p;
 export const statsMeta = () => manifest.stats;
 export const endingsMeta = () => manifest.endings || {};
+export const endingHints = () => manifest.endingHints || {};
 const relationsMeta = () => manifest.relations || {};
 
 /** Хто з людей помітить цей вибір: [{name, delta}] за прапорцями з manifest.relations. */

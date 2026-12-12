@@ -309,3 +309,27 @@ html, body {
 .log-item p { margin: 0; font: 400 14px/1.45 var(--read, serif); opacity: .85; white-space: pre-line; }
 .log-item b { font: 600 12px var(--sans); letter-spacing: .08em; text-transform: uppercase; color: var(--gold, #e9c46a); }
 .log-choice { margin-top: 4px; font: 500 13px var(--sans); color: var(--gold, #e9c46a); }
+
+/* Розмір тексту з налаштувань */
+.text { font-size: calc(15px * var(--fs, 1)) !important; }
+.label { font-size: calc(14.5px * var(--fs, 1)) !important; }
+@media (max-height: 700px) { .text { font-size: calc(14px * var(--fs, 1)) !important; } }
+.log-item p, .set-sample { font-size: calc(14px * var(--fs, 1)); }
+
+/* Налаштування */
+.set-row { display: grid; gap: 6px; text-align: left; font: 500 13px var(--sans); }
+.seg { display: flex; gap: 6px; }
+.seg button { flex: 1; padding: 7px 4px; }
+.seg button.on { background: linear-gradient(135deg, var(--gold, #e9c46a), #d99a2b); color: #1b1408; border-color: transparent; }
+.set-sample { margin: 0; text-align: left; font-family: var(--read, serif); line-height: 1.55; opacity: .85; }
+
+/* Фінали: підказка до невідкритого */
+.endings-list li small { display: block; margin-top: 3px; font: 400 12px/1.35 var(--sans); opacity: .9; }
+
+/* Підсумок акту */
+.summary { text-align: left; }
+.summary .modal-title { text-align: center; }
+.sum-act { text-align: center; font: 500 18px/1.3 var(--read, serif); margin-top: -4px; }
+.sum-h { font: 600 11px var(--sans); letter-spacing: .14em; text-transform: uppercase; opacity: .6; margin-top: 4px; }
+.sum-list { margin: 0; padding-left: 18px; text-align: left; justify-items: start; display: grid; gap: 4px; font: 500 13.5px/1.35 var(--sans); }
+.summary .chips { justify-content: flex-start; display: flex; flex-wrap: wrap; gap: 6px; }
