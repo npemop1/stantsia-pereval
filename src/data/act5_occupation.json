@@ -66,6 +66,13 @@
           "nextSceneId": "a5_law_02",
           "setFlags": [
             "father_found"
+          ],
+          "result": [
+            {
+              "text": "Ти біжиш крізь двір Бригідок, де ще пахне горілим. Двері котельні прочинені, і звідти тягне вугільним пилом.",
+              "bg": "backgrounds/prison_corridor_1939.webp",
+              "character": null
+            }
           ]
         }
       ]
@@ -85,6 +92,13 @@
           },
           "setFlags": [
             "father_lviv_saved"
+          ],
+          "result": [
+            {
+              "text": "Ви їдете товарним, на платформі з дровами. Батько спить, поклавши голову тобі на коліна, і уві сні рахує вагони.",
+              "bg": "backgrounds/refugee_wagon_1939.webp",
+              "character": "characters/father_switchman.webp"
+            }
           ]
         }
       ]
@@ -96,7 +110,14 @@
       "choices": [
         {
           "text": "Їхати додому першим потягом",
-          "nextSceneId": "a5_home_01"
+          "nextSceneId": "a5_home_01",
+          "result": [
+            {
+              "text": "Перший потяг іде о п'ятій ранку. Ти стоїш у тамбурі всю дорогу й дивишся, як за вікном горять села.",
+              "bg": "backgrounds/train_carriage_1930.webp",
+              "character": null
+            }
+          ]
         }
       ],
       "pages": [
@@ -234,7 +255,14 @@
       "choices": [
         {
           "text": "Їхати до Перевалу: мама пише, що вдома щось недобре",
-          "nextSceneId": "a5_home_01"
+          "nextSceneId": "a5_home_01",
+          "result": [
+            {
+              "text": "Потяг на Перевал іде з німецькими солдатами. Ти сидиш у кутку з саквояжем на колінах і нікому не кажеш, що лікар.",
+              "bg": "backgrounds/train_carriage_1930.webp",
+              "character": null
+            }
+          ]
         }
       ]
     },
@@ -254,6 +282,12 @@
           "setFlags": [
             "flag_hoisted",
             "flag_saved"
+          ],
+          "result": [
+            {
+              "text": "Ти лізеш на дах і знімаєш прапор сам. Лейтенант дивиться на тебе знизу, тоді віддає честь. Прапор ти складаєш і ховаєш під сорочку.",
+              "character": null
+            }
           ]
         },
         {
@@ -266,6 +300,12 @@
           "setFlags": [
             "flag_hoisted",
             "stefko_trust"
+          ],
+          "result": [
+            {
+              "text": "Ви стоїте поруч на даху. Лейтенант щось кричить, тоді махає рукою й їде далі. Прапор висить до вечора, поки його не знімає вітер.",
+              "character": "characters/stefko.webp"
+            }
           ]
         },
         {
@@ -277,6 +317,12 @@
           "setFlags": [
             "flag_hoisted",
             "stefko_distance"
+          ],
+          "result": [
+            {
+              "text": "Стефко довго дивиться на тебе. Тоді опускає рушницю.\n— Не сьогодні, — повторює він. — Ну, хай. Але колись сьогодні настане.",
+              "character": "characters/stefko.webp"
+            }
           ]
         }
       ],
@@ -319,7 +365,14 @@
           "nextSceneId": "a5_home_01",
           "effects": {
             "resilience": 1
-          }
+          },
+          "result": [
+            {
+              "text": "Ти виходиш на вулицю. Сонце сліпить, як у дитинстві після хвороби. Хтось на тебе дивиться, хтось ні.",
+              "bg": "backgrounds/station_snow_morning_1941.webp",
+              "character": null
+            }
+          ]
         }
       ]
     },
@@ -484,7 +537,14 @@
             "ev43",
             "xmas43_tunnel"
           ],
-          "hideLocked": true
+          "hideLocked": true,
+          "result": [
+            {
+              "text": "Ти співаєш на повний голос, і тунель відповідає луною. Колядники сміються, і мама сміється, і на хвилину війни нема.",
+              "character": "characters/mother.webp",
+              "sfx": "carol"
+            }
+          ]
         },
         {
           "text": "Попросити маму посидіти ще. Хоч до півночі",
@@ -501,7 +561,13 @@
             "ev43",
             "xmas43_tunnel"
           ],
-          "hideLocked": true
+          "hideLocked": true,
+          "result": [
+            {
+              "text": "Мама сідає поруч на ящик і тримає тебе за руку. Свічка догорає. Ніхто нікуди не поспішає.",
+              "character": "characters/mother.webp"
+            }
+          ]
         },
         {
           "text": "Дати колядникам батьків ліхтар, щоб не перечепилися на виході",
@@ -518,7 +584,13 @@
             "ev43",
             "xmas43_tunnel"
           ],
-          "hideLocked": true
+          "hideLocked": true,
+          "result": [
+            {
+              "text": "Колядники беруть ліхтар і йдуть, світячи собі під ноги. Їхні тіні довго тягнуться по стінах тунелю.",
+              "character": null
+            }
+          ]
         }
       ]
     },
@@ -632,7 +704,14 @@
       "choices": [
         {
           "text": "Бігти додому",
-          "nextSceneId": "a5_home_01"
+          "nextSceneId": "a5_home_01",
+          "result": [
+            {
+              "text": "Ти біжиш вулицею, і серце б'ється в горлі. Хата стоїть. Димар курить.",
+              "bg": "backgrounds/station_war_1939.webp",
+              "character": null
+            }
+          ]
         }
       ]
     },
@@ -658,7 +737,14 @@
               "trained": 0.2
             },
             "fail": "a5_pow41_01"
-          }
+          },
+          "result": [
+            {
+              "text": "Ви біжите полем, і поле стріляє.",
+              "hit": "boom",
+              "character": null
+            }
+          ]
         },
         {
           "text": "Скинути гімнастерку й іти лісами додому, на захід",
@@ -672,14 +758,28 @@
               "wits": 0.05
             },
             "fail": "a5_pow41_01"
-          }
+          },
+          "result": [
+            {
+              "text": "Ти скидаєш гімнастерку в жито й ідеш на захід.",
+              "bg": "backgrounds/forest_1939.webp",
+              "character": null
+            }
+          ]
         },
         {
           "text": "Підняти руки. Ти обіцяв мамі вернутися",
           "nextSceneId": "a5_pow41_01",
           "effects": {
             "humanity": -1
-          }
+          },
+          "result": [
+            {
+              "text": "Ти піднімаєш руки. Німецький солдат дивиться на тебе байдуже й показує на колону таких самих.",
+              "bg": "backgrounds/pow_camp_1939.webp",
+              "character": null
+            }
+          ]
         }
       ]
     },
@@ -716,7 +816,14 @@
               "health": 0.03
             },
             "fail": "a5_pow_dead"
-          }
+          },
+          "result": [
+            {
+              "text": "Ти рахуєш дні. Кожен день — це ще один день.",
+              "bg": "backgrounds/pow_camp_1939.webp",
+              "character": null
+            }
+          ]
         },
         {
           "text": "Записатися в табірну поліцію: там дають хліб",
@@ -727,6 +834,13 @@
           },
           "setFlags": [
             "camp_police"
+          ],
+          "result": [
+            {
+              "text": "Тобі дають пов'язку й палицю. Хліба дають більше. Дивитися на своїх ти перестаєш на третій день.",
+              "bg": "backgrounds/pow_camp_1939.webp",
+              "character": null
+            }
           ]
         }
       ]
@@ -753,6 +867,13 @@
           "nextSceneId": "a5_ghetto_01",
           "setFlags": [
             "late_home"
+          ],
+          "result": [
+            {
+              "text": "Ти йдеш на захід, від села до села. Дороги повні таких, як ти.",
+              "bg": "backgrounds/valley_autumn_1939.webp",
+              "character": null
+            }
           ]
         }
       ]
@@ -771,6 +892,13 @@
           },
           "setFlags": [
             "late_home"
+          ],
+          "result": [
+            {
+              "text": "Перевал видно здалеку, з повороту. Ти стоїш і дивишся довго, поки не розумієш, що плачеш.",
+              "bg": "backgrounds/pereval_panorama_1916.webp",
+              "character": null
+            }
           ]
         }
       ],
@@ -872,6 +1000,12 @@
           },
           "setFlags": [
             "early_goldman"
+          ],
+          "result": [
+            {
+              "text": "Ти біжиш до Гольдманів. Двері зачинені, вікна завішені. Ти стукаєш тричі, як колись Гольдман у ваше вікно.",
+              "character": null
+            }
           ]
         }
       ],
@@ -904,6 +1038,12 @@
           },
           "setFlags": [
             "nkvd_folder"
+          ],
+          "result": [
+            {
+              "text": "Папка важка й пахне сирістю. Ти ховаєш її під куфайку й виходиш, наче нічого не знайшов.",
+              "character": null
+            }
           ]
         },
         {
@@ -914,6 +1054,12 @@
           },
           "setFlags": [
             "receipt_burned"
+          ],
+          "result": [
+            {
+              "text": "Сірник шипить, розписка горить. Почерк батьків чорніє й зникає.",
+              "character": null
+            }
           ]
         },
         {
@@ -924,6 +1070,12 @@
           },
           "setFlags": [
             "receipt_kept"
+          ],
+          "result": [
+            {
+              "text": "Розписка лежить у кишені, наче камінь. Ти чуєш її кожним кроком.",
+              "character": null
+            }
           ]
         },
         {
@@ -935,6 +1087,12 @@
           },
           "setFlags": [
             "folder_given"
+          ],
+          "result": [
+            {
+              "text": "Міліціонер бере папку, гортає, хмикає. Тоді кладе її під пахву й іде до своїх.",
+              "character": null
+            }
           ]
         }
       ]
@@ -967,6 +1125,12 @@
           "setFlags": [
             "stood_goldman",
             "goldman_trust"
+          ],
+          "result": [
+            {
+              "text": "Ти стаєш на ґанку, розставивши руки. Натовп зупиняється.",
+              "character": "characters/hrytsenko.webp"
+            }
           ]
         },
         {
@@ -978,6 +1142,12 @@
           },
           "setFlags": [
             "goldman_hidden41"
+          ],
+          "result": [
+            {
+              "text": "Ти біжиш задвірками, випереджаючи натовп на хвилину. Гольдман відчиняє, не питаючи.",
+              "character": "characters/goldman.webp"
+            }
           ]
         },
         {
@@ -996,7 +1166,13 @@
               "influence": 0.06
             },
             "fail": "a5_crowd_beaten"
-          }
+          },
+          "result": [
+            {
+              "text": "Ти кричиш, і голос зривається на півслові.",
+              "character": "characters/hrytsenko.webp"
+            }
+          ]
         },
         {
           "text": "Не втручатися. Ти сьогодні ховав свого вчителя",
@@ -1006,6 +1182,12 @@
           },
           "setFlags": [
             "crowd_away"
+          ],
+          "result": [
+            {
+              "text": "Ти йдеш додому. За спиною кричать. Ти не обертаєшся, і цього тобі не забудуть ні мертві, ні живі.",
+              "character": null
+            }
           ]
         }
       ]
@@ -1024,6 +1206,12 @@
           },
           "setFlags": [
             "beaten41"
+          ],
+          "result": [
+            {
+              "text": "Ти підводишся. Кров у роті солона. Натовп уже за рогом.",
+              "character": null
+            }
           ]
         }
       ]
@@ -1070,7 +1258,14 @@
       "choices": [
         {
           "text": "Прийти",
-          "nextSceneId": "a5_szabo_01"
+          "nextSceneId": "a5_szabo_01",
+          "result": [
+            {
+              "text": "О дев'ятій ти стоїш у коридорі комендатури. Пахне угорським тютюном і мастикою для підлоги.",
+              "bg": "backgrounds/kitchen_office_1941.webp",
+              "character": null
+            }
+          ]
         }
       ]
     },
@@ -1103,6 +1298,12 @@
           "setTitle": "Секретар комендатури",
           "setFlags": [
             "post_szabo"
+          ],
+          "result": [
+            {
+              "text": "Сабо киває й показує тобі стіл із печатками.\n— Тут, — каже він. — Тепер ви пам'ять цього міста.",
+              "character": "characters/szabo.webp"
+            }
           ]
         },
         {
@@ -1122,6 +1323,13 @@
           "setTitle": "Лікар шпиталю",
           "setFlags": [
             "post_szabo"
+          ],
+          "result": [
+            {
+              "text": "Угорський шпиталь пахне іншими ліками й іншою мовою. Сестри дивляться на тебе з цікавістю.",
+              "bg": "backgrounds/hospital_ward_1936.webp",
+              "character": null
+            }
           ]
         },
         {
@@ -1145,6 +1353,12 @@
           "setFlags": [
             "post_szabo",
             "mole"
+          ],
+          "result": [
+            {
+              "text": "Сабо задоволено киває. Того ж вечора ти переказуєш Стефкові все, що чув.",
+              "character": "characters/szabo.webp"
+            }
           ]
         },
         {
@@ -1167,6 +1381,12 @@
           "setTitle": "Перекладач комендатури",
           "setFlags": [
             "post_szabo"
+          ],
+          "result": [
+            {
+              "text": "Ти сідаєш за перекладацький стіл. Слова тепер твоя робота.",
+              "character": "characters/szabo.webp"
+            }
           ]
         },
         {
@@ -1186,6 +1406,12 @@
           "setTitle": "Майстер станції",
           "setFlags": [
             "post_szabo"
+          ],
+          "result": [
+            {
+              "text": "На станції тебе зустрічає батько.\n— Майстер, — каже він. — Ну, хоч не стрілочник.",
+              "character": "characters/father_switchman.webp"
+            }
           ]
         },
         {
@@ -1197,6 +1423,12 @@
           },
           "setFlags": [
             "refused_szabo"
+          ],
+          "result": [
+            {
+              "text": "Сабо знизує плечима.\n— Три господарі, — повторює він. — І четвертий прийде. Але ваша правда.",
+              "character": "characters/szabo.webp"
+            }
           ]
         }
       ]
@@ -1223,7 +1455,13 @@
           "currency": {
             "name": "зл.",
             "rate": 0.2
-          }
+          },
+          "result": [
+            {
+              "text": "Сабо мовчить довго. Тоді наливає тобі й собі.\n— Батько, — каже він. — Ну, тим більше.",
+              "character": "characters/szabo.webp"
+            }
+          ]
         },
         {
           "text": "Промовчати й сховати перепустку",
@@ -1237,7 +1475,13 @@
           "currency": {
             "name": "зл.",
             "rate": 0.2
-          }
+          },
+          "result": [
+            {
+              "text": "Ти ховаєш перепустку за обкладинку паспорта. Вона ще довго пахне Сабовим тютюном.",
+              "character": null
+            }
+          ]
         }
       ]
     },
@@ -1281,7 +1525,13 @@
               "wits": 0.04
             },
             "fail": "a5_caught_41"
-          }
+          },
+          "result": [
+            {
+              "text": "Ти чекаєш ночі й заходиш у шпитальну аптеку.",
+              "character": null
+            }
+          ]
         },
         {
           "text": "Виписати в комітеті «дозвіл на роботи поза дільницею» для кількох лікарів",
@@ -1298,6 +1548,12 @@
           },
           "setFlags": [
             "papers41"
+          ],
+          "result": [
+            {
+              "text": "Ти пишеш дозволи один за одним, і печатка в тебе на руці ніби пече.",
+              "character": null
+            }
           ]
         },
         {
@@ -1315,6 +1571,12 @@
           },
           "setFlags": [
             "forest_meds"
+          ],
+          "result": [
+            {
+              "text": "Стефко слухає, жуючи травинку.\n— Склад, — каже він. — Добре. Хлопцям давно хочеться.",
+              "character": "characters/stefko.webp"
+            }
           ]
         },
         {
@@ -1332,6 +1594,12 @@
           },
           "setFlags": [
             "bread_fence"
+          ],
+          "result": [
+            {
+              "text": "Сидорук-молодший відвертається, коли ти підходиш до дроту. З того боку чиїсь руки беруть хліб.",
+              "character": null
+            }
           ]
         },
         {
@@ -1343,6 +1611,12 @@
           },
           "setFlags": [
             "fear41"
+          ],
+          "result": [
+            {
+              "text": "Записка горить у пічці, і рецептурний почерк згорає останнім.",
+              "character": null
+            }
           ]
         }
       ],
@@ -1400,6 +1674,12 @@
           },
           "setFlags": [
             "gestapo_record"
+          ],
+          "result": [
+            {
+              "text": "Ти виходиш на вулицю. Світло ріже очі. Перший, кого ти бачиш, — Гофман, він чекає з цигаркою.",
+              "character": "characters/hoffman.webp"
+            }
           ]
         }
       ]
@@ -1449,6 +1729,12 @@
           },
           "setFlags": [
             "promise_lina"
+          ],
+          "result": [
+            {
+              "text": "Ліна дивиться на тебе довго.\n— Хоч як, — повторює вона. — Ну, добре. Обіцяй. Мені буде легше чекати.",
+              "character": "characters/lina.webp"
+            }
           ]
         },
         {
@@ -1460,6 +1746,12 @@
           },
           "setFlags": [
             "lina_disguise"
+          ],
+          "result": [
+            {
+              "text": "Ти приносиш хустку й постоли в торбі з картоплею. Ліна ховає їх під матрац, не кажучи ні слова.",
+              "character": "characters/lina.webp"
+            }
           ]
         },
         {
@@ -1470,6 +1762,12 @@
           },
           "setFlags": [
             "lina_cold"
+          ],
+          "result": [
+            {
+              "text": "Ти не приходиш. Тиждень, другий. Тоді біля дроту хтось передає записку: «Дякую. Л.»",
+              "character": null
+            }
           ]
         }
       ],
@@ -1489,6 +1787,12 @@
           },
           "setFlags": [
             "promise_goldmans"
+          ],
+          "result": [
+            {
+              "text": "— Скажу, — обіцяєш ти. Пані Гольдман киває й іде назад, рівно, як ідуть до церкви.",
+              "character": null
+            }
           ]
         }
       ],
@@ -1529,6 +1833,13 @@
           },
           "setFlags": [
             "sang_fence"
+          ],
+          "result": [
+            {
+              "text": "Ти співаєш тихо, крізь дріт: «…Як Діва Сина породила». Дитячий голос підхоплює й дотягує до кінця.",
+              "character": null,
+              "sfx": "carol"
+            }
           ]
         },
         {
@@ -1536,7 +1847,13 @@
           "nextSceneId": "a5_tunnel_01",
           "effects": {
             "wits": 1
-          }
+          },
+          "result": [
+            {
+              "text": "Дід Юра опирається, тоді йде. Позаду ще довго чути тонкий голос, що збивається на другому рядку.",
+              "character": "characters/did_yura.webp"
+            }
+          ]
         }
       ]
     },
@@ -1579,6 +1896,13 @@
           "setFlags": [
             "guide",
             "knows_tunnel"
+          ],
+          "result": [
+            {
+              "text": "Батько підводиться, бере ліхтар і світить у темряву.\n— Ліворуч, біля ніші, рейка гнила. Запам'ятай.",
+              "bg": "backgrounds/tunnel_night_1927.webp",
+              "character": "characters/father_switchman.webp"
+            }
           ]
         },
         {
@@ -1590,6 +1914,12 @@
           "setFlags": [
             "refused_tunnel",
             "knows_tunnel"
+          ],
+          "result": [
+            {
+              "text": "Батько киває.\n— Я знаю, — каже він. — Я теж колись не був таким, як я.",
+              "character": "characters/father_switchman.webp"
+            }
           ]
         },
         {
@@ -1601,6 +1931,13 @@
           "setFlags": [
             "knows_tunnel",
             "read_book"
+          ],
+          "result": [
+            {
+              "text": "Ти читаєш до ранку. Рядок за рядком, прізвище за прізвищем. На останній сторінці твоя рука тремтить.",
+              "bg": "backgrounds/study_night_1940.webp",
+              "character": null
+            }
           ]
         }
       ],
@@ -1715,6 +2052,12 @@
           },
           "setFlags": [
             "guide"
+          ],
+          "result": [
+            {
+              "text": "Ти повертаєш зошит. Батько ховає його за ікону. Ліхтар тепер твій.",
+              "character": "characters/father_switchman.webp"
+            }
           ]
         },
         {
@@ -1725,6 +2068,12 @@
           },
           "setFlags": [
             "refused_tunnel"
+          ],
+          "result": [
+            {
+              "text": "Батько бере зошит і довго тримає в руках.\n— Мама теж казала «не піду», — каже він. — Двічі.",
+              "character": "characters/father_switchman.webp"
+            }
           ]
         }
       ]
@@ -1800,6 +2149,13 @@
           },
           "setFlags": [
             "action_tunnel"
+          ],
+          "result": [
+            {
+              "text": "Ви вирушаєте в сутінках. Ліхтар під полою, мотузок на поясі.",
+              "bg": "backgrounds/tunnel_night_1927.webp",
+              "character": null
+            }
           ]
         },
         {
@@ -1813,6 +2169,12 @@
           "hideLocked": true,
           "setFlags": [
             "father_led"
+          ],
+          "result": [
+            {
+              "text": "Батько дає тобі ключ від стрілки.\n— Четверта колія, — каже він. — Не переплутай.",
+              "character": "characters/father_switchman.webp"
+            }
           ]
         },
         {
@@ -1829,6 +2191,12 @@
           },
           "setFlags": [
             "pass_used"
+          ],
+          "result": [
+            {
+              "text": "Ти виймаєш перепустку з-за обкладинки. Печатка Сабо ще свіжа.",
+              "character": null
+            }
           ]
         },
         {
@@ -1842,6 +2210,13 @@
           "hideLocked": true,
           "setFlags": [
             "lina_attic"
+          ],
+          "result": [
+            {
+              "text": "Ліна лізе на горище, і сіно засипає її з головою. Мама прибирає драбину.",
+              "bg": "backgrounds/attic_1939.webp",
+              "character": null
+            }
           ]
         },
         {
@@ -1852,6 +2227,12 @@
           },
           "setFlags": [
             "action_none"
+          ],
+          "result": [
+            {
+              "text": "Ти зачиняєш віконниці. Мама дивиться на тебе й нічого не каже. Ніч довга.",
+              "character": "characters/mother.webp"
+            }
           ]
         }
       ]
@@ -1981,6 +2362,12 @@
           },
           "setFlags": [
             "lina_love"
+          ],
+          "result": [
+            {
+              "text": "Ліна бере тебе за руку. Позаду лишається гора, Перевал, мама.",
+              "character": "characters/lina.webp"
+            }
           ]
         },
         {
@@ -1991,6 +2378,12 @@
           },
           "setFlags": [
             "goldmans_saved"
+          ],
+          "result": [
+            {
+              "text": "Ліна відпускає твою руку, повільно, палець за пальцем.\n— Іди, — каже вона. — Я знала.",
+              "character": "characters/lina.webp"
+            }
           ]
         }
       ]
@@ -2019,6 +2412,13 @@
           },
           "setFlags": [
             "goldmans_saved"
+          ],
+          "result": [
+            {
+              "text": "Ти йдеш назад тунелем сам. Ліхтар коптить. Позаду жодного кроку.",
+              "bg": "backgrounds/tunnel_night_1927.webp",
+              "character": null
+            }
           ]
         }
       ]
@@ -2055,6 +2455,12 @@
           },
           "setFlags": [
             "switch_lie"
+          ],
+          "result": [
+            {
+              "text": "Ти лаєш поліцаїв так голосно, що фельдфебель обертається на них.",
+              "character": null
+            }
           ]
         },
         {
@@ -2062,7 +2468,13 @@
           "nextSceneId": "a5_betray",
           "effects": {
             "resilience": 1
-          }
+          },
+          "result": [
+            {
+              "text": "Ти світиш ліхтарем на станцію. Фельдфебель дивиться туди ж.",
+              "character": null
+            }
+          ]
         },
         {
           "text": "Перевести стрілку так, щоб дрезина патруля пішла в тупик",
@@ -2073,6 +2485,13 @@
           },
           "setFlags": [
             "switch_trick"
+          ],
+          "result": [
+            {
+              "text": "Ти переводиш стрілку. Дрезина зникає в тупику з лайкою.",
+              "sfx": "clank",
+              "character": null
+            }
           ]
         }
       ]
@@ -2132,7 +2551,13 @@
               "influence": 0.03
             },
             "fail": "a5_father_shot"
-          }
+          },
+          "result": [
+            {
+              "text": "— Це я, — кажеш ти. Гриценко дивиться на тебе з повагою й жалем.",
+              "character": "characters/hrytsenko.webp"
+            }
+          ]
         },
         {
           "text": "Віддати Гриценкові всі гроші й батьків годинник",
@@ -2146,6 +2571,12 @@
           },
           "setFlags": [
             "hrytsenko_hold"
+          ],
+          "result": [
+            {
+              "text": "Гриценко зважує годинник на долоні.\n— Цісарський, — каже він. — Пам'ятаю.",
+              "character": "characters/hrytsenko.webp"
+            }
           ]
         },
         {
@@ -2165,7 +2596,14 @@
               "wits": 0.05
             },
             "fail": "a5_dead_cross"
-          }
+          },
+          "result": [
+            {
+              "text": "Ти кидаєшся в темряву тунелю.",
+              "character": null,
+              "hit": "shake"
+            }
+          ]
         }
       ]
     },
@@ -2184,6 +2622,12 @@
           "setFlags": [
             "jailed42",
             "hrytsenko_enemy"
+          ],
+          "result": [
+            {
+              "text": "Гофман чекає біля дверей без мотоцикла й без годинника. Він бере тебе під руку й веде додому, як колись вів після котлів.",
+              "character": "characters/hoffman.webp"
+            }
           ]
         }
       ]
@@ -2204,6 +2648,13 @@
           "setFlags": [
             "father_dead",
             "hrytsenko_enemy"
+          ],
+          "result": [
+            {
+              "text": "Ти живеш далі. Зранку встаєш, умиваєшся, йдеш. Зошит лежить за іконою.",
+              "bg": "backgrounds/home_kitchen_winter.webp",
+              "character": null
+            }
           ]
         }
       ]
@@ -2261,7 +2712,13 @@
               "wits": 0.03
             },
             "fail": "a5_pass_fail"
-          }
+          },
+          "result": [
+            {
+              "text": "Ти дивишся сержантові в очі й не моргаєш.",
+              "character": null
+            }
+          ]
         },
         {
           "text": "Сунути йому разом із перепусткою двадцять злотих",
@@ -2281,7 +2738,13 @@
               "wits": 0.02
             },
             "fail": "a5_pass_fail"
-          }
+          },
+          "result": [
+            {
+              "text": "Двадцять злотих зникають разом із перепусткою в сержантовій рукавиці.",
+              "character": null
+            }
+          ]
         }
       ]
     },
@@ -2301,6 +2764,12 @@
           "setFlags": [
             "pass_failed",
             "goldman_bag"
+          ],
+          "result": [
+            {
+              "text": "Саквояж важкий: інструменти, бинти, фотографія Ліни в рамці. Ти тримаєш його на колінах усю дорогу.",
+              "character": null
+            }
           ]
         }
       ]
@@ -2328,7 +2797,13 @@
               "resilience": 0.05
             },
             "fail": "a5_attic_found"
-          }
+          },
+          "result": [
+            {
+              "text": "Ти стаєш на драбині.",
+              "character": "characters/hrytsenko.webp"
+            }
+          ]
         },
         {
           "text": "Пустити й показати на сіно, в яке ніхто не лізе: там мишоловки",
@@ -2345,7 +2820,13 @@
               "wits": 0.05
             },
             "fail": "a5_attic_found"
-          }
+          },
+          "result": [
+            {
+              "text": "Ти показуєш на сіно й позіхаєш.",
+              "character": "characters/hrytsenko.webp"
+            }
+          ]
         }
       ],
       "ambient": null
@@ -2470,7 +2951,15 @@
       "choices": [
         {
           "text": "Пережити осінь і зиму",
-          "nextSceneId": "a5_ost_01"
+          "nextSceneId": "a5_ost_01",
+          "result": [
+            {
+              "text": "Осінь, тоді зима. Сніг засипає номери на дошках синагоги.",
+              "bg": "backgrounds/pereval_winter_fog.webp",
+              "character": null,
+              "fx": "snow"
+            }
+          ]
         }
       ]
     },
@@ -2504,6 +2993,12 @@
           },
           "setFlags": [
             "hannusia_home"
+          ],
+          "result": [
+            {
+              "text": "Гриценко рахує злоті, слинячи палець, і викреслює Ганнусине прізвище одним рухом олівця.\n— Бачиш, як просто, — каже він. — Все в житті має ціну.",
+              "character": "characters/hrytsenko.webp"
+            }
           ]
         },
         {
@@ -2521,6 +3016,12 @@
           },
           "setFlags": [
             "hannusia_home"
+          ],
+          "result": [
+            {
+              "text": "Ти пишеш довідку, ставиш печатку комітету. Писар управи читає її двічі й кладе в теку «незамінні».",
+              "character": null
+            }
           ]
         },
         {
@@ -2544,7 +3045,13 @@
               "wits": 0.03
             },
             "fail": "a5_ost_fail"
-          }
+          },
+          "result": [
+            {
+              "text": "Ти пишеш «туберкульоз» латиною, рівно, з печаткою.",
+              "character": null
+            }
+          ]
         },
         {
           "text": "Прийняти Гриценкову ціну: носити йому, хто що говорить на станції",
@@ -2562,6 +3069,12 @@
           "setFlags": [
             "hannusia_home",
             "informer43"
+          ],
+          "result": [
+            {
+              "text": "Гриценко простягає тобі руку. Ти тиснеш її, і вона суха й тепла.\n— Щочетверга, — каже він. — Як у церкву.",
+              "character": "characters/hrytsenko.webp"
+            }
           ]
         },
         {
@@ -2573,6 +3086,12 @@
           },
           "setFlags": [
             "andriy_ost"
+          ],
+          "result": [
+            {
+              "text": "Ти береш Ганнусину торбу. Вона хапає тебе за рукав, тоді відпускає. Мама не плаче. Мама вже не вміє.",
+              "character": "characters/hannusia.webp"
+            }
           ]
         },
         {
@@ -2583,6 +3102,12 @@
           },
           "setFlags": [
             "hannusia_ost"
+          ],
+          "result": [
+            {
+              "text": "Ганнуся дивиться на тебе так, ніби ти вдарив її. Тоді бере торбу й іде до вагона, не обертаючись.",
+              "character": "characters/hannusia.webp"
+            }
           ]
         }
       ],
@@ -2735,7 +3260,15 @@
       "choices": [
         {
           "text": "Їхати",
-          "nextSceneId": "a6_germany_01"
+          "nextSceneId": "a6_germany_01",
+          "result": [
+            {
+              "text": "Вагон рушає. Ти сидиш на підлозі, поклавши голову на коліна, і рахуєш стики рейок. На двохсотому збиваєшся.",
+              "bg": "backgrounds/cattle_train_night_1942.webp",
+              "character": null,
+              "sfx": "whistle"
+            }
+          ]
         }
       ]
     },
@@ -2765,7 +3298,14 @@
       "choices": [
         {
           "text": "Жити далі",
-          "nextSceneId": "a5_43_01"
+          "nextSceneId": "a5_43_01",
+          "result": [
+            {
+              "text": "Перон порожніє. Лишаються мами й хустки на землі. Фотограф складає штатив.",
+              "bg": "backgrounds/station_war_1939.webp",
+              "character": null
+            }
+          ]
         }
       ]
     },
@@ -2799,6 +3339,13 @@
           },
           "setFlags": [
             "in_upa43"
+          ],
+          "result": [
+            {
+              "text": "У суботу ти йдеш на полонину. Біля ватри сидить Стефко, тепер «Сокіл», і всміхається, побачивши тебе.",
+              "bg": "backgrounds/forest_school_1943.webp",
+              "character": "characters/stefko.webp"
+            }
           ]
         },
         {
@@ -2818,6 +3365,12 @@
           },
           "setFlags": [
             "guide43"
+          ],
+          "result": [
+            {
+              "text": "Ти лишаєшся. Ліхтар чекає під лавою, зошит — за іконою.",
+              "character": null
+            }
           ]
         },
         {
@@ -2840,6 +3393,12 @@
           },
           "setFlags": [
             "quiet43"
+          ],
+          "result": [
+            {
+              "text": "Ти працюєш і мовчиш. Повз тебе проходять і ті, і другі, і треті. Ніхто не помічає.",
+              "character": null
+            }
           ]
         }
       ],
@@ -2937,7 +3496,13 @@
               "humanity": 0.03
             },
             "fail": "a5_sydoruk_shot"
-          }
+          },
+          "result": [
+            {
+              "text": "Ти говориш довго, наводиш дати й прізвища. Стефко слухає, кусаючи травинку.",
+              "character": "characters/stefko.webp"
+            }
+          ]
         },
         {
           "text": "Мовчати. Ліс має свій суд",
@@ -2948,6 +3513,12 @@
           },
           "setFlags": [
             "sydoruk_silent"
+          ],
+          "result": [
+            {
+              "text": "Ти мовчиш. Сидорук дивиться на тебе, і надія в його очах повільно гасне.",
+              "character": null
+            }
           ]
         },
         {
@@ -2960,6 +3531,12 @@
           "setFlags": [
             "sydoruk_shot",
             "stefko_trust"
+          ],
+          "result": [
+            {
+              "text": "Ти виходиш наперед. Стефко дивиться на тебе з повагою і з чимось іще, чого ти не хочеш розгадувати.",
+              "character": "characters/stefko.webp"
+            }
           ]
         }
       ],
@@ -3015,6 +3592,13 @@
           },
           "setFlags": [
             "guided_kovpak"
+          ],
+          "result": [
+            {
+              "text": "Ти береш ліхтар і йдеш попереду. За спиною сорок пар чобіт.",
+              "bg": "backgrounds/tunnel_night_1927.webp",
+              "character": null
+            }
           ]
         },
         {
@@ -3033,7 +3617,14 @@
               "wits": 0.05
             },
             "fail": "a5_dead_kovpak"
-          }
+          },
+          "result": [
+            {
+              "text": "Ти ведеш їх тунелем і далі стежкою, яку знаєш один. Вона веде не туди, куди їм треба.",
+              "bg": "backgrounds/tunnel_night_1927.webp",
+              "character": null
+            }
+          ]
         },
         {
           "text": "Відмовитися: «Тунель завалило ще в сорок другому»",
@@ -3050,7 +3641,13 @@
               "resilience": 0.04
             },
             "fail": "a5_dead_kovpak"
-          }
+          },
+          "result": [
+            {
+              "text": "— Завалило, — кажеш ти. Слідчий дивиться на тебе довго.",
+              "character": "characters/investigator.webp"
+            }
+          ]
         }
       ]
     },
@@ -3113,6 +3710,13 @@
           },
           "setFlags": [
             "hoffman_dead"
+          ],
+          "result": [
+            {
+              "text": "Уночі ти приходиш до водокачки. Гофман лежить з відкритими очима, і ти закриваєш їх, як він колись закривав люк котла: обережно, з повагою.",
+              "bg": "backgrounds/rail_night_1945.webp",
+              "character": null
+            }
           ]
         },
         {
@@ -3124,6 +3728,13 @@
           "setFlags": [
             "hoffman_dead",
             "hoffman_watch"
+          ],
+          "result": [
+            {
+              "text": "Ганчірка пахне мастилом, годинника вже нема. Лишається тільки ганчірка. Ти ховаєш її в кишеню.",
+              "bg": "backgrounds/depot_inside_1936.webp",
+              "character": null
+            }
           ]
         }
       ]
@@ -3165,6 +3776,12 @@
           },
           "setFlags": [
             "book_to_hr"
+          ],
+          "result": [
+            {
+              "text": "Ти віддаєш зошит. Гриценко гладить обкладинку, як Біблію.\n— Тридцять років, — каже він. — Ну, тепер вони мої.",
+              "character": "characters/hrytsenko.webp"
+            }
           ]
         },
         {
@@ -3182,7 +3799,13 @@
               "wits": 0.06
             },
             "fail": "a5_fake_fail"
-          }
+          },
+          "result": [
+            {
+              "text": "Ти простягаєш інший зошит. Гриценко гортає його повільно.",
+              "character": "characters/hrytsenko.webp"
+            }
+          ]
         },
         {
           "text": "Вигнати його: «Приходь із совітами. Побачимо, кого вони почнуть»",
@@ -3194,6 +3817,12 @@
           "setFlags": [
             "hr_refused",
             "hrytsenko_enemy"
+          ],
+          "result": [
+            {
+              "text": "Гриценко встає, обтрушує шинель.\n— Побачимо, — каже він. — Обов'язково побачимо.",
+              "character": "characters/hrytsenko.webp"
+            }
           ]
         },
         {
@@ -3208,6 +3837,13 @@
           },
           "setFlags": [
             "hrytsenko_dead"
+          ],
+          "result": [
+            {
+              "text": "Ти зачиняєш двері на засув. Гриценко обертається, і вперше за тридцять років ти бачиш у його очах страх.",
+              "character": "characters/hrytsenko.webp",
+              "hit": "shake"
+            }
           ]
         }
       ]
@@ -3385,7 +4021,14 @@
               "cellar44"
             ]
           },
-          "hideLocked": true
+          "hideLocked": true,
+          "result": [
+            {
+              "text": "Ти виходиш на ґанок. Вогні на перевалі ближчають. Мама стоїть поруч і тримає тебе за руку.",
+              "bg": "backgrounds/station_bombing_1944.webp",
+              "character": "characters/mother.webp"
+            }
+          ]
         },
         {
           "text": "Зустрічати їх",
@@ -3396,7 +4039,14 @@
               "father_dead"
             ]
           },
-          "hideLocked": true
+          "hideLocked": true,
+          "result": [
+            {
+              "text": "Ти виходиш на ґанок. Вогні на перевалі ближчають. Мама стоїть поруч і тримає тебе за руку.",
+              "bg": "backgrounds/station_bombing_1944.webp",
+              "character": "characters/mother.webp"
+            }
+          ]
         }
       ]
     },
@@ -3564,21 +4214,39 @@
           "nextSceneId": "RETURN",
           "effects": {
             "resilience": 1
-          }
+          },
+          "result": [
+            {
+              "text": "Ти працюєш мовчки. Вагонетки йдуть з гори, гальмо скрипить.",
+              "character": null
+            }
+          ]
         },
         {
           "text": "Сходити до вдів і віддати свою пайку",
           "nextSceneId": "RETURN",
           "effects": {
             "humanity": 1
-          }
+          },
+          "result": [
+            {
+              "text": "Вдова бере твою пайку, кивнувши, і нічого не каже. Діти дивляться на хліб, не на тебе.",
+              "character": null
+            }
+          ]
         },
         {
           "text": "Запам'ятати наглядача: колись прийде і його черга",
           "nextSceneId": "RETURN",
           "effects": {
             "wits": 1
-          }
+          },
+          "result": [
+            {
+              "text": "Ти запам'ятовуєш його обличчя: шрам на підборідді, золотий зуб. Колись знадобиться.",
+              "character": null
+            }
+          ]
         }
       ]
     },
@@ -3619,6 +4287,13 @@
           "setFlags": [
             "adv41b",
             "kitchen_widow"
+          ],
+          "result": [
+            {
+              "text": "Ти пишеш до дирекції залізниці до ночі. Бойчиха сидить поруч і тримає на колінах чоловікову кашкет, ніби він от-от прийде.",
+              "bg": "backgrounds/kitchen_office_1941.webp",
+              "character": null
+            }
           ]
         },
         {
@@ -3631,6 +4306,13 @@
           "setFlags": [
             "adv41b",
             "kitchen_boy"
+          ],
+          "result": [
+            {
+              "text": "Ти пишеш довідку, і хлопець з Ясениці дивиться на кожну літеру, ніби від неї залежить його життя. Так воно і є.",
+              "bg": "backgrounds/kitchen_office_1941.webp",
+              "character": null
+            }
           ]
         },
         {
@@ -3643,6 +4325,13 @@
           "setFlags": [
             "adv41b",
             "kitchen_shultz"
+          ],
+          "result": [
+            {
+              "text": "Шульц кладе цукор на стіл і довго розповідає, як совіти забрали в нього крамницю. Мама вже пече.",
+              "bg": "backgrounds/kitchen_office_1941.webp",
+              "character": null
+            }
           ]
         },
         {
@@ -3650,6 +4339,12 @@
           "nextSceneId": "a5_adv_01b",
           "setFlags": [
             "kitchen_hr"
+          ],
+          "result": [
+            {
+              "text": "Гриценко гасить цигарку об лавку й підводиться.\n— Консультацію? — Він сміється. — Ні, адвокате. Я сам консультую.",
+              "character": "characters/hrytsenko.webp"
+            }
           ]
         }
       ]
@@ -3673,6 +4368,12 @@
             "adv41b",
             "kitchen_widow",
             "kitchen_boy"
+          ],
+          "result": [
+            {
+              "text": "Ти береш усіх трьох. Мама приносить чаю й дивиться на тебе з тривогою, яку не ховає.",
+              "character": "characters/mother.webp"
+            }
           ]
         },
         {
@@ -3684,6 +4385,12 @@
           "setFlags": [
             "adv41b",
             "kitchen_shultz"
+          ],
+          "result": [
+            {
+              "text": "Ти береш тільки Шульца. Бойчиха й хлопець ідуть мовчки, і їхні кроки ще довго чути на сходах.",
+              "character": null
+            }
           ]
         }
       ]
@@ -3799,6 +4506,12 @@
           },
           "setFlags": [
             "david_sent"
+          ],
+          "result": [
+            {
+              "text": "Давид бере хліб і гроші. Слухає дорогу, кивнувши.\n— Сянки, — повторює він. — Я запам'ятаю. Дякую, що не збрехав.",
+              "character": "characters/david_1942.webp"
+            }
           ]
         },
         {
@@ -3827,6 +4540,12 @@
           "setFlags": [
             "adv42",
             "david_escaped"
+          ],
+          "result": [
+            {
+              "text": "Листівка горить у печі. Угорська марка скручується останньою.",
+              "character": null
+            }
           ]
         },
         {
@@ -3839,6 +4558,12 @@
             "adv42",
             "david_escaped",
             "david_card"
+          ],
+          "result": [
+            {
+              "text": "Ти ховаєш листівку в ікону, за скло. Мама бачить і нічого не каже.",
+              "character": "characters/mother.webp"
+            }
           ]
         }
       ]
@@ -3861,6 +4586,12 @@
             "adv42",
             "david_caught",
             "hrytsenko_hold"
+          ],
+          "result": [
+            {
+              "text": "Гриценко називає ціну. Вона завжди та сама: усе.",
+              "character": "characters/hrytsenko.webp"
+            }
           ]
         },
         {
@@ -3873,6 +4604,12 @@
           "setFlags": [
             "adv42",
             "david_caught"
+          ],
+          "result": [
+            {
+              "text": "Ти мовчиш. Гриценко докурює, кладе кенкарту в кишеню й іде.",
+              "character": "characters/hrytsenko.webp"
+            }
           ]
         }
       ]
@@ -3890,6 +4627,12 @@
           },
           "setFlags": [
             "adv42"
+          ],
+          "result": [
+            {
+              "text": "Ти зачиняєш двері. Клямка клацає. У кухні пахне холодним чаєм.",
+              "character": null
+            }
           ]
         }
       ]
@@ -4005,6 +4748,12 @@
           "nextSceneId": "RETURN",
           "setFlags": [
             "adv42b"
+          ],
+          "result": [
+            {
+              "text": "Ти садиш айстри під вікном. Мама дивиться з ґанку й усміхається вперше за місяць.",
+              "character": "characters/mother.webp"
+            }
           ]
         }
       ]
@@ -4172,6 +4921,12 @@
           "setFlags": [
             "pros41c",
             "hrytsenko_hold"
+          ],
+          "result": [
+            {
+              "text": "Ти виходиш на сонце. Гриценко стоїть на ґанку управи й дивиться тобі вслід.",
+              "character": "characters/hrytsenko.webp"
+            }
           ]
         }
       ]
@@ -4218,7 +4973,13 @@
               "resilience": 0.04
             },
             "fail": "a5_pros_02c"
-          }
+          },
+          "result": [
+            {
+              "text": "Мішок на плечі, до канави, назад. Пломба дзенькає.",
+              "character": null
+            }
+          ]
         },
         {
           "text": "Підійти до вартового з цигарками й заговорити про Відень, поки інші носять",
@@ -4256,6 +5017,12 @@
           },
           "setFlags": [
             "flour42"
+          ],
+          "result": [
+            {
+              "text": "Ти стоїш на стрілці й слухаєш ніч. Вартовий курить. Двічі свистіти не доводиться.",
+              "character": null
+            }
           ]
         }
       ]
@@ -4293,6 +5060,12 @@
           "setFlags": [
             "pros42",
             "flour_caught"
+          ],
+          "result": [
+            {
+              "text": "Ти вивертаєш кишені. Німець рахує, хмикає й махає рукою.",
+              "character": null
+            }
           ]
         },
         {
@@ -4305,6 +5078,12 @@
           "setFlags": [
             "pros42",
             "flour_caught"
+          ],
+          "result": [
+            {
+              "text": "Тиждень у підвалі станції. Батько щодня приносить хліб і просовує крізь віконце.",
+              "character": "characters/father_switchman.webp"
+            }
           ]
         }
       ]
@@ -4337,6 +5116,12 @@
           "setFlags": [
             "pros42b",
             "easter42_egg"
+          ],
+          "result": [
+            {
+              "text": "Мама тримає криву писанку з козою й сміється, витираючи очі.\n— Ти завжди малював кіз гірше за всіх, — каже вона. — Збережу.",
+              "character": "characters/mother.webp"
+            }
           ]
         },
         {
@@ -4348,6 +5133,12 @@
           "setFlags": [
             "pros42b",
             "easter42_fight"
+          ],
+          "result": [
+            {
+              "text": "Ганнуся верещить, коли її писанка тріскає. Тоді регоче й б'є твою, і обидві тріскають.",
+              "character": "characters/hannusia.webp"
+            }
           ]
         },
         {
@@ -4360,6 +5151,12 @@
           "setFlags": [
             "pros42b",
             "easter42_widow"
+          ],
+          "result": [
+            {
+              "text": "Волошиниха відчиняє не одразу. Бере паску й тримає її, як дитину.\n— Христос воскрес, — каже вона. — Христос воскрес, синку.",
+              "character": null
+            }
           ]
         }
       ]
@@ -4412,7 +5209,13 @@
               "flour42": 0.15
             },
             "fail": "a5_pros_03c"
-          }
+          },
+          "result": [
+            {
+              "text": "Ти говориш правду: кого вимагав, кого рятував, кого не встиг. Ватра тріщить.",
+              "character": null
+            }
+          ]
         },
         {
           "text": "«Я вам корисніший живий: знаю совітські кодекси, знаю, як вони судять»",
@@ -4430,7 +5233,13 @@
               "wits": 0.05
             },
             "fail": "a5_pros_03c"
-          }
+          },
+          "result": [
+            {
+              "text": "Ти говориш про кодекси, про совітські суди. Хтось у темряві сміється.",
+              "character": null
+            }
+          ]
         },
         {
           "text": "Мовчати. Хай судять, як уміють",
@@ -4440,6 +5249,12 @@
           },
           "setFlags": [
             "forest_silent"
+          ],
+          "result": [
+            {
+              "text": "Ти мовчиш. Ніж об камінь перестає точитися.",
+              "character": null
+            }
           ]
         }
       ]
@@ -4579,6 +5394,12 @@
           },
           "setFlags": [
             "c3_bribe"
+          ],
+          "result": [
+            {
+              "text": "Ти береш кошик. Іван кланяється й виходить, обережно причинивши двері.",
+              "character": "characters/ivan_hutsuliak.webp"
+            }
           ]
         },
         {
@@ -4589,6 +5410,12 @@
           },
           "setFlags": [
             "c3_refused"
+          ],
+          "result": [
+            {
+              "text": "Іван червоніє й забирає кошик.\n— У церкву, — повторює він. — Ну, понесу в церкву.",
+              "character": "characters/ivan_hutsuliak.webp"
+            }
           ]
         },
         {
@@ -4606,7 +5433,13 @@
             "c3_bribe",
             "c3_sly"
           ],
-          "hideLocked": true
+          "hideLocked": true,
+          "result": [
+            {
+              "text": "Ти ставиш кошик під стіл і нічого не кажеш. Іван дивиться довго, тоді виходить.",
+              "character": "characters/ivan_hutsuliak.webp"
+            }
+          ]
         }
       ]
     },
@@ -4782,6 +5615,12 @@
           },
           "setFlags": [
             "shapiro_deed"
+          ],
+          "result": [
+            {
+              "text": "Ти пишеш дрібно, латиною: «Possessio familiae Szapiro». Рахеля дивиться на рядок і киває.\n— Колись прочитають, — каже вона.",
+              "character": null
+            }
           ]
         },
         {
@@ -4792,6 +5631,12 @@
           },
           "setFlags": [
             "shapiro_refused"
+          ],
+          "result": [
+            {
+              "text": "Рахеля стоїть ще хвилину. Тоді йде, і з її відра хлюпає вода на підлогу.",
+              "character": null
+            }
           ]
         },
         {
@@ -4803,6 +5648,12 @@
           },
           "setFlags": [
             "shapiro_fed"
+          ],
+          "result": [
+            {
+              "text": "У коморі Рахеля їсть хліб стоячи, швидко, ховаючи крихти в долоню.",
+              "character": null
+            }
           ]
         }
       ]
@@ -4828,6 +5679,12 @@
           "setFlags": [
             "c4_lishchuk",
             "c4_bribe"
+          ],
+          "result": [
+            {
+              "text": "Ліщук кладе гроші на стіл. Учитель Остап виходить, не попрощавшись.",
+              "character": "characters/treuhander.webp"
+            }
           ]
         },
         {
@@ -4847,7 +5704,13 @@
               "wits": 0.03
             },
             "fail": "a5_jud_c4f"
-          }
+          },
+          "result": [
+            {
+              "text": "Ти пишеш ухвалу на користь кооперативи.",
+              "character": "characters/treuhander.webp"
+            }
+          ]
         },
         {
           "text": "Відмовитися ухвалювати: «Питання власності не обговорюється — отже, суд не компетентний»",
@@ -4858,6 +5721,12 @@
           },
           "setFlags": [
             "c4_refused"
+          ],
+          "result": [
+            {
+              "text": "Треугендер дивиться на тебе з подивом, а тоді з повагою.\n— Розумно, — каже він. — Небезпечно, але розумно.",
+              "character": "characters/treuhander.webp"
+            }
           ]
         }
       ]
@@ -5138,6 +6007,13 @@
             "jud43",
             "wedding_starosta",
             "wedding_wit"
+          ],
+          "result": [
+            {
+              "text": "Ти торгуєшся так, ніби на кону корчма, з посиланнями на звичаї й прецеденти. Дружби регочуть і віддають молоду за пляшку й пісню.",
+              "bg": "backgrounds/winter_wedding_1943.webp",
+              "character": null
+            }
           ]
         },
         {
@@ -5151,6 +6027,13 @@
             "jud43",
             "wedding_starosta",
             "wedding_song"
+          ],
+          "result": [
+            {
+              "text": "Ти співаєш, і голос виходить кращим, ніж сам від себе чекав. Молода плаче, Дмитро тебе обіймає.",
+              "bg": "backgrounds/winter_wedding_1943.webp",
+              "character": null
+            }
           ]
         },
         {
@@ -5164,6 +6047,13 @@
             "jud43",
             "wedding_starosta",
             "wedding_paid"
+          ],
+          "result": [
+            {
+              "text": "Гроші зникають у дружбів швидко, без розмов. Ворота відчиняються. Молода чомусь ображена.",
+              "bg": "backgrounds/winter_wedding_1943.webp",
+              "character": null
+            }
           ]
         }
       ]
@@ -5191,6 +6081,12 @@
           "setFlags": [
             "mil41",
             "lyosha_hidden"
+          ],
+          "result": [
+            {
+              "text": "Дід Юра дивиться на Льошу довго, тоді махає рукою.\n— У колибі місце є, — каже він. — Хлопець як хлопець. Ще й льотчик.",
+              "character": "characters/did_yura.webp"
+            }
           ]
         },
         {
@@ -5203,6 +6099,12 @@
             "mil41",
             "lyosha_east",
             "tt_pistol"
+          ],
+          "result": [
+            {
+              "text": "Льоша бере хліб, віддає пістолет і довго дивиться на схід, де ще далеко гримить.",
+              "character": "characters/lyosha.webp"
+            }
           ]
         },
         {
@@ -5215,6 +6117,12 @@
             "mil41",
             "shkas_forest",
             "lyosha_pow"
+          ],
+          "result": [
+            {
+              "text": "Ви з хлопцями знімаєте кулемети, поки Льоша сидить на крилі й дивиться, як розбирають його літак.",
+              "character": "characters/lyosha.webp"
+            }
           ]
         },
         {
@@ -5226,6 +6134,12 @@
           "setFlags": [
             "mil41",
             "plane_map"
+          ],
+          "result": [
+            {
+              "text": "Мапа шелестить за пазухою. Червоні стрілки, аеродроми, позначки олівцем.",
+              "character": null
+            }
           ]
         }
       ]
@@ -5263,7 +6177,13 @@
               "trained": 0.1
             },
             "fail": "a5_mx_ammo2"
-          }
+          },
+          "result": [
+            {
+              "text": "Пісок сиплеться в буксу легко, як цукор у чай.",
+              "character": null
+            }
+          ]
         },
         {
           "text": "Попросити батька переставити стрілку не на ту колію. Батько знає, як",
@@ -5280,7 +6200,13 @@
           "chance": {
             "base": 0.7,
             "fail": "a5_mx_ammo2"
-          }
+          },
+          "result": [
+            {
+              "text": "Батько слухає, кивнувши.\n— Не та колія, — каже він. — Я сорок років ставлю ту. Раз можна й не ту.",
+              "character": "characters/father_switchman.webp"
+            }
+          ]
         },
         {
           "text": "Сказати Стефкові: «Не на станції. Тут люди. Беріть на перегоні, в лісі»",
@@ -5291,6 +6217,12 @@
           "setFlags": [
             "mil42",
             "ammo_forest"
+          ],
+          "result": [
+            {
+              "text": "Стефко хмикає.\n— На перегоні, — повторює він. — Ну, добре. Але там охорона.",
+              "character": "characters/stefko.webp"
+            }
           ]
         }
       ]
@@ -5335,6 +6267,12 @@
           "setFlags": [
             "mil43e",
             "mg42_taught"
+          ],
+          "result": [
+            {
+              "text": "За церквою ти міняєш ствол за шість секунд. Хлопці дивляться з відкритими ротами. Стефко сміється.\n— Ну от. Тепер і Великдень.",
+              "character": "characters/stefko.webp"
+            }
           ]
         },
         {
@@ -5346,6 +6284,13 @@
           "setFlags": [
             "mil43e",
             "easter43_home"
+          ],
+          "result": [
+            {
+              "text": "Мама розговляється з тобою, і за столом тихо й тепло. Кулемет почекає.",
+              "bg": "backgrounds/easter_1942_home.webp",
+              "character": "characters/mother.webp"
+            }
           ]
         }
       ]
@@ -5381,6 +6326,13 @@
           "setFlags": [
             "mil43",
             "school_weapons"
+          ],
+          "result": [
+            {
+              "text": "Хлопці розбирають ППШ із зав'язаними очима. На третій день Петрусь робить це швидше за тебе.",
+              "bg": "backgrounds/forest_school_1943.webp",
+              "character": null
+            }
           ]
         },
         {
@@ -5393,6 +6345,13 @@
           "setFlags": [
             "mil43",
             "school_demo"
+          ],
+          "result": [
+            {
+              "text": "Ти малюєш на дошці рейку, міст, тунель. Хлопці слухають, затамувавши подих.",
+              "bg": "backgrounds/forest_school_1943.webp",
+              "character": null
+            }
           ]
         },
         {
@@ -5405,6 +6364,13 @@
           "setFlags": [
             "mil43",
             "school_topo"
+          ],
+          "result": [
+            {
+              "text": "Ти ведеш хлопців на хребет і вчиш читати гори: де вода, де стежка, де пастка.",
+              "bg": "backgrounds/retreat_pass_1939.webp",
+              "character": null
+            }
           ]
         }
       ]
@@ -5432,6 +6398,12 @@
           },
           "setFlags": [
             "ms42_greta"
+          ],
+          "result": [
+            {
+              "text": "Ти береш скальпель. Келлер за стіною замовкає.",
+              "character": "characters/hauptmann_keller.webp"
+            }
           ]
         },
         {
@@ -5443,6 +6415,12 @@
           },
           "setFlags": [
             "ms42_boy"
+          ],
+          "result": [
+            {
+              "text": "Ти береш хлопця на стіл. Келлер дивиться на тебе з порога й нічого не каже.",
+              "character": "characters/hauptmann_keller.webp"
+            }
           ]
         },
         {
@@ -5464,7 +6442,13 @@
               "nowicki_scalpel": 0.15
             },
             "fail": "a5_ms_01x"
-          }
+          },
+          "result": [
+            {
+              "text": "Мама тримає лампу. Ти працюєш, не підводячи голови.",
+              "character": "characters/mother.webp"
+            }
+          ]
         }
       ]
     },
@@ -5723,7 +6707,13 @@
               "wits": 0.03
             },
             "fail": "a5_mc_weigl_x"
-          }
+          },
+          "result": [
+            {
+              "text": "Ти йдеш просто на патруль з аусвайсом у витягнутій руці.",
+              "character": null
+            }
+          ]
         },
         {
           "text": "Сховати ампули в коробочку з вошами на стегні. Туди ніхто не полізе",
@@ -5733,6 +6723,12 @@
           },
           "setFlags": [
             "mc42_lice"
+          ],
+          "result": [
+            {
+              "text": "Ампули лягають у коробочку з вошами. Вони лоскочуть стегно крізь бинт.",
+              "character": null
+            }
           ]
         },
         {
@@ -5743,6 +6739,12 @@
           },
           "setFlags": [
             "mc42_empty"
+          ],
+          "result": [
+            {
+              "text": "Ти їдеш назад з порожньою сумкою. Вайгль на прощання лише киває.",
+              "character": "characters/prof_weigl.webp"
+            }
           ]
         }
       ]
@@ -5864,7 +6866,13 @@
               "ma39_operate": 0.1
             },
             "fail": "a5_ma_bunker_x"
-          }
+          },
+          "result": [
+            {
+              "text": "Ти робиш розріз. Лампи коптять.",
+              "character": null
+            }
+          ]
         },
         {
           "text": "«Не знаю». Прочистити рану, закрити й чекати, як учили в санітарному потязі",
@@ -5881,7 +6889,13 @@
               "resilience": 0.03
             },
             "fail": "a5_ma_bunker_x"
-          }
+          },
+          "result": [
+            {
+              "text": "Ти чистиш рану, закриваєш і сідаєш чекати.",
+              "character": null
+            }
+          ]
         }
       ]
     },
@@ -5957,6 +6971,12 @@
           "setFlags": [
             "med43a",
             "ma43_signal"
+          ],
+          "result": [
+            {
+              "text": "Командир киває.\n— Знак у вікні. Горщик з геранню — можна. Без герані — ні.",
+              "character": null
+            }
           ]
         },
         {
@@ -5968,6 +6988,12 @@
           "setFlags": [
             "med43a",
             "ma43_refuse"
+          ],
+          "result": [
+            {
+              "text": "Командир довго мовчить.\n— Мати, — повторює він. — У всіх мати. Іди, доктор.",
+              "character": null
+            }
           ]
         }
       ],
@@ -6013,6 +7039,13 @@
           "setFlags": [
             "adv43a",
             "xmas43_vertep"
+          ],
+          "result": [
+            {
+              "text": "Колядники п'ють Шульців ром і співають ще одну, гучніше. Ірод цього разу без корони.",
+              "character": null,
+              "sfx": "carol"
+            }
           ]
         },
         {
@@ -6025,6 +7058,12 @@
           "setFlags": [
             "adv43a",
             "xmas43_widow"
+          ],
+          "result": [
+            {
+              "text": "Бойчиха сідає за стіл і довго нічого не їсть. Тоді їсть усе, і плаче, і просить вибачення.",
+              "character": null
+            }
           ]
         },
         {
@@ -6035,6 +7074,14 @@
           },
           "setFlags": [
             "adv43a"
+          ],
+          "result": [
+            {
+              "text": "Усі сплять. Ти сидиш біля вікна й слухаєш, як тріщить мороз у саду.",
+              "bg": "backgrounds/home_kitchen_winter.webp",
+              "character": null,
+              "fx": "snow"
+            }
           ]
         }
       ]
@@ -6154,6 +7201,12 @@
           },
           "setFlags": [
             "kripo_silent"
+          ],
+          "result": [
+            {
+              "text": "Ти мовчиш. Офіцер Кріпо дивиться на тебе з розумінням, як колега.\n— Ну що ж, — каже він. — Доведу сам.",
+              "character": "characters/kripo_officer.webp"
+            }
           ]
         }
       ]
@@ -6170,6 +7223,12 @@
           "nextSceneId": "RETURN",
           "setFlags": [
             "adv43b"
+          ],
+          "result": [
+            {
+              "text": "Пиріжок вистиг. Ти віддаєш його собаці на станції в Перевалі.",
+              "character": null
+            }
           ]
         }
       ]
@@ -6191,6 +7250,12 @@
           "setFlags": [
             "adv43b",
             "hrytsenko_hold"
+          ],
+          "result": [
+            {
+              "text": "Гриценко усміхається.\n— Все, адвокате. Я ж казав.",
+              "character": "characters/hrytsenko.webp"
+            }
           ]
         },
         {
@@ -6204,6 +7269,12 @@
           "setFlags": [
             "adv43b",
             "hr_spat"
+          ],
+          "result": [
+            {
+              "text": "Ти плюєш. Гриценко дивиться на плювок, тоді на тебе, і записує щось у книжечку.",
+              "character": "characters/hrytsenko.webp"
+            }
           ]
         }
       ]
