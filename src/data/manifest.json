@@ -366,22 +366,47 @@
       "flags": {
         "irena_friend": 2,
         "irena_walk": 1,
-        "irena_dance": 2
+        "irena_dance": 2,
+        "irena_promise": 1,
+        "irena_jazz": 1,
+        "irena_saved": 2,
+        "irena_fiancee": 3,
+        "irena_coat": 2,
+        "irena_dance40": 1,
+        "irena_castle": 2,
+        "irena_complaint": 1
       }
     },
     "slavko": {
       "name": "Славко",
       "flags": {
         "slavko_friend": 2,
-        "walked_out": 1
-      }
+        "walked_out": 1,
+        "slavko_toast": 1,
+        "slavko_defended": 2,
+        "slavko_mercy": 1,
+        "slavko_formal": -1,
+        "slavko_betrayed": -4,
+        "slavko_camp": 2,
+        "slavko_escaped": 3,
+        "adv_formal45": -1
+      },
+      "dead": "slavko_dead"
     },
     "david": {
       "name": "Давид",
       "flags": {
         "david_friend": 2,
         "david_ball": 2,
-        "left_ball": 1
+        "left_ball": 1,
+        "david_address": 1,
+        "david_wedding": 1,
+        "david_oath": 2,
+        "david_forged": 3,
+        "david_hidden": 2,
+        "david_father": 2,
+        "david_sent": -2,
+        "david_card": 1
       }
     },
     "witek": {
@@ -396,6 +421,28 @@
       "flags": {
         "oles_friend": 2,
         "carol_barracks": 1
+      }
+    },
+    "zenek": {
+      "name": "Зенек",
+      "flags": {
+        "zenek_cap": 1,
+        "zenek_father": 2,
+        "zenek_owes": 2,
+        "zenek_respect": 1,
+        "zenek_hates": -3,
+        "zenek_refused": -1,
+        "zenek_paid": 1
+      }
+    },
+    "hrytsenko": {
+      "name": "Гриценко",
+      "flags": {
+        "hrytsenko_hold": -2,
+        "hr_spat": -1,
+        "hr_defended": 2,
+        "hr_refused": -1,
+        "hr_sabotage": -2
       }
     }
   }
