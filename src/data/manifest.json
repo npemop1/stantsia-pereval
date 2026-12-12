@@ -265,7 +265,10 @@
         "mail_in": 1,
         "mail_police": -4,
         "petro_jail_visit": 2,
-        "petro_jail_left": -1
+        "petro_jail_left": -1,
+        "petro_10y": -4,
+        "petro_shtraf": 1,
+        "petro_freed44": 3
       }
     },
     "hannusia": {
@@ -275,7 +278,10 @@
         "hannusia_study": 1,
         "hannusia_home": 3,
         "hannusia_ost": -2,
-        "andriy_ost": 3
+        "andriy_ost": 3,
+        "easter42_fight": 1,
+        "hannusia_promise45": 2,
+        "snow_dance45": 2
       }
     },
     "mother": {
@@ -284,7 +290,8 @@
         "mother_quarrel": -2,
         "mother_xmas": 2,
         "mother_shield": 1,
-        "raft": 1
+        "raft": 1,
+        "easter42_egg": 1
       }
     },
     "yura": {
@@ -389,7 +396,11 @@
         "slavko_betrayed": -4,
         "slavko_camp": 2,
         "slavko_escaped": 3,
-        "adv_formal45": -1
+        "adv_formal45": -1,
+        "slavko_pros_saved": 3,
+        "slavko_told": 2,
+        "slavko_accused": -4,
+        "slavko_recusal": -1
       },
       "dead": "slavko_dead"
     },
@@ -442,7 +453,26 @@
         "hr_spat": -1,
         "hr_defended": 2,
         "hr_refused": -1,
-        "hr_sabotage": -2
+        "hr_sabotage": -2,
+        "pros_salute": 1,
+        "pros_paid_list": -1,
+        "pros_defied": -2
+      }
+    },
+    "mitka": {
+      "name": "Митро Кишка",
+      "flags": {
+        "mitka_friend": 3,
+        "mitka_political": -4,
+        "mitka_criminal": 1,
+        "pros_list_stolen": 2
+      }
+    },
+    "jadzia": {
+      "name": "Пані Ядзя",
+      "flags": {
+        "flat_jadzia": 2,
+        "flat_photos": 1
       }
     }
   }
