@@ -550,7 +550,7 @@
       "bg": "backgrounds/smuggler_path_1940.webp",
       "character": "characters/did_yura.webp",
       "speaker": "Дід Юра",
-      "ambient": "audio/ambient_forest.mp3",
+      "ambient": "audio/ambient_wind.mp3",
       "pages": [
         {
           "text": "— На Угорщину, — каже дід. — Як у тридцять сьомому, тільки тепер там не чехи, а мадяри, а тут не поляки, а совіти. Стежка та сама. Гори не знають, хто в долині за владу.",

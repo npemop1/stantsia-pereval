@@ -1,8 +1,8 @@
 import { CONFIG } from './config.js';
 import { loadManifest, getScene, actTitle, actEpigraph, newState, meetsRequires, isHidden, chanceOf, applyChoice, canChoose, redirectOf, fixState, choiceHints, professionLabel, statsMeta, endingsMeta, choiceRelations, relationsOf, endingHints } from './engine.js';
-import { initTelegram, haptic, buyWithStars, testPayments } from './tg.js';
+import { initTelegram, haptic, hapticNote, HAPTIC_KEY, buyWithStars, testPayments } from './tg.js';
 import { icon } from './icons.js';
-import { initAudio, playAmbient, sfx, isMuted, toggleMuted } from './audio.js';
+import { initAudio, playAmbient, playMusic, volumes, setVolume, sfx, isMuted, toggleMuted } from './audio.js';
 
 const $ = (id) => document.getElementById(id);
 const ROMAN = ['I', 'II', 'III', 'IV', 'V', 'VI'];
@@ -218,6 +218,7 @@ async function show(id, prevStats, intro = false) {
   const pgAmb = pageList.slice(0, reading ? state.page + 1 : pageList.length).filter((p) => typeof p === 'object' && 'ambient' in p).pop();
   playAmbient(pgAmb ? pgAmb.ambient : scene.ambient);
   if (pg?.sfx) setTimeout(() => sfx(pg.sfx), 700);
+  else if (scene.sfx && prevStats && state.page === 0) setTimeout(() => sfx(scene.sfx), 700); // звук сцени — лише при вході в неї
   if (scene.date) { state.date = scene.date; save(); }
   $('date').textContent = state.date || '';
   document.body.dataset.season = seasonOf(state.date);
@@ -247,7 +248,7 @@ async function show(id, prevStats, intro = false) {
     $('text').textContent = scene.text.replace(/\n*Продовження[^\n]*у роботі\.?/, '').trim();
     box.append(note('Далі буде. Ця гілка ще пишеться: спробуй інший вибір або інший шлях.', 'beta'));
   }
-  if (endings[id]) { markEnding(id); setTimeout(() => sfx('ending'), 700); box.append(note(`Фінал «${endings[id]}»`)); }
+  if (endings[id]) { markEnding(id); hapticNote('warning'); setTimeout(() => sfx('ending'), 700); box.append(note(`Фінал «${endings[id]}»`)); }
   const list = scene.choices.filter((c) => !isHidden(c, state));
   list.forEach((c, i) => box.append(card(c, canChoose(c, state), i)));
   if (scene.exam && isReal() && state.hintShown !== id) box.append(card({ text: 'Підказка: яка відповідь правильна', hint: true }, true, list.length));
@@ -297,7 +298,7 @@ function actSummary(act) {
     <button data-a="go" class="pay">Далі</button>
   </div>`;
   modal.hidden = false;
-  sfx('chapter');
+  sfx('chapter'); hapticNote('success');
   return new Promise((done) => {
     modal.onclick = (e) => {
       if (e.target.closest('[data-a]')?.dataset.a !== 'go') return;
@@ -404,6 +405,8 @@ async function choose(choice, btn) {
   state.history = [...history, before].slice(-30);
   logPush({ s: $('speaker').hidden ? '' : $('speaker').textContent, t: $('text').textContent, c: choice.text, a: currentAct, k: !!(choice.setFlags?.length || choice.setProfession || choice.setTitle) });
   applyChoice(choice, state);
+  if (choice.chance && state.sceneId === choice.chance.fail) hapticNote('error');
+  else if (choice.setFlags?.length || choice.setProfession || choice.chance) haptic('medium');
   await wait(450); // інші вибори гаснуть, діалог іде вниз
   try { await show(state.sceneId, prev); }
   catch (err) {
@@ -480,6 +483,9 @@ function openMenu(view = 'main') {
       <div class="modal-title">Налаштування</div>
       <div class="set-row"><span>Розмір тексту</span><div class="seg">${FS.map((_, i) => `<button data-a="fs_${i}" class="${ui.fs === i ? 'on' : ''}" style="font-size:${12 + i * 2}px">А</button>`).join('')}</div></div>
       <div class="set-row"><span>Пауза на картинці перед текстом</span><div class="seg">${PAUSES.map(([, l], i) => `<button data-a="pause_${i}" class="${ui.pause === i ? 'on' : ''}">${l}</button>`).join('')}</div></div>
+      ${[['music', 'Музика'], ['amb', 'Звуки місця'], ['sfx', 'Ефекти']].map(([k, l]) =>
+        `<label class="set-row"><span>${l}</span><input type="range" min="0" max="100" step="5" data-v="${k}" value="${Math.round(volumes()[k] * 100)}"></label>`).join('')}
+      <button data-a="haptic">Вібрація: ${localStorage.getItem(HAPTIC_KEY) === '1' ? 'вимкнено' : 'увімкнено'}</button>
       ${isReal() ? '' : `<button data-a="hints">Підказки статів: ${hintsOff ? 'вимкнено' : 'увімкнено'}</button>`}
       <p class="set-sample">Сніг ліг на колію ще звечора, і стрілочник Мельничук довго стояв на ґанку, курив і слухав, чи не йде товарний.</p>
       <button data-a="${onTitleNow() ? 'close' : 'main'}">Назад</button>
@@ -510,6 +516,11 @@ function openMenu(view = 'main') {
     img.onerror = () => { srcs.shift(); if (srcs.length) img.src = srcs[0]; else img.hidden = true; };
     img.src = srcs[0];
   }
+  modal.oninput = (e) => {
+    const k = e.target.dataset?.v;
+    if (k) setVolume(k, e.target.value / 100);
+  };
+  modal.onchange = (e) => { if (e.target.dataset?.v === 'sfx') sfx('choice'); };
   if (view === 'log') { const l = $('logList'); l.scrollTop = l.scrollHeight; }
   modal.onclick = (e) => {
     const a = e.target.closest('[data-a]')?.dataset.a;
@@ -519,6 +530,11 @@ function openMenu(view = 'main') {
       hintsOff = !hintsOff;
       localStorage.setItem(HINTS_KEY, hintsOff ? '1' : '0');
       if (!onTitleNow()) show(state.sceneId, null); // перемалювати кнопки
+      return openMenu('settings');
+    }
+    if (a === 'haptic') {
+      localStorage.setItem(HAPTIC_KEY, localStorage.getItem(HAPTIC_KEY) === '1' ? '0' : '1');
+      haptic('medium');
       return openMenu('settings');
     }
     if (a?.startsWith('fs_') || a?.startsWith('pause_')) {
@@ -645,10 +661,12 @@ function titleScreen(saved) {
     catch (err) { console.error(err); state = newState(); await show(state.sceneId, null, true); }
   };
   titleScreen.stop = stopSnow;
+  playMusic('audio/music_title.mp3');
 }
 
 function leaveTitle(stopSnow = titleScreen.stop) {
   $('title').classList.add('out');
+  playMusic(null);
   setTimeout(() => { stopSnow?.(); $('title').hidden = true; }, 1300);
 }
 

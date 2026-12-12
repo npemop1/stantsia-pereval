@@ -8228,7 +8228,8 @@
           "text": "Свята минають",
           "nextSceneId": "RETURN"
         }
-      ]
+      ],
+      "sfx": "bell"
     },
     {
       "id": "a2_drv_01",
@@ -8272,7 +8273,7 @@
       "id": "a2_drv_02",
       "date": "Зима 1936",
       "bg": "backgrounds/pereval_winter_fog.webp",
-      "ambient": "audio/ambient_mountains.mp3",
+      "ambient": "audio/ambient_train.mp3",
       "character": "characters/hoffman.webp",
       "pages": [
         {
@@ -8320,7 +8321,7 @@
       "id": "a2_drv_03",
       "date": "Літо 1937",
       "bg": "backgrounds/polonyna_summer_1932.webp",
-      "ambient": "audio/ambient_mountains.mp3",
+      "ambient": "audio/ambient_train.mp3",
       "character": "characters/yaryna.webp",
       "pages": [
         {
@@ -8463,7 +8464,8 @@
             "drv_decoy"
           ]
         }
-      ]
+      ],
+      "sfx": "whistle"
     },
     {
       "id": "a2_drv_end",

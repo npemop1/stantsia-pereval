@@ -6,7 +6,18 @@ const MUTE_KEY = 'pereval_muted';
 const FADE = 1.5;          // сек, перехід між ембієнтами
 const AMBIENT_VOL = 0.5;
 const SFX_VOL = 0.7;
-const SFX = { click: 'audio/sfx_click.mp3', choice: 'audio/sfx_choice.mp3', page: 'audio/sfx_page.mp3', reveal: 'audio/sfx_reveal.mp3', ending: 'audio/sfx_ending.mp3', chapter: 'audio/sfx_chapter.mp3', cry: 'audio/sfx_cry.mp3' };
+const SFX = { click: 'audio/sfx_click.mp3', choice: 'audio/sfx_choice.mp3', page: 'audio/sfx_page.mp3', reveal: 'audio/sfx_reveal.mp3', ending: 'audio/sfx_ending.mp3', chapter: 'audio/sfx_chapter.mp3', cry: 'audio/sfx_cry.mp3',
+  whistle: 'audio/sfx_whistle.mp3', siren: 'audio/sfx_siren.mp3', bell: 'audio/sfx_bell.mp3' };
+const LOOPED = new Set(['click', 'choice', 'page', 'reveal', 'ending', 'chapter']); // ці вантажимо одразу, решту — коли знадобляться
+
+// Три гучності: музика (тема заставки), ембієнт, ефекти. 0..1, зберігаються між запусками.
+const VOL_KEY = 'pereval_vol_v1';
+const vol = (() => { try { return { music: 0.7, amb: 1, sfx: 1, ...JSON.parse(localStorage.getItem(VOL_KEY)) }; } catch { return { music: 0.7, amb: 1, sfx: 1 }; } })();
+let busAmb = null;
+let busMusic = null;
+let busSfx = null;
+let music = null;          // { path, src?, gain? }
+let wantedMusic = null;
 
 let ctx = null;
 let master = null;
@@ -35,10 +46,19 @@ function unlock() {
     master = ctx.createGain();
     master.gain.value = muted ? 0 : 1;
     master.connect(ctx.destination);
-    Object.values(SFX).forEach(load);
+    busAmb = bus(vol.amb); busMusic = bus(vol.music); busSfx = bus(vol.sfx);
+    Object.entries(SFX).filter(([k]) => LOOPED.has(k)).forEach(([, p]) => load(p));
     if (wanted) playAmbient(wanted);
+    if (wantedMusic) playMusic(wantedMusic);
   }
   if (ctx.state !== 'running' && !document.hidden) resume();
+}
+
+function bus(v) {
+  const g = ctx.createGain();
+  g.gain.value = v;
+  g.connect(master);
+  return g;
 }
 
 const pause = () => ctx?.suspend();
@@ -51,9 +71,10 @@ function resume() {
   setTimeout(() => {
     if (!ctx || document.hidden || ctx.state === 'running') return;
     const path = ambient?.path ?? wanted;
+    const mpath = music?.path ?? wantedMusic;
     try { ctx.close(); } catch {}
-    ctx = null; ambient = null; buffers.clear();
-    wanted = path;
+    ctx = null; ambient = null; music = null; buffers.clear();
+    wanted = path; wantedMusic = mpath;
     unlock(); // спрацює одразу або на наступному дотику
   }, 400);
 }
@@ -109,9 +130,38 @@ export async function playAmbient(path) {
   const gain = ctx.createGain();
   gain.gain.setValueAtTime(0, ctx.currentTime);
   gain.gain.linearRampToValueAtTime(AMBIENT_VOL, ctx.currentTime + FADE);
-  src.connect(gain).connect(master);
+  src.connect(gain).connect(busAmb);
   src.start(0, src.loopStart);
   Object.assign(ambient, { src, gain });
+}
+
+/** Музика заставки: той самий принцип, що й ембієнт, але свій канал і гучність. null — затихнути. */
+export async function playMusic(path) {
+  wantedMusic = path;
+  if (!ctx || music?.path === path) return;
+  fadeOut(music);
+  music = path ? { path } : null;
+  if (!path) return;
+  const buf = await load(path);
+  if (!buf || music?.path !== path) return;
+  const src = ctx.createBufferSource();
+  src.buffer = buf;
+  src.loop = true;
+  [src.loopStart, src.loopEnd] = trimSilence(buf);
+  const gain = ctx.createGain();
+  gain.gain.setValueAtTime(0, ctx.currentTime);
+  gain.gain.linearRampToValueAtTime(1, ctx.currentTime + 2.5);
+  src.connect(gain).connect(busMusic);
+  src.start(0, src.loopStart);
+  Object.assign(music, { src, gain });
+}
+
+export const volumes = () => ({ ...vol });
+export function setVolume(k, v) {
+  vol[k] = v;
+  localStorage.setItem(VOL_KEY, JSON.stringify(vol));
+  const b = { music: busMusic, amb: busAmb, sfx: busSfx }[k];
+  if (b) b.gain.setTargetAtTime(v, ctx.currentTime, 0.05);
 }
 
 export async function sfx(name) {
@@ -122,7 +172,7 @@ export async function sfx(name) {
   const gain = ctx.createGain();
   gain.gain.value = SFX_VOL;
   src.buffer = buf;
-  src.connect(gain).connect(master);
+  src.connect(gain).connect(busSfx);
   src.start();
 }
 

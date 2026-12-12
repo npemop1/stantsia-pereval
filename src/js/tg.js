@@ -17,7 +17,11 @@ export function initTelegram() {
   tg.setBackgroundColor?.('#1b1712');
 }
 
-export const haptic = (type = 'light') => tg?.HapticFeedback?.impactOccurred(type);
+// Вібрація: легкий дотик на кожному виборі, сильніший — на важливому; «сповіщення» — провал кидка, фінал, кінець акту.
+export const HAPTIC_KEY = 'pereval_haptic_off';
+const hapticOn = () => localStorage.getItem(HAPTIC_KEY) !== '1';
+export const haptic = (type = 'light') => hapticOn() && tg?.HapticFeedback?.impactOccurred(type);
+export const hapticNote = (type) => hapticOn() && tg?.HapticFeedback?.notificationOccurred(type);
 
 /** Купівля за Stars. Повертає 'paid' | 'cancelled' | 'failed' | 'pending'. */
 export async function buyWithStars(product, stars) {

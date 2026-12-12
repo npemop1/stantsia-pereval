@@ -773,7 +773,8 @@
             "ev44_ran"
           ]
         }
-      ]
+      ],
+      "sfx": "whistle"
     },
     {
       "id": "a6_ev_caught",
@@ -2316,7 +2317,8 @@
             "humanity": -1
           }
         }
-      ]
+      ],
+      "sfx": "siren"
     },
     {
       "id": "a6_dead_germany",
@@ -3322,7 +3324,8 @@
             "rail45"
           ]
         }
-      ]
+      ],
+      "sfx": "whistle"
     },
     {
       "id": "a6_rail_02",
@@ -4561,7 +4564,8 @@
             "katya_kiss"
           ]
         }
-      ]
+      ],
+      "sfx": "bell"
     },
     {
       "id": "a6_paid_nuremberg",

@@ -333,3 +333,4 @@ html, body {
 .sum-h { font: 600 11px var(--sans); letter-spacing: .14em; text-transform: uppercase; opacity: .6; margin-top: 4px; }
 .sum-list { margin: 0; padding-left: 18px; text-align: left; justify-items: start; display: grid; gap: 4px; font: 500 13.5px/1.35 var(--sans); }
 .summary .chips { justify-content: flex-start; display: flex; flex-wrap: wrap; gap: 6px; }
+.set-row input[type=range] { width: 100%; accent-color: var(--gold, #e9c46a); }
