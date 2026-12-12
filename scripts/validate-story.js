@@ -30,7 +30,7 @@ const STATS = new Set(Object.keys(manifest.stats || {}));
 const PROFS = new Set(Object.keys(manifest.professions || {}));
 const REQ_EXTRA = new Set(['profession', 'flags', 'notFlags']);
 const CHOICE_KEYS = new Set(['text', 'nextSceneId', 'effects', 'requires', 'setProfession', 'setTitle', 'setFlags', 'premium', 'chance', 'currency', 'hideLocked', 'correct', 'result', 'failResult']);
-const SCENE_KEYS = new Set(['id', 'bg', 'character', 'ambient', 'speaker', 'text', 'choices', 'redirect', 'pages', 'date', 'exam', 'sfx', 'music', 'fx', 'hit']);
+const SCENE_KEYS = new Set(['id', 'bg', 'character', 'ambient', 'speaker', 'text', 'choices', 'redirect', 'pages', 'date', 'exam', 'sfx', 'music', 'fx', 'hit', 'textBg', 'textCharacter']);
 
 for (const act of manifest.acts || []) {
   const file = path.join(DATA, act.file);
@@ -50,7 +50,7 @@ for (const act of manifest.acts || []) {
     const holders = [s, ...(s.pages || []), ...(s.choices || []).flatMap((c) => [...(c.result || []), ...(c.failResult || [])])];
     for (const h of holders) {
       if (typeof h !== 'object') continue;
-      for (const key of ['bg', 'character', 'ambient']) {
+      for (const key of ['bg', 'character', 'ambient', 'textBg', 'textCharacter']) {
         if (!h[key]) continue;
         if (!fs.existsSync(path.join(ASSETS, h[key]))) {
           const list = missingImages.get(h[key]) || [];

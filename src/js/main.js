@@ -145,7 +145,7 @@ function preloadImg(src) {
 }
 function preloadScene(id, deep) {
   getScene(id).then((s) => {
-    preloadImg(s.bg); preloadImg(s.character);
+    preloadImg(s.bg); preloadImg(s.textBg); preloadImg(s.character);
     if (deep) (s.redirect || []).forEach((r) => preloadScene(r.to, false));
   }).catch(() => {});
 }
@@ -303,9 +303,12 @@ async function show(id, prevStats, intro = false) {
   // Сторінка може змінити фон, портрет (null — сховати) і ефект; зміна тримається до кінця сцени.
   const upto = pageList.slice(0, reading ? state.page + 1 : pageList.length).filter((p) => typeof p === 'object');
   const lastOf = (k, dflt) => { const p = upto.filter((x) => k in x).pop(); return p ? p[k] : dflt; };
-  const bgChanged = setBackground(lastOf('bg', scene.bg));
-  setCharacter(lastOf('character', scene.character));
-  setFx(lastOf('fx', scene.fx), lastOf('bg', scene.bg));
+  // textBg/textCharacter — свій кадр для основного тексту сцени після сторінок прози.
+  const bgNow = !reading && scene.textBg ? scene.textBg : lastOf('bg', scene.bg);
+  const chNow = !reading && 'textCharacter' in scene ? scene.textCharacter : lastOf('character', scene.character);
+  const bgChanged = setBackground(bgNow);
+  setCharacter(chNow);
+  setFx(lastOf('fx', scene.fx), bgNow);
   const pgNow = reading ? pageList[state.page] : null;
   const who = reading ? (pgNow?.speaker || '') : scene.speaker;
   $('speaker').hidden = !who;
