@@ -11,6 +11,7 @@ let currentAct = null;
 let currentBg;
 let bgLayer = 0;
 let busy = false;
+let newHere = false; // «Нова гра+» у поточній сцені
 const wait = (ms) => new Promise((r) => setTimeout(r, ms));
 
 // Відкриті фінали живуть окремо від збереження: нова гра їх не стирає.
@@ -19,6 +20,10 @@ const openedEndings = () => { try { return JSON.parse(localStorage.getItem(ENDIN
 function markEnding(id) {
   const list = openedEndings();
   if (!list.includes(id)) { list.push(id); localStorage.setItem(ENDINGS_KEY, JSON.stringify(list)); }
+  if (state.iron) {
+    const iron = ironEndings();
+    if (!iron.includes(id)) { iron.push(id); localStorage.setItem(IRON_ENDINGS_KEY, JSON.stringify(iron)); }
+  }
   if (isReal()) {
     const real = realEndings();
     if (!real.includes(id)) { real.push(id); localStorage.setItem(REAL_ENDINGS_KEY, JSON.stringify(real)); }
@@ -27,6 +32,21 @@ function markEnding(id) {
 // Режими: «Історія» (підказки, вільний крок назад) і «Реалістичний» (іспити-квізи, без підказок, крок назад за зірки).
 const REAL_ENDINGS_KEY = 'pereval_endings_real_v1';
 const realEndings = () => { try { return JSON.parse(localStorage.getItem(REAL_ENDINGS_KEY)) || []; } catch { return []; } };
+// «Залізний» — прапорець поверх будь-якого режиму: одне збереження, без кроку назад і слотів.
+const IRON_ENDINGS_KEY = 'pereval_endings_iron_v1';
+const ironEndings = () => { try { return JSON.parse(localStorage.getItem(IRON_ENDINGS_KEY)) || []; } catch { return []; } };
+let ironPick = false; // перемикач на екрані вибору режиму
+// «Нова гра+»: які вибори гравець уже пробував (у всіх проходженнях). Після першого фіналу нові позначаються.
+const SEEN_KEY = 'pereval_seen_v1';
+const seen = new Set((() => { try { return JSON.parse(localStorage.getItem(SEEN_KEY)) || []; } catch { return []; } })());
+const seenId = (sceneId, c) => sceneId + '|' + c.text;
+function markSeen(sceneId, c) {
+  const k = seenId(sceneId, c);
+  if (seen.has(k)) return;
+  seen.add(k);
+  try { localStorage.setItem(SEEN_KEY, JSON.stringify([...seen])); } catch { /* сховище повне — не біда */ }
+}
+const ngPlus = () => ui.ngp !== false && openedEndings().length > 0;
 const PRICES = { undo: 3, hint: 2 }; // ціни ще погоджуємо
 const isReal = () => state?.mode === 'real';
 // Нова гра в обраному режимі. В «Історії» іспитів нема, тож оцінки одразу максимальні (усі дороги відкриті).
@@ -94,7 +114,7 @@ function renderStats(prev) {
   }).join('');
   const role = state.title || (state.profession === 'none' ? '' : professionLabel(state.profession));
   const prof = role ? `<span class="prof">${icon('briefcase')}<span class="role">${role}</span></span>` : '';
-  $('badge').innerHTML = prof + (testPayments ? '<span class="test">TEST</span>' : '');
+  $('badge').innerHTML = prof + (state.iron ? '<span class="iron" title="Залізний режим">🔒</span>' : '') + (testPayments ? '<span class="test">TEST</span>' : '');
 }
 
 // Музика за настроєм: поле сцени `music` ("calm"|"tension"|"battle"|"sad"|"holiday"|null), інакше — за звуком місця.
@@ -187,7 +207,7 @@ function setCharacter(src) {
 
 /** intro = true — показати заставку акту навіть без зміни акту (нова гра). */
 async function show(id, prevStats, intro = false) {
-  if (id === 'END') { state = freshState(state.mode); save(); return show(state.sceneId, null, true); }
+  if (id === 'END') { const iron = state.iron; state = freshState(state.mode); state.iron = iron; save(); return show(state.sceneId, null, true); }
   // RETURN — повернутися зі спільної сцени (свята) туди, звідки гравця перекинуло.
   if (id === 'RETURN') {
     // Адреса повернення загубилась (старе збереження) — назад туди, де гравець був перед спільною сценою.
@@ -210,9 +230,9 @@ async function show(id, prevStats, intro = false) {
   currentAct = act;
   $('app').classList.add('leaving');
   if (newAct) {
-    if (!intro && prevAct && state.page === 0) await actSummary(prevAct);
+    if (!intro && prevAct && prevAct !== actTitle('co_01') && state.page === 0) await actSummary(prevAct); // флешфорвард — не акт
     if (!state.actStart) state.actStart = { ...state.stats };
-    if (!isReal() && state.page === 0) writeSlot('auto');
+    if (!isReal() && !state.iron && state.page === 0) writeSlot('auto');
     await curtainIn(act, actEpigraph(id));
   }
 
@@ -258,7 +278,7 @@ async function show(id, prevStats, intro = false) {
     return reveal(bgChanged, newAct);
   }
   const endings = endingsMeta();
-  const canBack = (state.history || []).length > 0;
+  const canBack = !state.iron && (state.history || []).length > 0;
   // Недописана гілка: замість службового «у роботі» — чесне «далі буде».
   const stub = /у роботі/.test(scene.text);
   if (stub) {
@@ -267,6 +287,8 @@ async function show(id, prevStats, intro = false) {
   }
   if (endings[id]) { markEnding(id); hapticNote('warning'); setTimeout(() => sfx('ending'), 700); box.append(note(`Фінал «${endings[id]}»`)); }
   const list = scene.choices.filter((c) => !isHidden(c, state));
+  // Позначаємо невипробуване лише там, де гравець уже бував (бачив хоч один вибір цієї сцени).
+  newHere = ngPlus() && list.length > 1 && list.some((c) => seen.has(seenId(id, c)));
   list.forEach((c, i) => box.append(card(c, canChoose(c, state), i)));
   if (scene.exam && isReal() && state.hintShown !== id) box.append(card({ text: 'Підказка: яка відповідь правильна', hint: true }, true, list.length));
   if ((stub || endings[id]) && canBack) box.append(card(BACK, true, list.length));
@@ -354,6 +376,7 @@ function card(choice, enabled, i) {
   if (choice.chance && !hintsOff && !isReal()) chips.push(`<span class="chip chance">Шанс ${Math.round(chanceOf(choice, state) * 100)}%</span>`);
   if (choice.premium && !owned) chips.push(`<span class="chip gold">${icon('star')}${choice.premium.stars}</span>`);
   if ((choice.back && isReal()) || choice.hint) chips.push(`<span class="chip gold">${icon('star')}${choice.hint ? PRICES.hint : PRICES.undo}</span>`);
+  if (newHere && !choice.page && !choice.back && !choice.hint && !seen.has(seenId(state.sceneId, choice))) chips.unshift('<span class="chip new">нове</span>');
   if (choice.correct && state.hintShown === state.sceneId) { b.classList.add('hinted'); chips.unshift('<span class="chip pos">Правильна відповідь</span>'); }
 
   b.innerHTML = `<span class="stub">${enabled ? ROMAN[i] || i + 1 : icon('lock')}</span>
@@ -419,7 +442,8 @@ async function choose(choice, btn) {
   const prev = { ...state.stats };
   const { history = [], log = [], ...snap } = state;
   const before = JSON.stringify(snap);
-  state.history = [...history, before].slice(-30);
+  state.history = state.iron ? [] : [...history, before].slice(-30);
+  markSeen(state.sceneId, choice);
   logPush({ s: $('speaker').hidden ? '' : $('speaker').textContent, t: $('text').textContent, c: choice.text, a: currentAct, k: !!(choice.setFlags?.length || choice.setProfession || choice.setTitle) });
   applyChoice(choice, state);
   if (choice.chance && state.sceneId === choice.chance.fail) hapticNote('error');
@@ -447,7 +471,7 @@ function openMenu(view = 'main') {
     ? `<div class="modal-box">
       <div class="modal-title">Фінали · ${opened.length} / ${total}</div>
       <ul class="endings-list">${Object.entries(endings).map(([id, t]) =>
-        `<li class="${opened.includes(id) ? 'on' : ''}">${opened.includes(id) ? t + (realEndings().includes(id) ? ' <b class="real-star">★</b>' : '') : `Ще не відкрито${endingHints()[id] ? `<small>${endingHints()[id]}</small>` : ''}`}</li>`).join('')}</ul>
+        `<li class="${opened.includes(id) ? 'on' : ''}">${opened.includes(id) ? t + (realEndings().includes(id) ? ' <b class="real-star">★</b>' : '') + (ironEndings().includes(id) ? ' <b class="real-star">🔒</b>' : '') : `Ще не відкрито${endingHints()[id] ? `<small>${endingHints()[id]}</small>` : ''}`}</li>`).join('')}</ul>
       <button data-a="main">Назад</button>
     </div>`
     : view === 'rel'
@@ -468,6 +492,7 @@ function openMenu(view = 'main') {
       <div class="modal-title">Як грати?</div>
       <button data-a="mode_story" class="mode-opt"><b>Історія</b><small>Просто обираєш свій шлях. На кнопках видно, що змінить вибір, і шанси. Крок назад безкоштовний.</small></button>
       <button data-a="mode_real" class="mode-opt"><b>Реалістичний</b><small>Іспити-квізи в університеті й школі. Наслідки вибору сховані, шансів не видно. Рішення остаточні: крок назад лише за зірки. Фінали отримують ★.</small></button>
+      <button data-a="iron" class="mode-opt iron ${ironPick ? 'on' : ''}"><b>${ironPick ? '🔒 ' : ''}Залізний: ${ironPick ? 'увімкнено' : 'вимкнено'}</b><small>Додається до будь-якого режиму. Одне збереження, кроку назад нема зовсім. Що обрав, те й живеш. Фінали отримують 🔒.</small></button>
       <p class="muted">З реалістичного можна перейти на історію посеред гри. Навпаки — ні.</p>
     </div>`
     : view === 'easywarn'
@@ -502,6 +527,7 @@ function openMenu(view = 'main') {
       <div class="set-row"><span>Пауза на картинці перед текстом</span><div class="seg">${PAUSES.map(([, l], i) => `<button data-a="pause_${i}" class="${ui.pause === i ? 'on' : ''}">${l}</button>`).join('')}</div></div>
       ${[['music', 'Музика'], ['amb', 'Звуки місця'], ['sfx', 'Ефекти']].map(([k, l]) =>
         `<label class="set-row"><span>${l}</span><input type="range" min="0" max="100" step="5" data-v="${k}" value="${Math.round(volumes()[k] * 100)}"></label>`).join('')}
+      ${openedEndings().length ? `<button data-a="ngp">Нова гра+ (позначка «нове»): ${ui.ngp === false ? 'вимкнено' : 'увімкнено'}</button>` : ''}
       <button data-a="haptic">Вібрація: ${localStorage.getItem(HAPTIC_KEY) === '1' ? 'вимкнено' : 'увімкнено'}</button>
       ${isReal() ? '' : `<button data-a="hints">Підказки статів: ${hintsOff ? 'вимкнено' : 'увімкнено'}</button>`}
       <p class="set-sample">Сніг ліг на колію ще звечора, і стрілочник Мельничук довго стояв на ґанку, курив і слухав, чи не йде товарний.</p>
@@ -517,9 +543,9 @@ function openMenu(view = 'main') {
     : `<div class="modal-box">
       <div class="modal-title">Меню</div>
       <button data-a="close" class="pay">Продовжити</button>
-      ${(state.history || []).length ? `<button data-a="back">Крок назад${isReal() ? ` · ⭐${PRICES.undo}` : ''}</button>` : ''}
+      ${(state.history || []).length && !state.iron ? `<button data-a="back">Крок назад${isReal() ? ` · ⭐${PRICES.undo}` : ''}</button>` : ''}
       <button data-a="log">Журнал</button>
-      ${isReal() ? '' : '<button data-a="saves">Збереження</button>'}
+      ${isReal() || state.iron ? '' : '<button data-a="saves">Збереження</button>'}
       <button data-a="hero">Герой</button>
       <button data-a="rel">Стосунки</button>
       <button data-a="endings">Фінали · ${opened.length} / ${total}</button>
@@ -549,6 +575,11 @@ function openMenu(view = 'main') {
       if (!onTitleNow()) show(state.sceneId, null); // перемалювати кнопки
       return openMenu('settings');
     }
+    if (a === 'ngp') {
+      ui.ngp = ui.ngp === false; applyUi();
+      if (!onTitleNow()) show(state.sceneId, null);
+      return openMenu('settings');
+    }
     if (a === 'haptic') {
       localStorage.setItem(HAPTIC_KEY, localStorage.getItem(HAPTIC_KEY) === '1' ? '0' : '1');
       haptic('medium');
@@ -571,11 +602,13 @@ function openMenu(view = 'main') {
       return;
     }
     if (a === 'restart') return openMenu('mode');
+    if (a === 'iron') { ironPick = !ironPick; return openMenu('mode'); }
     if (!a && view === 'mode') return; // режим треба вибрати
     modal.hidden = true; modal.onclick = null;
     if (a === 'mode_story' || a === 'mode_real') {
       if (onTitle) leaveTitle();
       state = freshState(a === 'mode_real' ? 'real' : 'story');
+      if (ironPick) state.iron = true;
       save(); show(state.sceneId, null, true);
     }
     if (a === 'toeasy') {

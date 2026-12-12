@@ -334,3 +334,8 @@ html, body {
 .sum-list { margin: 0; padding-left: 18px; text-align: left; justify-items: start; display: grid; gap: 4px; font: 500 13.5px/1.35 var(--sans); }
 .summary .chips { justify-content: flex-start; display: flex; flex-wrap: wrap; gap: 6px; }
 .set-row input[type=range] { width: 100%; accent-color: var(--gold, #e9c46a); }
+
+/* Режими: «Залізний» і «Нова гра+» */
+.mode-opt.iron.on { border-color: var(--gold, #e9c46a); box-shadow: 0 0 0 1px var(--gold, #e9c46a) inset; }
+.badge .iron { margin-left: 6px; font-size: 12px; }
+.chip.new { background: rgba(120, 200, 255, .16); color: #a9dcff; border-color: rgba(120, 200, 255, .45); text-transform: lowercase; letter-spacing: .04em; }
