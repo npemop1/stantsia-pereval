@@ -121,7 +121,17 @@ function renderStats(prev) {
 // Музика за настроєм: поле сцени `music` ("calm"|"tension"|"battle"|"sad"|"holiday"|null), інакше — за звуком місця.
 let lastAmb = null;
 const MOOD_BY_AMB = { home: 'calm', school: 'calm', station_1928: 'calm', mountains: 'calm', city: 'calm', office: 'calm', train: 'calm',
-  bells: 'holiday', battle: 'battle', prison: 'tension', station_war: 'tension', forest: 'tension', rain: 'sad', wind: 'sad' };
+  bells: 'holiday', battle: 'battle', hall: 'calm', tavern: 'calm', church: 'holiday', hospital: 'tension', night: 'calm', river: 'calm', fire: 'calm', prison: 'tension', station_war: 'tension', forest: 'tension', rain: 'sad', wind: 'sad' };
+const AMB_BY_BG = [
+  [/exam_(hall|desk)|lecture_hall|anatomy_theatre|tactics_classroom|seminar_room|courtroom|people_court|closed_trial|tribunal_hall|village_court|prosvita_hall/, 'hall'],
+  [/tavern|_cafe|cafe_|shapiro_tavern|jazz_lviv/, 'tavern'],
+  [/christening_church|christmas_1942_church|bernardine/, 'church'],
+  [/hospital|transfusion|operating_room|surgery_theatre|maternity|ordinator/, 'hospital'],
+  [/kupala_night|pear_tree_night|poltava_garden|haivky/, 'night'],
+  [/raft_|river_crossing|stream_bridge|chase_stream|jordan_ice/, 'river'],
+  [/koliba|kolyba|stove_fire|upa_forest_camp|dugout|internment_xmas|stable_hussar/, 'fire'],
+];
+const ambByBg = (bg = '') => { const m = AMB_BY_BG.find(([rx]) => rx.test(bg)); return m ? `audio/ambient_${m[1]}.mp3` : undefined; };
 function moodTrack(id, scene) {
   let mood = scene.music;
   if (mood === undefined) {
@@ -205,7 +215,7 @@ let fxStop = null;
 let fxKind = null;
 function setFx(fx, bg = '') {
   let kind = Array.isArray(fx) ? fx[0] : fx;
-  if (kind === undefined) kind = /winter|snow|blizzard|zamet|frost/.test(bg || '') ? 'snow' : /rain/.test(bg || '') ? 'rain' : null;
+  if (kind === undefined) kind = /blizzard|snowdrift/.test(bg || '') ? 'blizzard' : /winter|snow|zamet|frost/.test(bg || '') ? 'snow' : /storm/.test(bg || '') ? 'storm' : /rain/.test(bg || '') ? 'rain' : /autumn/.test(bg || '') ? 'leaves' : null;
   if (kind === 'none') kind = null;
   if (kind === fxKind) return;
   fxKind = kind;
@@ -225,13 +235,22 @@ function particles(canvas, kind) {
   let w, h, raf;
   const resize = () => { w = canvas.width = canvas.offsetWidth; h = canvas.height = canvas.offsetHeight; };
   resize(); addEventListener('resize', resize);
-  const n = { snow: 110, rain: 160, ash: 60, dust: 45 }[kind] || 60;
-  const ps = Array.from({ length: n }, () => ({ x: Math.random() * w, y: Math.random() * h, r: Math.random() * 2 + .5, s: Math.random() * .7 + .3, d: Math.random() * 6.28 }));
+  const n = { snow: 110, blizzard: 220, rain: 160, storm: 240, ash: 60, dust: 45, leaves: 26 }[kind] || 60;
+  const LEAF = ['rgba(214,150,40,.85)', 'rgba(190,90,30,.8)', 'rgba(230,190,70,.8)', 'rgba(150,70,25,.75)'];
+  const ps = Array.from({ length: n }, () => ({ x: Math.random() * w, y: Math.random() * h, r: Math.random() * 2 + .5, s: Math.random() * .7 + .3, d: Math.random() * 6.28, c: LEAF[Math.floor(Math.random() * 4)] }));
+  // Гроза: блискавка зі спалахом і громом раз на 7–16 секунд.
+  let thunder = 0;
+  const strike = () => { thunder = setTimeout(() => { hit('flash'); setTimeout(() => sfx('thunder'), 300 + Math.random() * 900); strike(); }, 7000 + Math.random() * 9000); };
+  if (kind === 'storm') strike();
   (function tick() {
     ctx.clearRect(0, 0, w, h);
     for (const p of ps) {
-      if (kind === 'rain') {
-        p.y += 9 + p.s * 6; p.x -= 1.5;
+      if (kind === 'leaves') {
+        p.y += p.s * 1.1; p.d += .03; p.x += Math.sin(p.d) * 1.2 + .3;
+        ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(p.d * 2); ctx.scale(1, Math.abs(Math.cos(p.d * 1.5)) + .2);
+        ctx.fillStyle = p.c; ctx.beginPath(); ctx.ellipse(0, 0, 5 + p.r * 2, 2.5 + p.r, 0, 0, 6.28); ctx.fill(); ctx.restore();
+      } else if (kind === 'rain' || kind === 'storm') {
+        p.y += 9 + p.s * 6; p.x -= kind === 'storm' ? 4 : 1.5;
         ctx.strokeStyle = 'rgba(200,215,230,.35)'; ctx.lineWidth = 1;
         ctx.beginPath(); ctx.moveTo(p.x, p.y); ctx.lineTo(p.x + 2, p.y - 14 - p.r * 3); ctx.stroke();
       } else if (kind === 'ash' || kind === 'dust') {
@@ -240,6 +259,11 @@ function particles(canvas, kind) {
         ctx.beginPath(); ctx.arc(p.x, p.y, p.r * (kind === 'ash' ? .7 : 1.2), 0, 6.28); ctx.fill();
         if (p.y < -5) { p.y = h + 5; p.x = Math.random() * w; }
         continue;
+      } else if (kind === 'blizzard') {
+        p.y += p.s * 3 + 1; p.x -= 3 + p.s * 3; p.d += .02;
+        ctx.fillStyle = 'rgba(255,255,255,.75)';
+        ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, 6.28); ctx.fill();
+        if (p.x < -10) { p.x = w + 10; p.y = Math.random() * h; }
       } else {
         p.y += p.s; p.d += .01; p.x += Math.sin(p.d) * .35;
         ctx.fillStyle = 'rgba(255,255,255,.7)';
@@ -249,7 +273,7 @@ function particles(canvas, kind) {
     }
     raf = requestAnimationFrame(tick);
   })();
-  return () => { cancelAnimationFrame(raf); removeEventListener('resize', resize); };
+  return () => { cancelAnimationFrame(raf); clearTimeout(thunder); removeEventListener('resize', resize); };
 }
 
 function setCharacter(src) {
@@ -308,7 +332,8 @@ async function show(id, prevStats, intro = false) {
   const chNow = !reading && 'textCharacter' in scene ? scene.textCharacter : lastOf('character', scene.character);
   const bgChanged = setBackground(bgNow);
   setCharacter(chNow);
-  setFx(lastOf('fx', scene.fx), bgNow);
+  // Погода сцени (fx) — лише поки на екрані її власний фон; сторінка може задати свою.
+  setFx(lastOf('fx', bgNow === scene.bg ? scene.fx : undefined), bgNow);
   const pgNow = reading ? pageList[state.page] : null;
   const who = reading ? (pgNow?.speaker || '') : scene.speaker;
   $('speaker').hidden = !who;
@@ -322,10 +347,12 @@ async function show(id, prevStats, intro = false) {
   const pgAmb = pageList.slice(0, reading ? state.page + 1 : pageList.length).filter((p) => typeof p === 'object' && 'ambient' in p).pop();
   const amb = pgAmb ? pgAmb.ambient : scene.ambient;
   if (amb !== undefined) lastAmb = amb;
-  playAmbient(amb);
+  // Без поля ambient звук місця підбирається за фоном (зала, корчма, шпиталь…), інакше — останній заданий.
+  playAmbient(amb !== undefined ? amb : (ambByBg(bgNow) || lastAmb));
   playMusic(moodTrack(id, scene));
   if (pg?.sfx) setTimeout(() => sfx(pg.sfx), 700);
   else if (scene.sfx && entering && state.page === 0) setTimeout(() => sfx(scene.sfx), 700); // звук сцени — лише при вході в неї
+  else if (scene.textSfx && !reading && !entering) setTimeout(() => sfx(scene.textSfx), 500); // звук основного тексту після прози
   if (scene.date) { state.date = scene.date; save(); }
   $('date').textContent = state.date || '';
   document.body.dataset.season = seasonOf(state.date);
@@ -526,7 +553,7 @@ async function choose(choice, btn) {
   const lucky = !(choice.chance && state.sceneId === choice.chance.fail);
   // Наслідок вибору: кілька рядків на тому ж кадрі, перш ніж нова сцена.
   const res = ((lucky ? choice.result : choice.failResult) || []).filter((r) => typeof r === 'string' || meetsRequires(r.requires, state));
-  if (res.length) state.res = { lines: res, i: 0, bg: currentBg, character: $('character').hidden ? null : $('character').getAttribute('src')?.replace(CONFIG.ASSET_PATH, '') };
+  if (res.length) state.res = { lines: res, i: 0, bg: currentBg, fx: fxKind, character: $('character').hidden ? null : $('character').getAttribute('src')?.replace(CONFIG.ASSET_PATH, '') };
   if (!lucky) hapticNote('error');
   else if (choice.setFlags?.length || choice.setProfession || choice.chance) haptic('medium');
   await wait(450); // інші вибори гаснуть, діалог іде вниз
@@ -549,10 +576,13 @@ async function showResult(prevStats) {
   const line = r.lines[r.i];
   const obj = typeof line === 'object' ? line : {};
   save();
-  const bgChanged = setBackground(obj.bg || r.bg);
+  // Кадр наслідку тримається до кінця наслідків: новий фон — нова погода (за назвою фону).
+  if (obj.bg && obj.bg !== r.bg) { r.bg = obj.bg; r.fx = undefined; }
+  if ('fx' in obj) r.fx = obj.fx;
+  const bgChanged = setBackground(r.bg);
   if ('character' in obj) r.character = obj.character;
   setCharacter(r.character);
-  setFx(obj.fx, obj.bg || r.bg);
+  setFx(r.fx, r.bg);
   if (obj.hit) hit(obj.hit);
   if (obj.sfx) setTimeout(() => sfx(obj.sfx), 300);
   $('speaker').hidden = !obj.speaker;
