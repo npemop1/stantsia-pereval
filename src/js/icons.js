@@ -8,6 +8,7 @@ const P = {
   money: '<circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="5.5"/><path d="M12 9.5v5"/>',
   suspicion: '<path d="M2.5 12s3.5-6.5 9.5-6.5 9.5 6.5 9.5 6.5-3.5 6.5-9.5 6.5S2.5 12 2.5 12z"/><circle cx="12" cy="12" r="3"/>',
   rank: '<path d="M5 9l7-5 7 5M5 14l7-5 7 5M5 19l7-5 7 5"/>',
+  greed: '<rect x="3.5" y="6" width="17" height="12" rx="1.5"/><path d="M3.5 7l8.5 6 8.5-6"/>',
   lock: '<rect x="5" y="11" width="14" height="9.5" rx="2"/><path d="M8.5 11V8a3.5 3.5 0 017 0v3"/>',
   bond: '<circle cx="9" cy="12" r="5"/><circle cx="15" cy="12" r="5"/>',
   check: '<path d="M5 12.5l4.5 4.5L19 7.5"/>',

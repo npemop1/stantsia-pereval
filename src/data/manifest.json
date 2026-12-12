@@ -51,6 +51,13 @@
       "max": 5,
       "hud": false
     },
+    "greed": {
+      "label": "Хабарі",
+      "start": 0,
+      "max": 10,
+      "hud": false,
+      "about": "Скільки разів ти взяв. Люди рахують краще за тебе."
+    },
     "score": {
       "label": "Бали на іспиті",
       "start": 0,
@@ -281,7 +288,13 @@
         "andriy_ost": 3,
         "easter42_fight": 1,
         "hannusia_promise45": 2,
-        "snow_dance45": 2
+        "snow_dance45": 2,
+        "hannusia_vanya": 1,
+        "hannusia_angry": -1,
+        "vanya_dinner": 1,
+        "hannusia_wed": 3,
+        "hannusia_refused": -3,
+        "hannusia_choice": 2
       }
     },
     "mother": {
@@ -381,7 +394,8 @@
         "irena_coat": 2,
         "irena_dance40": 1,
         "irena_castle": 2,
-        "irena_complaint": 1
+        "irena_complaint": 1,
+        "irena_skate": 1
       }
     },
     "slavko": {
@@ -473,6 +487,21 @@
       "flags": {
         "flat_jadzia": 2,
         "flat_photos": 1
+      }
+    },
+    "abrahamowicz": {
+      "name": "Суддя Абрагамович",
+      "flags": {
+        "abr_close": 2,
+        "abr_gown": 2,
+        "abr_refused": -1,
+        "c2_returned": 1,
+        "c2_promise": 1,
+        "c2_bribe": -3,
+        "abr_free": 3,
+        "abr_3": 2,
+        "abr_10": -3,
+        "saved_gown": 1
       }
     }
   }
