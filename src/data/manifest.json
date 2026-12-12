@@ -245,7 +245,13 @@
         "shared_blame": 2,
         "stefko_silent": 1,
         "cu_went": 2,
-        "cu_helped": 1
+        "cu_helped": 1,
+        "cache_taught": 1,
+        "mg42_taught": 1,
+        "shkas_forest": 1,
+        "vis_forest": 2,
+        "ammo_taken": 1,
+        "ammo_forest": -1
       }
     },
     "petro": {
@@ -333,7 +339,9 @@
         "hoffman_saved": 2,
         "want_driver": 1,
         "depot_boy": 2,
-        "hid_ostap": 1
+        "hid_ostap": 1,
+        "armored_fixed": 1,
+        "hoffman_jailed40": -2
       },
       "dead": "hoffman_dead"
     },
@@ -438,14 +446,24 @@
       "name": "Вітек",
       "flags": {
         "witek_friend": 2,
-        "beat_witek": 1
+        "beat_witek": 1,
+        "witek_saved": 3,
+        "witek_france": 1,
+        "witek_compass": 2,
+        "zaolzie_joy": 1
       }
     },
     "oles": {
       "name": "Олесь",
       "flags": {
         "oles_friend": 2,
-        "carol_barracks": 1
+        "carol_barracks": 1,
+        "night_ride": 2,
+        "sokol_ride40": 1,
+        "oles_hidden": 3,
+        "oles_tunnel": 2,
+        "oles_surrender": -1,
+        "oles_sokol": 2
       }
     },
     "zenek": {
