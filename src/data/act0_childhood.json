@@ -5,7 +5,7 @@
   "scenes": [
     {
       "id": "a0_s01",
-      "bg": "backgrounds/station_dawn_1926.jpg",
+      "bg": "backgrounds/station_dawn_1926.webp",
       "ambient": "audio/ambient_station_1928.mp3",
       "speaker": "Батько",
       "pages": [
@@ -51,7 +51,7 @@
     },
     {
       "id": "a0_s02",
-      "bg": "backgrounds/home_kitchen_1926.jpg",
+      "bg": "backgrounds/home_kitchen_1926.webp",
       "speaker": "Мама",
       "pages": [
         "Вечеря в Мельничуків: бульба, кисле молоко, лампа, що коптить, бо гас дешевий. На стіні образ Миколая Чудотворця й календар «Просвіти» за минулий рік, бо новий дорогий.\nМама сидить ближче до печі, батько ближче до дверей. Так заведено. Ти потім зрозумієш чому: батька часто кличуть уночі."
@@ -103,7 +103,7 @@
     },
     {
       "id": "a0_s03",
-      "bg": "backgrounds/depot_1926.jpg",
+      "bg": "backgrounds/depot_1926.webp",
       "ambient": "audio/ambient_station_1928.mp3",
       "speaker": "Стефко",
       "pages": [
@@ -142,7 +142,7 @@
     },
     {
       "id": "a0_s04",
-      "bg": "backgrounds/depot_inside_1936.jpg",
+      "bg": "backgrounds/depot_inside_1936.webp",
       "speaker": "Майстер Гофман",
       "text": "Гофман виростає з-за тендера, наче з-під землі. Стефко встигає дременути через паркан. Тадек ні. Петрусь давиться яблуком.\n— So. — Майстер витирає руки ганчіркою, повільно, палець за пальцем. — Чия була ідея? Мені однаково, кого вести до батька. Але когось поведу.",
       "choices": [
@@ -184,7 +184,7 @@
     {
       "id": "a0_x01",
       "date": "Різдво 1926",
-      "bg": "backgrounds/vertep_kids_1926.jpg",
+      "bg": "backgrounds/vertep_kids_1926.webp",
       "ambient": "audio/ambient_bells.mp3",
       "pages": [
         "Грудень 1926-го. Сніг випадає на Миколая і вже не тане до самого Йордану. Колію щоранку розчищають робітники з дерев'яними лопатами, а діти після них катаються з насипу на санчатах, поки не прибіжить стрілочник і не нажене.",
@@ -223,7 +223,7 @@
     },
     {
       "id": "a0_x02",
-      "bg": "backgrounds/pereval_winter_night.jpg",
+      "bg": "backgrounds/pereval_winter_night.webp",
       "ambient": "audio/ambient_bells.mp3",
       "pages": [
         {
@@ -269,7 +269,7 @@
     },
     {
       "id": "a0_x03",
-      "bg": "backgrounds/vyshnevsky_tree_1926.jpg",
+      "bg": "backgrounds/vyshnevsky_tree_1926.webp",
       "ambient": "audio/ambient_home.mp3",
       "pages": [
         {
@@ -325,7 +325,7 @@
     },
     {
       "id": "a0_s05",
-      "bg": "backgrounds/tunnel_wagon_1927.jpg",
+      "bg": "backgrounds/tunnel_wagon_1927.webp",
       "ambient": "audio/ambient_rain.mp3",
       "pages": [
         "Про старий тунель на Перевалі говорили пошепки. Що там лишилися сорок душ і вони досі кладуть колію в нікуди. Що контрабандисти носять крізь гору спирт і тютюн з Угорщини. Що пан Вишневський знає більше, ніж каже.\nБатько про тунель не говорив ніколи. Коли хтось за столом його згадував, батько вставав і йшов курити на ґанок."
@@ -358,7 +358,7 @@
     },
     {
       "id": "a0_s06",
-      "bg": "backgrounds/tunnel_door_1927.jpg",
+      "bg": "backgrounds/tunnel_door_1927.webp",
       "speaker": "Батько",
       "text": "Ти бачиш, як батько з дідом Юрою відсувають щось біля самої цегли. Цегла… відходить, як двері. Троє незнайомих по черзі пірнають у чорну щілину. Остання жінка тримає на руках клунок, і клунок тихо плаче.\nТи дихаєш надто голосно. Батько озирається просто на тебе. Довго мовчить. Потім питає тим голосом, яким питають на станції, чи вільна колія:\n— Що бачив?",
       "choices": [
@@ -396,7 +396,7 @@
     {
       "id": "a0_f01",
       "date": "Квітень 1927",
-      "bg": "backgrounds/home_kitchen_1926.jpg",
+      "bg": "backgrounds/home_kitchen_1926.webp",
       "ambient": null,
       "character": "characters/hrytsenko.webp",
       "pages": [
@@ -438,7 +438,7 @@
     },
     {
       "id": "a0_f02",
-      "bg": "backgrounds/home_kitchen_1926.jpg",
+      "bg": "backgrounds/home_kitchen_1926.webp",
       "character": "characters/hrytsenko.webp",
       "speaker": "Гриценко",
       "text": "Гриценко присідає перед тобою навпочіпки, так що ваші очі на одному рівні. Від нього пахне ваксою і м'ятними цукерками.\n— А ти, малий, бачив, куди тато ходить уночі? — питає він лагідно, майже по-дружньому. — Діти ж не брешуть, правда?\nМама за його спиною перестає дихати.",
@@ -471,7 +471,7 @@
     },
     {
       "id": "a0_f03",
-      "bg": "backgrounds/home_kitchen_1926.jpg",
+      "bg": "backgrounds/home_kitchen_1926.webp",
       "ambient": "audio/ambient_home.mp3",
       "pages": [
         {
@@ -541,7 +541,7 @@
     {
       "id": "a0_m01",
       "date": "Липень 1927",
-      "bg": "backgrounds/tavern_1935.jpg",
+      "bg": "backgrounds/tavern_1935.webp",
       "ambient": "audio/ambient_station_1928.mp3",
       "pages": [
         "Липень 1927-го. Чоловік у міському пальті повертається. Тепер з валізою, і живе в Шапіро над корчмою, в кімнаті з окремим входом. Каже, що він інженер з Варшави й оглядає мости.\nНа мости він не ходить. Він ходить на гору, до похиленого хреста над старим тунелем, і сидить там годинами з біноклем.",
@@ -590,7 +590,7 @@
     },
     {
       "id": "a0_m02",
-      "bg": "backgrounds/shapiro_room_1927.jpg",
+      "bg": "backgrounds/shapiro_room_1927.webp",
       "ambient": null,
       "pages": [
         {
@@ -641,7 +641,7 @@
     {
       "id": "a0_m03",
       "date": "Серпень 1927",
-      "bg": "backgrounds/stream_bridge_1927.jpg",
+      "bg": "backgrounds/stream_bridge_1927.webp",
       "ambient": "audio/ambient_rain.mp3",
       "pages": [
         {
@@ -708,7 +708,7 @@
     {
       "id": "a0_m04",
       "date": "Жовтень 1927",
-      "bg": "backgrounds/church_hill_1916.jpg",
+      "bg": "backgrounds/church_hill_1916.webp",
       "ambient": "audio/ambient_bells.mp3",
       "pages": [
         {
@@ -775,7 +775,7 @@
     {
       "id": "a0_d01",
       "date": "Листопад 1927",
-      "bg": "backgrounds/depot_night_1931.jpg",
+      "bg": "backgrounds/depot_night_1931.webp",
       "ambient": "audio/ambient_station_1928.mp3",
       "pages": [
         "Листопад 1927-го. Мирона в Перевалі знали всі. Колись він був гальмівником, поки не відморозив на гальмівній площадці два пальці й не запив. Тепер Мирон підмітав перон за склянку в Шапіро, співав «Ой там на горі» трьома мовами і спав, де впаде: на лаві, на мішках, а влітку просто на насипі, бо там, казав, від рейок тепло.",
@@ -815,7 +815,7 @@
     },
     {
       "id": "a0_d02",
-      "bg": "backgrounds/depot_night_1931.jpg",
+      "bg": "backgrounds/depot_night_1931.webp",
       "ambient": null,
       "pages": [
         {
@@ -873,7 +873,7 @@
     },
     {
       "id": "a0_d03",
-      "bg": "backgrounds/tavern_1935.jpg",
+      "bg": "backgrounds/tavern_1935.webp",
       "ambient": "audio/ambient_home.mp3",
       "speaker": "Дід Юра",
       "pages": [
@@ -917,7 +917,7 @@
     },
     {
       "id": "a0_s07",
-      "bg": "backgrounds/blizzard_night_1928.jpg",
+      "bg": "backgrounds/blizzard_night_1928.webp",
       "speaker": "Лікар Гольдман",
       "pages": [
         "Зима 1928-го.\nЛікар Гольдман жив над аптекою, і світло в його вікні горіло до півночі. Лікував він усіх: євреїв і гуцулів, жандармів і злодіїв. З бідних брав яйцями, з багатих брав подвійно, і в Перевалі це вважалося справедливістю.\nДо Мельничуків він заходив без стуку. Ти знав чому: він приймав тебе на мішках з вугіллям і вважав, що має на тебе деяке право."
@@ -962,7 +962,7 @@
     {
       "id": "a0_l01",
       "date": "Весна 1928",
-      "bg": "backgrounds/station_pereval_1928.jpg",
+      "bg": "backgrounds/station_pereval_1928.webp",
       "ambient": "audio/ambient_station_1928.mp3",
       "character": "characters/lina.webp",
       "speaker": "Ліна",
@@ -1017,7 +1017,7 @@
     },
     {
       "id": "a0_l02",
-      "bg": "backgrounds/goldman_piano_1928.jpg",
+      "bg": "backgrounds/goldman_piano_1928.webp",
       "ambient": "audio/ambient_home.mp3",
       "character": "characters/lina.webp",
       "speaker": "Ліна",
@@ -1070,7 +1070,7 @@
     {
       "id": "a0_v01",
       "date": "Вересень 1928",
-      "bg": "backgrounds/lviv_fair_1928.jpg",
+      "bg": "backgrounds/lviv_fair_1928.webp",
       "ambient": "audio/ambient_city.mp3",
       "pages": [
         "Вересень 1928-го. Залізничникам раз на рік дають безплатний квиток, і батько вперше бере тебе до Львова на Східні торги. Ви їдете третім класом, а пан Вишневський з Тадеком у тому самому потязі, але першим. На двірці у Львові Тадек махає вам із вікна, а його батько вдає, що не бачить.",
@@ -1112,7 +1112,7 @@
     },
     {
       "id": "a0_v02",
-      "bg": "backgrounds/lviv_parade_1928.jpg",
+      "bg": "backgrounds/lviv_parade_1928.webp",
       "ambient": "audio/ambient_city.mp3",
       "pages": [
         {
@@ -1177,7 +1177,7 @@
     {
       "id": "a0_t01",
       "date": "Лютий 1929",
-      "bg": "backgrounds/train_snowdrift_1929.jpg",
+      "bg": "backgrounds/train_snowdrift_1929.webp",
       "ambient": "audio/ambient_mountains.mp3",
       "pages": [
         {
@@ -1227,7 +1227,7 @@
     },
     {
       "id": "a0_t02",
-      "bg": "backgrounds/blizzard_night_1928.jpg",
+      "bg": "backgrounds/blizzard_night_1928.webp",
       "ambient": "audio/ambient_station_1928.mp3",
       "pages": [
         {
@@ -1283,7 +1283,7 @@
     {
       "id": "a0_o01",
       "date": "Квітень 1929",
-      "bg": "backgrounds/old_wagon_1929.jpg",
+      "bg": "backgrounds/old_wagon_1929.webp",
       "ambient": "audio/ambient_station_1928.mp3",
       "pages": [
         "Квітень 1929-го. Восени ти й Тадек підете до гімназії в повітове місто. Стефко ні: лісник сказав, що хлопцеві досить грамоти, аби читати номери на деревах. Петрусь тим паче. Ліна піде до жіночої гімназії, але то інша будівля й інший світ. Уперше за все життя ви п'ятеро розходитеся в різні боки.",
@@ -1352,7 +1352,7 @@
     {
       "id": "a0_c01",
       "date": "Травень 1929",
-      "bg": "backgrounds/loco_cab_1929.jpg",
+      "bg": "backgrounds/loco_cab_1929.webp",
       "ambient": "audio/ambient_station_1928.mp3",
       "character": "characters/hoffman.webp",
       "speaker": "Гофман",
@@ -1400,7 +1400,7 @@
     },
     {
       "id": "a0_c02",
-      "bg": "backgrounds/tunnel_exit_dawn.jpg",
+      "bg": "backgrounds/tunnel_exit_dawn.webp",
       "ambient": "audio/ambient_mountains.mp3",
       "character": "characters/hoffman.webp",
       "speaker": "Гофман",
@@ -1460,7 +1460,7 @@
     },
     {
       "id": "a0_s08",
-      "bg": "backgrounds/station_evening_1930.jpg",
+      "bg": "backgrounds/station_evening_1930.webp",
       "ambient": "audio/ambient_station_1928.mp3",
       "speaker": "Батько",
       "pages": [

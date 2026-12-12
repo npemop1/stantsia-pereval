@@ -5,7 +5,7 @@
   "scenes": [
     {
       "id": "a1_s01",
-      "bg": "backgrounds/train_carriage_1930.jpg",
+      "bg": "backgrounds/train_carriage_1930.webp",
       "ambient": "audio/ambient_station_1928.mp3",
       "pages": [
         "Осінь 1930-го. Тепер щоранку о шостій ти сідаєш у потяг до повітового міста. Третій клас, дерев'яні лавки, запах мокрих кожухів і махорки. Жінки везуть на базар курей у кошиках, і кури теж їдуть до гімназії, тільки в один кінець.\nВагон ділиться сам собою: польські гімназисти спереду, українські ззаду, а єврейські діти посередині, бо їх не беруть ні туди, ні туди."
@@ -49,7 +49,7 @@
     },
     {
       "id": "a1_s02",
-      "bg": "backgrounds/gymnasium_1930.jpg",
+      "bg": "backgrounds/gymnasium_1930.webp",
       "ambient": "audio/ambient_school.mp3",
       "speaker": "Професор Корчинський",
       "pages": [
@@ -97,7 +97,7 @@
     {
       "id": "a1_p01",
       "date": "Жовтень 1930",
-      "bg": "backgrounds/uhlans_pereval_1930.jpg",
+      "bg": "backgrounds/uhlans_pereval_1930.webp",
       "ambient": "audio/ambient_rain.mp3",
       "pages": [
         "Жовтень 1930-го. Того літа хтось палив польські скирти по селах, і газети писали про «українських підпалювачів». Восени Варшава відповідає. Слово для цього вигадують гарне, як для ліків: пацифікація. Умиротворення.",
@@ -142,7 +142,7 @@
     },
     {
       "id": "a1_p02",
-      "bg": "backgrounds/uhlans_pereval_1930.jpg",
+      "bg": "backgrounds/uhlans_pereval_1930.webp",
       "ambient": null,
       "pages": [
         {
@@ -200,7 +200,7 @@
     },
     {
       "id": "a1_s03",
-      "bg": "backgrounds/prosvita_hall_1931.jpg",
+      "bg": "backgrounds/prosvita_hall_1931.webp",
       "ambient": "audio/ambient_home.mp3",
       "speaker": "Остап Дмитрович",
       "pages": [
@@ -253,7 +253,7 @@
     {
       "id": "a1_k01",
       "date": "Весна 1931",
-      "bg": "backgrounds/cinema_1931.jpg",
+      "bg": "backgrounds/cinema_1931.webp",
       "ambient": "audio/ambient_city.mp3",
       "character": "characters/lina.webp",
       "pages": [
@@ -296,7 +296,7 @@
     },
     {
       "id": "a1_k02",
-      "bg": "backgrounds/cinema_1931.jpg",
+      "bg": "backgrounds/cinema_1931.webp",
       "ambient": "audio/ambient_city.mp3",
       "character": "characters/lina.webp",
       "speaker": "Ліна",
@@ -361,7 +361,7 @@
     {
       "id": "a1_w01",
       "date": "Серпень 1931",
-      "bg": "backgrounds/fair_1931.jpg",
+      "bg": "backgrounds/fair_1931.webp",
       "ambient": "audio/ambient_city.mp3",
       "pages": [
         "Серпень 1931-го. На Спаса в Перевалі ярмарок: коні, глечики, пряники у формі серця, ведмідь на ланцюгу, що танцює за гріш, і каруселя, яку крутить кінь із зав'язаними очима."
@@ -405,7 +405,7 @@
     },
     {
       "id": "a1_w02",
-      "bg": "backgrounds/fair_1931.jpg",
+      "bg": "backgrounds/fair_1931.webp",
       "ambient": "audio/ambient_station_1928.mp3",
       "pages": [
         {
@@ -460,7 +460,7 @@
     },
     {
       "id": "a1_s04",
-      "bg": "backgrounds/depot_night_1931.jpg",
+      "bg": "backgrounds/depot_night_1931.webp",
       "ambient": "audio/ambient_station_1928.mp3",
       "speaker": "Стефко",
       "text": "Стефко ловить тебе за депо. Під пахвою пачка, загорнута в газету «Діло».\n— Треба рознести до ранку. Двадцять хат. Ти знаєш, де собаки злі, а я ні.\nВін не каже, що в пачці. Йому й не треба: з краю аркуша видно тризуб, надрукований так криво, що аж зворушливо.\n— Тільки не кажи, що боїшся. Ти не боїшся. Ти думаєш. Це гірше.",
@@ -501,7 +501,7 @@
     {
       "id": "a1_g01",
       "date": "Листопад 1931",
-      "bg": "backgrounds/goldman_surgery_1935.jpg",
+      "bg": "backgrounds/goldman_surgery_1935.webp",
       "ambient": null,
       "character": "characters/goldman.webp",
       "speaker": "Лікар Гольдман",
@@ -543,7 +543,7 @@
     },
     {
       "id": "a1_g02",
-      "bg": "backgrounds/pereval_winter_night.jpg",
+      "bg": "backgrounds/pereval_winter_night.webp",
       "ambient": null,
       "pages": [
         {
@@ -601,7 +601,7 @@
     },
     {
       "id": "a1_s05",
-      "bg": "backgrounds/father_sickbed_1932.jpg",
+      "bg": "backgrounds/father_sickbed_1932.webp",
       "speaker": "Мама",
       "pages": [
         "Березень 1932-го. Батькові на зчепленні розчавило руку.\nТи дізнаєшся про це на уроці латини: у двері стукає сторож і кличе тебе «до дирекції», і з того, як він не дивиться тобі в очі, ти все розумієш ще в коридорі.\nУ лікарні батько жартує. Каже, що тепер буде лівшею, як цісар Франц Йосиф. Цісар лівшею не був. Батько знає. Мама плаче в коридорі, щоб він не бачив."
@@ -647,7 +647,7 @@
     },
     {
       "id": "a1_s06",
-      "bg": "backgrounds/polonyna_summer_1932.jpg",
+      "bg": "backgrounds/polonyna_summer_1932.webp",
       "ambient": "audio/ambient_mountains.mp3",
       "speaker": "Ярина",
       "pages": [
@@ -700,7 +700,7 @@
     },
     {
       "id": "a1_s07",
-      "bg": "backgrounds/prosvita_dance_1933.jpg",
+      "bg": "backgrounds/prosvita_dance_1933.webp",
       "ambient": "audio/ambient_home.mp3",
       "text": "Зима 1933-го. Вечір у «Просвіті»: скрипка, цимбали, пиріжки з маком, тісно й жарко. Ліна прийшла з батьком і стоїть біля дверей, ніби не певна, що їй тут раді. Ярина спустилася з гір на ярмарок, ночує в тітки й теж тут, у новій хустці, яка їй личить так, що старші жінки вже перешіптуються.\nМузики грають «Аркан». Потім повільний вальс. Це вже серйозно.",
       "choices": [
@@ -742,7 +742,7 @@
     {
       "id": "a1_b01",
       "date": "Лютий 1933",
-      "bg": "backgrounds/freight_wagon_winter_1933.jpg",
+      "bg": "backgrounds/freight_wagon_winter_1933.webp",
       "ambient": "audio/ambient_station_1928.mp3",
       "pages": [
         "Лютий 1933-го. Батько тепер на станції писарем, бо стрілку однією рукою не втримаєш. Ти носиш йому обід і щоразу проходиш повз вагони на запасній."
@@ -780,7 +780,7 @@
     },
     {
       "id": "a1_b02",
-      "bg": "backgrounds/home_kitchen_1926.jpg",
+      "bg": "backgrounds/home_kitchen_1926.webp",
       "ambient": "audio/ambient_home.mp3",
       "pages": [
         {
@@ -839,7 +839,7 @@
     {
       "id": "a1_e01",
       "date": "Великдень 1933",
-      "bg": "backgrounds/easter_blessing_dawn_1941.jpg",
+      "bg": "backgrounds/easter_blessing_dawn_1941.webp",
       "ambient": "audio/ambient_bells.mp3",
       "pages": [
         "Великдень 1933-го. Паски цього року менші, бо борошно подорожчало, але святять усі.",
@@ -883,7 +883,7 @@
     },
     {
       "id": "a1_s08",
-      "bg": "backgrounds/station_pereval_1928.jpg",
+      "bg": "backgrounds/station_pereval_1928.webp",
       "ambient": "audio/ambient_station_1928.mp3",
       "speaker": "Петрусь",
       "text": "Петрусь давно кинув школу, стругає дошки на тартаку в дядька. Нова кепка, цигарки «Егіпт», гроші в кишені, і їх видно навіть крізь кишеню.\n— Нащо тобі ті книжки? — Він пускає дим кільцями, вчився цілу зиму. — Підеш у пани, тебе першим і заберуть, коли щось почнеться. А мене ніде не чекають. І добре!\nВін сміється. Але дивиться на твою гімназійну шапку трохи довше, ніж треба.",
@@ -921,7 +921,7 @@
     },
     {
       "id": "a1_s09",
-      "bg": "backgrounds/matura_exam_1934.jpg",
+      "bg": "backgrounds/matura_exam_1934.webp",
       "ambient": "audio/ambient_school.mp3",
       "speaker": "Тадек",
       "pages": [
@@ -981,7 +981,7 @@
     {
       "id": "a1_a01",
       "date": "Червень 1934",
-      "bg": "backgrounds/prison_corridor_1939.jpg",
+      "bg": "backgrounds/prison_corridor_1939.webp",
       "ambient": "audio/ambient_prison.mp3",
       "character": "characters/investigator.webp",
       "speaker": "Слідчий",
@@ -1047,7 +1047,7 @@
     },
     {
       "id": "a1_a02",
-      "bg": "backgrounds/station_pereval_1928.jpg",
+      "bg": "backgrounds/station_pereval_1928.webp",
       "ambient": "audio/ambient_station_1928.mp3",
       "pages": [
         {
@@ -1110,7 +1110,7 @@
     },
     {
       "id": "a1_s10",
-      "bg": "backgrounds/home_kitchen_spring_1934.jpg",
+      "bg": "backgrounds/home_kitchen_spring_1934.webp",
       "ambient": "audio/ambient_home.mp3",
       "speaker": "Батько",
       "pages": [

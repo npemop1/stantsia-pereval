@@ -4,7 +4,7 @@
   "scenes": [
     {
       "id": "a4_hide_01",
-      "bg": "backgrounds/pereval_winter_fog.jpg",
+      "bg": "backgrounds/pereval_winter_fog.webp",
       "ambient": "audio/ambient_home.mp3",
       "speaker": "Писар",
       "text": "Зима 1940-го. Без паспорта тепер ні роботи, ні хлібної картки. Паспорт дають у новій конторі, де портрет вусатого над столом, і там же записують «на військовий облік».\n— Рік народження? Шістнадцятий? — писар підводить очі. — Гарний вік, товаришу. Армії такі потрібні.",
@@ -111,7 +111,7 @@
     },
     {
       "id": "a4_hide_02",
-      "bg": "backgrounds/home_kitchen_winter.jpg",
+      "bg": "backgrounds/home_kitchen_winter.webp",
       "ambient": "audio/ambient_home.mp3",
       "speaker": "Ганнуся",
       "text": "Лютий 1940-го. Уночі під'їжджають вантажівки, і вранці на вулиці вже немає Вишневських. Немає поштаря-поляка з родиною. Кажуть, у Сибір.\nТи перестаєш виходити навіть удень. Ганнуся пішла працювати в їдальню для військових, приносить недоїдки й мовчить, звідки в неї нова хустка.\n— Не дивись так. Хтось у цій хаті мусить заробляти.",
@@ -145,7 +145,7 @@
     },
     {
       "id": "a4_hide_03",
-      "bg": "backgrounds/soviet_office_1940.jpg",
+      "bg": "backgrounds/soviet_office_1940.webp",
       "speaker": "Тадек",
       "text": "Осінь 1940-го. Повістка до Червоної армії приходить на твоє ім'я, і тепер це не польська комісія, від якої можна відбрехатися.\nТадек повернувся до Перевалу сам: його батька забрали ще взимку. Він сидить у новій «юридичній консультації», худий, у чужому піджаку.\n— Слухай мене уважно, Андрію. Є три шляхи, і всі погані.",
       "choices": [
@@ -183,7 +183,7 @@
     },
     {
       "id": "a4_hide_04",
-      "bg": "backgrounds/home_kitchen_1926.jpg",
+      "bg": "backgrounds/home_kitchen_1926.webp",
       "speaker": "Тадек",
       "text": "— Перший: йдеш сам на призовний, і тебе забирають. Другий: знов горище, але тепер шукатимуть не жандарми з Гриценком, а НКВД, і вони не лінуються. Третій: довідка. Справжня печатка, справжній лікар. Хвороба, з якою не беруть.\nВін дивиться у вікно.\n— Ліна працює в лікарні. Але якщо знайдуть — сяде і вона.",
       "choices": [
@@ -253,7 +253,7 @@
     },
     {
       "id": "a4_hide_05",
-      "bg": "backgrounds/home_kitchen_1926.jpg",
+      "bg": "backgrounds/home_kitchen_1926.webp",
       "ambient": "audio/ambient_home.mp3",
       "text": "Довідка лежить у мамі в Біблії. «Хронічне захворювання серця». Комісія дивиться на неї довго, потім на тебе, потім махає рукою: йди.\nТи вільний. Тільки на вулиці тепер на тебе дивляться інакше: молодий, здоровий на вигляд, не в армії. Хтось уже шепоче, що Мельничуки «вміють домовлятися».",
       "choices": [
@@ -291,7 +291,7 @@
     },
     {
       "id": "a4_hide_05b",
-      "bg": "backgrounds/attic_1939.jpg",
+      "bg": "backgrounds/attic_1939.webp",
       "ambient": "audio/ambient_rain.mp3",
       "text": "Знову горище. Тепер не тиждень, а місяці. Зимою тут мерзне вода в кухлі. Ти вчишся спати вдень і не спати вночі, коли проходять патрулі. Говориш пошепки навіть сам із собою.\nМама сивіє. Батько вже не піднімається драбиною: йому важко дивитися.",
       "choices": [
@@ -326,7 +326,7 @@
     },
     {
       "id": "a4_hide_06",
-      "bg": "backgrounds/home_kitchen_1926.jpg",
+      "bg": "backgrounds/home_kitchen_1926.webp",
       "speaker": "Мама",
       "text": "Весна 1941-го. Грошей немає зовсім. Батька знову скалічило на станції, тепер він сидить біля печі й плете кошики. Ганнуся приносить менше: її начальника кудись перевели.\nМама кладе перед тобою батьків годинник, той, що «на чорний день».\n— Чорніших днів не буде, синку. Віднеси Гриценкові. Він дасть борошна.",
       "choices": [
@@ -408,7 +408,7 @@
     },
     {
       "id": "a4_hide_dead1",
-      "bg": "backgrounds/station_war_1939.jpg",
+      "bg": "backgrounds/station_war_1939.webp",
       "ambient": null,
       "text": "Вартовий кричить «Стій!» лише раз. Ти встигаєш подумати, що мішок важкий і що мама зрадіє теплу.\nВранці вугілля з розірваного мішка лежатиме на снігу чорною доріжкою від вагона до паркану.\n\nКінець. Андрій Мельничук, 1916–1941.",
       "choices": [
@@ -420,7 +420,7 @@
     },
     {
       "id": "a4_hide_07",
-      "bg": "backgrounds/station_war_1939.jpg",
+      "bg": "backgrounds/station_war_1939.webp",
       "ambient": "audio/ambient_station_war.mp3",
       "text": "22 червня 1941-го. Вранці над станцією пролітають літаки з чорними хрестами. Опівдні по радіо: війна. Увечері по хатах ідуть з НКВД і військкомату, забирають усіх чоловіків від вісімнадцяти. Не дивляться ні на довідки, ні на паспорти.\nЧоботи вже на сусідньому подвір'ї.",
       "choices": [
@@ -487,7 +487,7 @@
     },
     {
       "id": "a4_hide_dragged",
-      "bg": "backgrounds/home_kitchen_1926.jpg",
+      "bg": "backgrounds/home_kitchen_1926.webp",
       "ambient": "audio/ambient_home.mp3",
       "text": "Тебе виводять у самих підштаниках. Мама біжить слідом із сорочкою в руках і так і не встигає віддати. Ганнуся стоїть на ґанку й не плаче. Це найстрашніше.\nВ ешелоні таких, як ти, повний вагон: ухилянтів, «неблагонадійних», недообліковних. Вишколу не буде. Гвинтівок теж поки що.",
       "choices": [
@@ -503,7 +503,7 @@
     },
     {
       "id": "a4_hide_dead2",
-      "bg": "backgrounds/forest_1939.jpg",
+      "bg": "backgrounds/forest_1939.webp",
       "ambient": null,
       "text": "Ти біжиш через город, через картоплю, до перелазу. Позаду хтось кричить російською, весело, як на полюванні.\nДо лісу лишається метрів двадцять. Ти бачиш навіть знайому смереку, під якою колись ховав від Ганнусі цукерки.\nУ протоколі напишуть: «при спробі втечі».\n\nКінець. Андрій Мельничук, 1916–1941.",
       "choices": [
@@ -516,7 +516,7 @@
     {
       "id": "a4_ev_days",
       "date": "Грудень 1940",
-      "bg": "backgrounds/attic_winter_1940.jpg",
+      "bg": "backgrounds/attic_winter_1940.webp",
       "ambient": "audio/ambient_home.mp3",
       "pages": [
         "Зарубки на кроквах дійшли до кінця першої балки й перейшли на другу. Чотириста дванадцять днів. Ти більше не рахуєш тижні. Ти рахуєш, скільки разів за день мама піднімається драбиною (тричі), скільки кроків від вікна до комина (одинадцять) і скільки разів за ніч проходить товарний на угорський бік (тепер жодного: кордон).",
@@ -547,7 +547,7 @@
     },
     {
       "id": "a4_ev_smug1",
-      "bg": "backgrounds/smuggler_path_1940.jpg",
+      "bg": "backgrounds/smuggler_path_1940.webp",
       "character": "characters/did_yura.webp",
       "speaker": "Дід Юра",
       "ambient": "audio/ambient_forest.mp3",
@@ -614,7 +614,7 @@
     },
     {
       "id": "a4_ev_smug_x",
-      "bg": "backgrounds/smuggler_path_1940.jpg",
+      "bg": "backgrounds/smuggler_path_1940.webp",
       "pages": [
         "Прожектор повертається раніше, ніж мав би. Світло накриває вас посеред полонини, і з застави б'є кулемет, довго, наосліп. Ви падаєте в сніг. Дід шепче, щоб ти скидав мішок, і ти скидаєш. Годинники, сахарин, усе лишається там, у снігу, для прикордонників.\nВи повзете назад до лісу на ліктях. До ранку ти не відчуваєш пальців на ногах."
       ],
@@ -635,7 +635,7 @@
     {
       "id": "a4_ev_smug2",
       "date": "Грудень 1940",
-      "bg": "backgrounds/hungarian_border_1940.jpg",
+      "bg": "backgrounds/hungarian_border_1940.webp",
       "character": "characters/did_yura.webp",
       "speaker": "Дід Юра",
       "pages": [
@@ -690,7 +690,7 @@
     {
       "id": "a4_paid_smuggler",
       "date": "Січень 1941",
-      "bg": "backgrounds/hungarian_border_1940.jpg",
+      "bg": "backgrounds/hungarian_border_1940.webp",
       "text": "Твоїми першими людьми стають лікар із Львова і його донька років дванадцяти, з сурдинкою від скрипки в кишені. Ти ведеш їх уночі, по пояс у снігу, і вчиш дівчинку ступати слід у слід. Далі буде Будапешт, Відень, золоті рублі, зашиті в комір, жандарми, яких можна купити, і ті, яких не можна.\n\nПродовження платної гілки «Контрабандист» — у роботі.",
       "choices": [
         {
@@ -702,7 +702,7 @@
     {
       "id": "a4_ev_ny",
       "date": "Новий рік 1941",
-      "bg": "backgrounds/kolyba_ny_1941.jpg",
+      "bg": "backgrounds/kolyba_ny_1941.webp",
       "character": "characters/did_yura.webp",
       "speaker": "Дід Юра",
       "ambient": "audio/ambient_forest.mp3",
@@ -756,7 +756,7 @@
     {
       "id": "a4_ev_wed1",
       "date": "Травень 1941",
-      "bg": "backgrounds/village_wedding_1941.jpg",
+      "bg": "backgrounds/village_wedding_1941.webp",
       "ambient": "audio/ambient_home.mp3",
       "pages": [
         "У травні в сусідів весілля: Федоракова Олена виходить за машиніста з Стрия. Три дні музики. Скрипка, бубон, цимбали. Ти лежиш на горищі над щілиною й бачиш шматок двору: столи під грушею, хустки, рушники на воротах.",
@@ -805,7 +805,7 @@
     },
     {
       "id": "a4_ev_wed2",
-      "bg": "backgrounds/attic_1939.jpg",
+      "bg": "backgrounds/attic_1939.webp",
       "pages": [
         {
           "text": "Гладун ховає тютюн за пазуху, хреститься і клянеться матір'ю. Ти знаєш ціну таким клятвам на третій день весілля. Тиждень ти не спиш, слухаєш кожен крок. Але ніхто не приходить.",
@@ -846,7 +846,7 @@
     },
     {
       "id": "a4_law_01",
-      "bg": "backgrounds/soviet_office_1940.jpg",
+      "bg": "backgrounds/soviet_office_1940.webp",
       "ambient": "audio/ambient_office.mp3",
       "speaker": "Сєдов",
       "text": "Жовтень 1939-го. Тимчасове управління юстиції сидить у тому самому будинку, де був суд. Ті самі сходи, той самий швейцар, тільки на місці орла — прямокутник світлішої фарби.\nЗа столом чоловік у гімнастерці, без жодного папірця перед собою. Він усе знає напам'ять.\n— Сєдов. Мельничук Андрій Михайлович, син стрілочника. Пролетарське походження, вища освіта. Рідкісна річ, товаришу. Нам такі потрібні. Або ми вам потрібні — як подивитися.",
@@ -979,7 +979,7 @@
     },
     {
       "id": "a4_law_02",
-      "bg": "backgrounds/lviv_room_winter_1935.jpg",
+      "bg": "backgrounds/lviv_room_winter_1935.webp",
       "ambient": "audio/ambient_city.mp3",
       "text": "Грудень 1939-го. Злоті скасували за одну ніч. Господиня тримає пачку купюр, за які в серпні можна було купити корову, і питає тебе як юриста, чи це законно.\nЧерги за всім: за хлібом, за гасом, за довідкою, що ти стояв у черзі. У кого посада, той має пайок і посвідчення, перед яким міліціонер підносить руку до кашкета.",
       "choices": [
@@ -1060,7 +1060,7 @@
     },
     {
       "id": "a4_law_03",
-      "bg": "backgrounds/courtroom_1936.jpg",
+      "bg": "backgrounds/courtroom_1936.webp",
       "ambient": "audio/ambient_office.mp3",
       "text": "Лютий 1940-го. Тадек сидить на лаві підсудних у чужому пальті, такий худий, що видно, як ходить кадик. Він вернувся з війни пішки й жив під чужим прізвищем. Тепер він «колишній польський офіцер, що приховав своє минуле». За таке висилають далеко. Іноді назавжди.\nВін бачить тебе й ледь помітно хитає головою: не треба.",
       "redirect": [
@@ -1174,7 +1174,7 @@
     },
     {
       "id": "a4_law_tadek_saved",
-      "bg": "backgrounds/courtroom_1936.jpg",
+      "bg": "backgrounds/courtroom_1936.webp",
       "text": "Тадекові дають рік виправних робіт тут-таки, у місті: розбирати руїни на двірці. Не Сибір.\nЧерез тиждень його мати ловить тебе на вулиці й пхає в руки слоїк варення. Нічого не каже. Ти теж.\nА Сєдов на нараді довго дивиться на тебе поверх окулярів, яких зазвичай не носить.",
       "choices": [
         {
@@ -1189,7 +1189,7 @@
     },
     {
       "id": "a4_law_tadek_camp",
-      "bg": "backgrounds/station_war_1939.jpg",
+      "bg": "backgrounds/station_war_1939.webp",
       "text": "Вісім років таборів. Ешелон відходить зі станції Підзамче ввечері, без свистка.\nТадек у віконці під самим дахом вагона. Він машинально торкається кишені, де колись носив годинник, і махає тобі. Так махають, коли їдуть на канікули.",
       "choices": [
         {
@@ -1204,7 +1204,7 @@
     },
     {
       "id": "a4_law_tadek_lost",
-      "bg": "backgrounds/station_war_1939.jpg",
+      "bg": "backgrounds/station_war_1939.webp",
       "text": "Тадека переводять у справу «польських офіцерів» і відправляють на схід, у якийсь спецтабір. Листів від нього не буде.\nЧерез багато років ти прочитаєш у газеті назву лісу під Смоленськом і довго сидітимеш над нею, не гортаючи сторінку.",
       "choices": [
         {
@@ -1222,7 +1222,7 @@
     },
     {
       "id": "a4_law_04",
-      "bg": "backgrounds/home_kitchen_1926.jpg",
+      "bg": "backgrounds/home_kitchen_1926.webp",
       "ambient": "audio/ambient_home.mp3",
       "speaker": "Петрусь",
       "text": "Травень 1940-го. Ти приїхав у Перевал на неділю. Уночі хтось шкрябає у вікно. Петрусь, щоки зарослі, мокрий від роси.\n— Мені повістка в Червону армію. Мама каже ховатися, а де? Ти ж тепер при владі. Зроби якийсь папірець. Хворий, незамінний, мертвий, мені однаково.",
@@ -1302,7 +1302,7 @@
     },
     {
       "id": "a4_law_05",
-      "bg": "backgrounds/office_safe_1940.jpg",
+      "bg": "backgrounds/office_safe_1940.webp",
       "ambient": "audio/ambient_office.mp3",
       "speaker": "Сєдов",
       "text": "Жовтень 1940-го. Батька забирають на допит просто зі стрілки, у робочій куфайці. Хтось написав, що стрілочник Мельничук «роками ховає в тунелі майно польських панів».\nСєдов дзвонить тобі сам.\n— Ваш батько впертий, товаришу Мельничук. Може, ви його переконаєте? Або допоможете нам якось інакше.",
@@ -1417,7 +1417,7 @@
     },
     {
       "id": "a4_law_father_jailed",
-      "bg": "backgrounds/home_kitchen_1926.jpg",
+      "bg": "backgrounds/home_kitchen_1926.webp",
       "text": "Батькові дають п'ять років «за приховування народного майна». Тунель так ніхто й не відкрив: він мовчав на кожному допиті.\nМама тепер ставить на стіл три тарілки замість чотирьох і щоразу якусь мить тримає четверту в руках.",
       "choices": [
         {
@@ -1432,7 +1432,7 @@
     },
     {
       "id": "a4_law_06",
-      "bg": "backgrounds/soviet_office_1940.jpg",
+      "bg": "backgrounds/soviet_office_1940.webp",
       "ambient": "audio/ambient_office.mp3",
       "speaker": "Сєдов",
       "text": "Січень 1941-го. Сєдов кличе тебе до себе й наливає чаю з лимоном. Лимони тепер бачать хіба в кабінетах.\n— Є думка вас висунути. Тільки спершу невеличка формальність. — Він підсуває аркуш. Прізвища, прізвища, прізвища, і внизу місце для підпису. — Ворожий елемент на виселення. Ви ж місцевий, вам видніше, хто тут хто.",
@@ -1579,7 +1579,7 @@
     },
     {
       "id": "a4_law_07",
-      "bg": "backgrounds/lviv_night_rain_1937.jpg",
+      "bg": "backgrounds/lviv_night_rain_1937.webp",
       "ambient": "audio/ambient_city.mp3",
       "text": "Квітень 1941-го. Львів удає, що нічого не чекає. У кінотеатрах «Свинарка і пастух», на Високому Замку цілуються. Про війну говорять тільки пошепки й лише ті, хто нею не командує.\nУ тебе вільний вечір і трохи грошей.",
       "redirect": [
@@ -1689,7 +1689,7 @@
     },
     {
       "id": "a4_law_08",
-      "bg": "backgrounds/lviv_june_1941.jpg",
+      "bg": "backgrounds/lviv_june_1941.webp",
       "ambient": "audio/ambient_battle.mp3",
       "speaker": "Сєдов",
       "text": "22 червня 1941-го, неділя. О четвертій ранку знову гудуть літаки, і цього разу всі знають, чиї.\nСовіти тікають за тиждень. Тікають поспіхом, але найголовніше встигають: у тюремних дворах ночами гудуть мотори вантажівок, щоб не було чути пострілів. Про це ще ніхто не знає напевно. Тільки здогадуються.\nСєдов пакує валізу й кидає тобі через плече:\n— Машина о шостій. Хто не з нами, той лишається з ними.",
@@ -1740,7 +1740,7 @@
     {
       "id": "a4_adv_01",
       "date": "Листопад 1939",
-      "bg": "backgrounds/soviet_consultation_1939.jpg",
+      "bg": "backgrounds/soviet_consultation_1939.webp",
       "character": "characters/baba_teklia.webp",
       "speaker": "Баба Текля",
       "ambient": "audio/ambient_office.mp3",
@@ -1786,7 +1786,7 @@
     {
       "id": "a4_adv_02",
       "date": "Грудень 1939",
-      "bg": "backgrounds/jazz_lviv_1939.jpg",
+      "bg": "backgrounds/jazz_lviv_1939.webp",
       "ambient": "audio/ambient_city.mp3",
       "pages": [
         {
@@ -1878,7 +1878,7 @@
     {
       "id": "a4_adv_03",
       "date": "10 лютого 1940",
-      "bg": "backgrounds/deportation_night_1940.jpg",
+      "bg": "backgrounds/deportation_night_1940.webp",
       "character": "characters/irena_winter.webp",
       "speaker": "Ірена",
       "ambient": "audio/ambient_mountains.mp3",
@@ -1949,7 +1949,7 @@
     {
       "id": "a4_adv_03c",
       "date": "10 лютого 1940",
-      "bg": "backgrounds/deportation_night_1940.jpg",
+      "bg": "backgrounds/deportation_night_1940.webp",
       "ambient": "audio/ambient_mountains.mp3",
       "text": "Конвоїр, молодий, з обмороженими вухами, бере гроші. А потім підходить сержант, і гроші вже в сержанта, а ти стоїш у снігу з піднятими руками.\nІрену заштовхують у вагон до батьків: «Наречена? Тим краще, поїде з родиною». Тебе відпускають під ранок, переписавши паспорт. Ешелон рушає, коли сходить сонце, червоне, як ці вагони.",
       "choices": [
@@ -1980,7 +1980,7 @@
     {
       "id": "a4_adv_03b",
       "date": "10 лютого 1940",
-      "bg": "backgrounds/deportation_night_1940.jpg",
+      "bg": "backgrounds/deportation_night_1940.webp",
       "ambient": "audio/ambient_mountains.mp3",
       "pages": [
         {
@@ -2027,7 +2027,7 @@
     {
       "id": "a4_adv_04",
       "date": "Лютий 1940",
-      "bg": "backgrounds/kuzmych_empty_office_1940.jpg",
+      "bg": "backgrounds/kuzmych_empty_office_1940.webp",
       "ambient": "audio/ambient_rain.mp3",
       "pages": [
         "Через тиждень забирають Кузьмича. Уночі, як усіх. Його економка, пані Стефа, приносить тобі вранці портфель: «Пан меценас казав, якщо що, віддати вам. Казав, ви знаєте, що робити». Ти не знаєш.",
@@ -2088,7 +2088,7 @@
     {
       "id": "a4_adv_05",
       "date": "Серпень 1940",
-      "bg": "backgrounds/wedding_courtyard_1940.jpg",
+      "bg": "backgrounds/wedding_courtyard_1940.webp",
       "character": "characters/david.webp",
       "speaker": "Давид",
       "ambient": "audio/ambient_city.mp3",
@@ -2152,7 +2152,7 @@
     {
       "id": "a4_adv_06",
       "date": "Вересень 1940",
-      "bg": "backgrounds/people_court_1940.jpg",
+      "bg": "backgrounds/people_court_1940.webp",
       "character": "characters/zenek_soviet.webp",
       "speaker": "Зенек",
       "ambient": "audio/ambient_office.mp3",
@@ -2224,7 +2224,7 @@
     {
       "id": "a4_adv_06b",
       "date": "Вересень 1940",
-      "bg": "backgrounds/people_court_1940.jpg",
+      "bg": "backgrounds/people_court_1940.webp",
       "ambient": "audio/ambient_office.mp3",
       "text": "Старому Зенекові дають три роки. Свідки в останню хвилину «нічого не пам'ятають», а накладні зникають із теки між засіданнями, хоча тека весь час лежала в тебе.\nЗенек на вирок не приходить. Через тиждень у колегії він уперше за рік подає тобі руку, швидко, щоб ніхто не бачив.",
       "choices": [
@@ -2240,7 +2240,7 @@
     {
       "id": "a4_adv_07",
       "date": "Березень 1941",
-      "bg": "backgrounds/closed_trial_1941.jpg",
+      "bg": "backgrounds/closed_trial_1941.webp",
       "character": "characters/slavko_prisoner.webp",
       "speaker": "Славко",
       "ambient": "audio/ambient_prison.mp3",
@@ -2321,7 +2321,7 @@
     {
       "id": "a4_adv_07b",
       "date": "Березень 1941",
-      "bg": "backgrounds/closed_trial_1941.jpg",
+      "bg": "backgrounds/closed_trial_1941.webp",
       "ambient": "audio/ambient_prison.mp3",
       "text": "Вища міра. Суддя читає вирок, не підводячи очей від паперу, і раз помиляється в прізвищі.\nСлавко не дивиться ні на суддю, ні на тебе. Він дивиться на білі вікна, наче крізь фарбу щось видно. Коли його виводять, він каже, не обертаючись: «Мамі скажи, що я поїв».",
       "choices": [
@@ -2353,7 +2353,7 @@
     {
       "id": "a4_adv_08",
       "date": "Квітень 1941",
-      "bg": "backgrounds/high_castle_spring_1941.jpg",
+      "bg": "backgrounds/high_castle_spring_1941.webp",
       "ambient": "audio/ambient_city.mp3",
       "pages": [
         {
@@ -2455,7 +2455,7 @@
     {
       "id": "a4_pros_01",
       "date": "Листопад 1939",
-      "bg": "backgrounds/soviet_office_1940.jpg",
+      "bg": "backgrounds/soviet_office_1940.webp",
       "character": "characters/kapitonov.webp",
       "speaker": "Капітонов",
       "ambient": "audio/ambient_office.mp3",
@@ -2504,7 +2504,7 @@
     },
     {
       "id": "a4_pros_01b",
-      "bg": "backgrounds/lviv_tram_1935.jpg",
+      "bg": "backgrounds/lviv_tram_1935.webp",
       "character": "characters/mitka.webp",
       "speaker": "Митро Кишка",
       "pages": [
@@ -2547,7 +2547,7 @@
     {
       "id": "a4_pros_02",
       "date": "Грудень 1939",
-      "bg": "backgrounds/apartment_piano_1939.jpg",
+      "bg": "backgrounds/apartment_piano_1939.webp",
       "character": "characters/pani_jadzia.webp",
       "speaker": "Пані Ядзя",
       "ambient": "audio/ambient_home.mp3",
@@ -2606,7 +2606,7 @@
     },
     {
       "id": "a4_pros_02b",
-      "bg": "backgrounds/apartment_piano_1939.jpg",
+      "bg": "backgrounds/apartment_piano_1939.webp",
       "pages": [
         {
           "text": "Пані Ядзя варить бульйон щонеділі. Ти так і не наважуєшся сказати, що не любиш бульйону. Увечері вона грає на полковниковому піаніно одну й ту саму мазурку, дуже погано, з помилками в тих самих місцях, і ти не просиш перестати.",
@@ -2647,7 +2647,7 @@
     {
       "id": "a4_pros_05",
       "date": "Вересень 1940",
-      "bg": "backgrounds/stadium_lviv_1940.jpg",
+      "bg": "backgrounds/stadium_lviv_1940.webp",
       "ambient": "audio/ambient_city.mp3",
       "pages": [
         "Неділя, стадіон на Погоні. Грає «Динамо» Київ проти львівського «Спартака», який ще рік тому звався «Погонею» і вигравав чемпіонати Польщі. Трибуни набиті так, що люди сидять на парканах і на деревах за воротами. Продають пиво в паперових стаканчиках і насіння в кульках із вирваних сторінок польських підручників.",
@@ -2709,7 +2709,7 @@
     {
       "id": "a4_pros_03",
       "date": "Жовтень 1940",
-      "bg": "backgrounds/soviet_office_1940.jpg",
+      "bg": "backgrounds/soviet_office_1940.webp",
       "character": "characters/slavko_prisoner.webp",
       "speaker": "Славко",
       "ambient": "audio/ambient_prison.mp3",
@@ -2782,7 +2782,7 @@
     },
     {
       "id": "a4_pros_03b",
-      "bg": "backgrounds/soviet_office_1940.jpg",
+      "bg": "backgrounds/soviet_office_1940.webp",
       "character": "characters/slavko_prisoner.webp",
       "pages": [
         {
@@ -2818,7 +2818,7 @@
     },
     {
       "id": "a4_pros_03c",
-      "bg": "backgrounds/closed_trial_1941.jpg",
+      "bg": "backgrounds/closed_trial_1941.webp",
       "character": "characters/slavko_prisoner.webp",
       "pages": [
         {
@@ -2857,7 +2857,7 @@
     {
       "id": "a4_pros_04",
       "date": "31 грудня 1940",
-      "bg": "backgrounds/office_party_1940.jpg",
+      "bg": "backgrounds/office_party_1940.webp",
       "character": "characters/kapitonov.webp",
       "speaker": "Капітонов",
       "ambient": "audio/ambient_city.mp3",
@@ -2906,7 +2906,7 @@
     {
       "id": "a4_pros_06",
       "date": "Травень 1941",
-      "bg": "backgrounds/flag_station_1941.jpg",
+      "bg": "backgrounds/flag_station_1941.webp",
       "ambient": "audio/ambient_home.mp3",
       "pages": [
         "На травневі свята ти їдеш у Перевал, у новому костюмі з ратинового сукна, який пошив кравець Шпігель «для товариша прокурора» за половину ціни. На пероні ти розумієш, що костюм був помилкою. Люди відходять від тебе, як від відчиненої печі.",
@@ -2955,7 +2955,7 @@
     {
       "id": "a4_jud_c1a",
       "date": "Грудень 1939",
-      "bg": "backgrounds/people_court_1940.jpg",
+      "bg": "backgrounds/people_court_1940.webp",
       "character": "characters/nina_kravchenko.webp",
       "speaker": "Ніна Кравченко",
       "ambient": "audio/ambient_office.mp3",
@@ -3007,7 +3007,7 @@
     },
     {
       "id": "a4_jud_c1b",
-      "bg": "backgrounds/people_court_1940.jpg",
+      "bg": "backgrounds/people_court_1940.webp",
       "character": "characters/nina_kravchenko.webp",
       "pages": [
         {
@@ -3077,7 +3077,7 @@
     },
     {
       "id": "a4_jud_c1c",
-      "bg": "backgrounds/people_court_1940.jpg",
+      "bg": "backgrounds/people_court_1940.webp",
       "text": "Нарадча кімната: три стільці й графин без води. Фрося знову жує. Гнат крутить шапку.\n— Ну, товаришу суддя, — каже Фрося. — Ви вчений. Кажіть, як по правді, а ми вже подумаємо.",
       "choices": [
         {
@@ -3160,7 +3160,7 @@
     },
     {
       "id": "a4_jud_c1d",
-      "bg": "backgrounds/people_court_1940.jpg",
+      "bg": "backgrounds/people_court_1940.webp",
       "character": "characters/nina_kravchenko.webp",
       "pages": [
         {
@@ -3222,7 +3222,7 @@
     {
       "id": "a4_jud_c2a",
       "date": "Квітень 1940",
-      "bg": "backgrounds/closed_trial_1941.jpg",
+      "bg": "backgrounds/closed_trial_1941.webp",
       "character": "characters/abrahamowicz.webp",
       "speaker": "Абрагамович",
       "ambient": "audio/ambient_prison.mp3",
@@ -3281,7 +3281,7 @@
     },
     {
       "id": "a4_jud_c2b",
-      "bg": "backgrounds/closed_trial_1941.jpg",
+      "bg": "backgrounds/closed_trial_1941.webp",
       "character": "characters/abrahamowicz.webp",
       "pages": [
         {
@@ -3350,7 +3350,7 @@
     },
     {
       "id": "a4_jud_c2c",
-      "bg": "backgrounds/closed_trial_1941.jpg",
+      "bg": "backgrounds/closed_trial_1941.webp",
       "character": "characters/sedov.webp",
       "speaker": "Сєдов",
       "text": "Ранок вироку. Сєдов заходить до нарадчої кімнати, де ти сидиш з двома засідателями, і це заборонено, але він заходить.\n— Десять, суддя. Ми ж домовились.\nФрося дивиться на тебе. Гнат дивиться у вікно.",
@@ -3424,7 +3424,7 @@
     },
     {
       "id": "a4_jud_c2f",
-      "bg": "backgrounds/closed_trial_1941.jpg",
+      "bg": "backgrounds/closed_trial_1941.webp",
       "character": "characters/sedov.webp",
       "speaker": "Сєдов",
       "text": "Фрося голосує «за», Гнат «проти». Ти «за». Вирок «не винен» ти читаєш у залі вголос, і старий Абрагамович закриває очі.\nА за годину Сєдов приносить постанову: справу передано Особливій нараді в Москву, де судять без суддів. Вирок там: вісім років. Тебе ніхто не питає. Сєдов кладе постанову тобі на стіл і каже лагідно:\n— Ти гарно прочитав. Голосно. Я записав.",
@@ -3444,7 +3444,7 @@
     },
     {
       "id": "a4_jud_c2d",
-      "bg": "backgrounds/closed_trial_1941.jpg",
+      "bg": "backgrounds/closed_trial_1941.webp",
       "character": "characters/abrahamowicz.webp",
       "pages": [
         {
@@ -3502,7 +3502,7 @@
     {
       "id": "a4_jud_h1",
       "date": "Вересень 1940",
-      "bg": "backgrounds/lviv_opera_1940.jpg",
+      "bg": "backgrounds/lviv_opera_1940.webp",
       "character": "characters/vanya.webp",
       "speaker": "Ваня",
       "ambient": "audio/ambient_city.mp3",
@@ -3551,7 +3551,7 @@
     {
       "id": "a4_jud_s1",
       "date": "Січень 1941",
-      "bg": "backgrounds/ice_rink_1941.jpg",
+      "bg": "backgrounds/ice_rink_1941.webp",
       "ambient": "audio/ambient_city.mp3",
       "pages": [
         "Ковзанка в Стрийському парку залита на ставку, з гірляндами й гучномовцем, з якого лунає «Катюша», а потім, коли міліціонер іде грітися, хтось перемикає на польське танго. Ковзани дають напрокат за три рублі, і твої весь час підвертаються.",
@@ -3608,7 +3608,7 @@
     {
       "id": "a4_jud_e1",
       "date": "Червень 1941",
-      "bg": "backgrounds/burning_files_1941.jpg",
+      "bg": "backgrounds/burning_files_1941.webp",
       "ambient": "audio/ambient_battle.mp3",
       "pages": [
         "Двадцять шостого червня в подвір'ї суду палять архів. Двоє енкаведистів кидають теки у вогнище з бочок з-під бензину, і сажа летить на Сикстуську, на дахи, на білизну на балконах. Голова суду вже поїхав учора. Секретар Ісаак Маркович стоїть біля вогнища й плаче, не ховаючись: сорок років паперів.",
@@ -3674,7 +3674,7 @@
     {
       "id": "a4_mx_balaton",
       "date": "Грудень 1939",
-      "bg": "backgrounds/internment_xmas_1939.jpg",
+      "bg": "backgrounds/internment_xmas_1939.webp",
       "ambient": "audio/ambient_bells.mp3",
       "pages": [
         "Табір для інтернованих біля Балатону — це колишні винні склади й дві стайні, де солдати сплять на соломі, а офіцери в панському будинку, по шестеро в кімнаті. Угорці охороняють вас так, як охороняють гостей, які засиділися: ввічливо й без бажання. Ворота на ніч не зачиняють. Вранці лічать, і щоранку бракує трьох-чотирьох: «пішли до Франції».",
@@ -3712,7 +3712,7 @@
     {
       "id": "a4_mx_cache",
       "date": "Листопад 1939",
-      "bg": "backgrounds/weapons_cache_1939.jpg",
+      "bg": "backgrounds/weapons_cache_1939.webp",
       "character": "characters/stefko.webp",
       "speaker": "Стефко",
       "ambient": "audio/ambient_forest.mp3",
@@ -3763,7 +3763,7 @@
     {
       "id": "a4_mx_armored",
       "date": "Березень 1940",
-      "bg": "backgrounds/armored_train_1940.jpg",
+      "bg": "backgrounds/armored_train_1940.webp",
       "character": "characters/hoffman.webp",
       "speaker": "Гофман",
       "ambient": "audio/ambient_station_war.mp3",
@@ -3825,7 +3825,7 @@
     },
     {
       "id": "a4_mx_armored2",
-      "bg": "backgrounds/armored_train_1940.jpg",
+      "bg": "backgrounds/armored_train_1940.webp",
       "character": "characters/hoffman.webp",
       "speaker": "Гофман",
       "text": "Приймальна комісія з Києва повертає башту на стоянці. Вона йде туго, зі скреготом, і зупиняється на сорока градусах. Інженер у шкірянці довго дивиться на шестерню. Потім на Гофмана. Потім на тебе.\nГофман бере все на себе: «Старий метал, втома, я недогледів». Його тримають у ЧК три доби. Виходить він без двох зубів і з новою доганою в трудовій книжці. Тобі він не каже ні слова докору. Тільки щоранку тепер приходить у депо на пів години раніше за тебе.",
@@ -3848,7 +3848,7 @@
     {
       "id": "a4_mx_pear",
       "date": "Серпень 1940",
-      "bg": "backgrounds/pear_tree_night_1940.jpg",
+      "bg": "backgrounds/pear_tree_night_1940.webp",
       "ambient": "audio/ambient_home.mp3",
       "pages": [
         "Під грушею на городі, на глибині в лопату й ще пів лопати, з вересня лежить твій мундир, загорнутий у церату. А під мундиром «Віс» тридцять п'ятого року, офіцерський пістолет, вісім набоїв у магазині й ще дві коробки. Ти закопував усе вночі, і щоразу, коли мама копає картоплю, тобі стає млосно.",
@@ -3914,7 +3914,7 @@
     {
       "id": "a4_ms_c1a",
       "date": "Грудень 1939",
-      "bg": "backgrounds/operating_room_1939.jpg",
+      "bg": "backgrounds/operating_room_1939.webp",
       "character": "characters/commissar_bolotov.webp",
       "speaker": "Комісар Болотов",
       "ambient": "audio/ambient_office.mp3",
@@ -3958,7 +3958,7 @@
     },
     {
       "id": "a4_ms_c1b",
-      "bg": "backgrounds/operating_room_1939.jpg",
+      "bg": "backgrounds/operating_room_1939.webp",
       "character": "characters/commissar_bolotov.webp",
       "pages": [
         {
@@ -4050,7 +4050,7 @@
     },
     {
       "id": "a4_ms_c1c",
-      "bg": "backgrounds/operating_room_1939.jpg",
+      "bg": "backgrounds/operating_room_1939.webp",
       "character": "characters/commissar_bolotov.webp",
       "speaker": "Комісар Болотов",
       "pages": [
@@ -4093,7 +4093,7 @@
     {
       "id": "a4_ms_ny",
       "date": "31 грудня 1940",
-      "bg": "backgrounds/ordinator_ny_1940.jpg",
+      "bg": "backgrounds/ordinator_ny_1940.webp",
       "character": "characters/solomiya.webp",
       "speaker": "Соломія",
       "ambient": "audio/ambient_city.mp3",
@@ -4144,7 +4144,7 @@
     {
       "id": "a4_mc_t1",
       "date": "Січень 1940",
-      "bg": "backgrounds/typhus_village_1940.jpg",
+      "bg": "backgrounds/typhus_village_1940.webp",
       "character": "characters/goldman.webp",
       "speaker": "Гольдман",
       "ambient": "audio/ambient_mountains.mp3",
@@ -4185,7 +4185,7 @@
     },
     {
       "id": "a4_mc_t2",
-      "bg": "backgrounds/typhus_village_1940.jpg",
+      "bg": "backgrounds/typhus_village_1940.webp",
       "character": "characters/goldman.webp",
       "speaker": "Гольдман",
       "pages": [
@@ -4255,7 +4255,7 @@
     },
     {
       "id": "a4_mc_t3",
-      "bg": "backgrounds/typhus_banya_1940.jpg",
+      "bg": "backgrounds/typhus_banya_1940.webp",
       "ambient": "audio/ambient_mountains.mp3",
       "pages": [
         {
@@ -4324,7 +4324,7 @@
     },
     {
       "id": "a4_mc_t4",
-      "bg": "backgrounds/typhus_village_1940.jpg",
+      "bg": "backgrounds/typhus_village_1940.webp",
       "character": "characters/goldman.webp",
       "speaker": "Гольдман",
       "pages": [
@@ -4387,7 +4387,7 @@
     {
       "id": "a4_mc_jordan",
       "date": "Січень 1941",
-      "bg": "backgrounds/jordan_sled_1941.jpg",
+      "bg": "backgrounds/jordan_sled_1941.webp",
       "ambient": "audio/ambient_bells.mp3",
       "pages": [
         "На Йордан, дев'ятнадцятого січня, на річці вирубують хрест із льоду, червоний від буряку, і отець Михаїл, хоча йому заборонили, святить воду. Ти стоїш у натовпі з мамою, з глечиком, і тебе смикають за рукав. Хлопець з-під Кукула, на санях: «Пане доктор, мама родить, дев'ятий раз, і щось не так».",
@@ -4436,7 +4436,7 @@
     {
       "id": "a4_ma_01",
       "date": "Жовтень 1940",
-      "bg": "backgrounds/hayloft_surgery_1940.jpg",
+      "bg": "backgrounds/hayloft_surgery_1940.webp",
       "character": "characters/stefko.webp",
       "speaker": "Стефко",
       "ambient": "audio/ambient_rain.mp3",
@@ -4499,7 +4499,7 @@
     },
     {
       "id": "a4_ma_01b",
-      "bg": "backgrounds/hayloft_surgery_1940.jpg",
+      "bg": "backgrounds/hayloft_surgery_1940.webp",
       "character": "characters/stefko.webp",
       "speaker": "Стефко",
       "pages": [
@@ -4542,7 +4542,7 @@
     },
     {
       "id": "a4_ma_01c",
-      "bg": "backgrounds/hayloft_surgery_1940.jpg",
+      "bg": "backgrounds/hayloft_surgery_1940.webp",
       "text": "Кровотеча. З глибини, з-під кістки, темна, якої не видно при одній лампі. Ти тиснеш, затискаєш, знову тиснеш. Стефко білішає, а потім перестає лаятися, і це найстрашніше.\nВін виживає. Але через тиждень ногу таки доводиться відрізати, вже в гарячці, і він ледве витягає. Ярина приходить до тебе через місяць і каже, що не тримає зла. Ти їй не віриш. Вона сама собі не вірить.",
       "choices": [
         {
@@ -4561,7 +4561,7 @@
     },
     {
       "id": "a4_law_east",
-      "bg": "backgrounds/station_war_1939.jpg",
+      "bg": "backgrounds/station_war_1939.webp",
       "ambient": null,
       "text": "Вантажівки, потім ешелон, потім знову вантажівки. Київ, Харків, Саратов. Ти пишеш накази в евакуйованому наркоматі, і папір той самий, що й у Львові, тільки чорнило гірше.\nУ 1944-му ти вернешся до Львова в погонах, з орденом і новою справою під пахвою. Першими в ній будуть прізвища тих, хто лишився.\n\nКінець. Андрій Мельничук, прокурор області. Додому в Перевал він так і не поїхав.",
       "choices": [
@@ -4573,7 +4573,7 @@
     },
     {
       "id": "a4_law_arrest",
-      "bg": "backgrounds/prison_corridor_1939.jpg",
+      "bg": "backgrounds/prison_corridor_1939.webp",
       "ambient": "audio/ambient_prison.mp3",
       "speaker": "Слідчий",
       "text": "Ніч. Стук у двері о третій, як у них заведено. Двоє в цивільному, один у формі. Господиня в нічній сорочці тримає лампу й не дивиться тобі в очі.\nОбшук недовгий: вони знають, що шукати. Потім машина, двір на Лонцького, коридор, лампочка без абажура. Слідчий молодий, у нього гарний почерк.\n— Ну що, юристе. Розкажете самі чи будемо по-нашому?",
@@ -4635,7 +4635,7 @@
     },
     {
       "id": "a4_law_released",
-      "bg": "backgrounds/lviv_street_1935.jpg",
+      "bg": "backgrounds/lviv_street_1935.webp",
       "ambient": "audio/ambient_city.mp3",
       "text": "Тебе випускають на світанку, без паска й шнурків. Ти йдеш через увесь Львів, підтримуючи штани рукою, і всі, хто тебе бачить, відводять очі.\nНа роботі ніхто не питає, де ти був. Просто стілець стоїть трохи далі від столу, ніж ти його лишав.",
       "choices": [
@@ -4667,7 +4667,7 @@
     },
     {
       "id": "a4_law_gulag",
-      "bg": "backgrounds/station_war_1939.jpg",
+      "bg": "backgrounds/station_war_1939.webp",
       "ambient": null,
       "text": "Десять років за «антирадянську діяльність». Пересилка, ешелон, Котлас, ліс. Твоя освіта стає в пригоді лише раз: ти пишеш за сусіда по нарах листа додому, і цензор пропускає його без жодного викреслення.\nУ 1955-му ти вийдеш із табору й поїдеш у Перевал. Мама впізнає тебе по голосу, а не з лиця.\n\nКінець. Андрій Мельничук, юрист, з/к.",
       "choices": [
@@ -4679,7 +4679,7 @@
     },
     {
       "id": "a4_med_hungary",
-      "bg": "backgrounds/mountain_hideout_1939.jpg",
+      "bg": "backgrounds/mountain_hideout_1939.webp",
       "ambient": "audio/ambient_mountains.mp3",
       "text": "Перевал у першому снігу. Угорський прикордонник довго дивиться на твою сумку з червоним хрестом, потім на ноші, потім махає рукою: проходьте.\nПоручник щось мимрить крізь бинти. Ти розбираєш одне слово: «Дякую».\nТебе разом із ними відправляють у табір для інтернованих біля Еґера. Лікар там потрібен більше, ніж будь-хто.",
       "choices": [
@@ -4694,7 +4694,7 @@
     },
     {
       "id": "a4_med_01",
-      "bg": "backgrounds/soviet_office_1940.jpg",
+      "bg": "backgrounds/soviet_office_1940.webp",
       "ambient": "audio/ambient_office.mp3",
       "speaker": "Рубцова",
       "text": "Жовтень 1939-го. Лікарів нова влада реєструє першими. Завідувачка охорони здоров'я, товаришка Рубцова, курить «Казбек» і говорить швидко, ніби диктує.\n— Мельничук, син стрілочника, молодий, без буржуазних звичок. Мені потрібен головний лікар районної лікарні. Одна умова: ваш Гольдман із його приватним кабінетом. Напишіть, що він здирав із бідних. Кабінет ми й так заберемо, а ви будете чистий.",
@@ -4800,7 +4800,7 @@
     },
     {
       "id": "a4_med_01b",
-      "bg": "backgrounds/soviet_office_1940.jpg",
+      "bg": "backgrounds/soviet_office_1940.webp",
       "ambient": "audio/ambient_office.mp3",
       "speaker": "Рубцова",
       "text": "Рубцова читає твій папірець і сміється, не виймаючи цигарки з рота.\n— Ви мене за дурну маєте, доктор? Посаду я вам дам. Бо більше нікому. Але записуємо: «схильний до гнилого лібералізму». Це вам на пам'ять.",
@@ -4817,7 +4817,7 @@
     },
     {
       "id": "a4_med_02",
-      "bg": "backgrounds/station_winter_1940.jpg",
+      "bg": "backgrounds/station_winter_1940.webp",
       "ambient": "audio/ambient_station_war.mp3",
       "text": "10 лютого 1940-го, мороз під тридцять. Тебе піднімають о четвертій: супроводжувати ешелон як лікар. На станції товарні вагони, у кожному пічка-буржуйка й відро. Везуть осадників, лісників, залізничників-поляків. Кажуть, «на нове місце проживання».\nУ третьому вагоні пані Вишневська, Тадекова мати, у капелюшку, ніби на прогулянку. Вона тебе впізнає й відвертається, щоб не підвести.",
       "choices": [
@@ -4900,7 +4900,7 @@
     },
     {
       "id": "a4_med_02b",
-      "bg": "backgrounds/station_war_1939.jpg",
+      "bg": "backgrounds/station_war_1939.webp",
       "ambient": "audio/ambient_station_war.mp3",
       "text": "Начальник ешелону бере твою довідку двома пальцями, дивиться на пані Вишневську, потім на тебе.\n— Хвора? Доїде. А ти, доктор, запам'ятай: у нас не ти вирішуєш, хто хворий.\nДовідка летить у пічку. Ешелон рушає без гудка.",
       "choices": [
@@ -4916,7 +4916,7 @@
     },
     {
       "id": "a4_med_03",
-      "bg": "backgrounds/goldman_surgery_1935.jpg",
+      "bg": "backgrounds/goldman_surgery_1935.webp",
       "ambient": "audio/ambient_home.mp3",
       "speaker": "Петрусь",
       "text": "Квітень 1940-го. На прийом приходить Петрусь, здоровий, як дуб, червоний від сорому. Сідає на краєчок кушетки.\n— Мені повістка до Червоної. Ти ж лікар. Напиши мені щось. Сухоти, грижу, що хочеш. Я тобі сала принесу, скільки скажеш.\nЗа фальшиву довідку тепер не штраф, а табір. І тобі, і йому.",
@@ -4978,7 +4978,7 @@
     },
     {
       "id": "a4_med_04",
-      "bg": "backgrounds/prison_cell_1940.jpg",
+      "bg": "backgrounds/prison_cell_1940.webp",
       "ambient": "audio/ambient_prison.mp3",
       "speaker": "Слідчий",
       "text": "Жовтень 1940-го. Нічний дзвінок: «Лікаря до тюрми, терміново». У камері на підлозі чоловік років сорока, обличчя не видно за синцями. Він не дихає вже з годину.\nСлідчий подає тобі бланк і ручку.\n— Серцева недостатність. Пишіть. Він був старий і нервовий.",
@@ -5040,7 +5040,7 @@
     },
     {
       "id": "a4_med_05",
-      "bg": "backgrounds/rented_room_1936.jpg",
+      "bg": "backgrounds/rented_room_1936.webp",
       "ambient": "audio/ambient_city.mp3",
       "speaker": "Ліна",
       "text": "Травень 1941-го. Ліна стоїть на балконі лікарняного гуртожитку й курить, хоча ніколи не курила.\n— Тато каже, якщо прийдуть німці, нам кінець. Ти чув, що вони роблять у Кракові? Тато не вірить. Ніхто не вірить.\nВона говорить про це спокійно, і від того страшніше.",
@@ -5134,7 +5134,7 @@
     },
     {
       "id": "a4_med_06",
-      "bg": "backgrounds/lviv_june_1941.jpg",
+      "bg": "backgrounds/lviv_june_1941.webp",
       "ambient": "audio/ambient_battle.mp3",
       "text": "22 червня 1941-го. До обіду лікарня забита пораненими з двірця. Увечері приходить наказ: радянський персонал евакуюється на схід, місцевий — на розсуд.\nТобі дають місце в машині. Одне.",
       "choices": [
@@ -5187,7 +5187,7 @@
     },
     {
       "id": "a4_med_east",
-      "bg": "backgrounds/station_war_1939.jpg",
+      "bg": "backgrounds/station_war_1939.webp",
       "ambient": null,
       "text": "Евакуаційний ешелон іде на схід дванадцять діб. Ти оперуєш у вагоні з червоним хрестом, на ходу, тримаючи скальпель так, щоб не різати на стиках рейок.\nУ 1943-му ти будеш начальником шпиталю в Куйбишеві. Листів із Перевалу не буде до самого 1945-го, а коли прийдуть, ти довго не відкриватимеш конверт.\n\nКінець. Андрій Мельничук, військовий хірург, вижив.",
       "choices": [
@@ -5199,7 +5199,7 @@
     },
     {
       "id": "a4_med_arrest",
-      "bg": "backgrounds/prison_corridor_1939.jpg",
+      "bg": "backgrounds/prison_corridor_1939.webp",
       "ambient": "audio/ambient_prison.mp3",
       "speaker": "Слідчий",
       "text": "Арештовують о третій ночі, як усіх. Слідчий гортає твою теку повільно, із задоволенням.\n— Фальшиві довідки, співчуття ворожим елементам, буржуазний гуманізм. На десятку набирається, доктор. Але лікарі в таборах потрібні. І тут, у місті, теж.",
@@ -5250,7 +5250,7 @@
     },
     {
       "id": "a4_med_released",
-      "bg": "backgrounds/lviv_street_1935.jpg",
+      "bg": "backgrounds/lviv_street_1935.webp",
       "ambient": "audio/ambient_city.mp3",
       "text": "Тебе відпускають без пояса й без пояснень. Медсестри в лікарні роблять вигляд, що тебе не було два тижні через грип.",
       "choices": [
@@ -5276,7 +5276,7 @@
     },
     {
       "id": "a4_med_gulag",
-      "bg": "backgrounds/station_war_1939.jpg",
+      "bg": "backgrounds/station_war_1939.webp",
       "ambient": null,
       "text": "Вісім років. Табірний шпиталь у Воркуті: ти лікуєш тих, хто сюди потрапив, і тих, хто їх сюди привіз. Іноді одних і тих самих.\nУ 1949-му ти вийдеш і лишишся там же вільнонайманим лікарем. Повертатися буде нікуди.\n\nКінець. Андрій Мельничук, лікар, з/к.",
       "choices": [
@@ -5288,7 +5288,7 @@
     },
     {
       "id": "a4_mil_01",
-      "bg": "backgrounds/home_kitchen_1926.jpg",
+      "bg": "backgrounds/home_kitchen_1926.webp",
       "ambient": "audio/ambient_home.mp3",
       "speaker": "Гриценко",
       "text": "Жовтень 1939-го. Ти вдома, у батьковій куфайці, мундир закопаний у городі під грушею. Нова влада шукає «колишніх польських офіцерів» по списках. Твоє прізвище в тих списках є.\nУвечері на ґанку Гриценко, тепер із червоною пов'язкою «робітничої гвардії». Курить, дивиться на грушу.\n— Гарна груша, Андрійку. Щоб тільки ніхто під нею не копав.",
@@ -5384,7 +5384,7 @@
     },
     {
       "id": "a4_mil_02",
-      "bg": "backgrounds/depot_1926.jpg",
+      "bg": "backgrounds/depot_1926.webp",
       "ambient": "audio/ambient_station_1928.mp3",
       "text": "Зима 1940-го. Ти працюєш у депо в майстра Гофмана: він бере тебе без питань, бо «руки є руки». Кочегар, мастило, недосипання. Від підпоручника лишилася тільки постава, і її доводиться ховати.\nНа зміну приходить новий комісар депо й довго дивиться, як ти тримаєш спину.",
       "redirect": [
@@ -5434,7 +5434,7 @@
     },
     {
       "id": "a4_mil_03",
-      "bg": "backgrounds/station_pereval_1928.jpg",
+      "bg": "backgrounds/station_pereval_1928.webp",
       "ambient": "audio/ambient_station_1928.mp3",
       "text": "Весна 1941-го. Масовий призов: беруть усіх хлопців шістнадцятого-двадцятого року народження. Твій теж. На медкомісії лікар не дивиться в папери, тільки в зуби.\nСтефко передає записку через Ганнусю: «У лісі є місце. Але звідти назад дороги нема».",
       "redirect": [
@@ -5526,7 +5526,7 @@
     },
     {
       "id": "a4_mil_arrest",
-      "bg": "backgrounds/courtroom_1936.jpg",
+      "bg": "backgrounds/courtroom_1936.webp",
       "ambient": "audio/ambient_office.mp3",
       "speaker": "Тадек",
       "text": "Трибунал у колишньому повітовому суді. Тебе судять як «польського офіцера, що приховав приналежність до армії панської Польщі».\nПризначений захисник підводиться, і ти впізнаєш його по вухах, що червоніють, як у школі. Тадек. Він сам ледь уцілів, і йому зараз небезпечніше, ніж тобі.\n— Мій підзахисний — син стрілочника, — каже він тихо. — Пролетар, якого змусили служити панам.",
@@ -5576,7 +5576,7 @@
     },
     {
       "id": "a4_mil_camp",
-      "bg": "backgrounds/station_war_1939.jpg",
+      "bg": "backgrounds/station_war_1939.webp",
       "ambient": null,
       "text": "Вісім років таборів. Але в серпні 1941-го, після угоди з поляками, тебе випустять разом з іншими й запропонують піти до армії генерала Андерса. Крізь Казахстан, Іран, Ірак, до Італії.\nУ 1944-му під Монте-Кассіно ти знову будеш підпоручником. Із правильною літерою в прізвищі.\n\nКінець. Андрій Мельничук, армія Андерса. Додому не повернувся.",
       "choices": [
@@ -5589,7 +5589,7 @@
     },
     {
       "id": "a4_mil_underground",
-      "bg": "backgrounds/forest_1939.jpg",
+      "bg": "backgrounds/forest_1939.webp",
       "ambient": "audio/ambient_forest.mp3",
       "speaker": "Стефко",
       "text": "Жовтень 1939-го. Ліс над Перевалом, землянка на три накати. Стефко дає тобі кухоль із чимось гарячим і гірким.\n— Ти вмієш командувати, а ми вміємо ховатися. Ось і буде з нас військо. Тільки тут ніхто не платить і ніхто не дасть медаль.",
@@ -5636,7 +5636,7 @@
     },
     {
       "id": "a4_mil_late",
-      "bg": "backgrounds/forest_1939.jpg",
+      "bg": "backgrounds/forest_1939.webp",
       "character": "characters/stefko.webp",
       "ambient": "audio/ambient_forest.mp3",
       "pages": [
@@ -5678,7 +5678,7 @@
     },
     {
       "id": "a4_mil_u2",
-      "bg": "backgrounds/forest_1939.jpg",
+      "bg": "backgrounds/forest_1939.webp",
       "ambient": "audio/ambient_forest.mp3",
       "text": "Березень 1940-го. Ваш дозор ловить у лісі когось, хто тікав навпростець через бурелом. Мокрий, худий, з торбою сухарів. Петрусь. Він ховається від призову вже другий місяць, і він вас боїться більше, ніж совітів.\nХлопці дивляться на тебе. Хто бачив землянки, той може їх показати.",
       "choices": [
@@ -5739,7 +5739,7 @@
     },
     {
       "id": "a4_mil_u3",
-      "bg": "backgrounds/mountain_hideout_1939.jpg",
+      "bg": "backgrounds/mountain_hideout_1939.webp",
       "ambient": "audio/ambient_mountains.mp3",
       "speaker": "Стефко",
       "text": "Червень 1941-го. З гір видно, як по долині тягнеться на схід колона радянських вантажівок. Потім друга, ще довша. Стефко сміється вперше за два роки.\n— Тікають! Завтра станція наша. Завтра ми господарі!\nТи пам'ятаєш, хто приходив після поляків. І не дуже віриш у «завтра».",
@@ -5812,7 +5812,7 @@
     },
     {
       "id": "a4_mil_u_dead",
-      "bg": "backgrounds/forest_1939.jpg",
+      "bg": "backgrounds/forest_1939.webp",
       "ambient": null,
       "text": "Засідка виходить невдалою з першого пострілу: вантажівок не дві, а шість. Ти встигаєш відвести хлопців і не встигаєш відійти сам.\nСтефко потім ще довго носить твій ремінь, бо свій втратив.\n\nКінець. Андрій Мельничук, 1916–1939.",
       "choices": [
@@ -5824,7 +5824,7 @@
     },
     {
       "id": "a4_paid_redarmy_01",
-      "bg": "backgrounds/soviet_office_1940.jpg",
+      "bg": "backgrounds/soviet_office_1940.webp",
       "ambient": "audio/ambient_office.mp3",
       "text": "Жовтень 1939-го. Тобі видають нову форму, нові петлиці й нове слово замість «пане»: «товаришу». Колишні солдати твого батальйону дивляться на тебе так, ніби ти вкрав у них щось дуже дороге.\n\nПлатний сюжет — у роботі.",
       "choices": [
@@ -5837,7 +5837,7 @@
     },
     {
       "id": "a4_paid_chain_01",
-      "bg": "backgrounds/trenches_1939.jpg",
+      "bg": "backgrounds/trenches_1939.webp",
       "ambient": "audio/ambient_battle.mp3",
       "text": "Вересень 1939-го. Перша армія. Попереду ще три, і в кожній тебе вважатимуть чужим. Це історія людини, що виживала, міняючи мундири, і щоразу платила за це частиною себе.\n\nПлатний сюжет — у роботі.",
       "choices": [
@@ -5850,7 +5850,7 @@
     },
     {
       "id": "a4_home_01",
-      "bg": "backgrounds/home_kitchen_1926.jpg",
+      "bg": "backgrounds/home_kitchen_1926.webp",
       "ambient": "audio/ambient_home.mp3",
       "speaker": "Мама",
       "text": "Ти приходиш додому вночі. Мама відчиняє, ще не вірячи, і довго тримає тебе за обличчя, ніби перевіряє, чи справжній. Ганнуся спить на печі й не прокидається. Батько сидить за столом у куфайці, бо щойно зі зміни, і мовчки підсуває тобі свою миску.\nНа станції вже червоний прапор. Злоті з маминої скрині тепер міняють на рублі один до одного, тільки купити за них нічого.",
@@ -5938,7 +5938,7 @@
     },
     {
       "id": "a4_home_02",
-      "bg": "backgrounds/soviet_office_1940.jpg",
+      "bg": "backgrounds/soviet_office_1940.webp",
       "ambient": "audio/ambient_office.mp3",
       "speaker": "Гриценко",
       "text": "Листопад 1939-го. Усім, хто служив у польському війську, наказано стати на облік. У сільраді за столом Гриценко, тепер із червоною пов'язкою, і поруч із ним чужий, у шкірянці, що весь час записує.\n— Мельничук, рядовий? — Гриценко дивиться в папір, а не на тебе. — Рядових ми не чіпаємо. Поки що. Роботу маєш?",
@@ -5993,7 +5993,7 @@
     },
     {
       "id": "a4_home_03",
-      "bg": "backgrounds/station_winter_1940.jpg",
+      "bg": "backgrounds/station_winter_1940.webp",
       "ambient": "audio/ambient_station_war.mp3",
       "text": "10 лютого 1940-го, мороз. На станцію зганяють підводи з лісниками, осадниками, залізничниками-поляками. Товарні вагони, пічки-буржуйки, відро. Пан Вишневський, начальник станції, стоїть біля вагона в шубі поверх піжами.\nБатько чергує на стрілці. Ешелон піде через його стрілку, і він це знає.",
       "redirect": [
@@ -6060,7 +6060,7 @@
     },
     {
       "id": "a4_home_04",
-      "bg": "backgrounds/polonyna_summer_1932.jpg",
+      "bg": "backgrounds/polonyna_summer_1932.webp",
       "ambient": "audio/ambient_mountains.mp3",
       "speaker": "Ярина",
       "text": "Літо 1940-го. На полонині косять, і на мить можна подумати, що нічого не змінилося. Ярина приносить косарям молоко й сідає біля тебе в тіні.\n— Мама каже, мене хочуть записати в комсомол. Бо в нас корова і хата під бляхою, то ми ніби «підкуркульники». Або комсомол, або… — Вона не каже, що «або». Усі знають.\nГаннуся тим часом пише в школі диктант російською і приносить додому першу двійку.",
@@ -6117,7 +6117,7 @@
     },
     {
       "id": "a4_home_05",
-      "bg": "backgrounds/station_pereval_1928.jpg",
+      "bg": "backgrounds/station_pereval_1928.webp",
       "ambient": "audio/ambient_station_1928.mp3",
       "text": "Весна 1941-го. Повістки приходять на всіх хлопців шістнадцятого-двадцятого року. Тобі теж. Цього разу в Червону армію, і ніхто не знає, куди повезуть. Кажуть, на Далекий Схід, або в Казахстан, або «на будівництво».\nМама вже не плаче. Мама пече в дорогу.",
       "redirect": [
@@ -6198,7 +6198,7 @@
     },
     {
       "id": "a4_home_arrest",
-      "bg": "backgrounds/prison_corridor_1939.jpg",
+      "bg": "backgrounds/prison_corridor_1939.webp",
       "ambient": "audio/ambient_prison.mp3",
       "speaker": "Слідчий",
       "text": "Їх троє, і приходять вони, коли вже світає. Мама стоїть у сінях боса. Обшук довгий, бо шукати нема чого, а знайти щось треба.\nУ районі слідчий кладе перед тобою чужий донос, написаний знайомим почерком.\n— Колишній польський солдат, ворожі розмови, допомога висланим. Підпишеш, що розкаюєшся, і назвеш, хто ще так говорить, — підеш додому.",
@@ -6249,7 +6249,7 @@
     },
     {
       "id": "a4_home_gulag",
-      "bg": "backgrounds/station_war_1939.jpg",
+      "bg": "backgrounds/station_war_1939.webp",
       "ambient": null,
       "text": "Вісім років. Етап, Котлас, Інта, шахта. Ти вчишся рахувати пайку до грама й не дивитися конвоїрам в очі.\nУ 1953-му з табору відпустять. Ти приїдеш у Перевал і побачиш, що на станції вже інша вивіска, а на твоїй стрілці стоїть чужий чоловік.\n\nКінець. Андрій Мельничук, кочегар, з/к.",
       "choices": [
@@ -6261,7 +6261,7 @@
     },
     {
       "id": "a4_pow_01",
-      "bg": "backgrounds/pow_camp_1939.jpg",
+      "bg": "backgrounds/pow_camp_1939.webp",
       "ambient": "audio/ambient_prison.mp3",
       "speaker": "Фельдфебель",
       "text": "Жовтень 1939-го. Табір під Перемишлем, німецький бік Сяну. Колючий дріт, болото по кісточки, раз на день юшка з бруквою.\nНа третій день полонених шикують і німецький фельдфебель ходить уздовж ряду з перекладачем:\n— Поляки — ліворуч. Українці — праворуч. Євреї — вийти наперед.\nПоруч із тобою стоїть Мойше Ляйзер з вашої роти, шевців син. Він дивиться в землю.",
@@ -6311,7 +6311,7 @@
     },
     {
       "id": "a4_pow_01b",
-      "bg": "backgrounds/trenches_1939.jpg",
+      "bg": "backgrounds/trenches_1939.webp",
       "ambient": "audio/ambient_battle.mp3",
       "text": "Перекладач не вірить. Він питає «Лисака» молитву, «Отче наш», і Мойше збивається на третьому слові. Його виводять. Тебе б'ють прикладом у живіт і ставлять назад у ряд, праворуч, ніби нічого не було.\nУвечері хтось кладе біля твого місця шматок хліба. Ти так і не дізнаєшся хто.",
       "choices": [
@@ -6331,7 +6331,7 @@
     },
     {
       "id": "a4_pow_02",
-      "bg": "backgrounds/lviv_street_1935.jpg",
+      "bg": "backgrounds/lviv_street_1935.webp",
       "ambient": "audio/ambient_city.mp3",
       "text": "Березень 1940-го. Тебе відпускають, але не додому: дім тепер за Сяном, у совітів. Ти в Кракові, у німців. Місто красиве, як листівка, тільки на трамваях таблички «Nur für Deutsche», а на рукавах у декого білі пов'язки з зіркою.\nУкраїнський комітет дає ліжко в гуртожитку. Там же ти бачиш знайоме обличчя з гімназії: Стефків товариш. Він уже знає, хто ти.",
       "choices": [
@@ -6384,7 +6384,7 @@
     },
     {
       "id": "a4_pow_03",
-      "bg": "backgrounds/river_crossing_1939.jpg",
+      "bg": "backgrounds/river_crossing_1939.webp",
       "ambient": "audio/ambient_forest.mp3",
       "text": "Травень 1940-го. Сян уночі широкий і чорний. На тому березі совітський прикордонний пост, прожектор ходить по воді раз на дві хвилини. Провідник бере двадцять злотих і показує на брід: далі сам.\nЗа рікою дім. Перед рікою Краків, де ти вже знайшов хоч якесь життя.",
       "choices": [
@@ -6434,7 +6434,7 @@
     },
     {
       "id": "a4_pow_caught",
-      "bg": "backgrounds/prison_corridor_1939.jpg",
+      "bg": "backgrounds/prison_corridor_1939.webp",
       "ambient": "audio/ambient_prison.mp3",
       "text": "Прожектор стає на тобі за три кроки до берега. «Стій!», постріл у воду, руки за голову. Радянський лейтенант дуже радіє: «німецький шпигун», та ще й колишній польський солдат.\nУ протоколі пишуть: «незаконний перетин державного кордону з метою шпигунства». Таких тепер багато. Для них є окремі ешелони.",
       "choices": [
@@ -6449,7 +6449,7 @@
     },
     {
       "id": "a4_hungary_01",
-      "bg": "backgrounds/retreat_pass_1939.jpg",
+      "bg": "backgrounds/retreat_pass_1939.webp",
       "ambient": "audio/ambient_mountains.mp3",
       "text": "Перевал у снігу. Угорський прикордонник забирає гвинтівку й дає кухоль гарячого чаю. Війна для тебе тимчасово скінчилася.\nТабір для інтернованих біля Еґера: бараки, солома, чесні угорські пайки. Поляки тут гомінкі й певні: до весни будуть у Франції, у новій армії. Українців тут мало, і вони тримаються купки.",
       "choices": [
@@ -6461,7 +6461,7 @@
     },
     {
       "id": "a4_hungary_02",
-      "bg": "backgrounds/internment_camp_1940.jpg",
+      "bg": "backgrounds/internment_camp_1940.webp",
       "ambient": "audio/ambient_mountains.mp3",
       "text": "Січень 1940-го. Угорці дивляться крізь пальці, як інтерновані «тікають» на південь: через Югославію, кораблем до Марселя, у польське військо у Франції. Щотижня пусті ліжка.\nА радянська комісія зачитує в бараку інше: хто родом зі «звільнених областей», може повернутися додому. Добровільно. Не всі вірять у це слово.",
       "choices": [
@@ -6527,7 +6527,7 @@
     },
     {
       "id": "a4_hungary_03",
-      "bg": "backgrounds/polonyna_summer_1932.jpg",
+      "bg": "backgrounds/polonyna_summer_1932.webp",
       "ambient": "audio/ambient_mountains.mp3",
       "speaker": "Офіцер",
       "text": "Літо 1940-го. Тебе з табору беруть працювати на хутір у Пусті: виноград, кукурудза, господиня-вдова, що годує як рідного і вчить лаятися по-угорськи. Тут тихо. Так тихо, що від цього страшно.\nНавесні 1941-го до хутора приходить угорський офіцер: армії потрібні перекладачі, що знають гори й русинську мову. «Скоро підемо туди, звідки ви прийшли».",
@@ -6558,7 +6558,7 @@
     },
     {
       "id": "a4_hungary_stay",
-      "bg": "backgrounds/polonyna_summer_1932.jpg",
+      "bg": "backgrounds/polonyna_summer_1932.webp",
       "ambient": null,
       "text": "Ти лишаєшся. Вдова Ілона довго мовчить, а тоді ставить на стіл другу тарілку назавжди.\nПро Перевал ти дізнаватимешся з газет, яких не розумієш до кінця. Може, так і краще.\n\nКінець. Андрій Мельничук, Ендре Мельнік на угорському хуторі.",
       "choices": [
@@ -6570,7 +6570,7 @@
     },
     {
       "id": "a4_hungary_france",
-      "bg": "backgrounds/station_war_1939.jpg",
+      "bg": "backgrounds/station_war_1939.webp",
       "ambient": null,
       "text": "Загреб, Спліт, пароплав, Марсель. У Франції тобі видають французьку шинель і польського орла на кашкет. Навесні 1940-го німці проходять Францію за шість тижнів, і ти опиняєшся на пристані в Бретані, де останній корабель іде до Британії.\nШотландія, табори, дощ. Ти залишишся тут і після війни, бо повертатися буде нікуди й ні до кого, хто б тебе не здав.\n\nКінець. Андрій Мельничук, Единбург, 1916–1979.",
       "choices": [
@@ -6582,7 +6582,7 @@
     },
     {
       "id": "a4_redarmy_01",
-      "bg": "backgrounds/echelon_steppe_1941.jpg",
+      "bg": "backgrounds/echelon_steppe_1941.webp",
       "ambient": "audio/ambient_station_war.mp3",
       "speaker": "Сержант",
       "text": "Ешелон на схід. У вагоні пахне потом і страхом. Ніхто не знає, куди везуть і хто тепер ворог.\nНа восьмий день за вікном степ без краю, а на станціях продають кумис. Сержант-сибіряк роздає вам шинелі не на зріст і каже «западенці» так, як колись капрал казав «русини».",
@@ -6626,7 +6626,7 @@
     },
     {
       "id": "a4_redarmy_02",
-      "bg": "backgrounds/military_school_1934.jpg",
+      "bg": "backgrounds/military_school_1934.webp",
       "ambient": "audio/ambient_school.mp3",
       "speaker": "Політрук",
       "text": "Травень 1941-го. Тебе викликає політрук, худий, з добрими очима, і від того страшніше.\n— Товаришу Мельничук. У вашій роті ходять розмови. Про те, що в Галичині вивозять людей, про колгоспи, про Бога. Ви ж свідома людина. Хто говорить?\nНа столі в нього лежить твій лист додому, розпечатаний.",
@@ -6684,7 +6684,7 @@
     },
     {
       "id": "a4_redarmy_02b",
-      "bg": "backgrounds/military_school_1934.jpg",
+      "bg": "backgrounds/military_school_1934.webp",
       "ambient": "audio/ambient_school.mp3",
       "text": "Політрук слухає, киває й записує. Не те, що ти говориш, а те, як ти говориш. Наступного дня тебе переводять у будівельний батальйон: копати, носити, не питати.",
       "choices": [
@@ -6703,7 +6703,7 @@
     },
     {
       "id": "a4_redarmy_03",
-      "bg": "backgrounds/trenches_1939.jpg",
+      "bg": "backgrounds/trenches_1939.webp",
       "ambient": "audio/ambient_battle.mp3",
       "text": "22 червня 1941-го. Вашу частину перекинули на кордон місяць тому. О четвертій ранку небо стає білим, а земля рудою. Командир полку застрелився о дев'ятій. О дванадцятій немає ні зв'язку, ні старшини, ні сусідів.\nТи лежиш у канаві з галицькими хлопцями. Хтось каже: «Додому чотириста кілометрів. Дійдемо».",
       "choices": [
@@ -6761,7 +6761,7 @@
     },
     {
       "id": "a4_redarmy_dead",
-      "bg": "backgrounds/trenches_1939.jpg",
+      "bg": "backgrounds/trenches_1939.webp",
       "ambient": null,
       "text": "Ти стріляєш, поки є з чого. Потім танк проходить над канавою, і земля закриває небо.\nУ радянських списках ти будеш «зниклим безвісти». Мама отримає папірець у 1946-му і триматиме його в Біблії, між Псалтирем і Євангелієм.\n\nКінець. Андрій Мельничук, червоноармієць, 1916–1941.",
       "choices": [
@@ -6774,7 +6774,7 @@
     {
       "id": "a4_sx_pow1",
       "date": "Різдво 1940",
-      "bg": "backgrounds/pow_xmas_1940.jpg",
+      "bg": "backgrounds/pow_xmas_1940.webp",
       "ambient": "audio/ambient_bells.mp3",
       "pages": [
         "Святвечір за дротом. Табір під Перемишлем засипало снігом по вікна бараків. У бараку для українців хтось виміняв у вартового на годинник півкілограма борошна, і кухар-полонений із Самбора спік з нього дванадцять малесеньких коржиків: дванадцять страв.",
@@ -6820,7 +6820,7 @@
     {
       "id": "a4_sx_pow2",
       "date": "Лютий 1940",
-      "bg": "backgrounds/pow_camp_1939.jpg",
+      "bg": "backgrounds/pow_camp_1939.webp",
       "ambient": "audio/ambient_rain.mp3",
       "pages": [
         "У лютому табір живе трьома речами: футболом, тютюном і чутками. Футбол — у неділю, м'яч зшитий із шинелі й набитий соломою. Українці проти поляків, а раз на місяць полонені проти вартових. Вартові завжди виграють, бо їм не можна програвати, а суддя в них свій.",
@@ -6869,7 +6869,7 @@
     },
     {
       "id": "a4_sx_pow_x",
-      "bg": "backgrounds/pow_camp_1939.jpg",
+      "bg": "backgrounds/pow_camp_1939.webp",
       "pages": [
         "Підкоп обвалюється на другу ніч, коли ти вже лежиш у ньому третім, за поручником. Земля сиплеться на спину, на голову, в рот. Вас витягають за ноги вартові з ліхтарями. Поручника б'ють прикладами при всіх, тебе кидають у карцер: яму з дошками зверху, де не можна ні сісти, ні встати.\nДесять днів. На п'ятий старий вартовий потай кидає тобі крізь дошки шматок хліба."
       ],
@@ -6889,7 +6889,7 @@
     },
     {
       "id": "a4_sx_pow3",
-      "bg": "backgrounds/pow_camp_1939.jpg",
+      "bg": "backgrounds/pow_camp_1939.webp",
       "pages": [
         {
           "text": "Ви виходите в ліс за Сяном опівночі. Восьмеро. Ти ведеш їх до світанку, по зорях і по тому, як росте мох, і біля потоку прощаєшся. Поручник дає тобі свою срібну ложку з монограмою. А сам ти вертаєшся... до табору, бо куди тобі йти, як додому через кордон, а тут хоч списки. Попадюк каже, що такого дурня він за дві війни не бачив.",
@@ -6942,7 +6942,7 @@
     {
       "id": "a4_sx_nkvd1",
       "date": "Січень 1940",
-      "bg": "backgrounds/nkvd_office_night_1940.jpg",
+      "bg": "backgrounds/nkvd_office_night_1940.webp",
       "character": "characters/investigator.webp",
       "speaker": "Слідчий",
       "ambient": "audio/ambient_office.mp3",
@@ -6996,7 +6996,7 @@
     },
     {
       "id": "a4_sx_nkvd_x",
-      "bg": "backgrounds/nkvd_office_night_1940.jpg",
+      "bg": "backgrounds/nkvd_office_night_1940.webp",
       "character": "characters/investigator.webp",
       "speaker": "Слідчий",
       "pages": [
@@ -7018,7 +7018,7 @@
     },
     {
       "id": "a4_sx_nkvd2",
-      "bg": "backgrounds/station_winter_1940.jpg",
+      "bg": "backgrounds/station_winter_1940.webp",
       "ambient": "audio/ambient_home.mp3",
       "pages": [
         {
@@ -7072,7 +7072,7 @@
     {
       "id": "a4_sx_ra1",
       "date": "Квітень 1941",
-      "bg": "backgrounds/redarmy_barracks_1941.jpg",
+      "bg": "backgrounds/redarmy_barracks_1941.webp",
       "ambient": "audio/ambient_office.mp3",
       "pages": [
         "Учебка під Полтавою. Казарма на сто двадцять ліжок у два яруси, підйом о шостій, «Інтернаціонал» з гучномовця, обмотки, які ніяк не вдається намотати так, щоб не сповзали. Старшина, сибіряк, каже «западенці» з такою інтонацією, ніби ви з іншої планети.",
@@ -7114,7 +7114,7 @@
     {
       "id": "a4_sx_ra2",
       "date": "Травень 1941",
-      "bg": "backgrounds/poltava_garden_1941.jpg",
+      "bg": "backgrounds/poltava_garden_1941.webp",
       "ambient": "audio/ambient_home.mp3",
       "pages": [
         {
@@ -7156,7 +7156,7 @@
     },
     {
       "id": "a4_mil_04",
-      "bg": "backgrounds/attic_1939.jpg",
+      "bg": "backgrounds/attic_1939.webp",
       "ambient": "audio/ambient_rain.mp3",
       "text": "Горище, де колись ховалося від дощу дитинство. Тепер тут ти, ковдра й відро. Унизу ходить мама й співає, щоб чути було, що все спокійно.\nЧерез тиждень починається війна з німцями. Совіти тікають так швидко, що про тебе всі забувають. Майже всі.",
       "choices": [
@@ -7185,7 +7185,7 @@
     {
       "id": "a4_ny_01",
       "date": "Грудень 1940",
-      "bg": "backgrounds/new_year_club_1940.jpg",
+      "bg": "backgrounds/new_year_club_1940.webp",
       "ambient": "audio/ambient_home.mp3",
       "pages": [
         {
@@ -7321,7 +7321,7 @@
     },
     {
       "id": "a4_ny_02",
-      "bg": "backgrounds/new_year_night_1941.jpg",
+      "bg": "backgrounds/new_year_night_1941.webp",
       "pages": [
         {
           "text": "Опера сяє, як до війни, тільки в ложах сидять інші люди. Оркестр грає вальс, потім марш, потім знову вальс. Рубцова в оксамитовій сукні, тісній у плечах, піднімає келих «Совєтського шампанського» за товариша Сталіна, і зала встає вся, до останньої людини. Ти теж встаєш.\nОпівночі на хвилину гасне світло, і в темряві хтось поруч шепоче польською: «Z Nowym Rokiem». Коли світло вмикається, поруч нікого немає.",
@@ -7375,7 +7375,7 @@
     {
       "id": "a4_ny_03",
       "date": "Січень 1941",
-      "bg": "backgrounds/secret_christmas_1941.jpg",
+      "bg": "backgrounds/secret_christmas_1941.webp",
       "ambient": null,
       "pages": [
         {
@@ -7427,7 +7427,7 @@
     },
     {
       "id": "a4_ny_04",
-      "bg": "backgrounds/station_snow_morning_1941.jpg",
+      "bg": "backgrounds/station_snow_morning_1941.webp",
       "pages": [
         {
           "text": "Діти співають так тихо, що чути, як тріщить ґніт. На «Нова радість стала» менша Гуменючка збивається, і ви всі смієтеся, вперше за цілий рік.\nНаступного ранку Гриценко зустрічає тебе біля колії.\n— Гарно співали, — каже він. — Тихенько, але гарно.",
@@ -7476,7 +7476,7 @@
     {
       "id": "a4_ny_forest",
       "date": "Січень 1941",
-      "bg": "backgrounds/forest_winter_dugout_1941.jpg",
+      "bg": "backgrounds/forest_winter_dugout_1941.webp",
       "ambient": "audio/ambient_forest.mp3",
       "pages": [
         "Святвечір у лісі — це шестеро чоловіків у землянці, одна свічка і кутя, яку Ярина принесла вночі в горщику, загорнутому в кожух, щоб не застигла. Вона йшла чотири години снігом, двічі ховалася від патруля, а тепер сидить коло пічки й не знімає хустки, бо волосся змерзлося.\nСтефко читає «Отче наш». Співати ніхто не співає: дим із землянки й так видно, а голос у морозному лісі чути далеко."
@@ -7512,7 +7512,7 @@
     {
       "id": "a4_easter_01",
       "date": "Великдень 1941",
-      "bg": "backgrounds/easter_paska_kitchen_1941.jpg",
+      "bg": "backgrounds/easter_paska_kitchen_1941.webp",
       "ambient": "audio/ambient_home.mp3",
       "pages": [
         "Великдень цього року випадає на двадцяте квітня. На цю неділю в школі призначили суботник, у депо позачергову зміну, а в клубі лекцію «Чи був Христос?». Хто прийде на лекцію, отримає талон на цукор.\nМама пече паски вночі з суботи на неділю, з ковдрою на вікні, бо запах здобного тіста летить вулицею далеко, а донести можуть і на запах. Ганнуся пише писанки при каганці, воском і шпилькою, як учила баба. На одній сорок клинців, на другій ялинки й олені, а третю вона ховає, щойно ти заглядаєш.",
@@ -7593,7 +7593,7 @@
     },
     {
       "id": "a4_easter_02",
-      "bg": "backgrounds/easter_blessing_dawn_1941.jpg",
+      "bg": "backgrounds/easter_blessing_dawn_1941.webp",
       "ambient": "audio/ambient_bells.mp3",
       "pages": [
         {
@@ -7656,7 +7656,7 @@
     },
     {
       "id": "a4_easter_03",
-      "bg": "backgrounds/haivky_spring_1941.jpg",
+      "bg": "backgrounds/haivky_spring_1941.webp",
       "ambient": "audio/ambient_bells.mp3",
       "pages": [
         {
@@ -7710,7 +7710,7 @@
     {
       "id": "a4_hnat_01",
       "date": "Жовтень 1939",
-      "bg": "backgrounds/soviet_office_1940.jpg",
+      "bg": "backgrounds/soviet_office_1940.webp",
       "ambient": "audio/ambient_office.mp3",
       "pages": [
         "Жовтень 1939-го. Нова влада переписує всіх: хто, звідки, скільки землі, хто де служив. Списки складають молоді хлопці у формі, які говорять по-нашому, тільки по-східному."
@@ -7728,7 +7728,7 @@
     },
     {
       "id": "a4_hnat_02",
-      "bg": "backgrounds/soviet_office_1940.jpg",
+      "bg": "backgrounds/soviet_office_1940.webp",
       "ambient": "audio/ambient_office.mp3",
       "pages": [
         {

@@ -4,7 +4,7 @@
   "scenes": [
     {
       "id": "a2_law_01",
-      "bg": "backgrounds/law_lecture_hall_1934.jpg",
+      "bg": "backgrounds/law_lecture_hall_1934.webp",
       "ambient": "audio/ambient_school.mp3",
       "text": "Львів, жовтень 1934-го. Університет пахне вологим каменем і чужими парфумами. Професор римського права кладе на кафедру годинник на ланцюжку й каже, не дивлячись на залу:\n— Закон сліпий, панове. Хто хоче бачити, той помилився факультетом.\nТадек тримає тобі місце в третьому ряду. Українці сидять гуртом під вікном, позаду.",
       "choices": [
@@ -52,7 +52,7 @@
     },
     {
       "id": "a2_law_02",
-      "bg": "backgrounds/lviv_room_winter_1935.jpg",
+      "bg": "backgrounds/lviv_room_winter_1935.webp",
       "ambient": "audio/ambient_city.mp3",
       "text": "Зима 1935-го. Ти наймаєш куток у вдови на Личакові: ліжко за шафою, вікно на подвір'я, де до ночі рубають дрова. Батько присилає двадцять злотих на місяць і в кожному листі пише «не голодуй», ніби від того стане ситніше.\nНа дошці в деканаті три папірці про роботу.",
       "choices": [
@@ -124,7 +124,7 @@
     },
     {
       "id": "a2_law_03",
-      "bg": "backgrounds/home_kitchen_1926.jpg",
+      "bg": "backgrounds/home_kitchen_1926.webp",
       "ambient": "audio/ambient_home.mp3",
       "speaker": "Петрусь",
       "text": "Великдень 1935-го, ти вдома. Мама поставила на стіл усе, що мала, і ще трохи позичила в сусідки. Батько розпитує про Львів так, ніби там живуть самі міністри.\nПо обіді приходить Петрусь і мне в руках шапку.\n— Ти ж тепер учений… Лісничий виписав нам штраф за хмиз. Вісім злотих. Таких грошей у нас нема й не буде.",
@@ -211,7 +211,7 @@
     },
     {
       "id": "a2_law_04",
-      "bg": "backgrounds/lviv_street_1935.jpg",
+      "bg": "backgrounds/lviv_street_1935.webp",
       "ambient": "audio/ambient_city.mp3",
       "speaker": "Ліна",
       "text": "Осінь 1935-го. Біля Оперного хтось гукає тебе на ім'я так, як гукали тільки вдома. Ліна. Пальто з чужого плеча, руки пахнуть карболкою.\n— Анатомічка, — сміється вона й ховає руки в кишені. — Ходімо на каву? Я плачу, у мене стипендія від громади.",
@@ -286,7 +286,7 @@
     },
     {
       "id": "a2_law_05",
-      "bg": "backgrounds/courtroom_1936.jpg",
+      "bg": "backgrounds/courtroom_1936.webp",
       "text": "Травень 1936-го. Великий процес в окружному суді: на лаві двадцятеро хлопців, наймолодшому дев'ятнадцять. Студентів пускають на галерею за квитками, і ти стоїш у черзі з п'ятої ранку.\nПрокурор говорить про державу рівно, як по лінійці. Адвокат відповідає про людей, і в нього тремтять окуляри в руці. Суддя мовчить і лише раз просить зачинити вікно.\nОдин підсудний обертається до галереї. Ти впізнаєш хлопця, з яким Стефко колись носив листівки.",
       "choices": [
         {
@@ -337,7 +337,7 @@
     },
     {
       "id": "a2_law_06",
-      "bg": "backgrounds/ujk_hall_1934.jpg",
+      "bg": "backgrounds/ujk_hall_1934.webp",
       "ambient": "audio/ambient_school.mp3",
       "text": "Жовтень 1937-го. Ректор дозволив окремі лави для студентів-євреїв, ліві ряди. Корпоранти в шапочках стоять біля дверей і дивляться, хто куди сідає.\nТи заходиш по Ліну після лекції. Вона з двома подругами стоїть під стіною. Не сідає, і так уже третій тиждень.\nОдин корпорант стукає палицею по лаві, як по бочці.\n— Панна має своє місце. Ліворуч.",
       "choices": [
@@ -435,7 +435,7 @@
     },
     {
       "id": "a2_law_07",
-      "bg": "backgrounds/home_kitchen_1926.jpg",
+      "bg": "backgrounds/home_kitchen_1926.webp",
       "ambient": "audio/ambient_home.mp3",
       "speaker": "Тато",
       "text": "Листопад 1937-го. Батькові прийшов лист із дирекції залізниці: «панові Міхалові Мельничукові» радять перейти на римо-католицький обряд або, «з огляду на скорочення», шукати іншу службу.\nБатько читає вдруге, втретє. Потім кладе лист на стіл і накриває долонею, як муху.\n— Мене з тієї колії й так не виженуть. Хто ще знає тунель, як я? — Він дивиться на тебе. — Ти в нас законник. Кажи.",
@@ -475,7 +475,7 @@
     },
     {
       "id": "a2_law_08",
-      "bg": "backgrounds/law_office_1935.jpg",
+      "bg": "backgrounds/law_office_1935.webp",
       "ambient": "audio/ambient_office.mp3",
       "text": "Червень 1938-го. Диплом магістра прав: тверда обкладинка, орел і твоє прізвище з помилкою. Попереду три роки аплікації, і від того, куди підеш, залежить, ким станеш.\nКузьмич у тісній канцелярії над шевцем: «Платити не буду, бо нічим. Зате побачиш, як держава їсть людей».\nПрокурор Ружицький: «Держава — це порядок, пане Мельничук. Без порядку ваші селяни повирізають одне одного за межу».\nСтарий суддя Абрагамович, не підводячи очей від паперів: «Мені потрібен хтось, хто вміє сумніватися. Таких мало».",
       "choices": [
@@ -574,7 +574,7 @@
     },
     {
       "id": "a2_law_09a",
-      "bg": "backgrounds/law_office_1935.jpg",
+      "bg": "backgrounds/law_office_1935.webp",
       "ambient": "audio/ambient_office.mp3",
       "speaker": "Кузьмич",
       "text": "Зима 1938-го. Кузьмич кидає на стіл тоненьку теку.\n— Твої краї, твоя справа. Гуменюк Михайло, сімнадцять років, підпал стодоли осадника Ковальського. Свідок бачив його вночі біля плоту. У кишені сірники.\nМихась — Петрусів менший брат. Ти пам'ятаєш його ще в пелюшках.\nУ теці є й те, чого поліція не підкреслила: стодолу застрахували за місяць до пожежі.",
@@ -615,7 +615,7 @@
     },
     {
       "id": "a2_law_09b",
-      "bg": "backgrounds/courtroom_1936.jpg",
+      "bg": "backgrounds/courtroom_1936.webp",
       "ambient": "audio/ambient_office.mp3",
       "speaker": "Ружицький",
       "text": "Зима 1938-го. Ружицький підсуває тобі теку й анкету.\n— Перша самостійна справа. Підпал біля вашого Перевалу, хлопцеві сімнадцять. Осадник Ковальський — колишній легіонер, у нього знайомі у воєводстві. Вирок має бути такий, щоб у селі запам'ятали.\nНа теці прізвище: Гуменюк Михайло. Петрусів менший брат.\nАнкету треба повернути до понеділка: віровизнання, національність, членство в «підозрілих товариствах». «Просвіта» там теж підозріла.",
@@ -663,7 +663,7 @@
     },
     {
       "id": "a2_law_09c",
-      "bg": "backgrounds/courtroom_1936.jpg",
+      "bg": "backgrounds/courtroom_1936.webp",
       "ambient": "audio/ambient_office.mp3",
       "speaker": "Голова суду",
       "text": "Зима 1938-го. Абрагамович дає тобі справу на проєкт вироку і йде пити чай, ніби нічого особливого.\nПідпал стодоли осадника, підсудний Гуменюк Михайло, сімнадцять років. Петрусів брат. Прокурор просить шість років. Адвокат Кузьмич, стара лисиця, тицяє в страховий поліс.\nУвечері в коридорі тебе зупиняє голова суду.\n— Пане апліканте, воєвода стежить за цією справою. Сподіваюся, ви розумієте, якого рішення від нас чекають.",
@@ -712,7 +712,7 @@
     },
     {
       "id": "a2_law_case_free",
-      "bg": "backgrounds/courtroom_1936.jpg",
+      "bg": "backgrounds/courtroom_1936.webp",
       "text": "Березень 1939-го. Михася виправдовують. Він виходить із зали й не знає, куди подіти руки: то в кишені, то за спину. Петрусь стискає тебе так, що тріщать ребра.\nОсадник Ковальський на сходах суду довго дивиться тобі вслід. Такі люди запам'ятовують прізвища.",
       "choices": [
         {
@@ -743,7 +743,7 @@
     },
     {
       "id": "a2_law_case_prison",
-      "bg": "backgrounds/courtroom_1936.jpg",
+      "bg": "backgrounds/courtroom_1936.webp",
       "text": "Березень 1939-го. Шість років. Михась не плаче. Плаче мати Гуменюків, тихо, у хустку, щоб не вивели із зали.\nПетрусь на сходах проходить повз тебе, як повз стовп.",
       "choices": [
         {
@@ -782,7 +782,7 @@
     },
     {
       "id": "a2_law_case_deal",
-      "bg": "backgrounds/courtroom_1936.jpg",
+      "bg": "backgrounds/courtroom_1936.webp",
       "text": "Березень 1939-го. Рік умовно. Михась іде додому, але з записом у поліції, і тепер жоден постерунковий не пройде повз Гуменюків, не зазирнувши у двір.\nПетрусь каже тобі «дякую» так, ніби це слово йому муляє.",
       "choices": [
         {
@@ -809,7 +809,7 @@
     },
     {
       "id": "a2_law_10",
-      "bg": "backgrounds/lviv_cafe_1936.jpg",
+      "bg": "backgrounds/lviv_cafe_1936.webp",
       "ambient": "audio/ambient_city.mp3",
       "text": "Липень 1939-го. Львів спекотний і нервовий. У кав'ярнях сперечаються про Гданськ, на Ринку продають протигази в картонних коробках. У тебе вперше власна візитівка, хоч і з написом «аплікант».\nНеділя вільна. Одна на все літо.",
       "choices": [
@@ -873,7 +873,7 @@
     },
     {
       "id": "a2_law_11",
-      "bg": "backgrounds/lviv_station_1939.jpg",
+      "bg": "backgrounds/lviv_station_1939.webp",
       "ambient": "audio/ambient_station_war.mp3",
       "speaker": "Тадек",
       "text": "Кінець серпня 1939-го. Головний двірець у Львові забитий: резервісти з клунками, матері, жандарми. Тадек у новенькій формі підхорунжого стоїть біля вагона й курить, хоч ніколи не курив.\n— Тобі повістки не буде, — каже він. — Аплікантів беруть в останню чергу. Пощастило.\nНа того, кому пощастило, він не схожий.",
@@ -911,7 +911,7 @@
     {
       "id": "a2_lst_01",
       "date": "Жовтень 1934",
-      "bg": "backgrounds/ujk_facade_1934.jpg",
+      "bg": "backgrounds/ujk_facade_1934.webp",
       "ambient": "audio/ambient_city.mp3",
       "character": "characters/slavko.webp",
       "pages": [
@@ -951,7 +951,7 @@
     },
     {
       "id": "a2_lst_01b",
-      "bg": "backgrounds/ujk_hall_1934.jpg",
+      "bg": "backgrounds/ujk_hall_1934.webp",
       "ambient": "audio/ambient_school.mp3",
       "character": "characters/irena.webp",
       "pages": [
@@ -1012,7 +1012,7 @@
     {
       "id": "a2_lst_02",
       "date": "Листопад 1934",
-      "bg": "backgrounds/law_lecture_hall_1934.jpg",
+      "bg": "backgrounds/law_lecture_hall_1934.webp",
       "ambient": "audio/ambient_school.mp3",
       "character": "characters/prof_lipski.webp",
       "pages": [
@@ -1055,7 +1055,7 @@
     },
     {
       "id": "a2_lst_02b",
-      "bg": "backgrounds/ujk_hall_1934.jpg",
+      "bg": "backgrounds/ujk_hall_1934.webp",
       "ambient": "audio/ambient_school.mp3",
       "character": "characters/slavko.webp",
       "speaker": "Славко",
@@ -1096,7 +1096,7 @@
     {
       "id": "a2_lst_03",
       "date": "Лютий 1935",
-      "bg": "backgrounds/ujk_library_1935.jpg",
+      "bg": "backgrounds/ujk_library_1935.webp",
       "ambient": null,
       "character": "characters/irena.webp",
       "pages": [
@@ -1145,7 +1145,7 @@
     {
       "id": "a2_lst_04",
       "date": "Травень 1935",
-      "bg": "backgrounds/jesuit_garden_1935.jpg",
+      "bg": "backgrounds/jesuit_garden_1935.webp",
       "ambient": "audio/ambient_city.mp3",
       "character": "characters/david.webp",
       "pages": [
@@ -1204,7 +1204,7 @@
     {
       "id": "a2_lst_05",
       "date": "Жовтень 1936",
-      "bg": "backgrounds/law_seminar_room_1936.jpg",
+      "bg": "backgrounds/law_seminar_room_1936.webp",
       "ambient": "audio/ambient_rain.mp3",
       "pages": [
         "Третій курс, і нарешті справжнє право. Кримінальне читає сам професор Макаревич, той, що написав новий Карний кодекс тридцять другого року. Його так і називають — «кодекс Макаревича», і старий професор удає, що це його дратує.",
@@ -1246,7 +1246,7 @@
     },
     {
       "id": "a2_lst_05b",
-      "bg": "backgrounds/law_seminar_room_1936.jpg",
+      "bg": "backgrounds/law_seminar_room_1936.webp",
       "ambient": "audio/ambient_rain.mp3",
       "character": "characters/david.webp",
       "pages": [
@@ -1302,7 +1302,7 @@
     {
       "id": "a2_lst_06",
       "date": "Січень 1937",
-      "bg": "backgrounds/professor_office_1937.jpg",
+      "bg": "backgrounds/professor_office_1937.webp",
       "ambient": "audio/ambient_office.mp3",
       "character": "characters/prof_wolski.webp",
       "pages": [
@@ -1351,7 +1351,7 @@
     {
       "id": "a2_lst_07",
       "date": "Лютий 1938",
-      "bg": "backgrounds/law_ball_1938.jpg",
+      "bg": "backgrounds/law_ball_1938.webp",
       "ambient": "audio/ambient_bells.mp3",
       "pages": [
         "Останній карнавал студентства. Бал правників у залі на Академічній: кришталь, вальси, оркестр на балконі й серпантин, який потім тиждень знаходиш у кишенях. Фрак ти позичив у Давидового батька, і він сидить на тобі, як улитий: старий кравець довго міряв і ні копійки не взяв.",
@@ -1417,7 +1417,7 @@
     },
     {
       "id": "a2_med_01",
-      "bg": "backgrounds/anatomy_theatre_1934.jpg",
+      "bg": "backgrounds/anatomy_theatre_1934.webp",
       "ambient": "audio/ambient_school.mp3",
       "text": "Львів, жовтень 1934-го. Анатомічний театр: лави амфітеатром, холодно, як у льоху, і запах, який потім тиждень сидить у волоссі. Професор знімає простирадло без жодного попередження.\nХтось позаду тихо сповзає з лави. Ліна стоїть поруч і не відводить очей, коли інші відводять. Тільки пальці в неї побіліли на поручні.",
       "choices": [
@@ -1462,7 +1462,7 @@
     },
     {
       "id": "a2_med_02",
-      "bg": "backgrounds/hospital_ward_1936.jpg",
+      "bg": "backgrounds/hospital_ward_1936.webp",
       "ambient": "audio/ambient_office.mp3",
       "text": "Зима 1935-го. Підручники коштують, як чоботи, а чоботи вже просять каші. Батько присилає двадцять злотих і пише: «Лікарем будеш — то й мене колись полікуєш».\nРоботу знайти можна, якщо не боїшся спати по чотири години.",
       "choices": [
@@ -1522,7 +1522,7 @@
     },
     {
       "id": "a2_med_03",
-      "bg": "backgrounds/goldman_surgery_1935.jpg",
+      "bg": "backgrounds/goldman_surgery_1935.webp",
       "ambient": "audio/ambient_home.mp3",
       "speaker": "Гольдман",
       "text": "Великдень 1935-го. Доктор Гольдман кличе тебе в свій кабінет над аптекою. Скляна шафа, кушетка, на стіні диплом із Відня.\nНа кушетці хлопчик із сусіднього села, рука розпухла від ліктя до пальців. Мати стоїть у дверях, і в кулаці в неї вузлик: кілька яєць і монети.\n— Ну, пане колего, — каже Гольдман. — Що бачите?",
@@ -1580,7 +1580,7 @@
     },
     {
       "id": "a2_med_03b",
-      "bg": "backgrounds/goldman_surgery_1935.jpg",
+      "bg": "backgrounds/goldman_surgery_1935.webp",
       "ambient": "audio/ambient_home.mp3",
       "speaker": "Гольдман",
       "text": "Скальпель іде не туди. Хлопчик кричить так, що з аптеки внизу прибігає провізор. Гольдман мовчки забирає в тебе інструмент і за хвилину робить усе сам.\nПотім миє руки й каже, не обертаючись:\n— Тепер ви знаєте, як це, коли помиляєшся на живому. Краще вперше тут, ніж там, де нікого не буде поруч.",
@@ -1598,7 +1598,7 @@
     },
     {
       "id": "a2_med_04",
-      "bg": "backgrounds/hospital_ward_1936.jpg",
+      "bg": "backgrounds/hospital_ward_1936.webp",
       "ambient": "audio/ambient_office.mp3",
       "text": "Лютий 1936-го. Твоя нічна зміна. На ліжку біля вікна старий колійник із Самбора, у нього серце. О третій ночі він перестає дихати, і ти нічого не встигаєш, хоч робиш усе, що знаєш.\nО сьомій у коридорі сидить його жінка з бутлем молока. Вона привезла його першим потягом.",
       "choices": [
@@ -1641,7 +1641,7 @@
     },
     {
       "id": "a2_med_05",
-      "bg": "backgrounds/anatomy_theatre_1934.jpg",
+      "bg": "backgrounds/anatomy_theatre_1934.webp",
       "ambient": "audio/ambient_school.mp3",
       "text": "Жовтень 1937-го. Корпоранти вимагають, щоб студенти-євреї різали лише «своїх» небіжчиків, а як нема, то нехай не вчаться зовсім. У прозекторській сварка, когось штовхнули на стіл із інструментами.\nЛіну не пускають до її стола. Вона стоїть з фартухом у руці й дивиться не на них, а на тебе.",
       "choices": [
@@ -1759,7 +1759,7 @@
     },
     {
       "id": "a2_med_06",
-      "bg": "backgrounds/hospital_ward_1936.jpg",
+      "bg": "backgrounds/hospital_ward_1936.webp",
       "ambient": "audio/ambient_office.mp3",
       "speaker": "Пані в каракулі",
       "text": "Весна 1938-го. До тебе підходить пані в каракулі, дружина купця з Городоцької. Говорить тихо й ласкаво, як із племінником.\n— Пане докторе, мені потрібен рецепт на морфій. Чоловік мучиться з нирками, а лікарі такі скупі. Я віддячу. — На стіл лягає конверт. Товстий.\nТи знаєш її чоловіка. Нирки в нього здорові. А от у неї зіниці як макові зернята.",
@@ -1825,7 +1825,7 @@
     },
     {
       "id": "a2_med_07",
-      "bg": "backgrounds/lviv_university_1934.jpg",
+      "bg": "backgrounds/lviv_university_1934.webp",
       "ambient": "audio/ambient_school.mp3",
       "text": "Червень 1938-го. Диплом доктора всіх медичних наук. Мама в листі вперше пише тобі «пане докторе» і, видно, довго вагалася, чи можна.\nТри дороги. Професор Островський бере тебе в хірургію: «Руки у вас добрі, голова теж. Решту доробимо». Гольдман пише з Перевалу: «Я старію, а люди хворіють так само». А в військкоматі пропонують піти лікарем до війська: платня, мундир, і жодних черг до професора.",
       "choices": [
@@ -1894,7 +1894,7 @@
     },
     {
       "id": "a2_med_08",
-      "bg": "backgrounds/goldman_surgery_1935.jpg",
+      "bg": "backgrounds/goldman_surgery_1935.webp",
       "ambient": "audio/ambient_home.mp3",
       "speaker": "Стефко",
       "text": "Березень 1939-го. Пізній вечір, стукіт у двері, три короткі, як колись умовлялися в дитинстві. Стефко. Сірий, мокрий, рукав пальта чорний від крові.\n— Куля пройшла навиліт, — каже він, ніби про погоду. — Мені не треба, щоб ти питав, де. Мені треба, щоб ти зашив.\nЗа законом про кожну вогнепальну рану лікар мусить сповістити поліцію. Не сповістив, то сам співучасник.",
@@ -1991,7 +1991,7 @@
     },
     {
       "id": "a2_med_08b",
-      "bg": "backgrounds/hospital_ward_1936.jpg",
+      "bg": "backgrounds/hospital_ward_1936.webp",
       "ambient": "audio/ambient_office.mp3",
       "speaker": "Островський",
       "text": "Нічний сторож бачить світло в операційній. Уранці професор Островський кличе тебе до себе й довго мовчить.\n— Я нічого не бачив, — каже він нарешті. — Але поліція питала мене про хлопця з простреленою рукою. І я сказав, що мої асистенти вночі сплять. Не змушуйте мене казати це вдруге.",
@@ -2008,7 +2008,7 @@
     },
     {
       "id": "a2_med_09",
-      "bg": "backgrounds/lviv_street_1935.jpg",
+      "bg": "backgrounds/lviv_street_1935.webp",
       "ambient": "audio/ambient_city.mp3",
       "text": "Липень 1939-го. Усі говорять про війну, а ти про неї не думаєш: у тебе вперше за рік вільна неділя.\nЛіна чекає біля Опери з двома квитками на «Галку». Чи не чекає, якщо ви досі тільки колеги.",
       "choices": [
@@ -2066,7 +2066,7 @@
     },
     {
       "id": "a2_med_10",
-      "bg": "backgrounds/station_war_1939.jpg",
+      "bg": "backgrounds/station_war_1939.webp",
       "ambient": "audio/ambient_station_war.mp3",
       "speaker": "Ліна",
       "text": "Кінець серпня 1939-го. Мобілізація. Лікарів беруть першими, бо вони потрібні до першого пострілу.\nЛіна приходить на двірець із пакунком: бинти, йод, шоколад і записка, яку просить не читати до вагона.\n— Лікарі не гинуть, — каже вона. — Лікарі стоять позаду. Пообіцяй, що стоятимеш позаду.",
@@ -2111,7 +2111,7 @@
     {
       "id": "a2_mst_01",
       "date": "Жовтень 1934",
-      "bg": "backgrounds/med_lecture_hall_1934.jpg",
+      "bg": "backgrounds/med_lecture_hall_1934.webp",
       "ambient": "audio/ambient_school.mp3",
       "pages": [
         "Перша лекція з анатомії о восьмій ранку, а о пів на восьму в амфітеатрі вже немає де сісти. Перші ряди зайняли ті, хто прийшов о сьомій. Біля кафедри на залізному стояку висить скелет, і хтось уже начепив йому на череп студентську шапку.",
@@ -2155,7 +2155,7 @@
     },
     {
       "id": "a2_mst_01b",
-      "bg": "backgrounds/med_lecture_hall_1934.jpg",
+      "bg": "backgrounds/med_lecture_hall_1934.webp",
       "ambient": "audio/ambient_school.mp3",
       "speaker": "Мар'ян",
       "pages": [
@@ -2209,7 +2209,7 @@
     {
       "id": "a2_mst_02",
       "date": "Зима 1935",
-      "bg": "backgrounds/physiology_lab_1935.jpg",
+      "bg": "backgrounds/physiology_lab_1935.webp",
       "ambient": "audio/ambient_school.mp3",
       "pages": [
         "Фізіологію читає професор Беньковський у старому корпусі на Пекарській. У лабораторії пахне спиртом і мокрою землею: в акваріумах уздовж вікна сидять жаби. Жаб тут більше, ніж студентів, і живуть вони, кажуть, довше.",
@@ -2248,7 +2248,7 @@
     },
     {
       "id": "a2_mst_02b",
-      "bg": "backgrounds/physiology_lab_1935.jpg",
+      "bg": "backgrounds/physiology_lab_1935.webp",
       "ambient": "audio/ambient_school.mp3",
       "pages": [
         {
@@ -2293,7 +2293,7 @@
     {
       "id": "a2_mst_03",
       "date": "Весна 1935",
-      "bg": "backgrounds/student_dorm_1935.jpg",
+      "bg": "backgrounds/student_dorm_1935.webp",
       "ambient": "audio/ambient_rain.mp3",
       "pages": [
         "Бурса на Супінського: шість ліжок у кімнаті, одна шафа, одна сковорідка на всіх і вічний запах смаженої цибулі. Твої сусіди — Казьо Новак, син стрийського кондуктора, що співає оперні арії, коли вчить латину, і Юрко Петрів з-під Самбора, мовчун, який читає підручники, як молитовник.",
@@ -2335,7 +2335,7 @@
     },
     {
       "id": "a2_mst_03b",
-      "bg": "backgrounds/weigl_lab_1935.jpg",
+      "bg": "backgrounds/weigl_lab_1935.webp",
       "ambient": "audio/ambient_school.mp3",
       "pages": [
         {
@@ -2370,7 +2370,7 @@
     {
       "id": "a2_mst_04",
       "date": "Березень 1936",
-      "bg": "backgrounds/cafe_newspaper_1936.jpg",
+      "bg": "backgrounds/cafe_newspaper_1936.webp",
       "ambient": "audio/ambient_city.mp3",
       "pages": [
         "У кав'ярні «Шкоцькій» газети висять на дерев'яних тримачах, як прання. За одну філіжанку можна сидіти до вечора і перечитати все: «Діло», «Gazetę Lwowską», віденські, навіть берлінську, якої тут ніхто не любить, але всі читають.",
@@ -2417,7 +2417,7 @@
     {
       "id": "a2_mst_05",
       "date": "Жовтень 1936",
-      "bg": "backgrounds/weigl_lab_1935.jpg",
+      "bg": "backgrounds/weigl_lab_1935.webp",
       "ambient": "audio/ambient_school.mp3",
       "pages": [
         "Третій курс — мікробіологія і патологія. Тепер мерців ріжуть не для того, щоб знати, де що лежить, а щоб зрозуміти, чому людина вмерла. Це зовсім інше. Ти помічаєш, що став менше їсти на обід.",
@@ -2466,7 +2466,7 @@
     {
       "id": "a2_mst_06",
       "date": "Січень 1937",
-      "bg": "backgrounds/pharmacy_shelves_1937.jpg",
+      "bg": "backgrounds/pharmacy_shelves_1937.webp",
       "ambient": "audio/ambient_school.mp3",
       "pages": [
         "Фармакологію читає професор Ґрабовський, той, що третій рік валить Мар'яна. Він приносить на лекцію живу рослину в горщику: високу, з фіолетовими дзвониками.\n— Наперстянка, — каже. — Digitalis. Англієць Візерінг двісті років тому вкрав рецепт у сільської знахарки: вона лікувала нею водянку. Наперстянка змушує слабке серце битися сильніше й рідше. Одна крапля — ліки. П'ять крапель — похорон. Різниця між лікарем і отруйником — в одній краплі.",
@@ -2514,7 +2514,7 @@
     {
       "id": "a2_mst_07",
       "date": "Листопад 1937",
-      "bg": "backgrounds/maternity_ward_1937.jpg",
+      "bg": "backgrounds/maternity_ward_1937.webp",
       "ambient": null,
       "pages": [
         "П'ятий курс. Клініки: внутрішня, хірургічна, жіноча. Тепер ти в білому халаті вже не студент для пацієнтів, а «пан доктор», і від цього то гордо, то соромно.",
@@ -2560,7 +2560,7 @@
     {
       "id": "a2_mst_08",
       "date": "Лютий 1938",
-      "bg": "backgrounds/surgery_theatre_1938.jpg",
+      "bg": "backgrounds/surgery_theatre_1938.webp",
       "ambient": "audio/ambient_school.mp3",
       "pages": [
         "Хірургічна клініка професора Островського. Обхід о сьомій, і хто спізнився хоч на хвилину, той може не приходити зовсім: Островський не кричить, просто більше тебе не бачить.",
@@ -2623,7 +2623,7 @@
     {
       "id": "a2_mex1_00",
       "date": "Червень 1936",
-      "bg": "backgrounds/exam_corridor_med_1936.jpg",
+      "bg": "backgrounds/exam_corridor_med_1936.webp",
       "ambient": "audio/ambient_school.mp3",
       "pages": [
         {
@@ -2649,7 +2649,7 @@
     },
     {
       "id": "a2_mex1_res",
-      "bg": "backgrounds/exam_hall_med_1936.jpg",
+      "bg": "backgrounds/exam_hall_med_1936.webp",
       "ambient": null,
       "redirect": [
         {
@@ -2694,7 +2694,7 @@
     },
     {
       "id": "a2_mex1_pass",
-      "bg": "backgrounds/exam_hall_med_1936.jpg",
+      "bg": "backgrounds/exam_hall_med_1936.webp",
       "ambient": "audio/ambient_city.mp3",
       "pages": [
         {
@@ -2741,7 +2741,7 @@
     },
     {
       "id": "a2_mex1_q1",
-      "bg": "backgrounds/exam_hall_med_1936.jpg",
+      "bg": "backgrounds/exam_hall_med_1936.webp",
       "ambient": "audio/ambient_school.mp3",
       "speaker": "Професор Корнацький",
       "exam": true,
@@ -2769,7 +2769,7 @@
     },
     {
       "id": "a2_mex1_q2",
-      "bg": "backgrounds/exam_hall_med_1936.jpg",
+      "bg": "backgrounds/exam_hall_med_1936.webp",
       "ambient": "audio/ambient_school.mp3",
       "speaker": "Професор Беньковський",
       "exam": true,
@@ -2797,7 +2797,7 @@
     },
     {
       "id": "a2_mex1_q3",
-      "bg": "backgrounds/exam_hall_med_1936.jpg",
+      "bg": "backgrounds/exam_hall_med_1936.webp",
       "ambient": "audio/ambient_school.mp3",
       "speaker": "Професор Корнацький",
       "exam": true,
@@ -2825,7 +2825,7 @@
     },
     {
       "id": "a2_mex1_q4",
-      "bg": "backgrounds/exam_hall_med_1936.jpg",
+      "bg": "backgrounds/exam_hall_med_1936.webp",
       "ambient": "audio/ambient_school.mp3",
       "speaker": "Професор Беньковський",
       "exam": true,
@@ -2853,7 +2853,7 @@
     },
     {
       "id": "a2_mex1_q5",
-      "bg": "backgrounds/exam_hall_med_1936.jpg",
+      "bg": "backgrounds/exam_hall_med_1936.webp",
       "ambient": "audio/ambient_school.mp3",
       "speaker": "Професор Беньковський",
       "exam": true,
@@ -2892,7 +2892,7 @@
     },
     {
       "id": "a2_mex1_caught",
-      "bg": "backgrounds/exam_hall_med_1936.jpg",
+      "bg": "backgrounds/exam_hall_med_1936.webp",
       "ambient": null,
       "speaker": "Професор Корнацький",
       "text": "— Пан Новак показує пальцями «залізо», а пан Мельничук читає, — Корнацький навіть не підводить голови. — Гарна дружба. Обидва за двері.",
@@ -2910,7 +2910,7 @@
     {
       "id": "a2_mex2_00",
       "date": "Червень 1937",
-      "bg": "backgrounds/exam_corridor_med_1936.jpg",
+      "bg": "backgrounds/exam_corridor_med_1936.webp",
       "ambient": "audio/ambient_school.mp3",
       "pages": [
         {
@@ -2936,7 +2936,7 @@
     },
     {
       "id": "a2_mex2_res",
-      "bg": "backgrounds/exam_hall_med_1936.jpg",
+      "bg": "backgrounds/exam_hall_med_1936.webp",
       "ambient": null,
       "redirect": [
         {
@@ -2981,7 +2981,7 @@
     },
     {
       "id": "a2_mex2_pass",
-      "bg": "backgrounds/exam_hall_med_1936.jpg",
+      "bg": "backgrounds/exam_hall_med_1936.webp",
       "ambient": "audio/ambient_city.mp3",
       "pages": [
         {
@@ -3028,7 +3028,7 @@
     },
     {
       "id": "a2_mex2_q1",
-      "bg": "backgrounds/exam_hall_med_1936.jpg",
+      "bg": "backgrounds/exam_hall_med_1936.webp",
       "ambient": "audio/ambient_school.mp3",
       "speaker": "Доцент Шустер",
       "exam": true,
@@ -3056,7 +3056,7 @@
     },
     {
       "id": "a2_mex2_q2",
-      "bg": "backgrounds/exam_hall_med_1936.jpg",
+      "bg": "backgrounds/exam_hall_med_1936.webp",
       "ambient": "audio/ambient_school.mp3",
       "speaker": "Доцент Шустер",
       "exam": true,
@@ -3084,7 +3084,7 @@
     },
     {
       "id": "a2_mex2_q3",
-      "bg": "backgrounds/exam_hall_med_1936.jpg",
+      "bg": "backgrounds/exam_hall_med_1936.webp",
       "ambient": "audio/ambient_school.mp3",
       "speaker": "Професор Ґрабовський",
       "exam": true,
@@ -3112,7 +3112,7 @@
     },
     {
       "id": "a2_mex2_q4",
-      "bg": "backgrounds/exam_hall_med_1936.jpg",
+      "bg": "backgrounds/exam_hall_med_1936.webp",
       "ambient": "audio/ambient_school.mp3",
       "speaker": "Професор Ґрабовський",
       "exam": true,
@@ -3141,7 +3141,7 @@
     },
     {
       "id": "a2_mex2_q5",
-      "bg": "backgrounds/exam_hall_med_1936.jpg",
+      "bg": "backgrounds/exam_hall_med_1936.webp",
       "ambient": "audio/ambient_school.mp3",
       "speaker": "Професор Ґрабовський",
       "exam": true,
@@ -3185,7 +3185,7 @@
     {
       "id": "a2_mex3_00",
       "date": "Травень 1938",
-      "bg": "backgrounds/exam_corridor_med_1936.jpg",
+      "bg": "backgrounds/exam_corridor_med_1936.webp",
       "ambient": "audio/ambient_school.mp3",
       "pages": [
         {
@@ -3211,7 +3211,7 @@
     },
     {
       "id": "a2_mex3_res",
-      "bg": "backgrounds/exam_hall_med_1936.jpg",
+      "bg": "backgrounds/exam_hall_med_1936.webp",
       "ambient": null,
       "redirect": [
         {
@@ -3256,7 +3256,7 @@
     },
     {
       "id": "a2_mex3_pass",
-      "bg": "backgrounds/exam_hall_med_1936.jpg",
+      "bg": "backgrounds/exam_hall_med_1936.webp",
       "ambient": "audio/ambient_city.mp3",
       "pages": [
         {
@@ -3303,7 +3303,7 @@
     },
     {
       "id": "a2_mex3_q1",
-      "bg": "backgrounds/exam_hall_med_1936.jpg",
+      "bg": "backgrounds/exam_hall_med_1936.webp",
       "ambient": "audio/ambient_school.mp3",
       "speaker": "Професор Островський",
       "exam": true,
@@ -3331,7 +3331,7 @@
     },
     {
       "id": "a2_mex3_q2",
-      "bg": "backgrounds/exam_hall_med_1936.jpg",
+      "bg": "backgrounds/exam_hall_med_1936.webp",
       "ambient": "audio/ambient_school.mp3",
       "speaker": "Професор Мончак",
       "exam": true,
@@ -3359,7 +3359,7 @@
     },
     {
       "id": "a2_mex3_q3",
-      "bg": "backgrounds/exam_hall_med_1936.jpg",
+      "bg": "backgrounds/exam_hall_med_1936.webp",
       "ambient": "audio/ambient_school.mp3",
       "speaker": "Професор Островський",
       "exam": true,
@@ -3388,7 +3388,7 @@
     },
     {
       "id": "a2_mex3_q4",
-      "bg": "backgrounds/exam_hall_med_1936.jpg",
+      "bg": "backgrounds/exam_hall_med_1936.webp",
       "ambient": "audio/ambient_school.mp3",
       "speaker": "Професор Островський",
       "exam": true,
@@ -3419,7 +3419,7 @@
     },
     {
       "id": "a2_mex3_q5",
-      "bg": "backgrounds/exam_hall_med_1936.jpg",
+      "bg": "backgrounds/exam_hall_med_1936.webp",
       "ambient": "audio/ambient_school.mp3",
       "speaker": "Професор Островський",
       "exam": true,
@@ -3447,7 +3447,7 @@
     },
     {
       "id": "a2_med_expelled",
-      "bg": "backgrounds/lviv_street_1935.jpg",
+      "bg": "backgrounds/lviv_street_1935.webp",
       "ambient": "audio/ambient_rain.mp3",
       "text": "Секретарка деканату віддає документи, складені в сіру теку, і каже «шкода», як кажуть на похороні незнайомої людини.\nЮрко проводжає тебе на двірець, несе твою валізу, хоч ти не просив. Казьо обіцяє писати. Ліна не приходить, і ти не знаєш, чи це добре. Лікаря з тебе не буде. Буде потяг до Перевалу, і мама, яка вже всім сусідкам розповіла, що її син «майже доктор».",
       "choices": [
@@ -3504,7 +3504,7 @@
     },
     {
       "id": "a2_mil_01",
-      "bg": "backgrounds/military_school_1934.jpg",
+      "bg": "backgrounds/military_school_1934.webp",
       "ambient": "audio/ambient_school.mp3",
       "speaker": "Капрал Ґуркевич",
       "text": "Жовтень 1934-го. Плац, підйом о п'ятій, чужа мова команд. Капрал Ґуркевич ходить уздовж строю й зупиняється біля тебе.\n— Мельничук. Русин? — Він вимовляє це так, ніби знайшов у супі муху. — У нас тут русинів не люблять. У нас тут люблять солдатів.\nСтефко поруч не ворушиться, тільки шепоче крізь зуби: «Вчимося. Решта потім».",
@@ -3538,7 +3538,7 @@
     },
     {
       "id": "a2_mil_02",
-      "bg": "backgrounds/winter_forest_march_1935.jpg",
+      "bg": "backgrounds/winter_forest_march_1935.webp",
       "ambient": "audio/ambient_forest.mp3",
       "text": "Лютий 1935-го. Нічний марш, тридцять кілометрів, мороз такий, що гвинтівка липне до рукавиці. Віткові Заремба, міському хлопцеві з Кракова, на двадцятому кілометрі підкошуються ноги. Він сідає в сніг і сміється, а це найгірше.\nХто відстав, того відраховують.",
       "choices": [
@@ -3606,7 +3606,7 @@
     },
     {
       "id": "a2_mil_03",
-      "bg": "backgrounds/military_school_1934.jpg",
+      "bg": "backgrounds/military_school_1934.webp",
       "ambient": "audio/ambient_school.mp3",
       "speaker": "Ад'ютант",
       "text": "Осінь 1935-го. Тебе кличе ад'ютант коменданта. Привітний, пропонує цигарку.\n— Ви добрий курсант, Мельничук. Але в анкеті пишете «українець» і «греко-католик». Це вам заважатиме. Напишіть «поляк русинського походження». Римо-католицький обряд, нове прізвище, Мельницький. Дрібниця, а двері відчиняються.",
@@ -3675,7 +3675,7 @@
     },
     {
       "id": "a2_mil_04",
-      "bg": "backgrounds/military_school_1934.jpg",
+      "bg": "backgrounds/military_school_1934.webp",
       "ambient": "audio/ambient_school.mp3",
       "speaker": "Стефко",
       "text": "Травень 1936-го. Ніч, склад боєприпасів. Ти на варті, і бачиш, як із-за рогу виходить Стефко з мішком на плечі. Мішок важкий, і дзенькає так, як дзенькають тільки набої.\nВін не тікає. Підходить ближче й ставить мішок до твоїх ніг.\n— Тепер ти знаєш. Або ти мене не бачив, або ти мене бачив. Вирішуй швидше, бо розвідний іде.",
@@ -3768,7 +3768,7 @@
     },
     {
       "id": "a2_mil_05",
-      "bg": "backgrounds/station_pereval_1928.jpg",
+      "bg": "backgrounds/station_pereval_1928.webp",
       "ambient": "audio/ambient_station_1928.mp3",
       "text": "Серпень 1937-го. Ти виходиш із потяга в новому мундирі, зі зірочкою підпоручника на погонах. На пероні тато в святковій сорочці. Він підходить, хоче обійняти, а потім чомусь віддає честь.\nМама плаче. Ганнуся торкається твого ґудзика й питає, чи він золотий.\nВвечері в село прийде музика.",
       "choices": [
@@ -3862,7 +3862,7 @@
     },
     {
       "id": "a2_mil_06",
-      "bg": "backgrounds/military_school_1934.jpg",
+      "bg": "backgrounds/military_school_1934.webp",
       "ambient": "audio/ambient_school.mp3",
       "text": "Жовтень 1937-го. Полк у Стрию, а тобі пропонують три дороги. Командир полку бачить у тобі штабного офіцера: «Голова у вас для карт, а не для багнета». Капітан Сокіл з першої роти хоче тебе командиром штурмового взводу: «Мені потрібні такі, що йдуть першими».\nІ ще є третій, у цивільному, який заходить без стуку. Він із «Двійки», військової контррозвідки. «Ви знаєте мову й людей. Нам треба знати, про що говорять русини в полку. Вам — кар'єра».",
       "choices": [
@@ -3953,7 +3953,7 @@
     },
     {
       "id": "a2_mil_07",
-      "bg": "backgrounds/mountain_hideout_1939.jpg",
+      "bg": "backgrounds/mountain_hideout_1939.webp",
       "ambient": "audio/ambient_mountains.mp3",
       "text": "Березень 1939-го. Угорці взяли Карпатську Україну за три дні. Через перевал на польський бік ідуть хлопці з Карпатської Січі: голодні, без набоїв, у постолах. Ваш батальйон стоїть на кордоні.\nНаказ прийшов уночі: затриманих передати угорській стороні. Що угорці з ними роблять, знають усі. Сорок хлопців сидять у сараї біля застави й чекають.",
       "choices": [
@@ -4103,7 +4103,7 @@
     {
       "id": "a2_mx_zaol_01",
       "date": "Жовтень 1938",
-      "bg": "backgrounds/zaolzie_1938.jpg",
+      "bg": "backgrounds/zaolzie_1938.webp",
       "character": "characters/witek.webp",
       "speaker": "Вітек",
       "ambient": "audio/ambient_city.mp3",
@@ -4148,7 +4148,7 @@
     },
     {
       "id": "a2_mx_zaol_02",
-      "bg": "backgrounds/zaolzie_1938.jpg",
+      "bg": "backgrounds/zaolzie_1938.webp",
       "pages": [
         {
           "text": "Чех говорить польською з помилками, але розбірливо.\n— Сьогодні ви взяли в нас, бо в нас уже взяли німці. Завтра німці візьмуть у вас. Пане поручнику, я старий, мені однаково. А ви молодий. Запам'ятайте цей день, щоб потім не дивуватися.",
@@ -4181,7 +4181,7 @@
     {
       "id": "a2_mx_sokol",
       "date": "Липень 1939",
-      "bg": "backgrounds/sokol_road_1939.jpg",
+      "bg": "backgrounds/sokol_road_1939.webp",
       "character": "characters/oles.webp",
       "speaker": "Олесь",
       "ambient": "audio/ambient_mountains.mp3",
@@ -4229,7 +4229,7 @@
     },
     {
       "id": "a2_mil_07b",
-      "bg": "backgrounds/mountain_hideout_1939.jpg",
+      "bg": "backgrounds/mountain_hideout_1939.webp",
       "ambient": "audio/ambient_mountains.mp3",
       "text": "Їх ловлять на світанку, на половині стежки. Угорський патруль був там, де його не мало бути. Сорок хлопців стоять на снігу з руками на потилиці, і хтось із них упізнає тебе.\nТебе ніхто не здає. Але через тиждень у твоїй справі з'являється рядок: «політично непевний».",
       "choices": [
@@ -4248,7 +4248,7 @@
     },
     {
       "id": "a2_mil_08",
-      "bg": "backgrounds/station_war_1939.jpg",
+      "bg": "backgrounds/station_war_1939.webp",
       "ambient": "audio/ambient_station_war.mp3",
       "speaker": "Стефко",
       "text": "Кінець серпня 1939-го. Полк вантажать в ешелони на станції Перевал, твоїй станції. Батько сам переводить стрілку під ваш потяг і довго стоїть, не опускаючи прапорця.\nСтефко, вже не в мундирі, а в цивільному, ловить тебе біля вагона.\n— Це не наша війна, Андрію. Але ти й так поїдеш, я знаю. То хоч вертайся.",
@@ -4298,7 +4298,7 @@
     {
       "id": "a2_cad_01",
       "date": "Жовтень 1934",
-      "bg": "backgrounds/cadet_barracks_1934.jpg",
+      "bg": "backgrounds/cadet_barracks_1934.webp",
       "ambient": null,
       "character": "characters/oles.webp",
       "pages": [
@@ -4340,7 +4340,7 @@
     },
     {
       "id": "a2_cad_01b",
-      "bg": "backgrounds/military_school_1934.jpg",
+      "bg": "backgrounds/military_school_1934.webp",
       "ambient": "audio/ambient_school.mp3",
       "character": "characters/gurkiewicz.webp",
       "speaker": "Капрал Ґуркевич",
@@ -4385,7 +4385,7 @@
     {
       "id": "a2_cad_02",
       "date": "Листопад 1934",
-      "bg": "backgrounds/shooting_range_1934.jpg",
+      "bg": "backgrounds/shooting_range_1934.webp",
       "ambient": "audio/ambient_battle.mp3",
       "character": "characters/sergeant_mroz.webp",
       "pages": [
@@ -4431,7 +4431,7 @@
     },
     {
       "id": "a2_cad_02b",
-      "bg": "backgrounds/shooting_range_1934.jpg",
+      "bg": "backgrounds/shooting_range_1934.webp",
       "ambient": "audio/ambient_battle.mp3",
       "character": "characters/sergeant_mroz.webp",
       "speaker": "Сержант Мруз",
@@ -4467,7 +4467,7 @@
     },
     {
       "id": "a2_cad_02c",
-      "bg": "backgrounds/shooting_range_1934.jpg",
+      "bg": "backgrounds/shooting_range_1934.webp",
       "ambient": "audio/ambient_battle.mp3",
       "character": "characters/sergeant_mroz.webp",
       "speaker": "Сержант Мруз",
@@ -4500,7 +4500,7 @@
     {
       "id": "a2_cad_03",
       "date": "Святвечір 1934",
-      "bg": "backgrounds/barracks_christmas_1934.jpg",
+      "bg": "backgrounds/barracks_christmas_1934.webp",
       "ambient": "audio/ambient_bells.mp3",
       "character": "characters/witek.webp",
       "pages": [
@@ -4549,7 +4549,7 @@
     {
       "id": "a2_cad_04",
       "date": "Березень 1935",
-      "bg": "backgrounds/tactics_classroom_1935.jpg",
+      "bg": "backgrounds/tactics_classroom_1935.webp",
       "ambient": "audio/ambient_school.mp3",
       "character": "characters/major_strzelecki.webp",
       "pages": [
@@ -4606,7 +4606,7 @@
     },
     {
       "id": "a2_cad_04b",
-      "bg": "backgrounds/winter_forest_march_1935.jpg",
+      "bg": "backgrounds/winter_forest_march_1935.webp",
       "ambient": "audio/ambient_forest.mp3",
       "character": "characters/oles.webp",
       "text": "Дуб із червоною позначкою знаходиться о другій ночі, точно там, де мав бути. Олесь, що йшов із тобою в парі, сідає під ним на сніг і тихо сміється:\n— Знаєш, я думав, що ніколи не знайду жодного дуба в лісі, де всі дерева польські.\nДо казарми ви вертаєтеся першими. Стшелецький нічого не каже, тільки ставить у журналі крапку біля ваших прізвищ.",
@@ -4623,7 +4623,7 @@
     },
     {
       "id": "a2_cad_04c",
-      "bg": "backgrounds/winter_forest_march_1935.jpg",
+      "bg": "backgrounds/winter_forest_march_1935.webp",
       "ambient": "audio/ambient_forest.mp3",
       "text": "О четвертій ранку ти виходиш не до дуба, а до чужого хутора, де на тебе гавкає пес і виходить дід із сокирою. Дід, на щастя, теж колись служив, у цісарському війську, і показує дорогу. На плацу тебе вже чекає вся рота і майор з годинником у руці.\n— Мельничук. Компас у вас, бачу, політичний: тягне не туди, — каже він. Рота регоче.",
       "choices": [
@@ -4653,7 +4653,7 @@
     {
       "id": "a2_cad_05",
       "date": "Травень 1935",
-      "bg": "backgrounds/ostrow_town_1935.jpg",
+      "bg": "backgrounds/ostrow_town_1935.webp",
       "ambient": "audio/ambient_bells.mp3",
       "character": "characters/witek.webp",
       "pages": [
@@ -4700,7 +4700,7 @@
     {
       "id": "a2_cad_06",
       "date": "Жовтень 1935",
-      "bg": "backgrounds/tactics_classroom_1935.jpg",
+      "bg": "backgrounds/tactics_classroom_1935.webp",
       "ambient": "audio/ambient_school.mp3",
       "character": "characters/major_strzelecki.webp",
       "speaker": "Майор Стшелецький",
@@ -4736,7 +4736,7 @@
     {
       "id": "a2_cad_07",
       "date": "Листопад 1935",
-      "bg": "backgrounds/artillery_range_1935.jpg",
+      "bg": "backgrounds/artillery_range_1935.webp",
       "ambient": "audio/ambient_battle.mp3",
       "character": "characters/captain_wierzbicki.webp",
       "pages": [
@@ -4784,7 +4784,7 @@
     },
     {
       "id": "a2_cad_07b",
-      "bg": "backgrounds/artillery_range_1935.jpg",
+      "bg": "backgrounds/artillery_range_1935.webp",
       "ambient": "audio/ambient_battle.mp3",
       "character": "characters/captain_wierzbicki.webp",
       "speaker": "Капітан Вєжбицький",
@@ -4801,7 +4801,7 @@
     },
     {
       "id": "a2_cad_07c",
-      "bg": "backgrounds/artillery_range_1935.jpg",
+      "bg": "backgrounds/artillery_range_1935.webp",
       "ambient": "audio/ambient_battle.mp3",
       "character": "characters/captain_wierzbicki.webp",
       "speaker": "Капітан Вєжбицький",
@@ -4822,7 +4822,7 @@
     {
       "id": "a2_cad_08",
       "date": "Лютий 1936",
-      "bg": "backgrounds/tankette_winter_1936.jpg",
+      "bg": "backgrounds/tankette_winter_1936.webp",
       "ambient": "audio/ambient_forest.mp3",
       "character": "characters/tank_brzoza.webp",
       "pages": [
@@ -4871,7 +4871,7 @@
     },
     {
       "id": "a2_cad_08b",
-      "bg": "backgrounds/tankette_winter_1936.jpg",
+      "bg": "backgrounds/tankette_winter_1936.webp",
       "ambient": "audio/ambient_forest.mp3",
       "character": "characters/tank_brzoza.webp",
       "speaker": "Хорунжий Бжоза",
@@ -4898,7 +4898,7 @@
     },
     {
       "id": "a2_cad_08c",
-      "bg": "backgrounds/tankette_winter_1936.jpg",
+      "bg": "backgrounds/tankette_winter_1936.webp",
       "ambient": "audio/ambient_forest.mp3",
       "character": "characters/tank_brzoza.webp",
       "speaker": "Хорунжий Бжоза",
@@ -4921,7 +4921,7 @@
     {
       "id": "a2_cad_10",
       "date": "Березень 1936",
-      "bg": "backgrounds/assault_course_1936.jpg",
+      "bg": "backgrounds/assault_course_1936.webp",
       "ambient": "audio/ambient_battle.mp3",
       "character": "characters/sergeant_mroz.webp",
       "pages": [
@@ -4982,7 +4982,7 @@
     },
     {
       "id": "a2_cad_10b",
-      "bg": "backgrounds/assault_course_1936.jpg",
+      "bg": "backgrounds/assault_course_1936.webp",
       "ambient": "audio/ambient_battle.mp3",
       "character": "characters/sergeant_mroz.webp",
       "speaker": "Сержант Мруз",
@@ -5017,7 +5017,7 @@
     },
     {
       "id": "a2_cad_10c",
-      "bg": "backgrounds/assault_course_1936.jpg",
+      "bg": "backgrounds/assault_course_1936.webp",
       "ambient": "audio/ambient_battle.mp3",
       "character": "characters/sergeant_mroz.webp",
       "speaker": "Сержант Мруз",
@@ -5039,7 +5039,7 @@
     {
       "id": "a2_cad_09",
       "date": "Квітень 1936",
-      "bg": "backgrounds/deblin_airfield_1936.jpg",
+      "bg": "backgrounds/deblin_airfield_1936.webp",
       "ambient": "audio/ambient_mountains.mp3",
       "character": "characters/pilot_kalinowski.webp",
       "pages": [
@@ -5097,7 +5097,7 @@
     },
     {
       "id": "a2_cad_09b",
-      "bg": "backgrounds/deblin_airfield_1936.jpg",
+      "bg": "backgrounds/deblin_airfield_1936.webp",
       "ambient": "audio/ambient_mountains.mp3",
       "character": "characters/pilot_kalinowski.webp",
       "speaker": "Поручник Каліновський",
@@ -5118,7 +5118,7 @@
     },
     {
       "id": "a2_cad_09c",
-      "bg": "backgrounds/deblin_airfield_1936.jpg",
+      "bg": "backgrounds/deblin_airfield_1936.webp",
       "ambient": "audio/ambient_mountains.mp3",
       "character": "characters/pilot_kalinowski.webp",
       "pages": [
@@ -5145,7 +5145,7 @@
     {
       "id": "a2_cad_11",
       "date": "Вересень 1936",
-      "bg": "backgrounds/military_school_1934.jpg",
+      "bg": "backgrounds/military_school_1934.webp",
       "ambient": "audio/ambient_school.mp3",
       "character": "characters/major_strzelecki.webp",
       "speaker": "Майор Стшелецький",
@@ -5249,7 +5249,7 @@
     {
       "id": "a2_cad_12",
       "date": "Листопад 1936",
-      "bg": "backgrounds/kriegsspiel_room_1936.jpg",
+      "bg": "backgrounds/kriegsspiel_room_1936.webp",
       "ambient": "audio/ambient_school.mp3",
       "pages": [
         {
@@ -5315,7 +5315,7 @@
     {
       "id": "a2_cad_13",
       "date": "Травень 1937",
-      "bg": "backgrounds/manoeuvres_1937.jpg",
+      "bg": "backgrounds/manoeuvres_1937.webp",
       "ambient": "audio/ambient_battle.mp3",
       "character": "characters/oles.webp",
       "pages": [
@@ -5359,7 +5359,7 @@
     },
     {
       "id": "a2_cad_13b",
-      "bg": "backgrounds/manoeuvres_1937.jpg",
+      "bg": "backgrounds/manoeuvres_1937.webp",
       "ambient": null,
       "character": "characters/major_strzelecki.webp",
       "speaker": "Майор Стшелецький",
@@ -5395,7 +5395,7 @@
     {
       "id": "a2_xex1_00",
       "date": "Червень 1935",
-      "bg": "backgrounds/exam_corridor_mil_1935.jpg",
+      "bg": "backgrounds/exam_corridor_mil_1935.webp",
       "ambient": "audio/ambient_school.mp3",
       "character": "characters/witek.webp",
       "pages": [
@@ -5421,7 +5421,7 @@
     },
     {
       "id": "a2_xex1_res",
-      "bg": "backgrounds/exam_hall_mil_1935.jpg",
+      "bg": "backgrounds/exam_hall_mil_1935.webp",
       "ambient": null,
       "character": "characters/major_strzelecki.webp",
       "redirect": [
@@ -5466,7 +5466,7 @@
     },
     {
       "id": "a2_xex1_pass",
-      "bg": "backgrounds/exam_hall_mil_1935.jpg",
+      "bg": "backgrounds/exam_hall_mil_1935.webp",
       "ambient": "audio/ambient_station_1928.mp3",
       "character": "characters/major_strzelecki.webp",
       "pages": [
@@ -5514,7 +5514,7 @@
     },
     {
       "id": "a2_xex1_q1",
-      "bg": "backgrounds/exam_hall_mil_1935.jpg",
+      "bg": "backgrounds/exam_hall_mil_1935.webp",
       "ambient": "audio/ambient_school.mp3",
       "speaker": "Сержант Мруз",
       "exam": true,
@@ -5542,7 +5542,7 @@
     },
     {
       "id": "a2_xex1_q2",
-      "bg": "backgrounds/exam_hall_mil_1935.jpg",
+      "bg": "backgrounds/exam_hall_mil_1935.webp",
       "ambient": "audio/ambient_school.mp3",
       "speaker": "Сержант Мруз",
       "exam": true,
@@ -5570,7 +5570,7 @@
     },
     {
       "id": "a2_xex1_q3",
-      "bg": "backgrounds/exam_hall_mil_1935.jpg",
+      "bg": "backgrounds/exam_hall_mil_1935.webp",
       "ambient": "audio/ambient_school.mp3",
       "speaker": "Майор Стшелецький",
       "exam": true,
@@ -5598,7 +5598,7 @@
     },
     {
       "id": "a2_xex1_q4",
-      "bg": "backgrounds/exam_hall_mil_1935.jpg",
+      "bg": "backgrounds/exam_hall_mil_1935.webp",
       "ambient": "audio/ambient_school.mp3",
       "speaker": "Майор Стшелецький",
       "exam": true,
@@ -5626,7 +5626,7 @@
     },
     {
       "id": "a2_xex1_q5",
-      "bg": "backgrounds/exam_hall_mil_1935.jpg",
+      "bg": "backgrounds/exam_hall_mil_1935.webp",
       "ambient": "audio/ambient_school.mp3",
       "speaker": "Майор Стшелецький",
       "exam": true,
@@ -5670,7 +5670,7 @@
     {
       "id": "a2_xex2_00",
       "date": "Червень 1936",
-      "bg": "backgrounds/exam_corridor_mil_1935.jpg",
+      "bg": "backgrounds/exam_corridor_mil_1935.webp",
       "ambient": "audio/ambient_school.mp3",
       "character": "characters/witek.webp",
       "pages": [
@@ -5696,7 +5696,7 @@
     },
     {
       "id": "a2_xex2_res",
-      "bg": "backgrounds/exam_hall_mil_1935.jpg",
+      "bg": "backgrounds/exam_hall_mil_1935.webp",
       "ambient": null,
       "character": "characters/major_strzelecki.webp",
       "redirect": [
@@ -5741,7 +5741,7 @@
     },
     {
       "id": "a2_xex2_pass",
-      "bg": "backgrounds/exam_hall_mil_1935.jpg",
+      "bg": "backgrounds/exam_hall_mil_1935.webp",
       "ambient": "audio/ambient_station_1928.mp3",
       "character": "characters/major_strzelecki.webp",
       "pages": [
@@ -5789,7 +5789,7 @@
     },
     {
       "id": "a2_xex2_q1",
-      "bg": "backgrounds/exam_hall_mil_1935.jpg",
+      "bg": "backgrounds/exam_hall_mil_1935.webp",
       "ambient": "audio/ambient_school.mp3",
       "speaker": "Майор Стшелецький",
       "exam": true,
@@ -5817,7 +5817,7 @@
     },
     {
       "id": "a2_xex2_q2",
-      "bg": "backgrounds/exam_hall_mil_1935.jpg",
+      "bg": "backgrounds/exam_hall_mil_1935.webp",
       "ambient": "audio/ambient_school.mp3",
       "speaker": "Майор Стшелецький",
       "exam": true,
@@ -5845,7 +5845,7 @@
     },
     {
       "id": "a2_xex2_q3",
-      "bg": "backgrounds/exam_hall_mil_1935.jpg",
+      "bg": "backgrounds/exam_hall_mil_1935.webp",
       "ambient": "audio/ambient_school.mp3",
       "speaker": "Капітан Вєжбицький",
       "exam": true,
@@ -5873,7 +5873,7 @@
     },
     {
       "id": "a2_xex2_q4",
-      "bg": "backgrounds/exam_hall_mil_1935.jpg",
+      "bg": "backgrounds/exam_hall_mil_1935.webp",
       "ambient": "audio/ambient_school.mp3",
       "speaker": "Майор Стшелецький",
       "exam": true,
@@ -5901,7 +5901,7 @@
     },
     {
       "id": "a2_xex2_q5",
-      "bg": "backgrounds/exam_hall_mil_1935.jpg",
+      "bg": "backgrounds/exam_hall_mil_1935.webp",
       "ambient": "audio/ambient_school.mp3",
       "speaker": "Майор Стшелецький",
       "exam": true,
@@ -5930,7 +5930,7 @@
     {
       "id": "a2_xex3_00",
       "date": "Червень 1937",
-      "bg": "backgrounds/exam_corridor_mil_1935.jpg",
+      "bg": "backgrounds/exam_corridor_mil_1935.webp",
       "ambient": "audio/ambient_school.mp3",
       "character": "characters/witek.webp",
       "pages": [
@@ -5956,7 +5956,7 @@
     },
     {
       "id": "a2_xex3_res",
-      "bg": "backgrounds/exam_hall_mil_1935.jpg",
+      "bg": "backgrounds/exam_hall_mil_1935.webp",
       "ambient": null,
       "character": "characters/colonel_exam.webp",
       "redirect": [
@@ -6001,7 +6001,7 @@
     },
     {
       "id": "a2_xex3_pass",
-      "bg": "backgrounds/exam_hall_mil_1935.jpg",
+      "bg": "backgrounds/exam_hall_mil_1935.webp",
       "ambient": "audio/ambient_station_1928.mp3",
       "character": "characters/colonel_exam.webp",
       "pages": [
@@ -6049,7 +6049,7 @@
     },
     {
       "id": "a2_xex3_q1",
-      "bg": "backgrounds/exam_hall_mil_1935.jpg",
+      "bg": "backgrounds/exam_hall_mil_1935.webp",
       "ambient": "audio/ambient_school.mp3",
       "speaker": "Полковник",
       "exam": true,
@@ -6077,7 +6077,7 @@
     },
     {
       "id": "a2_xex3_q2",
-      "bg": "backgrounds/exam_hall_mil_1935.jpg",
+      "bg": "backgrounds/exam_hall_mil_1935.webp",
       "ambient": "audio/ambient_school.mp3",
       "speaker": "Полковник",
       "exam": true,
@@ -6105,7 +6105,7 @@
     },
     {
       "id": "a2_xex3_q3",
-      "bg": "backgrounds/exam_hall_mil_1935.jpg",
+      "bg": "backgrounds/exam_hall_mil_1935.webp",
       "ambient": "audio/ambient_school.mp3",
       "speaker": "Хорунжий Бжоза",
       "exam": true,
@@ -6133,7 +6133,7 @@
     },
     {
       "id": "a2_xex3_q4",
-      "bg": "backgrounds/exam_hall_mil_1935.jpg",
+      "bg": "backgrounds/exam_hall_mil_1935.webp",
       "ambient": "audio/ambient_school.mp3",
       "speaker": "Полковник",
       "exam": true,
@@ -6183,7 +6183,7 @@
     },
     {
       "id": "a2_xex3_q5",
-      "bg": "backgrounds/exam_hall_mil_1935.jpg",
+      "bg": "backgrounds/exam_hall_mil_1935.webp",
       "ambient": "audio/ambient_school.mp3",
       "speaker": "Полковник",
       "exam": true,
@@ -6226,7 +6226,7 @@
     },
     {
       "id": "a2_mil_expelled",
-      "bg": "backgrounds/ostrow_town_1935.jpg",
+      "bg": "backgrounds/ostrow_town_1935.webp",
       "ambient": "audio/ambient_rain.mp3",
       "character": "characters/witek.webp",
       "text": "Мундир здаєш на склад, і каптенармус пише в книзі «один комплект, ношений». Тобі видають цивільний костюм, теж ношений, на чийсь інший зріст. Вітек проводжає до брами, хоче щось сказати, і не каже. Олесь стоїть на плацу струнко, бо в нього заняття, і тільки дивиться.\nДо Перевалу ти їдеш у костюмі, в якому рукави до пальців. Мама на пероні спершу не впізнає тебе: шукає мундир.",
@@ -6284,7 +6284,7 @@
     },
     {
       "id": "a2_home_01",
-      "bg": "backgrounds/station_pereval_1928.jpg",
+      "bg": "backgrounds/station_pereval_1928.webp",
       "ambient": "audio/ambient_station_1928.mp3",
       "text": "Осінь 1934-го. Друзі роз'їхалися: хто до Львова, хто на плац. А ти вперше за роки висипаєшся. Ніхто не викликає до дошки, ніхто не питає латину.\nПетрусь свистить під вікном: на тартаку бракує рук, платять щоп'ятниці.",
       "choices": [
@@ -6320,7 +6320,7 @@
     },
     {
       "id": "a2_home_02",
-      "bg": "backgrounds/tavern_1935.jpg",
+      "bg": "backgrounds/tavern_1935.webp",
       "ambient": "audio/ambient_home.mp3",
       "speaker": "Петрусь",
       "text": "Зима 1935-го. У корчмі тепло, накурено, хтось грає на цимбалах. Петрусь кладе на стіл карти й дві злотівки.\n— Тут люди за вечір більше мають, ніж твій Тадек за місяць у тому Львові.\nЗа сусіднім столом сидять Гриценкові хлопці з поліції й дивляться на ваші гроші.",
@@ -6359,7 +6359,7 @@
     },
     {
       "id": "a2_home_03",
-      "bg": "backgrounds/draft_board_1935.jpg",
+      "bg": "backgrounds/draft_board_1935.webp",
       "speaker": "Петрусь",
       "text": "Весна 1935-го. Повітова призовна комісія: черга хлопців у самих підштаниках, лікар-поляк із байдужими руками. Петрусь шепоче:\n— Кашляй. Кажи, що серце. Мене так уже раз відпустили.\nВ кінці коридору курить Гриценко. Він теж тут «по службі».",
       "choices": [
@@ -6400,7 +6400,7 @@
     },
     {
       "id": "a2_home_04",
-      "bg": "backgrounds/station_pereval_1928.jpg",
+      "bg": "backgrounds/station_pereval_1928.webp",
       "ambient": "audio/ambient_station_1928.mp3",
       "text": "Тебе записують у запас. «Цього року не потрібен». Ти виходиш на сонце й смієшся. Ніхто ніде не чекає, а це, виявляється, свобода.\nЛіто 1936-го. На пероні виходять студенти на канікули: капелюхи, валізи, львівські слова.",
       "choices": [
@@ -6466,7 +6466,7 @@
     },
     {
       "id": "a2_home_05",
-      "bg": "backgrounds/station_pereval_1928.jpg",
+      "bg": "backgrounds/station_pereval_1928.webp",
       "speaker": "Ліна",
       "text": "Ліна підстриглася коротко, як у Львові носять. Розповідає про анатомічку, про професора, що курить у моргу, і раптом замовкає.\n— А ти що робиш, Андрію?\nПитання просте. Відповіді в тебе нема.",
       "choices": [
@@ -6504,7 +6504,7 @@
     },
     {
       "id": "a2_home_05y",
-      "bg": "backgrounds/polonyna_summer_1932.jpg",
+      "bg": "backgrounds/polonyna_summer_1932.webp",
       "ambient": "audio/ambient_mountains.mp3",
       "speaker": "Ярина",
       "text": "Ярина доїть корову й не обертається.\n— Дід каже, ти цілими днями в корчмі. Каже, такий хлопець і пропадає.\nВона нарешті дивиться на тебе.\n— А я кажу: не пропадає. Просто ще не зрозумів, куди йти.",
@@ -6543,7 +6543,7 @@
     },
     {
       "id": "a2_home_06",
-      "bg": "backgrounds/home_kitchen_1926.jpg",
+      "bg": "backgrounds/home_kitchen_1926.webp",
       "ambient": "audio/ambient_home.mp3",
       "speaker": "Мама",
       "text": "Осінь 1936-го. Мама кладе перед тобою лист від Тадека — нерозпечатаний, він лежить тиждень.\n— Тобі двадцять. Батько однією рукою тягає стрілку, Ганнуся пере чужу білизну. А ти?\nБатько мовчки встає й виходить надвір. Це гірше, ніж якби кричав.",
@@ -6585,7 +6585,7 @@
     },
     {
       "id": "a2_home_07",
-      "bg": "backgrounds/sawmill_1937.jpg",
+      "bg": "backgrounds/sawmill_1937.webp",
       "speaker": "Петрусь",
       "text": "Квітень 1937-го. Петрусів дядько закрив тартак: ліс тепер возить пан із Самбора, свої люди йому не потрібні. Петрусь сидить на колоді й крутить нову кепку в руках.\n— Нічого. Гриценко казав, є одна робота. Легка. Тільки треба дивитися, хто ходить до «Просвіти», і йому казати.\nВін не дивиться тобі в очі.",
       "choices": [
@@ -6623,7 +6623,7 @@
     },
     {
       "id": "a2_home_08a",
-      "bg": "backgrounds/tunnel_night_1927.jpg",
+      "bg": "backgrounds/tunnel_night_1927.webp",
       "ambient": "audio/ambient_rain.mp3",
       "speaker": "Дід Юра",
       "text": "Ніч. Дід Юра веде тебе не стежкою через перевал, а до старого тупика. До тієї самої цегли.\n— Ти мене не бачив, я тебе не бачив. Несеш, що дам, мовчиш, що побачиш. Платня — як за тиждень на тартаку.\nЦегла відходить. Із темряви тягне протягом — тунель дихає.",
@@ -6667,7 +6667,7 @@
     },
     {
       "id": "a2_home_08b",
-      "bg": "backgrounds/tavern_1935.jpg",
+      "bg": "backgrounds/tavern_1935.webp",
       "speaker": "Гриценко",
       "text": "Гриценко пригощає, усміхається, питає про сусідів, наче про погоду. Кому Остап Дмитрович дає книжки. Чи не бачив ти Ковальчука-молодшого, Стефка, коли той приїздив на свята.\nНа столі лежать гроші. Їх рівно стільки, скільки бракує мамі на зиму.",
       "choices": [
@@ -6707,7 +6707,7 @@
     },
     {
       "id": "a2_home_08c",
-      "bg": "backgrounds/station_pereval_1928.jpg",
+      "bg": "backgrounds/station_pereval_1928.webp",
       "ambient": "audio/ambient_station_1928.mp3",
       "text": "Ти рубаєш дрова за обід, розвантажуєш вугілля, пасеш чужих корів. Платять копійки. Хлопці, з якими сидів у корчмі, тепер переходять на другий бік вулиці — їм самим соромно.\nГроші це не ті, що на сплаві чи в корчмі, зате ніхто не питає, звідки вони.",
       "choices": [
@@ -6743,7 +6743,7 @@
     },
     {
       "id": "a2_home_09",
-      "bg": "backgrounds/station_pereval_1928.jpg",
+      "bg": "backgrounds/station_pereval_1928.webp",
       "speaker": "Стефко",
       "text": "Листопад 1938-го. Стефко приїздить додому в шинелі підпоручника, худий і злий. Ставить тобі горілку й довго дивиться.\n— За горами чехи тріщать, угорці точать зуби. Навесні буде війна, Андрію, а потім ще одна. І тоді питатимуть не «хто ти», а «де ти був».",
       "choices": [
@@ -6799,7 +6799,7 @@
     },
     {
       "id": "a2_home_10",
-      "bg": "backgrounds/mountain_hideout_1939.jpg",
+      "bg": "backgrounds/mountain_hideout_1939.webp",
       "ambient": "audio/ambient_mountains.mp3",
       "text": "Березень 1939-го. Угорці пішли на Карпатську Україну, і через перевал вночі сходять люди: обморожені хлопці у формі Січі, жінка з дитиною, якийсь учитель без чобіт. Польські прикордонники хапають їх і відсилають назад.\nОдин хлопець, твого віку, сидить у вашій повітці й тримається за плече. Від нього пахне кров'ю й снігом.",
       "choices": [
@@ -6865,7 +6865,7 @@
     },
     {
       "id": "a2_home_11",
-      "bg": "backgrounds/mobilization_poster_1939.jpg",
+      "bg": "backgrounds/mobilization_poster_1939.webp",
       "ambient": "audio/ambient_station_war.mp3",
       "speaker": "Мама",
       "text": "Кінець серпня 1939-го. На дверях пошти — оголошення про загальну мобілізацію. На станції стоять ешелони з гарматами, ніхто не спить.\nУвечері мама приносить конверт. Повістка. Вона тримає його обома руками, ніби той гарячий.\n— Синку… Що робитимеш?",
@@ -6929,7 +6929,7 @@
     {
       "id": "a2_hdep_01",
       "date": "Грудень 1934",
-      "bg": "backgrounds/snowplow_depot_1934.jpg",
+      "bg": "backgrounds/snowplow_depot_1934.webp",
       "character": "characters/hoffman.webp",
       "speaker": "Гофман",
       "ambient": "audio/ambient_station_1928.mp3",
@@ -6974,7 +6974,7 @@
     {
       "id": "a2_hdep_02",
       "date": "Грудень 1934",
-      "bg": "backgrounds/train_snowdrift_1929.jpg",
+      "bg": "backgrounds/train_snowdrift_1929.webp",
       "ambient": "audio/ambient_mountains.mp3",
       "pages": [
         {
@@ -7027,7 +7027,7 @@
     {
       "id": "a2_hwin_01",
       "date": "Грудень 1936",
-      "bg": "backgrounds/logging_winter_1936.jpg",
+      "bg": "backgrounds/logging_winter_1936.webp",
       "character": "characters/dmytro.webp",
       "speaker": "Вуйко Дмитро",
       "ambient": "audio/ambient_forest.mp3",
@@ -7094,7 +7094,7 @@
     {
       "id": "a2_hwin_02",
       "date": "Святвечір 1937",
-      "bg": "backgrounds/koliba_christmas_1937.jpg",
+      "bg": "backgrounds/koliba_christmas_1937.webp",
       "ambient": "audio/ambient_bells.mp3",
       "pages": [
         {
@@ -7149,7 +7149,7 @@
     {
       "id": "a2_hraft_01",
       "date": "Березень 1937",
-      "bg": "backgrounds/raft_river_fog_1937.jpg",
+      "bg": "backgrounds/raft_river_fog_1937.webp",
       "character": "characters/dmytro.webp",
       "speaker": "Вуйко Дмитро",
       "ambient": "audio/ambient_rain.mp3",
@@ -7200,7 +7200,7 @@
     {
       "id": "a2_hraft_02",
       "date": "Квітень 1937",
-      "bg": "backgrounds/raft_market_1937.jpg",
+      "bg": "backgrounds/raft_market_1937.webp",
       "ambient": "audio/ambient_city.mp3",
       "pages": [
         {
@@ -7269,7 +7269,7 @@
     {
       "id": "a2_hstrike_01",
       "date": "Серпень 1937",
-      "bg": "backgrounds/peasant_strike_1937.jpg",
+      "bg": "backgrounds/peasant_strike_1937.webp",
       "character": "characters/hrytsenko.webp",
       "speaker": "Гриценко",
       "ambient": "audio/ambient_mountains.mp3",
@@ -7340,7 +7340,7 @@
     {
       "id": "a2_hstrike_02",
       "date": "Серпень 1937",
-      "bg": "backgrounds/peasant_strike_1937.jpg",
+      "bg": "backgrounds/peasant_strike_1937.webp",
       "ambient": "audio/ambient_mountains.mp3",
       "pages": [
         {
@@ -7410,7 +7410,7 @@
     {
       "id": "a2_hyura_01",
       "date": "Жовтень 1937",
-      "bg": "backgrounds/border_first_snow_1937.jpg",
+      "bg": "backgrounds/border_first_snow_1937.webp",
       "speaker": "Дід Юра",
       "ambient": "audio/ambient_mountains.mp3",
       "pages": [
@@ -7481,7 +7481,7 @@
     {
       "id": "a2_hyura_02",
       "date": "Листопад 1937",
-      "bg": "backgrounds/tunnel_inside_1942.jpg",
+      "bg": "backgrounds/tunnel_inside_1942.webp",
       "speaker": "Дід Юра",
       "ambient": "audio/ambient_rain.mp3",
       "pages": [
@@ -7531,7 +7531,7 @@
     {
       "id": "a2_hcan_01",
       "date": "Листопад 1937",
-      "bg": "backgrounds/emigration_agent_1937.jpg",
+      "bg": "backgrounds/emigration_agent_1937.webp",
       "character": "characters/agent_hudz.webp",
       "speaker": "Агент Гудзь",
       "ambient": "audio/ambient_home.mp3",
@@ -7590,7 +7590,7 @@
     {
       "id": "a2_hcan_02",
       "date": "Грудень 1937",
-      "bg": "backgrounds/pereval_winter_night.jpg",
+      "bg": "backgrounds/pereval_winter_night.webp",
       "character": "characters/petro.webp",
       "speaker": "Петрусь",
       "ambient": "audio/ambient_station_1928.mp3",
@@ -7707,7 +7707,7 @@
     {
       "id": "a2_hmail_01",
       "date": "Лютий 1938",
-      "bg": "backgrounds/mail_wagon_serpentine_1938.jpg",
+      "bg": "backgrounds/mail_wagon_serpentine_1938.webp",
       "character": "characters/petro.webp",
       "speaker": "Петрусь",
       "ambient": "audio/ambient_mountains.mp3",
@@ -7776,7 +7776,7 @@
     {
       "id": "a2_hmail_02",
       "date": "Лютий 1938",
-      "bg": "backgrounds/mail_wagon_serpentine_1938.jpg",
+      "bg": "backgrounds/mail_wagon_serpentine_1938.webp",
       "ambient": "audio/ambient_mountains.mp3",
       "pages": [
         {
@@ -7914,7 +7914,7 @@
     {
       "id": "a2_xmas_01",
       "date": "Січень 1938",
-      "bg": "backgrounds/christmas_eve_snow_1938.jpg",
+      "bg": "backgrounds/christmas_eve_snow_1938.webp",
       "ambient": "audio/ambient_bells.mp3",
       "pages": [
         {
@@ -8001,7 +8001,7 @@
     },
     {
       "id": "a2_xmas_02",
-      "bg": "backgrounds/christmas_supper_1938.jpg",
+      "bg": "backgrounds/christmas_supper_1938.webp",
       "ambient": "audio/ambient_home.mp3",
       "pages": [
         {
@@ -8067,7 +8067,7 @@
     },
     {
       "id": "a2_xmas_02b",
-      "bg": "backgrounds/christmas_supper_1938.jpg",
+      "bg": "backgrounds/christmas_supper_1938.webp",
       "speaker": "Батько",
       "character": "characters/father_switchman.webp",
       "text": "Батько довго жує, аж поки мама не кладе йому руку на плече.\n— Для тих, кого гора не відпустила, — каже він нарешті. — Вони теж колись вечеряли. Італійці, наші, був там один мадяр, що грав на скрипці. Їм ніхто не ставить. То хай хоч я.\nБільше він не каже нічого, а ти не питаєш. Ганнуся дивиться на вікно так, ніби зараз хтось постукає.",
@@ -8081,7 +8081,7 @@
     {
       "id": "a2_xmas_03",
       "date": "Різдво 1938",
-      "bg": "backgrounds/vertep_snow_1938.jpg",
+      "bg": "backgrounds/vertep_snow_1938.webp",
       "ambient": "audio/ambient_bells.mp3",
       "pages": [
         "На Різдво Перевал не спить. Від хати до хати ходять колядники із восьмикутною звіздою на палиці: всередині свічка, і паперові промені світяться жовтим і червоним. Співають «Бог предвічний», а як господар скупий, то й щось таке, від чого дівчата пирхають у рукави.\nВертеп цього року ставить Остап Дмитрович. Ірода грає Стефко, бо приїхав зі школи підхорунжих і нікому не дає про це забути. Чорта грає Петрусь: в нього, як сказав учитель, «природний хист». Звізду несе Ярина. А Смерть із косою дісталася тобі, бо в неї немає жодного слова."
@@ -8131,7 +8131,7 @@
     },
     {
       "id": "a2_xmas_04",
-      "bg": "backgrounds/pereval_winter_night.jpg",
+      "bg": "backgrounds/pereval_winter_night.webp",
       "pages": [
         {
           "text": "Ковальський довго дивиться на тебе, потім на Стефка й ховає записника.\n— Наступного року без царів, — каже він і йде грітися на пошту.\nСтефко потім цілий вечір називає тебе «пане меценасе», і ти не знаєш, чи це похвала.",
@@ -8187,7 +8187,7 @@
     },
     {
       "id": "a2_xmas_05",
-      "bg": "backgrounds/pereval_winter_night.jpg",
+      "bg": "backgrounds/pereval_winter_night.webp",
       "pages": [
         {
           "text": "Ліна стоїть, задерши голову, поки з неба не зривається зірка.\n— Ну от, — каже вона. — Тепер можна. Тільки не питай, яке.\nВи стоїте, доки в неї не дубіють пальці. Ти віддаєш їй свої рукавиці, і вона їх так і не поверне.",
@@ -8233,7 +8233,7 @@
     {
       "id": "a2_drv_01",
       "date": "Вересень 1934",
-      "bg": "backgrounds/depot_inside_1936.jpg",
+      "bg": "backgrounds/depot_inside_1936.webp",
       "ambient": "audio/ambient_station_1928.mp3",
       "character": "characters/hoffman.webp",
       "speaker": "Гофман",
@@ -8271,7 +8271,7 @@
     {
       "id": "a2_drv_02",
       "date": "Зима 1936",
-      "bg": "backgrounds/pereval_winter_fog.jpg",
+      "bg": "backgrounds/pereval_winter_fog.webp",
       "ambient": "audio/ambient_mountains.mp3",
       "character": "characters/hoffman.webp",
       "pages": [
@@ -8319,7 +8319,7 @@
     {
       "id": "a2_drv_03",
       "date": "Літо 1937",
-      "bg": "backgrounds/polonyna_summer_1932.jpg",
+      "bg": "backgrounds/polonyna_summer_1932.webp",
       "ambient": "audio/ambient_mountains.mp3",
       "character": "characters/yaryna.webp",
       "pages": [
@@ -8378,7 +8378,7 @@
     {
       "id": "a2_drv_04",
       "date": "Святвечір 1938",
-      "bg": "backgrounds/christmas_eve_snow_1938.jpg",
+      "bg": "backgrounds/christmas_eve_snow_1938.webp",
       "ambient": "audio/ambient_bells.mp3",
       "character": "characters/hoffman.webp",
       "speaker": "Гофман",
@@ -8426,7 +8426,7 @@
     {
       "id": "a2_drv_05",
       "date": "Вересень 1939",
-      "bg": "backgrounds/station_war_1939.jpg",
+      "bg": "backgrounds/station_war_1939.webp",
       "ambient": "audio/ambient_station_war.mp3",
       "pages": [
         "Вересень 1939-го. На колію війна приходить раніше, ніж у села. Першого ж тижня через Перевал ідуть ешелони: санітарні, з біженцями, зі скарбом якогось банку, з усім, що можна вивезти на південь. Ти спиш по три години на лаві в депо. Старий Гофман сидить біля телефону й переставляє на мапі шпильки."
@@ -8467,7 +8467,7 @@
     },
     {
       "id": "a2_drv_end",
-      "bg": "backgrounds/valley_autumn_1939.jpg",
+      "bg": "backgrounds/valley_autumn_1939.webp",
       "ambient": null,
       "pages": [
         {
@@ -8505,7 +8505,7 @@
     },
     {
       "id": "a2_tram_01",
-      "bg": "backgrounds/lviv_tram_1935.jpg",
+      "bg": "backgrounds/lviv_tram_1935.webp",
       "ambient": "audio/ambient_city.mp3",
       "pages": [
         "Львівський листопад: мжичка не падає, а висить у повітрі, і бруківка блищить, як намащена. Трамваї на Городоцькій дзеленчать безперестанку, бо люди тут ходять так, ніби трамваїв не існує.",
@@ -8551,7 +8551,7 @@
     },
     {
       "id": "a2_tram_02",
-      "bg": "backgrounds/lviv_tram_1935.jpg",
+      "bg": "backgrounds/lviv_tram_1935.webp",
       "ambient": "audio/ambient_rain.mp3",
       "pages": [
         {
@@ -8621,7 +8621,7 @@
     {
       "id": "a2_lina_01",
       "date": "Квітень 1937",
-      "bg": "backgrounds/goldman_piano_1928.jpg",
+      "bg": "backgrounds/goldman_piano_1928.webp",
       "ambient": "audio/ambient_home.mp3",
       "character": "characters/lina.webp",
       "speaker": "Ліна",
@@ -8669,7 +8669,7 @@
     },
     {
       "id": "a2_lina_02",
-      "bg": "backgrounds/goldman_piano_1928.jpg",
+      "bg": "backgrounds/goldman_piano_1928.webp",
       "ambient": "audio/ambient_home.mp3",
       "character": "characters/lina.webp",
       "pages": [
@@ -8709,7 +8709,7 @@
     {
       "id": "a2_kup_01",
       "date": "Липень 1937",
-      "bg": "backgrounds/kupala_night_1937.jpg",
+      "bg": "backgrounds/kupala_night_1937.webp",
       "ambient": "audio/ambient_forest.mp3",
       "pages": [
         "Липень 1937-го. На Івана Купала молодь з Перевалу йде на потік: вогнища, вінки на воді, хлопці стрибають через вогонь, а дівчата пускають вінки й дивляться, до чийого берега приб'є."
@@ -8754,7 +8754,7 @@
     },
     {
       "id": "a2_kup_02",
-      "bg": "backgrounds/kupala_night_1937.jpg",
+      "bg": "backgrounds/kupala_night_1937.webp",
       "ambient": "audio/ambient_forest.mp3",
       "pages": [
         {
@@ -8813,7 +8813,7 @@
     },
     {
       "id": "a2_dad_01",
-      "bg": "backgrounds/switch_booth_fog.jpg",
+      "bg": "backgrounds/switch_booth_fog.webp",
       "ambient": "audio/ambient_station_1928.mp3",
       "character": "characters/father_switchman.webp",
       "speaker": "Батько",
@@ -8869,7 +8869,7 @@
     },
     {
       "id": "a2_dad_02",
-      "bg": "backgrounds/home_kitchen_1926.jpg",
+      "bg": "backgrounds/home_kitchen_1926.webp",
       "ambient": "audio/ambient_home.mp3",
       "pages": [
         {
@@ -8933,7 +8933,7 @@
     {
       "id": "a2_cu_01",
       "date": "Грудень 1938",
-      "bg": "backgrounds/pereval_winter_night.jpg",
+      "bg": "backgrounds/pereval_winter_night.webp",
       "ambient": "audio/ambient_home.mp3",
       "character": "characters/stefko.webp",
       "speaker": "Стефко",
@@ -9013,7 +9013,7 @@
     {
       "id": "a2_cu_02",
       "date": "Січень 1939",
-      "bg": "backgrounds/khust_winter_1939.jpg",
+      "bg": "backgrounds/khust_winter_1939.webp",
       "ambient": "audio/ambient_bells.mp3",
       "pages": [
         "Хребет ви переходите за дві ночі. Дід Юра веде мовчки, стежкою, яку видно лише йому, а на самому перевалі, на кордоні, раптом зупиняється, знімає шапку й хреститься на схід, на захід і на обидва боки.\n— Щоб пустили й назад, — каже він.",
@@ -9056,7 +9056,7 @@
     {
       "id": "a2_cu_03",
       "date": "Березень 1939",
-      "bg": "backgrounds/krasne_pole_1939.jpg",
+      "bg": "backgrounds/krasne_pole_1939.webp",
       "ambient": "audio/ambient_battle.mp3",
       "pages": [
         "Чотирнадцятого березня Чехословаччина тріщить по швах. П'ятнадцятого Хуст проголошує незалежність. Тієї ж ночі угорці переходять кордон. Держава живе один день.",
@@ -9133,7 +9133,7 @@
     },
     {
       "id": "a2_cu_dead",
-      "bg": "backgrounds/krasne_pole_1939.jpg",
+      "bg": "backgrounds/krasne_pole_1939.webp",
       "ambient": null,
       "text": "Тебе ховають там же, на Красному Полі, у спільній ямі з іншими, без імен. Через п'ятдесят років на тому місці поставлять хрест, і хтось прочитає вголос усі відомі прізвища. Твого серед них не буде: писар у штабі встиг спалити списки.\n\nКінець. Андрій Мельничук, 1916–1939.",
       "choices": [
@@ -9145,7 +9145,7 @@
     },
     {
       "id": "a2_cu_04",
-      "bg": "backgrounds/retreat_pass_1939.jpg",
+      "bg": "backgrounds/retreat_pass_1939.webp",
       "ambient": "audio/ambient_mountains.mp3",
       "pages": [
         {
@@ -9214,7 +9214,7 @@
     {
       "id": "a2_cu_05",
       "date": "Квітень 1939",
-      "bg": "backgrounds/home_kitchen_1926.jpg",
+      "bg": "backgrounds/home_kitchen_1926.webp",
       "ambient": "audio/ambient_home.mp3",
       "character": "characters/mother.webp",
       "speaker": "Мама",
@@ -9275,7 +9275,7 @@
     {
       "id": "a2_cu_skip",
       "date": "Березень 1939",
-      "bg": "backgrounds/pereval_winter_fog.jpg",
+      "bg": "backgrounds/pereval_winter_fog.webp",
       "ambient": "audio/ambient_mountains.mp3",
       "pages": [
         {
@@ -9323,7 +9323,7 @@
     {
       "id": "a2_ex1_00",
       "date": "Червень 1936",
-      "bg": "backgrounds/exam_corridor_law_1936.jpg",
+      "bg": "backgrounds/exam_corridor_law_1936.webp",
       "ambient": "audio/ambient_school.mp3",
       "pages": [
         {
@@ -9349,7 +9349,7 @@
     },
     {
       "id": "a2_ex1_res",
-      "bg": "backgrounds/exam_hall_law_1936.jpg",
+      "bg": "backgrounds/exam_hall_law_1936.webp",
       "ambient": null,
       "redirect": [
         {
@@ -9394,7 +9394,7 @@
     },
     {
       "id": "a2_ex1_pass",
-      "bg": "backgrounds/exam_hall_law_1936.jpg",
+      "bg": "backgrounds/exam_hall_law_1936.webp",
       "ambient": "audio/ambient_city.mp3",
       "pages": [
         {
@@ -9440,7 +9440,7 @@
     },
     {
       "id": "a2_ex1_q1",
-      "bg": "backgrounds/exam_hall_law_1936.jpg",
+      "bg": "backgrounds/exam_hall_law_1936.webp",
       "ambient": "audio/ambient_school.mp3",
       "speaker": "Професор Ліпський",
       "text": "— Почнімо з простого, пане Мельничук. Котрого року Львів отримав магдебурзьке право?",
@@ -9468,7 +9468,7 @@
     },
     {
       "id": "a2_ex1_q2",
-      "bg": "backgrounds/exam_hall_law_1936.jpg",
+      "bg": "backgrounds/exam_hall_law_1936.webp",
       "ambient": "audio/ambient_school.mp3",
       "speaker": "Професор Ліпський",
       "text": "— Що таке «pacta conventa»?",
@@ -9496,7 +9496,7 @@
     },
     {
       "id": "a2_ex1_q3",
-      "bg": "backgrounds/exam_hall_law_1936.jpg",
+      "bg": "backgrounds/exam_hall_law_1936.webp",
       "ambient": "audio/ambient_school.mp3",
       "speaker": "Професор Ліпський",
       "text": "Професор гортає твою залікову, бачить «гр.-кат.» і ледь помітно всміхається.\n— Пан, бачу, русин. Тоді поясніть комісії, чому Галичина споконвіку польська земля.",
@@ -9534,7 +9534,7 @@
     },
     {
       "id": "a2_ex1_q4",
-      "bg": "backgrounds/exam_hall_law_1936.jpg",
+      "bg": "backgrounds/exam_hall_law_1936.webp",
       "ambient": "audio/ambient_school.mp3",
       "speaker": "Професор Ліпський",
       "text": "— Литовський статут — це…",
@@ -9562,7 +9562,7 @@
     },
     {
       "id": "a2_ex1_q5",
-      "bg": "backgrounds/exam_hall_law_1936.jpg",
+      "bg": "backgrounds/exam_hall_law_1936.webp",
       "ambient": "audio/ambient_school.mp3",
       "speaker": "Професор Ліпський",
       "text": "— І останнє. Конституцію 3 травня ухвалено котрого року?\nСусід по лаві, рудий Зенек, ледь посуває до тебе долоню. На ній чорнилом щось написано.",
@@ -9601,7 +9601,7 @@
     },
     {
       "id": "a2_ex1_caught",
-      "bg": "backgrounds/exam_hall_law_1936.jpg",
+      "bg": "backgrounds/exam_hall_law_1936.webp",
       "ambient": null,
       "speaker": "Професор Ліпський",
       "text": "Монокль професора Ліпського повертається до тебе повільно, як гармата.\n— Пан Мельничук списує в пана Зенека. А пан Зенек, як бачу, з пам'яттю на долоні. Обидва вийдуть.\nЗенек червоніє до вух. Ти теж.",
@@ -9619,7 +9619,7 @@
     {
       "id": "a2_ex2_00",
       "date": "Травень 1938",
-      "bg": "backgrounds/exam_corridor_law_1936.jpg",
+      "bg": "backgrounds/exam_corridor_law_1936.webp",
       "ambient": "audio/ambient_school.mp3",
       "pages": [
         {
@@ -9644,7 +9644,7 @@
     },
     {
       "id": "a2_ex2_res",
-      "bg": "backgrounds/exam_hall_law_1936.jpg",
+      "bg": "backgrounds/exam_hall_law_1936.webp",
       "ambient": null,
       "redirect": [
         {
@@ -9689,7 +9689,7 @@
     },
     {
       "id": "a2_ex2_pass",
-      "bg": "backgrounds/exam_hall_law_1936.jpg",
+      "bg": "backgrounds/exam_hall_law_1936.webp",
       "ambient": "audio/ambient_city.mp3",
       "pages": [
         {
@@ -9735,7 +9735,7 @@
     },
     {
       "id": "a2_ex2_q1",
-      "bg": "backgrounds/exam_hall_law_1936.jpg",
+      "bg": "backgrounds/exam_hall_law_1936.webp",
       "ambient": "audio/ambient_school.mp3",
       "speaker": "Суддя Абрагамович",
       "text": "— Хто в карному процесі підтримує обвинувачення в суді?",
@@ -9763,7 +9763,7 @@
     },
     {
       "id": "a2_ex2_q2",
-      "bg": "backgrounds/exam_hall_law_1936.jpg",
+      "bg": "backgrounds/exam_hall_law_1936.webp",
       "ambient": "audio/ambient_school.mp3",
       "speaker": "Суддя Абрагамович",
       "text": "— Чиїм ім'ям у Львові називають новий Карний кодекс 1932 року?",
@@ -9791,7 +9791,7 @@
     },
     {
       "id": "a2_ex2_q3",
-      "bg": "backgrounds/exam_hall_law_1936.jpg",
+      "bg": "backgrounds/exam_hall_law_1936.webp",
       "ambient": "audio/ambient_school.mp3",
       "speaker": "Суддя Абрагамович",
       "text": "— Казус. Підпал стодоли. Свідок бачив підсудного вночі біля плоту, у кишені в нього знайшли сірники. Більше доказів нема. Ваш вирок?",
@@ -9822,7 +9822,7 @@
     },
     {
       "id": "a2_ex2_q4",
-      "bg": "backgrounds/exam_hall_law_1936.jpg",
+      "bg": "backgrounds/exam_hall_law_1936.webp",
       "ambient": "audio/ambient_school.mp3",
       "speaker": "Радник",
       "text": "Ти починаєш відповідати, і член комісії праворуч, молодий радник з напомадженим проділом, перебиває:\n— Proszę mówić po ludzku. Пане кандидате, говоріть по-людськи, без цього вашого співу.",
@@ -9865,7 +9865,7 @@
     },
     {
       "id": "a2_ex2_q5",
-      "bg": "backgrounds/exam_hall_law_1936.jpg",
+      "bg": "backgrounds/exam_hall_law_1936.webp",
       "ambient": "audio/ambient_school.mp3",
       "speaker": "Суддя Абрагамович",
       "text": "Абрагамович дивиться на радника довгим поглядом, і той замовкає.\n— Останнє, пане Мельничук. Що означає «in dubio pro reo»?",
@@ -9894,7 +9894,7 @@
     {
       "id": "a2_ex3_00",
       "date": "Червень 1938",
-      "bg": "backgrounds/exam_corridor_law_1936.jpg",
+      "bg": "backgrounds/exam_corridor_law_1936.webp",
       "ambient": "audio/ambient_school.mp3",
       "pages": [
         {
@@ -9919,7 +9919,7 @@
     },
     {
       "id": "a2_ex3_res",
-      "bg": "backgrounds/exam_hall_law_1936.jpg",
+      "bg": "backgrounds/exam_hall_law_1936.webp",
       "ambient": null,
       "redirect": [
         {
@@ -9964,7 +9964,7 @@
     },
     {
       "id": "a2_ex3_pass",
-      "bg": "backgrounds/exam_hall_law_1936.jpg",
+      "bg": "backgrounds/exam_hall_law_1936.webp",
       "ambient": "audio/ambient_city.mp3",
       "pages": [
         {
@@ -10010,7 +10010,7 @@
     },
     {
       "id": "a2_ex3_q1",
-      "bg": "backgrounds/exam_hall_law_1936.jpg",
+      "bg": "backgrounds/exam_hall_law_1936.webp",
       "ambient": "audio/ambient_school.mp3",
       "speaker": "Професор Вольський",
       "text": "— Яку валюту запровадив уряд у 1924 році замість польської марки?",
@@ -10038,7 +10038,7 @@
     },
     {
       "id": "a2_ex3_q2",
-      "bg": "backgrounds/exam_hall_law_1936.jpg",
+      "bg": "backgrounds/exam_hall_law_1936.webp",
       "ambient": "audio/ambient_school.mp3",
       "speaker": "Професор Вольський",
       "text": "— З чого почалася велика криза 1929 року?",
@@ -10066,7 +10066,7 @@
     },
     {
       "id": "a2_ex3_q3",
-      "bg": "backgrounds/exam_hall_law_1936.jpg",
+      "bg": "backgrounds/exam_hall_law_1936.webp",
       "ambient": "audio/ambient_school.mp3",
       "speaker": "Професор Вольський",
       "text": "— А тепер скажіть, як пан оцінює політику уряду щодо національних меншин?\nПрофесор кладе олівець і чекає.",
@@ -10107,7 +10107,7 @@
     },
     {
       "id": "a2_ex3_q4",
-      "bg": "backgrounds/exam_hall_law_1936.jpg",
+      "bg": "backgrounds/exam_hall_law_1936.webp",
       "ambient": "audio/ambient_school.mp3",
       "speaker": "Асистент",
       "text": "Професор Вольський виходить на перерву. Асистент, молодий, у дорогому костюмі, нахиляється до тебе, ніби поправити папери:\n— Двадцять злотих, пане кандидате, і в протоколі буде «bardzo dobry». Ніхто не дізнається. Усі так роблять.",
@@ -10147,7 +10147,7 @@
     },
     {
       "id": "a2_ex3_q5",
-      "bg": "backgrounds/exam_hall_law_1936.jpg",
+      "bg": "backgrounds/exam_hall_law_1936.webp",
       "ambient": "audio/ambient_school.mp3",
       "speaker": "Професор Вольський",
       "text": "— Останнє. Що таке «Маслосоюз»?",
@@ -10175,7 +10175,7 @@
     },
     {
       "id": "a2_law_expelled",
-      "bg": "backgrounds/lviv_street_1935.jpg",
+      "bg": "backgrounds/lviv_street_1935.webp",
       "ambient": "audio/ambient_rain.mp3",
       "text": "У деканаті тобі мовчки віддають документи. Секретарка не дивиться в очі: їй таке доводиться робити щочервня, і вона так і не звикла.\nНа сходах університету ти стоїш довго. Студентів права з тебе більше не буде. Попереду потяг до Перевалу, мамині очі й батькова мовчанка, яка гірша за будь-який крик.",
       "choices": [
@@ -10233,7 +10233,7 @@
     {
       "id": "a2_jex_01",
       "date": "Червень 1939",
-      "bg": "backgrounds/courtroom_1936.jpg",
+      "bg": "backgrounds/courtroom_1936.webp",
       "ambient": "audio/ambient_office.mp3",
       "speaker": "Суддя Абрагамович",
       "pages": [
@@ -10298,7 +10298,7 @@
     },
     {
       "id": "a2_jex_pass",
-      "bg": "backgrounds/courtroom_1936.jpg",
+      "bg": "backgrounds/courtroom_1936.webp",
       "ambient": "audio/ambient_office.mp3",
       "pages": [
         {
@@ -10342,7 +10342,7 @@
     },
     {
       "id": "a2_jex_fail",
-      "bg": "backgrounds/courtroom_1936.jpg",
+      "bg": "backgrounds/courtroom_1936.webp",
       "ambient": null,
       "text": "Не склав. Комісія пише в протоколі сухе «niedostateczny» і дозволяє перескладати у вересні.\nУ вересні перескладати не буде кому: ні тобі, ні комісії, ні суду.",
       "choices": [

@@ -10,7 +10,7 @@ description: Додати або змінити сцени новели в JSON-
 2. Не читай акт цілком: `grep -n '"id"' src/data/<акт>.json` — щоб побачити наявні id; потрібну сцену читай з offset.
 3. Додай сцену за схемою:
 ```json
-{ "id": "a1_s06", "bg": "backgrounds/<файл>.jpg", "character": "characters/<файл>.png",
+{ "id": "a1_s06", "bg": "backgrounds/<файл>.webp", "character": "characters/<файл>.webp",
   "speaker": "Хто говорить", "text": "Текст сцени (2–5 речень).",
   "choices": [
     { "text": "Дія", "nextSceneId": "a1_s07", "effects": {"wits": 1} },

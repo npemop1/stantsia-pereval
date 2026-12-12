@@ -65,6 +65,29 @@ function renderStats(prev) {
   $('badge').innerHTML = prof + (testPayments ? '<span class="test">TEST</span>' : '');
 }
 
+// Підвантажуємо картинки сцен, куди можна піти звідси, поки гравець читає.
+const preloaded = new Set();
+function preloadImg(src) {
+  if (!src) return;
+  const url = CONFIG.ASSET_PATH + src;
+  if (preloaded.has(url)) return;
+  preloaded.add(url);
+  const img = new Image();
+  img.decoding = 'async';
+  img.src = url;
+}
+function preloadScene(id, deep) {
+  getScene(id).then((s) => {
+    preloadImg(s.bg); preloadImg(s.character);
+    if (deep) (s.redirect || []).forEach((r) => preloadScene(r.to, false));
+  }).catch(() => {});
+}
+function preloadNext(scene) {
+  const ids = new Set((scene.choices || []).flatMap((c) => [c.nextSceneId, c.chance?.fail]).filter((x) => x && x !== 'END' && x !== 'RETURN'));
+  const go = () => ids.forEach((id) => preloadScene(id, true));
+  if ('requestIdleCallback' in window) requestIdleCallback(go, { timeout: 1500 }); else setTimeout(go, 800);
+}
+
 // Два шари фону: новий проявляється поверх старого. Повертає true, якщо картинка змінилась.
 function setBackground(src) {
   if (src === currentBg) return Promise.resolve(false);
@@ -166,6 +189,7 @@ async function show(id, prevStats, intro = false) {
   $('dialog').scrollTop = 0;
   $('dialog').classList.remove('scrolled');
 
+  preloadNext(scene);
   const box = $('choices');
   box.innerHTML = '';
   if (reading) {
