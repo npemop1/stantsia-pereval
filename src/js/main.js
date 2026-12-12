@@ -11,7 +11,8 @@ let currentAct = null;
 let currentBg;
 let bgLayer = 0;
 let busy = false;
-let newHere = false; // «Нова гра+» у поточній сцені
+let newHere = false;
+let entered = null; // id сцени, яку вже показали (для звуку й удару при вході) // «Нова гра+» у поточній сцені
 const wait = (ms) => new Promise((r) => setTimeout(r, ms));
 
 // Відкриті фінали живуть окремо від збереження: нова гра їх не стирає.
@@ -167,6 +168,7 @@ function setBackground(src) {
       if (currentBg !== src) return resolve(false);
       bgLayer ^= 1;
       layers[bgLayer].style.backgroundImage = `url("${url}")`;
+      layers[bgLayer].style.setProperty("--dx", (Math.random() * 6 - 3).toFixed(1) + "%"); layers[bgLayer].style.setProperty("--dy", (Math.random() * 4 - 3).toFixed(1) + "%");
       layers[bgLayer].classList.add('show');
       layers[bgLayer ^ 1].classList.remove('show');
       resolve(true);
@@ -197,16 +199,71 @@ function toast(k) {
   setTimeout(() => t.remove(), 6000);
 }
 
+// Ефекти кадру: тло-частинки (snow | rain | ash | dust | none) і разові удари (shake | flash | boom).
+// Без поля fx сніг/дощ підбираються за назвою фону.
+let fxStop = null;
+let fxKind = null;
+function setFx(fx, bg = '') {
+  let kind = Array.isArray(fx) ? fx[0] : fx;
+  if (kind === undefined) kind = /winter|snow|blizzard|zamet|frost/.test(bg || '') ? 'snow' : /rain/.test(bg || '') ? 'rain' : null;
+  if (kind === 'none') kind = null;
+  if (kind === fxKind) return;
+  fxKind = kind;
+  fxStop?.(); fxStop = null;
+  const c = $('fx');
+  c.getContext('2d').clearRect(0, 0, c.width, c.height);
+  if (kind && !matchMedia('(prefers-reduced-motion: reduce)').matches) fxStop = particles(c, kind);
+}
+function hit(kind) {
+  for (const k of [].concat(kind)) {
+    if (k === 'shake' || k === 'boom') { $('app').classList.remove('shake'); void $('app').offsetWidth; $('app').classList.add('shake'); haptic('heavy'); }
+    if (k === 'flash' || k === 'boom') { $('flash').classList.remove('on'); void $('flash').offsetWidth; $('flash').classList.add('on'); }
+  }
+}
+function particles(canvas, kind) {
+  const ctx = canvas.getContext('2d');
+  let w, h, raf;
+  const resize = () => { w = canvas.width = canvas.offsetWidth; h = canvas.height = canvas.offsetHeight; };
+  resize(); addEventListener('resize', resize);
+  const n = { snow: 110, rain: 160, ash: 60, dust: 45 }[kind] || 60;
+  const ps = Array.from({ length: n }, () => ({ x: Math.random() * w, y: Math.random() * h, r: Math.random() * 2 + .5, s: Math.random() * .7 + .3, d: Math.random() * 6.28 }));
+  (function tick() {
+    ctx.clearRect(0, 0, w, h);
+    for (const p of ps) {
+      if (kind === 'rain') {
+        p.y += 9 + p.s * 6; p.x -= 1.5;
+        ctx.strokeStyle = 'rgba(200,215,230,.35)'; ctx.lineWidth = 1;
+        ctx.beginPath(); ctx.moveTo(p.x, p.y); ctx.lineTo(p.x + 2, p.y - 14 - p.r * 3); ctx.stroke();
+      } else if (kind === 'ash' || kind === 'dust') {
+        p.y -= p.s * .5; p.d += .01; p.x += Math.sin(p.d) * .4;
+        ctx.fillStyle = kind === 'ash' ? 'rgba(255,150,70,.55)' : 'rgba(220,205,180,.25)';
+        ctx.beginPath(); ctx.arc(p.x, p.y, p.r * (kind === 'ash' ? .7 : 1.2), 0, 6.28); ctx.fill();
+        if (p.y < -5) { p.y = h + 5; p.x = Math.random() * w; }
+        continue;
+      } else {
+        p.y += p.s; p.d += .01; p.x += Math.sin(p.d) * .35;
+        ctx.fillStyle = 'rgba(255,255,255,.7)';
+        ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, 6.28); ctx.fill();
+      }
+      if (p.y > h + 10) { p.y = -10; p.x = Math.random() * (w + 40); }
+    }
+    raf = requestAnimationFrame(tick);
+  })();
+  return () => { cancelAnimationFrame(raf); removeEventListener('resize', resize); };
+}
+
 function setCharacter(src) {
   const el = $('character');
   if (!src) { el.hidden = true; el.removeAttribute('src'); return; }
   el.onerror = () => { el.hidden = true; }; // зображення ще не згенероване
-  el.onload = () => { el.hidden = false; };
+  if (el.getAttribute('src') === CONFIG.ASSET_PATH + src && !el.hidden) return; // той самий — не смикати
+  el.onload = () => { el.hidden = false; el.style.animation = 'none'; void el.offsetWidth; el.style.animation = ''; };
   el.src = CONFIG.ASSET_PATH + src;
 }
 
 /** intro = true — показати заставку акту навіть без зміни акту (нова гра). */
 async function show(id, prevStats, intro = false) {
+  if (state.res) return showResult(prevStats);
   if (id === 'END') { const iron = state.iron; state = freshState(state.mode); state.iron = iron; save(); return show(state.sceneId, null, true); }
   // RETURN — повернутися зі спільної сцени (свята) туди, звідки гравця перекинуло.
   if (id === 'RETURN') {
@@ -222,6 +279,8 @@ async function show(id, prevStats, intro = false) {
     return show(jump.to, prevStats, intro);
   }
   state.sceneId = id;
+  const entering = entered !== id; // перший показ сцени (не перегортання сторінок)
+  entered = id;
   save();
 
   const act = actTitle(id);
@@ -236,17 +295,25 @@ async function show(id, prevStats, intro = false) {
     await curtainIn(act, actEpigraph(id));
   }
 
-  const bgChanged = setBackground(scene.bg);
-  setCharacter(scene.character);
-  $('speaker').hidden = !scene.speaker;
-  $('speaker').textContent = scene.speaker || '';
-  // «Голос» мовця: родина, друзі, влада — свій шрифт імені й свій колір рамки.
-  document.querySelector('.narration').dataset.voice = voiceOf(scene.speaker);
   // Сторінки прози перед сценою: читаються по одній, з кнопкою «Далі».
   // Сторінка може бути умовною {text, requires}: «відлуння» давніх виборів.
   const pageList = (scene.pages || []).filter((pg) => typeof pg === 'string' || meetsRequires(pg.requires, state));
   const pages = pageList.map((pg) => pg.text || pg);
   const reading = state.page < pages.length;
+  // Сторінка може змінити фон, портрет (null — сховати) і ефект; зміна тримається до кінця сцени.
+  const upto = pageList.slice(0, reading ? state.page + 1 : pageList.length).filter((p) => typeof p === 'object');
+  const lastOf = (k, dflt) => { const p = upto.filter((x) => k in x).pop(); return p ? p[k] : dflt; };
+  const bgChanged = setBackground(lastOf('bg', scene.bg));
+  setCharacter(lastOf('character', scene.character));
+  setFx(lastOf('fx', scene.fx), lastOf('bg', scene.bg));
+  const pgNow = reading ? pageList[state.page] : null;
+  const who = reading ? (pgNow?.speaker || '') : scene.speaker;
+  $('speaker').hidden = !who;
+  $('speaker').textContent = who || '';
+  // «Голос» мовця: родина, друзі, влада — свій шрифт імені й свій колір рамки.
+  document.querySelector('.narration').dataset.voice = voiceOf(who);
+  if (pgNow?.hit) hit(pgNow.hit);
+  else if (entering && scene.hit) hit(scene.hit);
   // Сторінка може мати свій звук (sfx) і свій фон звуку (ambient, діє і далі в цій сцені).
   const pg = reading ? pageList[state.page] : null;
   const pgAmb = pageList.slice(0, reading ? state.page + 1 : pageList.length).filter((p) => typeof p === 'object' && 'ambient' in p).pop();
@@ -255,13 +322,12 @@ async function show(id, prevStats, intro = false) {
   playAmbient(amb);
   playMusic(moodTrack(id, scene));
   if (pg?.sfx) setTimeout(() => sfx(pg.sfx), 700);
-  else if (scene.sfx && prevStats && state.page === 0) setTimeout(() => sfx(scene.sfx), 700); // звук сцени — лише при вході в неї
+  else if (scene.sfx && entering && state.page === 0) setTimeout(() => sfx(scene.sfx), 700); // звук сцени — лише при вході в неї
   if (scene.date) { state.date = scene.date; save(); }
   $('date').textContent = state.date || '';
   document.body.dataset.season = seasonOf(state.date);
   $('text').textContent = reading ? pages[state.page] : scene.text;
   $('text').classList.toggle('prose', reading);
-  if (reading) $('speaker').hidden = true;
   renderStats(prevStats);
   (state.revealed || []).forEach((k, i) => setTimeout(() => toast(k), 900 + i * 700));
   state.revealed = [];
@@ -410,7 +476,15 @@ function stepBack() {
 async function choose(choice, btn) {
   if (busy) return;
   haptic();
-  sfx(choice.page ? 'page' : 'choice');
+  sfx(choice.page || choice.res ? 'page' : 'choice');
+  if (choice.res) { // наступний рядок наслідку або вже нова сцена
+    busy = true; $('dialog').classList.add('turn'); await wait(280);
+    logPush({ t: $('text').textContent });
+    state.res.i++;
+    if (state.res.i >= state.res.lines.length) state.res = null;
+    try { await show(state.sceneId, null); } finally { busy = false; $('dialog').classList.remove('turn'); }
+    return;
+  }
   if (choice.page) { // перегорнути сторінку без зміни сцени
     busy = true; $('dialog').classList.add('turn'); await wait(280);
     logPush({ t: $('text').textContent });
@@ -446,7 +520,11 @@ async function choose(choice, btn) {
   markSeen(state.sceneId, choice);
   logPush({ s: $('speaker').hidden ? '' : $('speaker').textContent, t: $('text').textContent, c: choice.text, a: currentAct, k: !!(choice.setFlags?.length || choice.setProfession || choice.setTitle) });
   applyChoice(choice, state);
-  if (choice.chance && state.sceneId === choice.chance.fail) hapticNote('error');
+  const lucky = !(choice.chance && state.sceneId === choice.chance.fail);
+  // Наслідок вибору: кілька рядків на тому ж кадрі, перш ніж нова сцена.
+  const res = ((lucky ? choice.result : choice.failResult) || []).filter((r) => typeof r === 'string' || meetsRequires(r.requires, state));
+  if (res.length) state.res = { lines: res, i: 0, bg: currentBg, character: $('character').hidden ? null : $('character').getAttribute('src')?.replace(CONFIG.ASSET_PATH, '') };
+  if (!lucky) hapticNote('error');
   else if (choice.setFlags?.length || choice.setProfession || choice.chance) haptic('medium');
   await wait(450); // інші вибори гаснуть, діалог іде вниз
   try { await show(state.sceneId, prev); }
@@ -462,6 +540,34 @@ async function choose(choice, btn) {
   } finally { busy = false; $('app').classList.remove('leaving'); }
 }
 
+// Сторінка наслідку: той самий кадр (або свій bg/character), текст, «Далі». Останній «Далі» — у нову сцену.
+async function showResult(prevStats) {
+  const r = state.res;
+  const line = r.lines[r.i];
+  const obj = typeof line === 'object' ? line : {};
+  save();
+  const bgChanged = setBackground(obj.bg || r.bg);
+  if ('character' in obj) r.character = obj.character;
+  setCharacter(r.character);
+  setFx(obj.fx, obj.bg || r.bg);
+  if (obj.hit) hit(obj.hit);
+  if (obj.sfx) setTimeout(() => sfx(obj.sfx), 300);
+  $('speaker').hidden = !obj.speaker;
+  $('speaker').textContent = obj.speaker || '';
+  document.querySelector('.narration').dataset.voice = voiceOf(obj.speaker);
+  $('text').textContent = obj.text || line;
+  $('text').classList.add('prose');
+  renderStats(prevStats);
+  (state.revealed || []).forEach((k, i) => setTimeout(() => toast(k), 900 + i * 700));
+  state.revealed = [];
+  setCollapsed(false);
+  $('dialog').scrollTop = 0;
+  const box = $('choices');
+  box.innerHTML = '';
+  box.append(card({ text: 'Далі', res: true }, true, 0));
+  await reveal(bgChanged, false);
+}
+
 function openMenu(view = 'main') {
   const modal = $('modal');
   const endings = endingsMeta();
@@ -471,7 +577,7 @@ function openMenu(view = 'main') {
     ? `<div class="modal-box">
       <div class="modal-title">Фінали · ${opened.length} / ${total}</div>
       <ul class="endings-list">${Object.entries(endings).map(([id, t]) =>
-        `<li class="${opened.includes(id) ? 'on' : ''}">${opened.includes(id) ? t + (realEndings().includes(id) ? ' <b class="real-star">★</b>' : '') + (ironEndings().includes(id) ? ' <b class="real-star">🔒</b>' : '') : `Ще не відкрито${endingHints()[id] ? `<small>${endingHints()[id]}</small>` : ''}`}</li>`).join('')}</ul>
+        `<li class="${opened.includes(id) ? 'on' : ''}">${opened.includes(id) ? t + (realEndings().includes(id) ? ' <b class="real-star">★</b>' : '') + (ironEndings().includes(id) ? ' <b class="real-star">🔒</b>' : '') : 'Ще не відкрито'}</li>`).join('')}</ul>
       <button data-a="main">Назад</button>
     </div>`
     : view === 'rel'

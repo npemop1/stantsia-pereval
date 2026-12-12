@@ -29,8 +29,8 @@ if (!manifest) finish();
 const STATS = new Set(Object.keys(manifest.stats || {}));
 const PROFS = new Set(Object.keys(manifest.professions || {}));
 const REQ_EXTRA = new Set(['profession', 'flags', 'notFlags']);
-const CHOICE_KEYS = new Set(['text', 'nextSceneId', 'effects', 'requires', 'setProfession', 'setTitle', 'setFlags', 'premium', 'chance', 'currency', 'hideLocked', 'correct']);
-const SCENE_KEYS = new Set(['id', 'bg', 'character', 'ambient', 'speaker', 'text', 'choices', 'redirect', 'pages', 'date', 'exam', 'sfx', 'music']);
+const CHOICE_KEYS = new Set(['text', 'nextSceneId', 'effects', 'requires', 'setProfession', 'setTitle', 'setFlags', 'premium', 'chance', 'currency', 'hideLocked', 'correct', 'result', 'failResult']);
+const SCENE_KEYS = new Set(['id', 'bg', 'character', 'ambient', 'speaker', 'text', 'choices', 'redirect', 'pages', 'date', 'exam', 'sfx', 'music', 'fx', 'hit']);
 
 for (const act of manifest.acts || []) {
   const file = path.join(DATA, act.file);
@@ -46,12 +46,17 @@ for (const act of manifest.acts || []) {
     scenes.set(s.id, { scene: s, file: act.file });
     for (const k of Object.keys(s)) if (!SCENE_KEYS.has(k)) warn(`${where}: невідоме поле сцени "${k}"`);
     if (!s.text) err(`${where}: порожній text`);
-    for (const key of ['bg', 'character', 'ambient']) {
-      if (!s[key]) continue;
-      if (!fs.existsSync(path.join(ASSETS, s[key]))) {
-        const list = missingImages.get(s[key]) || [];
-        list.push(s.id);
-        missingImages.set(s[key], list);
+    // Файли: сама сцена, її сторінки й рядки-наслідки виборів.
+    const holders = [s, ...(s.pages || []), ...(s.choices || []).flatMap((c) => [...(c.result || []), ...(c.failResult || [])])];
+    for (const h of holders) {
+      if (typeof h !== 'object') continue;
+      for (const key of ['bg', 'character', 'ambient']) {
+        if (!h[key]) continue;
+        if (!fs.existsSync(path.join(ASSETS, h[key]))) {
+          const list = missingImages.get(h[key]) || [];
+          list.push(s.id);
+          missingImages.set(h[key], list);
+        }
       }
     }
   }
