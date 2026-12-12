@@ -103,6 +103,8 @@ export function applyChoice(choice, st) {
     const [min, max] = limits(k);
     st.stats[k] = Math.min(max, Math.max(min, (st.stats[k] ?? 0) + d));
   }
+  // До війни (пролог–акт 2) хлопця не вбиває «втома»: здоров'я не падає нижче 1. Смерті там — лише сюжетні.
+  if (/^(pr|a0|a1|a2)_/.test(st.sceneId) && st.stats.health < 1) st.stats.health = 1;
   if (choice.currency && st.currency !== choice.currency.name) { // нова влада — нові гроші за поганим курсом (лише раз)
     st.stats.money = Math.floor(st.stats.money * choice.currency.rate);
     st.currency = choice.currency.name;
