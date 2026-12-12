@@ -83,7 +83,7 @@ for (const [id, { scene, file }] of scenes) {
     for (const k of Object.keys(c)) if (!CHOICE_KEYS.has(k)) warn(`${where}: невідоме поле "${k}"`);
     if (!c.text) err(`${where}: порожній text`);
     if (!c.nextSceneId) err(`${where}: немає nextSceneId`);
-    else if (c.nextSceneId !== 'END' && c.nextSceneId !== 'RETURN' && !scenes.has(c.nextSceneId)) err(`${where}: nextSceneId "${c.nextSceneId}" не існує`);
+    else if (c.nextSceneId !== 'END' && c.nextSceneId !== 'RETURN' && !c.nextSceneId.startsWith('pd:') && !scenes.has(c.nextSceneId)) err(`${where}: nextSceneId "${c.nextSceneId}" не існує`);
     checkStats(c.effects, where, 'effects');
     checkStats(c.requires, where, 'requires');
     const rp = c.requires && c.requires.profession;

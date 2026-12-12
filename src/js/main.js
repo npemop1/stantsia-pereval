@@ -1,6 +1,6 @@
 import { CONFIG } from './config.js';
 import { loadManifest, getScene, actTitle, actEpigraph, newState, meetsRequires, isHidden, chanceOf, applyChoice, canChoose, redirectOf, fixState, choiceHints, professionLabel, statsMeta, endingsMeta, choiceRelations, relationsOf, endingHints } from './engine.js';
-import { initTelegram, haptic, hapticNote, HAPTIC_KEY, buyWithStars, testPayments, shareText, tg } from './tg.js';
+import { initTelegram, haptic, hapticNote, HAPTIC_KEY, buyWithStars, testPayments, shareText, tg, isOwned, markOwned, restorePurchases } from './tg.js';
 import { icon } from './icons.js';
 import { initAudio, playAmbient, playMusic, volumes, setVolume, sfx, isMuted, toggleMuted } from './audio.js';
 
@@ -456,7 +456,7 @@ function card(choice, enabled, i) {
   b.className = 'choice' + (enabled ? '' : ' locked') + (choice.premium ? ' premium' : '');
   b.style.setProperty('--i', i);
   const { fx, req } = choiceHints(choice);
-  const owned = choice.premium && state.purchases.includes(choice.premium.product);
+  const owned = choice.premium && (state.purchases.includes(choice.premium.product) || isOwned(choice.premium.product));
 
   const chips = (hintsOff || isReal() ? [] : fx).map(({ stat, delta }) => {
     const m = meta[stat];
@@ -534,10 +534,13 @@ async function choose(choice, btn) {
     return show(state.sceneId, null);
   }
   if (choice.premium && !state.purchases.includes(choice.premium.product)) {
-    btn.disabled = true;
-    const status = await buyWithStars(choice.premium.product, choice.premium.stars);
-    btn.disabled = false;
-    if (status !== 'paid') return;
+    if (!isOwned(choice.premium.product)) {
+      btn.disabled = true;
+      const status = await buyWithStars(choice.premium.product, choice.premium.stars);
+      btn.disabled = false;
+      if (status !== 'paid') return;
+      markOwned(choice.premium.product);
+    }
     state.purchases.push(choice.premium.product);
   }
   busy = true;
@@ -832,6 +835,7 @@ function applyTheme() {
     if ($('app').classList.contains('collapsed') && !e.target.closest('.hud, .panel, .modal')) setCollapsed(false);
   });
   initTelegram();
+  restorePurchases(); // у фоні, гру не затримує
   // Офлайн: service worker кешує код, сюжет і переглянуті картинки.
   if ('serviceWorker' in navigator && !new URLSearchParams(location.search).has('nosw')) navigator.serviceWorker.register('sw.js').catch(() => {});
   await loadManifest();

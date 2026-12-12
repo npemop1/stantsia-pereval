@@ -1,4 +1,5 @@
 import { CONFIG } from './config.js';
+import { paidContent } from './tg.js';
 
 let manifest;
 const acts = {}; // file -> {id: scene}
@@ -22,6 +23,7 @@ export const actEpigraph = (id) => epigraphs[actFor(id).file] || '';
 
 /** Лінива підвантажка: файл акту вантажиться лише коли потрібна його сцена. */
 export async function getScene(id) {
+  if (id.startsWith('pd:')) return paidScene(id);
   const act = actFor(id);
   if (!acts[act.file]) {
     const data = await (await fetch(CONFIG.DATA_PATH + act.file)).json();
@@ -32,6 +34,18 @@ export async function getScene(id) {
   const scene = acts[act.file][id];
   if (!scene) throw new Error(`Сцену ${id} не знайдено`);
   return scene;
+}
+
+// Платні гілки живуть на сервері (приватний репо), id сцен 'pd:<товар>:<назва>'.
+const paid = {}; // товар -> {id: scene}
+async function paidScene(id) {
+  const product = id.split(':')[1];
+  if (!paid[product]) {
+    const data = await paidContent(product);
+    if (data?.scenes) paid[product] = Object.fromEntries(data.scenes.map((s) => [s.id, s]));
+  }
+  // Не куплено, сервер недоступний або гілка ще пишеться — показуємо «Далі буде».
+  return paid[product]?.[id] || { id, text: 'Продовження у роботі.', choices: [] };
 }
 
 export function newState() {

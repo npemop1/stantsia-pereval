@@ -2,7 +2,43 @@ import { CONFIG } from './config.js';
 
 export const tg = window.Telegram?.WebApp;
 export const inTelegram = Boolean(tg?.initData);
-export const testPayments = CONFIG.TEST_PAYMENTS ?? (CONFIG.BETA || !inTelegram || new URLSearchParams(location.search).has('test'));
+export const testPayments = CONFIG.TEST_PAYMENTS ?? (CONFIG.BETA || !CONFIG.API_BASE || !inTelegram || new URLSearchParams(location.search).has('test'));
+
+// Куплені гілки належать гравцеві, а не збереженню: тримаємо окремо й звіряємо з сервером.
+const OWNED_KEY = 'pereval_owned_v1';
+const ownedSet = new Set(JSON.parse(localStorage.getItem(OWNED_KEY) || '[]'));
+export const isOwned = (product) => ownedSet.has(product);
+export function markOwned(product) {
+  ownedSet.add(product);
+  localStorage.setItem(OWNED_KEY, JSON.stringify([...ownedSet]));
+}
+
+async function api(path, body = {}) {
+  const res = await fetch(CONFIG.API_BASE + path, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ ...body, initData: tg.initData }),
+  });
+  if (!res.ok) throw Object.assign(new Error(`HTTP ${res.status}`), { status: res.status });
+  return res.json();
+}
+
+/** Відновити покупки з сервера (новий телефон, очищена пам'ять). Тихо, без помилок назовні. */
+export async function restorePurchases() {
+  if (testPayments) return;
+  try {
+    const { owned = [] } = await api('/api/purchases');
+    ownedSet.clear();
+    owned.forEach((p) => ownedSet.add(p));
+    localStorage.setItem(OWNED_KEY, JSON.stringify(owned));
+  } catch (e) { console.warn('[stars] покупки не відновлено', e); }
+}
+
+/** Сцени платної гілки з сервера: {scenes:[...]} або null, якщо ще не написана / не куплена. */
+export async function paidContent(product) {
+  if (testPayments) return null;
+  try { return await api('/api/content', { product }); } catch { return null; }
+}
 
 export function initTelegram() {
   if (!tg) return;
@@ -27,13 +63,8 @@ export const hapticNote = (type) => hapticOn() && tg?.HapticFeedback?.notificati
 export async function buyWithStars(product, stars) {
   if (testPayments) return fakeInvoice(product, stars);
   try {
-    const res = await fetch(CONFIG.INVOICE_ENDPOINT, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ product, initData: tg.initData }),
-    });
-    if (!res.ok) throw new Error(`HTTP ${res.status}`);
-    const { link } = await res.json();
+    const { link, owned } = await api('/api/invoice', { product });
+    if (owned) return 'paid'; // уже куплено раніше (інший пристрій)
     return await new Promise((resolve) => tg.openInvoice(link, resolve));
   } catch (e) {
     console.error('[stars]', e);

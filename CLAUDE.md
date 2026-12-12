@@ -6,7 +6,7 @@
 ## Структура
 ```
 index.html                 точка входу (Telegram WebApp SDK підключено тут)
-src/js/config.js           шляхи, INVOICE_ENDPOINT, режим тестової оплати
+src/js/config.js           шляхи, API_BASE (сервер оплати), режим тестової оплати
 src/js/engine.js           завантаження актів, requires, effects, підказки на кнопках
 src/js/tg.js               Telegram WebApp + Stars (openInvoice) + тестовий інвойс
 src/js/main.js             рендер сцени, анімації, збереження (localStorage)
@@ -59,7 +59,9 @@ STORY_BIBLE.md             світ, герої, акти, таємниця, ф�
 ## Telegram Stars
 - Бой: бекенд бота робить `createInvoiceLink` (currency `XTR`, provider_token порожній), фронт → `openInvoice`.
 - Тест: поза Telegram або `?test=1` — модалка-імітація оплати, бекенд не потрібен.
-- Бекенд (TODO): POST `INVOICE_ENDPOINT` {product, initData} → {link}; перевіряти initData, обробляти pre_checkout_query.
+- Сервер: приватний репо npemop1/stantsia-pereval-server (Cloudflare Worker): /api/invoice, /api/purchases, /api/content, вебхук Telegram. Ціни — лише в його src/catalog.js. CONFIG.API_BASE = адреса воркера; без неї або в BETA оплата імітується.
+- Куплене належить гравцю, а не збереженню: localStorage pereval_owned_v1 + відновлення з сервера на старті (restorePurchases у tg.js).
+- Платні гілки пишуться ЛИШЕ в приватному репо (content/<товар>.json), id сцен `pd:<товар>:<назва>`; premium-вибір веде на `pd:...`. Без покупки/сервера — «Далі буде». Старі заглушки aN_paid_* у публічних актах — замінити на pd: при написанні гілки.
 
 ## Правила економії токенів (ОБОВ'ЯЗКОВО)
 - НЕ читати файли «для огляду». Читати лише файл акту, який редагуєш, і manifest.json за потреби.
