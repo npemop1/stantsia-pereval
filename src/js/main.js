@@ -425,7 +425,7 @@ function actSummary(act) {
   const [kicker, ...rest] = act.split('. ');
   const modal = $('modal');
   modal.innerHTML = `<div class="modal-box summary">
-    <div class="modal-title">Кінець акту ${kicker.replace(/^Акт\s*/, '')}</div>
+    <div class="modal-title">${/^Акт/.test(kicker) ? 'Кінець акту ' + kicker.replace(/^Акт\s*/, '') : 'Кінець: ' + kicker.toLowerCase()}</div>
     <div class="sum-act">${rest.join('. ') || act}</div>
     ${shown.length ? `<div class="sum-h">Твої рішення</div><ul class="sum-list">${shown.map((e) => `<li>${esc(e.c)}</li>`).join('')}</ul>` : ''}
     ${diffs.length ? `<div class="sum-h">Ти змінився</div><div class="chips">${diffs.join('')}</div>` : ''}
