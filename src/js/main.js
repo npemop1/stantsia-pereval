@@ -174,15 +174,6 @@ async function show(id, prevStats, intro = false) {
   }
   const endings = endingsMeta();
   const canBack = (state.history || []).length > 0;
-  if (state.stats.health <= 0) {
-    $('speaker').hidden = true;
-    $('text').textContent = 'Здоров\'я вичерпано. Твоя історія на Перевалі обірвалася.';
-    markEnding('HEALTH');
-    box.append(note(`Фінал «${endings.HEALTH}»`));
-    box.append(card({ text: 'Почати спочатку', nextSceneId: 'END' }, true, 0));
-    if (canBack) box.append(card(BACK, true, 1));
-    return;
-  }
   // Недописана гілка: замість службового «у роботі» — чесне «далі буде».
   const stub = /у роботі/.test(scene.text);
   if (stub) {
@@ -314,7 +305,7 @@ async function choose(choice, btn) {
 function openMenu(view = 'main') {
   const modal = $('modal');
   const endings = endingsMeta();
-  const opened = openedEndings();
+  const opened = openedEndings().filter((id) => id in endings); // старі збереження могли мати прибраний фінал
   const total = Object.keys(endings).length;
   modal.innerHTML = view === 'endings'
     ? `<div class="modal-box">
@@ -469,7 +460,7 @@ function applyTheme() {
 
 // Заставка: сніг над Перевалом і меню. Перший дотик заодно «будить» звук у браузері.
 function titleScreen(saved) {
-  const stopSnow = snow($('snow'));
+  const opened = openedEndings().filter((id) => id in endingsMeta()).length;
   const opened = openedEndings().length;
   const total = Object.keys(endingsMeta()).length;
   const cont = saved && saved.sceneId !== 'co_01';

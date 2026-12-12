@@ -94,6 +94,8 @@ export function chanceOf(choice, st) {
   let p = c.base;
   for (const [k, per] of Object.entries(c.bonus || {})) p += (st.stats[k] ?? 0) * per;
   for (const [f, add] of Object.entries(c.bonusFlags || {})) if (st.flags.includes(f)) p += add;
+  const h = st.stats.health ?? 5;
+  p += h < 5 ? (h - 5) * 0.03 : (h - 5) * 0.02; // виснажений: −3% за очко нижче 5, міцний: +2% за очко вище
   return Math.min(0.95, Math.max(0.03, p));
 }
 
@@ -103,8 +105,8 @@ export function applyChoice(choice, st) {
     const [min, max] = limits(k);
     st.stats[k] = Math.min(max, Math.max(min, (st.stats[k] ?? 0) + d));
   }
-  // До війни (пролог–акт 2) хлопця не вбиває «втома»: здоров'я не падає нижче 1. Смерті там — лише сюжетні.
-  if (/^(pr|a0|a1|a2)_/.test(st.sceneId) && st.stats.health < 1) st.stats.health = 1;
+  // Здоров'я саме не вбиває: смерть буває лише сюжетна (кидок chance). Але кволому гірше в кожному кидку.
+  if (st.stats.health < 1) st.stats.health = 1;
   if (choice.currency && st.currency !== choice.currency.name) { // нова влада — нові гроші за поганим курсом (лише раз)
     st.stats.money = Math.floor(st.stats.money * choice.currency.rate);
     st.currency = choice.currency.name;
