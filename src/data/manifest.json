@@ -161,7 +161,10 @@
     "a6_end_kolhosp": "Бляшанка з-під монпансьє",
     "a2_drv_end": "Колія забрала своє",
     "a6_end_rail": "Що хотів сказати Мирон",
-    "a2_cu_dead": "Красне Поле"
+    "a2_cu_dead": "Красне Поле",
+    "a6_end_sun": "Один сонячний день",
+    "a6_end_cellar": "Підвал комендатури",
+    "a6_end_penal": "Штрафна рота"
   },
   "relations": {
     "lina": {
@@ -301,7 +304,8 @@
         "vanya_dinner": 1,
         "hannusia_wed": 3,
         "hannusia_refused": -3,
-        "hannusia_choice": 2
+        "hannusia_choice": 2,
+        "xmas43_tunnel": 1
       }
     },
     "mother": {
@@ -324,7 +328,9 @@
         "told_police": 2,
         "yura_jailed": 1,
         "border_ok": 1,
-        "refused_yura": -1
+        "refused_yura": -1,
+        "yura_smuggle": 2,
+        "ev_yura": 1
       },
       "dead": "yura_dead"
     },
