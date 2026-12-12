@@ -163,9 +163,16 @@
           "bg": "backgrounds/father_cradle_1916.webp",
           "character": "characters/father_young_1916.webp",
           "ambient": "audio/ambient_home.mp3"
+        },
+        {
+          "text": "Хрестять тебе в дерев'яній церкві на горбі. Парох Теодорович поспішає, бо з долини знову чути гармати, і тричі занурює тебе в купіль так швидко, що ти здіймаєш крик лише після третього разу. Зате на всю церкву, аж луна йде під бані, і баби біля дверей кажуть, що голосний буде, як дзвін.",
+          "bg": "backgrounds/christening_church_1916.webp",
+          "character": "characters/priest_teodorovych.webp",
+          "sfx": "cry_church",
+          "ambient": "audio/ambient_bells.mp3"
         }
       ],
-      "text": "Хрестять тебе в дерев'яній церкві на горбі. Парох Теодорович поспішає, бо з долини знову чути гармати, і тричі занурює тебе в купіль так швидко, що ти не встигаєш розплакатися.\nХресного мама вибрала ще тієї ночі в льоху. Кого вона попросила?",
+      "text": "Хресного мама вибрала ще тієї ночі в льоху. Кого вона попросила?",
       "choices": [
         {
           "text": "Діда Юру: він знає кожну стежку в цих горах",
@@ -253,8 +260,7 @@
           ]
         }
       ],
-      "character": "characters/priest_teodorovych.webp",
-      "sfx": "bell"
+      "character": "characters/priest_teodorovych.webp"
     },
     {
       "id": "pr_03",
