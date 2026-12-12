@@ -1,6 +1,6 @@
 import { CONFIG } from './config.js';
 import { loadManifest, getScene, actTitle, actEpigraph, newState, meetsRequires, isHidden, chanceOf, applyChoice, canChoose, redirectOf, fixState, choiceHints, professionLabel, statsMeta, endingsMeta, choiceRelations, relationsOf, endingHints } from './engine.js';
-import { initTelegram, haptic, hapticNote, HAPTIC_KEY, buyWithStars, testPayments } from './tg.js';
+import { initTelegram, haptic, hapticNote, HAPTIC_KEY, buyWithStars, testPayments, shareText, tg } from './tg.js';
 import { icon } from './icons.js';
 import { initAudio, playAmbient, playMusic, volumes, setVolume, sfx, isMuted, toggleMuted } from './audio.js';
 
@@ -114,7 +114,7 @@ function renderStats(prev) {
   }).join('');
   const role = state.title || (state.profession === 'none' ? '' : professionLabel(state.profession));
   const prof = role ? `<span class="prof">${icon('briefcase')}<span class="role">${role}</span></span>` : '';
-  $('badge').innerHTML = prof + (state.iron ? '<span class="iron" title="Залізний режим">🔒</span>' : '') + (testPayments ? '<span class="test">TEST</span>' : '');
+  $('badge').innerHTML = prof + (state.iron ? '<span class="iron" title="Залізний режим">🔒</span>' : '') + (CONFIG.BETA ? '<span class="test">БЕТА</span>' : testPayments ? '<span class="test">TEST</span>' : '');
 }
 
 // Музика за настроєм: поле сцени `music` ("calm"|"tension"|"battle"|"sad"|"holiday"|null), інакше — за звуком місця.
@@ -533,6 +533,14 @@ function openMenu(view = 'main') {
       <p class="set-sample">Сніг ліг на колію ще звечора, і стрілочник Мельничук довго стояв на ґанку, курив і слухав, чи не йде товарний.</p>
       <button data-a="${onTitleNow() ? 'close' : 'main'}">Назад</button>
     </div>`
+    : view === 'bug'
+    ? `<div class="modal-box">
+      <div class="modal-title">Що сталося?</div>
+      <textarea id="bugText" rows="5" placeholder="Напиши, що не так: помилка, незрозуміло, нудно, гарно…"></textarea>
+      <p class="muted">Ми додамо, де ти зараз у грі, щоб легше знайти це місце.</p>
+      <button data-a="bugsend" class="pay">Надіслати</button>
+      <button data-a="main">Назад</button>
+    </div>`
     : view === 'confirm'
     ? `<div class="modal-box">
       <div class="modal-title">Почати заново?</div>
@@ -550,6 +558,7 @@ function openMenu(view = 'main') {
       <button data-a="rel">Стосунки</button>
       <button data-a="endings">Фінали · ${opened.length} / ${total}</button>
       <button data-a="settings">Налаштування</button>
+      ${CONFIG.BETA ? '<button data-a="bug">Повідомити про помилку</button>' : ''}
       ${isReal() ? '<button data-a="easywarn">Режим: реалістичний · перейти на «Історію»</button>' : ''}
       <button data-a="confirm">Нова гра</button>
     </div>`;
@@ -580,6 +589,14 @@ function openMenu(view = 'main') {
       if (!onTitleNow()) show(state.sceneId, null);
       return openMenu('settings');
     }
+    if (a === 'bugsend') {
+      const where = [`Сцена: ${state.sceneId}`, state.date, state.title, `режим: ${state.mode}${state.iron ? '+залізний' : ''}`,
+        `${CONFIG.VERSION}`, tg?.platform || navigator.platform].filter(Boolean).join(' · ');
+      shareText(`«Станція Перевал», відгук:\n${$('bugText').value.trim() || '(без опису)'}\n\n${where}`).then((r) => {
+        if (r === 'copied') { $('bugText').value = 'Скопійовано. Встав це в повідомлення авторові гри.'; }
+      });
+      return;
+    }
     if (a === 'haptic') {
       localStorage.setItem(HAPTIC_KEY, localStorage.getItem(HAPTIC_KEY) === '1' ? '0' : '1');
       haptic('medium');
@@ -591,7 +608,7 @@ function openMenu(view = 'main') {
     }
     const onTitle = !$('title').hidden && !$('title').classList.contains('out');
     if (onTitle && (a === 'main' || (!a && e.target === modal))) { modal.hidden = true; return; }
-    if (['endings', 'confirm', 'main', 'rel', 'hero', 'easywarn', 'saves', 'log', 'settings'].includes(a)) return openMenu(a);
+    if (['endings', 'confirm', 'main', 'rel', 'hero', 'easywarn', 'saves', 'log', 'settings', 'bug'].includes(a)) return openMenu(a);
     if (a?.startsWith('put_')) { writeSlot(a.slice(4)); return openMenu('saves'); }
     if (a?.startsWith('get_')) {
       const sl = readSlots()[a.slice(4)];

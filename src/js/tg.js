@@ -2,7 +2,7 @@ import { CONFIG } from './config.js';
 
 export const tg = window.Telegram?.WebApp;
 export const inTelegram = Boolean(tg?.initData);
-export const testPayments = CONFIG.TEST_PAYMENTS ?? (!inTelegram || new URLSearchParams(location.search).has('test'));
+export const testPayments = CONFIG.TEST_PAYMENTS ?? (CONFIG.BETA || !inTelegram || new URLSearchParams(location.search).has('test'));
 
 export function initTelegram() {
   if (!tg) return;
@@ -63,4 +63,13 @@ function fakeInvoice(product, stars) {
       resolve(r);
     };
   });
+}
+
+/** Поділитися текстом у Telegram (тестер сам обирає, кому). Поза Telegram — копія в буфер. */
+export async function shareText(text) {
+  if (inTelegram && tg.openTelegramLink) {
+    tg.openTelegramLink('https://t.me/share/url?url=' + encodeURIComponent('https://t.me/pereval1939_bot') + '&text=' + encodeURIComponent(text));
+    return 'shared';
+  }
+  try { await navigator.clipboard.writeText(text); return 'copied'; } catch { return 'failed'; }
 }

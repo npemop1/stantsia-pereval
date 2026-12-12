@@ -339,3 +339,4 @@ html, body {
 .mode-opt.iron.on { border-color: var(--gold, #e9c46a); box-shadow: 0 0 0 1px var(--gold, #e9c46a) inset; }
 .badge .iron { margin-left: 6px; font-size: 12px; }
 .chip.new { background: rgba(120, 200, 255, .16); color: #a9dcff; border-color: rgba(120, 200, 255, .45); text-transform: lowercase; letter-spacing: .04em; }
+.modal-box textarea { width: 100%; box-sizing: border-box; padding: 10px; border-radius: 12px; border: 1px solid rgba(255,255,255,.2); background: rgba(0,0,0,.25); color: inherit; font: 400 14px/1.4 var(--sans); resize: vertical; }
