@@ -547,6 +547,22 @@
         "katya_kiss": 1,
         "katya_love": 3
       }
+    },
+    "oksana": {
+      "name": "Оксана",
+      "love": "ra_oksana",
+      "flags": {
+        "ra_oksana": 2
+      }
+    },
+    "moyshe": {
+      "name": "Мойше Ляйзер",
+      "flags": {
+        "saved_moyshe": 3,
+        "moyshe_tunnel": 3,
+        "moyshe_attic": 2,
+        "moyshe_away": -1
+      }
     }
   }
 }
