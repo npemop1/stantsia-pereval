@@ -42,6 +42,29 @@ let hintsOff = localStorage.getItem(HINTS_KEY) === '1';
 const BACK = { text: 'Крок назад: спробувати інакше', back: true };
 
 const save = () => localStorage.setItem(CONFIG.SAVE_KEY, JSON.stringify(state));
+
+// Слоти: «auto» пише сама гра на початку кожного акту, 1–3 — гравець. У реалістичному режимі слотів нема.
+const SLOTS_KEY = 'pereval_slots_v1';
+const readSlots = () => { try { return JSON.parse(localStorage.getItem(SLOTS_KEY)) || {}; } catch { return {}; } };
+function writeSlot(key) {
+  const slots = readSlots();
+  slots[key] = { ts: Date.now(), act: currentAct || '', date: state.date || '', title: state.title || '', st: state };
+  try { localStorage.setItem(SLOTS_KEY, JSON.stringify(slots)); return true; } catch { return false; }
+}
+function slotLabel(sl) {
+  if (!sl) return 'Порожньо';
+  const d = new Date(sl.ts);
+  const when = `${d.getDate()}.${String(d.getMonth() + 1).padStart(2, '0')} ${d.getHours()}:${String(d.getMinutes()).padStart(2, '0')}`;
+  return [sl.act, sl.date, sl.title].filter(Boolean).join(' · ') + `<small>${when}</small>`;
+}
+
+// Журнал прочитаного: останні тексти й вибори (поза знімками «Кроку назад», щоб не роздувати збереження).
+const LOG_MAX = 80;
+function logPush(entry) {
+  state.log = [...(state.log || []), entry].slice(-LOG_MAX);
+}
+const onTitleNow = () => !$('title').hidden && !$('title').classList.contains('out');
+const esc = (t) => String(t).replace(/[&<>]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c]));
 function load() {
   try { return JSON.parse(localStorage.getItem(CONFIG.SAVE_KEY)); } catch { return null; }
 }
@@ -143,7 +166,12 @@ function setCharacter(src) {
 async function show(id, prevStats, intro = false) {
   if (id === 'END') { state = freshState(state.mode); save(); return show(state.sceneId, null, true); }
   // RETURN — повернутися зі спільної сцени (свята) туди, звідки гравця перекинуло.
-  if (id === 'RETURN') { id = state.ret || state.sceneId; state.ret = null; }
+  if (id === 'RETURN') {
+    // Адреса повернення загубилась (старе збереження) — назад туди, де гравець був перед спільною сценою.
+    id = state.ret || [...(state.history || [])].reverse().map((h) => JSON.parse(h)).find((h) => h.ret)?.ret;
+    if (!id) throw new Error('Нема куди повертатися зі спільної сцени');
+    state.ret = null;
+  }
   const scene = await getScene(id);
   const jump = redirectOf(scene, state);
   if (jump) {
@@ -157,7 +185,10 @@ async function show(id, prevStats, intro = false) {
   const newAct = intro || (currentAct !== null && act !== currentAct);
   currentAct = act;
   $('app').classList.add('leaving');
-  if (newAct) await curtainIn(act, actEpigraph(id));
+  if (newAct) {
+    if (!isReal() && state.page === 0) writeSlot('auto');
+    await curtainIn(act, actEpigraph(id));
+  }
 
   const bgChanged = setBackground(scene.bg);
   setCharacter(scene.character);
@@ -279,6 +310,10 @@ async function paidBack() {
 function stepBack() {
   const prev = JSON.parse(state.history.pop());
   prev.history = state.history;
+  // Журнал: прибрати записи від останнього вибору.
+  const log = state.log || [];
+  const cut = log.map((e) => !!e.c).lastIndexOf(true);
+  prev.log = cut >= 0 ? log.slice(0, cut) : log;
   prev.purchases = state.purchases; // куплене не відкочується
   prev.mode = state.mode; // режим теж не відкочується: з «Історії» назад у реалістичний не можна
   if (prev.mode !== 'real') prev.flags = prev.flags.filter((f) => f !== 'mode_real');
@@ -293,6 +328,7 @@ async function choose(choice, btn) {
   sfx(choice.page ? 'page' : 'choice');
   if (choice.page) { // перегорнути сторінку без зміни сцени
     busy = true; $('dialog').classList.add('turn'); await wait(280);
+    logPush({ t: $('text').textContent });
     state.page++;
     try { await show(state.sceneId, null); } finally { busy = false; $('dialog').classList.remove('turn'); }
     return;
@@ -319,11 +355,23 @@ async function choose(choice, btn) {
   btn.classList.add('picked');
   $('app').classList.add('leaving');
   const prev = { ...state.stats };
-  const { history = [], ...snap } = state;
-  state.history = [...history, JSON.stringify(snap)].slice(-30);
+  const { history = [], log = [], ...snap } = state;
+  const before = JSON.stringify(snap);
+  state.history = [...history, before].slice(-30);
+  logPush({ s: $('speaker').hidden ? '' : $('speaker').textContent, t: $('text').textContent, c: choice.text });
   applyChoice(choice, state);
   await wait(450); // інші вибори гаснуть, діалог іде вниз
-  try { await show(state.sceneId, prev); } finally { busy = false; }
+  try { await show(state.sceneId, prev); }
+  catch (err) {
+    // Сцена не відкрилась (нема зв'язку або дірка в сюжеті): вертаємо гравця до вибору, нічого не губимо.
+    console.error(err);
+    state = fixState({ ...JSON.parse(before), history, log });
+    save();
+    await show(state.sceneId, null).catch(() => {});
+    $('choices').prepend(note(navigator.onLine === false
+      ? 'Немає зв\'язку. Перевір інтернет і спробуй ще раз.'
+      : 'Ця сторінка не відкрилась. Спробуй ще раз або обери інше.', 'beta'));
+  } finally { busy = false; $('app').classList.remove('leaving'); }
 }
 
 function openMenu(view = 'main') {
@@ -366,6 +414,23 @@ function openMenu(view = 'main') {
       <button data-a="toeasy" class="danger">Так, перейти назавжди</button>
       <button data-a="main" class="pay">Ні, лишаюся в реалістичному</button>
     </div>`
+    : view === 'saves'
+    ? `<div class="modal-box">
+      <div class="modal-title">Збереження</div>
+      <ul class="slot-list">${['auto', '1', '2', '3'].map((k) => {
+        const sl = readSlots()[k];
+        return `<li><div class="slot-name">${k === 'auto' ? 'Автозбереження' : 'Слот ' + k}</div><div class="slot-info">${slotLabel(sl)}</div>
+          <div class="slot-btns">${k !== 'auto' && !onTitleNow() ? `<button data-a="put_${k}">Зберегти</button>` : ''}${sl ? `<button data-a="get_${k}" class="pay">Завантажити</button>` : ''}</div></li>`;
+      }).join('')}</ul>
+      <p class="muted">Автозбереження гра робить сама на початку кожного акту.</p>
+      <button data-a="${onTitleNow() ? 'close' : 'main'}">Назад</button>
+    </div>`
+    : view === 'log'
+    ? `<div class="modal-box">
+      <div class="modal-title">Журнал</div>
+      <div class="log-list" id="logList">${(state.log || []).map((e) => `<div class="log-item">${e.s ? `<b>${esc(e.s)}</b>` : ''}<p>${esc(e.t)}</p>${e.c ? `<div class="log-choice">→ ${esc(e.c)}</div>` : ''}</div>`).join('') || '<p class="muted">Тут з\'являться прочитані сторінки й твої вибори.</p>'}</div>
+      <button data-a="main">Назад</button>
+    </div>`
     : view === 'confirm'
     ? `<div class="modal-box">
       <div class="modal-title">Почати заново?</div>
@@ -377,6 +442,8 @@ function openMenu(view = 'main') {
       <div class="modal-title">Меню</div>
       <button data-a="close" class="pay">Продовжити</button>
       ${(state.history || []).length ? `<button data-a="back">Крок назад${isReal() ? ` · ⭐${PRICES.undo}` : ''}</button>` : ''}
+      <button data-a="log">Журнал</button>
+      ${isReal() ? '' : '<button data-a="saves">Збереження</button>'}
       <button data-a="hero">Герой</button>
       <button data-a="rel">Стосунки</button>
       <button data-a="endings">Фінали · ${opened.length} / ${total}</button>
@@ -390,6 +457,7 @@ function openMenu(view = 'main') {
     img.onerror = () => { srcs.shift(); if (srcs.length) img.src = srcs[0]; else img.hidden = true; };
     img.src = srcs[0];
   }
+  if (view === 'log') { const l = $('logList'); l.scrollTop = l.scrollHeight; }
   modal.onclick = (e) => {
     const a = e.target.closest('[data-a]')?.dataset.a;
     if (!a && e.target !== modal) return;
@@ -402,7 +470,16 @@ function openMenu(view = 'main') {
     }
     const onTitle = !$('title').hidden && !$('title').classList.contains('out');
     if (onTitle && (a === 'main' || (!a && e.target === modal))) { modal.hidden = true; return; }
-    if (['endings', 'confirm', 'main', 'rel', 'hero', 'easywarn'].includes(a)) return openMenu(a);
+    if (['endings', 'confirm', 'main', 'rel', 'hero', 'easywarn', 'saves', 'log'].includes(a)) return openMenu(a);
+    if (a?.startsWith('put_')) { writeSlot(a.slice(4)); return openMenu('saves'); }
+    if (a?.startsWith('get_')) {
+      const sl = readSlots()[a.slice(4)];
+      modal.hidden = true; modal.onclick = null;
+      if (onTitle) leaveTitle();
+      state = fixState(JSON.parse(JSON.stringify(sl.st)));
+      save(); show(state.sceneId, null, true);
+      return;
+    }
     if (a === 'restart') return openMenu('mode');
     if (!a && view === 'mode') return; // режим треба вибрати
     modal.hidden = true; modal.onclick = null;
@@ -475,6 +552,8 @@ function applyTheme() {
     if ($('app').classList.contains('collapsed') && !e.target.closest('.hud, .panel, .modal')) setCollapsed(false);
   });
   initTelegram();
+  // Офлайн: service worker кешує код, сюжет і переглянуті картинки.
+  if ('serviceWorker' in navigator && !new URLSearchParams(location.search).has('nosw')) navigator.serviceWorker.register('sw.js').catch(() => {});
   await loadManifest();
   const saved = new URLSearchParams(location.search).has('reset') ? null : load();
   state = saved ? fixState(saved) : freshState();
@@ -492,12 +571,14 @@ function titleScreen(saved) {
     ? `<button data-t="continue" class="main">Продовжити<small>${[state.date, state.title].filter(Boolean).join(' · ')}</small></button>
        <button data-t="new">Нова гра</button>`
     : '<button data-t="new" class="main">Почати історію</button>')
+    + (Object.keys(readSlots()).length ? '<button data-t="saves">Збереження</button>' : '')
     + (opened ? `<button data-t="endings">Фінали · ${opened} / ${total}</button>` : '');
   $('titleBtns').onclick = async (e) => {
     const a = e.target.closest('button')?.dataset.t;
     if (!a) return;
     sfx('click'); haptic();
     if (a === 'endings') return openMenu('endings');
+    if (a === 'saves') return openMenu('saves');
     if (a === 'new' && cont) return openMenu('confirm');
     if (a === 'new') return openMenu('mode');
     leaveTitle(stopSnow);
