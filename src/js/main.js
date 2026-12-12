@@ -97,6 +97,20 @@ function renderStats(prev) {
   $('badge').innerHTML = prof + (testPayments ? '<span class="test">TEST</span>' : '');
 }
 
+// Музика за настроєм: поле сцени `music` ("calm"|"tension"|"battle"|"sad"|"holiday"|null), інакше — за звуком місця.
+let lastAmb = null;
+const MOOD_BY_AMB = { home: 'calm', school: 'calm', station_1928: 'calm', mountains: 'calm', city: 'calm', office: 'calm', train: 'calm',
+  bells: 'holiday', battle: 'battle', prison: 'tension', station_war: 'tension', forest: 'tension', rain: 'sad', wind: 'sad' };
+function moodTrack(id, scene) {
+  let mood = scene.music;
+  if (mood === undefined) {
+    if (endingsMeta()[id]) mood = 'sad';
+    else if (/xmas|_ny|easter|_x4\d/.test(id)) mood = 'holiday';
+    else mood = MOOD_BY_AMB[(lastAmb || '').replace(/^.*ambient_|\.mp3$/g, '')] || 'calm';
+  }
+  return mood ? `audio/music_${mood}.mp3` : null;
+}
+
 // Підвантажуємо картинки сцен, куди можна піти звідси, поки гравець читає.
 const preloaded = new Set();
 function preloadImg(src) {
@@ -216,7 +230,10 @@ async function show(id, prevStats, intro = false) {
   // Сторінка може мати свій звук (sfx) і свій фон звуку (ambient, діє і далі в цій сцені).
   const pg = reading ? pageList[state.page] : null;
   const pgAmb = pageList.slice(0, reading ? state.page + 1 : pageList.length).filter((p) => typeof p === 'object' && 'ambient' in p).pop();
-  playAmbient(pgAmb ? pgAmb.ambient : scene.ambient);
+  const amb = pgAmb ? pgAmb.ambient : scene.ambient;
+  if (amb !== undefined) lastAmb = amb;
+  playAmbient(amb);
+  playMusic(moodTrack(id, scene));
   if (pg?.sfx) setTimeout(() => sfx(pg.sfx), 700);
   else if (scene.sfx && prevStats && state.page === 0) setTimeout(() => sfx(scene.sfx), 700); // звук сцени — лише при вході в неї
   if (scene.date) { state.date = scene.date; save(); }

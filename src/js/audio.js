@@ -6,6 +6,7 @@ const MUTE_KEY = 'pereval_muted';
 const FADE = 1.5;          // сек, перехід між ембієнтами
 const AMBIENT_VOL = 0.5;
 const SFX_VOL = 0.7;
+const MOOD_VOL = 0.45;     // музика настрою тихіша за тему заставки: під нею ще звуки місця
 const SFX = { click: 'audio/sfx_click.mp3', choice: 'audio/sfx_choice.mp3', page: 'audio/sfx_page.mp3', reveal: 'audio/sfx_reveal.mp3', ending: 'audio/sfx_ending.mp3', chapter: 'audio/sfx_chapter.mp3', cry: 'audio/sfx_cry.mp3',
   whistle: 'audio/sfx_whistle.mp3', siren: 'audio/sfx_siren.mp3', bell: 'audio/sfx_bell.mp3' };
 const LOOPED = new Set(['click', 'choice', 'page', 'reveal', 'ending', 'chapter']); // ці вантажимо одразу, решту — коли знадобляться
@@ -150,7 +151,7 @@ export async function playMusic(path) {
   [src.loopStart, src.loopEnd] = trimSilence(buf);
   const gain = ctx.createGain();
   gain.gain.setValueAtTime(0, ctx.currentTime);
-  gain.gain.linearRampToValueAtTime(1, ctx.currentTime + 2.5);
+  gain.gain.linearRampToValueAtTime(path.includes('title') ? 1 : MOOD_VOL, ctx.currentTime + 2.5);
   src.connect(gain).connect(busMusic);
   src.start(0, src.loopStart);
   Object.assign(music, { src, gain });
