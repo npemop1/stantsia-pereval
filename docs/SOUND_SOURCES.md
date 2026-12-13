@@ -57,5 +57,5 @@ sfx_shot.mp3 | обрав користувач | |
 sfx_typewriter.mp3 | обрав користувач | | 
 - sfx_rooster — Pixabay «Rooster crow» (https://cdn.pixabay.com/audio/2022/03/24/audio_da1470bfc0.mp3)
 - sfx_flag — Pixabay «flag wind flapping» (https://cdn.pixabay.com/audio/2026/08/25/audio_b6f7de2c59.mp3)
-- music_calm_rural — Pixabay «Melancholic Piano & Violin» (https://pixabay.com/music/mystery-melancholic-piano-amp-violin-430146/)
+- music_calm_rural — Pixabay «Quiet Piano» AlexGrohl (https://pixabay.com/music/solo-piano-quiet-piano-629172/); 13.12 замінено «Melancholic Piano & Violin» — користувач хотів спокійнішу, задумливу
 - music_tension_rural — Pixabay «Slow Rise – Cinematic Tense Cello Masterpiece» (https://pixabay.com/music/dramatic-classical-slow-rise-cinematic-tense-cello-masterpiece-345244/)
