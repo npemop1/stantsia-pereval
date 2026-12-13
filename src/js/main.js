@@ -122,6 +122,7 @@ function renderStats(prev) {
 let lastAmb = null;
 const MOOD_BY_AMB = { home: 'calm', school: 'calm', station_1928: 'calm', mountains: 'calm', city: 'calm', office: 'calm', train: 'calm',
   bells: 'holiday', battle: 'battle', hall: 'calm', tavern: 'calm', church: 'holiday', hospital: 'tension', night: 'calm', river: 'calm', fire: 'calm', prison: 'tension', station_war: 'tension', forest: 'tension', rain: 'sad', wind: 'sad' };
+const RURAL = new Set(['home', 'mountains', 'forest', 'fire', 'river', 'night', 'wind', 'rain', 'station_1928', 'bells']);
 const AMB_BY_BG = [
   [/exam_(hall|desk)|lecture_hall|anatomy_theatre|tactics_classroom|seminar_room|courtroom|people_court|closed_trial|tribunal_hall|village_court|prosvita_hall/, 'hall'],
   [/tavern|_cafe|cafe_|shapiro_tavern|jazz_lviv/, 'tavern'],
@@ -139,6 +140,8 @@ function moodTrack(id, scene) {
     else if (/xmas|_ny|easter|_x4\d/.test(id)) mood = 'holiday';
     else mood = MOOD_BY_AMB[(lastAmb || '').replace(/^.*ambient_|\.mp3$/g, '')] || 'calm';
   }
+  // Село, гори, ліс: замість міського джазу — скрипка/фортепіано (calm) і віолончель (tension).
+  if ((mood === 'calm' || mood === 'tension') && RURAL.has((lastAmb || '').replace(/^.*ambient_|\.mp3$/g, ''))) mood += '_rural';
   return mood ? `audio/music_${mood}.mp3` : null;
 }
 
