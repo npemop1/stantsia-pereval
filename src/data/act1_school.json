@@ -728,6 +728,14 @@
               "character": "characters/lina.webp"
             }
           ]
+        },
+        {
+          "text": "Не до аптеки. Вивести того, хто за шафою, через гору Юриною стежкою",
+          "nextSceneId": "pd:wounded_path:01",
+          "premium": {
+            "product": "wounded_path",
+            "stars": 75
+          }
         }
       ]
     },
@@ -780,7 +788,18 @@
           ]
         }
       ],
-      "character": "characters/hannusia_kid.webp"
+      "character": "characters/hannusia_kid.webp",
+      "pages": [
+        {
+          "text": "Ти знаєш, чому другого не знайшли. Десь за горою, в чеському селі, ходить хлопець у твоїх черевиках. Або без них. Але ходить.",
+          "bg": "backgrounds/wp_border_dawn_1931.webp",
+          "requires": {
+            "flags": [
+              "wp_saved"
+            ]
+          }
+        }
+      ]
     },
     {
       "id": "a1_s05",
@@ -922,6 +941,17 @@
               "character": null
             }
           ]
+        },
+        {
+          "text": "Лишитися з нею на ніч: дід Юра вернеться аж завтра",
+          "nextSceneId": "pd:wolf_night:01",
+          "premium": {
+            "product": "wolf_night",
+            "stars": 50
+          },
+          "setFlags": [
+            "yaryna_met"
+          ]
         }
       ],
       "character": "characters/yaryna.webp",
@@ -984,10 +1014,44 @@
               "character": null
             }
           ]
+        },
+        {
+          "text": "Вислизнути з танців: Стефко кличе. Ключ «XVII», старий тунель",
+          "nextSceneId": "pd:map40_2:01",
+          "premium": {
+            "product": "map40_2",
+            "stars": 75
+          },
+          "requires": {
+            "flags": [
+              "m40_done"
+            ]
+          },
+          "hideLocked": true
         }
       ],
       "date": "Зима 1933",
-      "sfx": "whisper"
+      "sfx": "whisper",
+      "pages": [
+        {
+          "text": "Ярина бачить тебе від дверей. Не усміхається, не махає. Тільки торкається пальцями губ, ніби поправляє хустку. Ти червонієш так, що Стефко пирскає сміхом.",
+          "bg": "backgrounds/wn_dawn_kiss_1932.webp",
+          "requires": {
+            "flags": [
+              "wn_kiss"
+            ]
+          }
+        },
+        {
+          "text": "Ярина стоїть серед дівчат і дивиться на тебе так, ніби ти й досі тримаєш її за руку там, над туманом.",
+          "character": "characters/yaryna.webp",
+          "requires": {
+            "flags": [
+              "wn_hand"
+            ]
+          }
+        }
+      ]
     },
     {
       "id": "a1_b01",
@@ -1100,6 +1164,20 @@
               "character": null
             }
           ]
+        },
+        {
+          "text": "Піти з Гнатом і Стефком за Збруч, по його сестру",
+          "nextSceneId": "pd:zbruch:01",
+          "premium": {
+            "product": "zbruch",
+            "stars": 75
+          },
+          "requires": {
+            "notFlags": [
+              "hnat_returned"
+            ]
+          },
+          "hideLocked": true
         }
       ],
       "character": "characters/father_switchman.webp"
@@ -1119,6 +1197,15 @@
           "requires": {
             "flags": [
               "hnat_hidden"
+            ]
+          }
+        },
+        {
+          "text": "Оленка йде до церкви, вчепившись у мамину спідницю, і несе в долоньці крашанку. Одну. Червону. На півдорозі вона ховає її в кишеню, «щоб не з'їли», і мама відвертається, щоб Оленка не бачила її обличчя.",
+          "character": "characters/olenka_1933.webp",
+          "requires": {
+            "flags": [
+              "zb_olenka"
             ]
           }
         }
@@ -1336,6 +1423,15 @@
             ]
           },
           "character": "characters/hrytsenko.webp"
+        },
+        {
+          "text": "Ти раптом розумієш, чому саме Стефко. Не газети. Не тризуб. Тунель, ніч, постріл у склепіння і ліхтар, що вихопив його обличчя. Гриценко нічого не забуває. Він просто чекає нагоди.",
+          "character": "characters/hrytsenko.webp",
+          "requires": {
+            "flags": [
+              "m40_seen_stefko"
+            ]
+          }
         }
       ],
       "text": "Слідчий приїжджий, зі Станіслава, ввічливий, у пенсне. Перед ним на столі лежить та сама газета з кривим тризубом.\n— Пане Мельничук, ви розумна людина, щойно склали матуру. Попереду Львів, університет, кар'єра. Мені потрібне одне речення: «Бачив, як Стефан Ковальчук розносив ці газети». І ви підете додому обідати. А він піде туди, куди піде і без вас.\nЗа стіною хтось кашляє. Ти впізнаєш цей кашель.",
