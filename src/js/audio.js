@@ -4,9 +4,11 @@ import { CONFIG } from './config.js';
 // а loop дає чутну паузу на стику.
 const MUTE_KEY = 'pereval_muted';
 const FADE = 1.5;          // сек, перехід між ембієнтами
-const AMBIENT_VOL = 0.5;
-const SFX_VOL = 0.7;
-const MOOD_VOL = 0.45;     // музика настрою тихіша за тему заставки: під нею ще звуки місця
+const AMBIENT_VOL = 0.35;
+const AMB_HOLD = 7;        // сек: звук місця лише задає настрій на вході в сцену, далі затихає — не заважає читати
+const SFX_VOL = 0.45;
+const SFX_GAP = 4;         // сек: сюжетні звуки не накладаються один на одного
+const MOOD_VOL = 0.3;      // музика настрою тиха, фоном під читання
 const SFX = { click: 'audio/sfx_click.mp3', choice: 'audio/sfx_choice.mp3', page: 'audio/sfx_page.mp3', reveal: 'audio/sfx_reveal.mp3', ending: 'audio/sfx_ending.mp3', chapter: 'audio/sfx_chapter.mp3', cry: 'audio/sfx_cry.mp3',
   whistle: 'audio/sfx_whistle.mp3', siren: 'audio/sfx_siren.mp3', bell: 'audio/sfx_bell.mp3',
   clank: 'audio/sfx_clank.mp3', cry_church: 'audio/sfx_cry_church.mp3', carol: 'audio/sfx_carol.mp3' }; // carol — чекаємо справжній запис
@@ -136,6 +138,8 @@ export async function playAmbient(path) {
   const gain = ctx.createGain();
   gain.gain.setValueAtTime(0, ctx.currentTime);
   gain.gain.linearRampToValueAtTime(AMBIENT_VOL, ctx.currentTime + FADE);
+  gain.gain.setValueAtTime(AMBIENT_VOL, ctx.currentTime + FADE + AMB_HOLD);
+  gain.gain.linearRampToValueAtTime(0, ctx.currentTime + FADE + AMB_HOLD + 4);
   src.connect(gain).connect(busAmb);
   src.start(0, src.loopStart);
   Object.assign(ambient, { src, gain });
@@ -170,13 +174,18 @@ export function setVolume(k, v) {
   if (b) b.gain.setTargetAtTime(v, ctx.currentTime, 0.05);
 }
 
+let lastSfx = -99;
 export async function sfx(name) {
   if (!ctx || muted || !SFX[name]) return;
+  if (!LOOPED.has(name)) {
+    if (ctx.currentTime - lastSfx < SFX_GAP) return;
+    lastSfx = ctx.currentTime;
+  }
   const buf = await load(SFX[name]);
   if (!buf) return;
   const src = ctx.createBufferSource();
   const gain = ctx.createGain();
-  gain.gain.value = SFX_VOL;
+  gain.gain.value = LOOPED.has(name) ? SFX_VOL * 0.6 : SFX_VOL;
   src.buffer = buf;
   src.connect(gain).connect(busSfx);
   src.start();
