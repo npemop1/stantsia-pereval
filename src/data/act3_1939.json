@@ -133,6 +133,17 @@
               "sfx": "whistle"
             }
           ]
+        },
+        {
+          "text": "З диму виповзає бронепоїзд, і там кричать, що вбито машиніста. Бігти до нього",
+          "nextSceneId": "pd:armored_train:01",
+          "premium": {
+            "product": "armored_train",
+            "stars": 75
+          },
+          "setFlags": [
+            "at_vol"
+          ]
         }
       ],
       "ambient": "audio/ambient_station_war.mp3",
@@ -610,6 +621,17 @@
               "text": "Ти падаєш, де стоїш, і чуєш, як над тобою щось проходить, близько, тепло.",
               "hit": "boom"
             }
+          ]
+        },
+        {
+          "text": "З диму виповзає бронепоїзд, і там кричать, що вбито машиніста. Бігти до нього",
+          "nextSceneId": "pd:armored_train:01",
+          "premium": {
+            "product": "armored_train",
+            "stars": 75
+          },
+          "setFlags": [
+            "at_mob"
           ]
         }
       ],
@@ -1263,6 +1285,14 @@
               "character": "characters/hannusia.webp"
             }
           ]
+        },
+        {
+          "text": "Мамі потрібні ліки. Уночі ручною дрезиною до Стрия",
+          "nextSceneId": "pd:handcar:01",
+          "premium": {
+            "product": "handcar",
+            "stars": 75
+          }
         }
       ],
       "character": "characters/mother.webp",
@@ -1615,6 +1645,20 @@
               "character": "characters/abrahamowicz.webp"
             }
           ]
+        },
+        {
+          "text": "Записка від Абрагамовича: урятувати поземельні книги суду",
+          "nextSceneId": "pd:law_books:01",
+          "premium": {
+            "product": "law_books",
+            "stars": 75
+          },
+          "requires": {
+            "notFlags": [
+              "lb_done"
+            ]
+          },
+          "hideLocked": true
         }
       ],
       "ambient": "audio/ambient_battle.mp3",
@@ -2994,6 +3038,14 @@
       "text": "Кінець вересня. Ті, хто може йти, йдуть на південь, у гори. До угорського кордону через твій перевал два дні дороги, а ти знаєш стежки ще з дитинства.\nПоручник із перев'язаною щелепою пише тобі на клаптику: «Поведете нас — будете в Угорщині живим. Лишитеся — будете під ними».",
       "choices": [
         {
+          "text": "Повести через перевал останній санітарний потяг",
+          "nextSceneId": "pd:med_tunnel:01",
+          "premium": {
+            "product": "med_tunnel",
+            "stars": 75
+          }
+        },
+        {
           "text": "Повести поранених через перевал до Угорщини",
           "nextSceneId": "a4_med_hungary",
           "effects": {
@@ -3812,6 +3864,14 @@
       "ambient": "audio/ambient_mountains.mp3",
       "text": "17 вересня. Від Червоної армії приходять листівки: «Солдати, вбивайте своїх офіцерів». Деякі солдати читають їх і довго дивляться на тебе.\nДо твого перевалу день ходу. За ним Угорщина, табір для інтернованих, а може, Франція й нова армія. Позаду совіти, а вони вже беруть офіцерів окремо від рядових.",
       "choices": [
+        {
+          "text": "Полковник кличе тебе до себе: йдеться про прапор полку",
+          "nextSceneId": "pd:regiment_flag:01",
+          "premium": {
+            "product": "regiment_flag",
+            "stars": 75
+          }
+        },
         {
           "text": "Вести своїх людей через перевал до Угорщини",
           "nextSceneId": "a4_hungary_01",
