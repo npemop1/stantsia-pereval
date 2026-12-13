@@ -83,7 +83,9 @@
       ],
       "character": "characters/father_switchman.webp",
       "date": "Осінь 1926",
-      "fx": "leaves"
+      "fx": "leaves",
+      "textBg": "backgrounds/station_dawn_1926.webp",
+      "textCharacter": "characters/father_switchman.webp"
     },
     {
       "id": "a0_s02",
@@ -167,7 +169,8 @@
       "pages": [
         {
           "text": "Депо стояло за станцією, як окрема держава. Там була своя мова, суміш німецької, польської й української, свої закони і свій король: майстер Франц Гофман. На слух він міг сказати, який паровоз іде і що в нього з лівим циліндром.\nДітям ходити в депо заборонялося. Тому діти ходили туди щонеділі.",
-          "bg": "backgrounds/depot_inside_1936.webp"
+          "bg": "backgrounds/depot_inside_1936.webp",
+          "character": null
         },
         {
           "text": "Вас четверо. Стефко, син лісника, який нікого не боїться, а може, просто ще ні разу не потрапляв. Тадек, син начальника станції пана Вишневського, у чистих черевиках, які мама йому чистить щоранку. Петрусь Гуменюк, у якого восьмеро братів і сестер, і всі в одних штанях по черзі. І ти.",
@@ -219,7 +222,9 @@
           ]
         }
       ],
-      "character": "characters/petro_kid.webp"
+      "character": "characters/petro_kid.webp",
+      "textBg": "backgrounds/depot_1926.webp",
+      "textCharacter": "characters/petro_kid.webp"
     },
     {
       "id": "a0_s04",
@@ -436,7 +441,8 @@
           ]
         }
       ],
-      "textSfx": "carol"
+      "textSfx": "carol",
+      "textBg": "backgrounds/christmas_supper_1926.webp"
     },
     {
       "id": "a0_x02",
@@ -507,7 +513,8 @@
             }
           ]
         }
-      ]
+      ],
+      "textBg": "backgrounds/pereval_winter_night.webp"
     },
     {
       "id": "a0_x03",
@@ -585,7 +592,8 @@
         }
       ],
       "fx": "snow",
-      "textSfx": "carol"
+      "textSfx": "carol",
+      "textBg": "backgrounds/vyshnevsky_tree_1926.webp"
     },
     {
       "id": "a0_s05",
@@ -642,7 +650,8 @@
             }
           ]
         }
-      ]
+      ],
+      "textBg": "backgrounds/tunnel_wagon_1927.webp"
     },
     {
       "id": "a0_s06",
@@ -757,7 +766,8 @@
             "Ти сідаєш на лаву й дивишся на батька. Батько дивиться у вікно. Мама стискає ганчірку так, що з неї капає."
           ]
         }
-      ]
+      ],
+      "textBg": "backgrounds/home_kitchen_1926.webp"
     },
     {
       "id": "a0_f02",
@@ -887,7 +897,8 @@
             }
           ]
         }
-      ]
+      ],
+      "textBg": "backgrounds/home_kitchen_1926.webp"
     },
     {
       "id": "a0_m01",
@@ -961,7 +972,8 @@
           ]
         }
       ],
-      "textCharacter": "characters/stefko_kid.webp"
+      "textCharacter": "characters/stefko_kid.webp",
+      "textBg": "backgrounds/shapiro_room_1927.webp"
     },
     {
       "id": "a0_m02",
@@ -1121,7 +1133,8 @@
             }
           ]
         }
-      ]
+      ],
+      "textBg": "backgrounds/tunnel_night_1927.webp"
     },
     {
       "id": "a0_m04",
@@ -1135,7 +1148,8 @@
             "flags": [
               "told_police"
             ]
-          }
+          },
+          "character": null
         },
         {
           "text": "Юра сидить у Стрию три місяці. Випускають, бо нічого не довели. Додому він вертається сивий, як молоко, і першим ділом приходить до вас. Довго дивиться на тебе.\n— Правильно мовчав, — каже. — Я б теж мовчав.",
@@ -1206,7 +1220,8 @@
         }
       ],
       "character": "characters/hrytsenko.webp",
-      "fx": "leaves"
+      "fx": "leaves",
+      "textBg": "backgrounds/church_hill_1916.webp"
     },
     {
       "id": "a0_d01",
@@ -1271,7 +1286,9 @@
         }
       ],
       "sfx": "whistle",
-      "character": null
+      "character": null,
+      "textBg": "backgrounds/depot_night_1931.webp",
+      "textCharacter": null
     },
     {
       "id": "a0_d02",
@@ -1419,7 +1436,8 @@
           ]
         }
       ],
-      "fx": "snow"
+      "fx": "snow",
+      "textCharacter": null
     },
     {
       "id": "a0_s07",
@@ -1492,7 +1510,9 @@
       "ambient": "audio/ambient_home.mp3",
       "character": "characters/lina_kid.webp",
       "date": "Зима 1928",
-      "sfx": "wind"
+      "sfx": "wind",
+      "textBg": "backgrounds/blizzard_night_1928.webp",
+      "textCharacter": "characters/lina_kid.webp"
     },
     {
       "id": "a0_l01",
@@ -1644,7 +1664,9 @@
             }
           ]
         }
-      ]
+      ],
+      "textBg": "backgrounds/home_kitchen_1926.webp",
+      "textCharacter": "characters/hannusia_kid.webp"
     },
     {
       "id": "a0_v01",
@@ -1660,7 +1682,8 @@
         {
           "text": "Торги — то ціле місто з павільйонів у Стрийському парку. Тут продають усе: молотарки, бензинові мотори, порцеляну, ковбасу з Познані й гуцульські ліжники, які тут коштують утричі дорожче, ніж у Перевалі. З рупора на стовпі грає музика, і люди збираються довкола, як довкола чуда: голос є, а людини нема.",
           "bg": "backgrounds/lviv_fair_1928.webp",
-          "ambient": "audio/ambient_city.mp3"
+          "ambient": "audio/ambient_city.mp3",
+          "character": null
         }
       ],
       "text": "Батько дає тобі двадцять грошів і каже:\n— Година. Біля фонтана.\nСам іде дивитися на нові стрілочні механізми, бо йому цікаво, що прийде на заміну людині.",
@@ -1732,7 +1755,8 @@
               "radio28"
             ]
           },
-          "bg": "backgrounds/lviv_fair_1928.webp"
+          "bg": "backgrounds/lviv_fair_1928.webp",
+          "character": null
         },
         {
           "text": "Біля аероплана вартує солдат, але льотчик, молодий, з вусиками, підсаджує тебе на крило.\n— Хочеш літати, хлопче? Вчися математики. Бо в небі, як упадеш, другий раз не вчать.",
@@ -1808,7 +1832,9 @@
         }
       ],
       "character": "characters/father_switchman.webp",
-      "textSfx": "tank"
+      "textSfx": "tank",
+      "textBg": "backgrounds/lviv_parade_1928.webp",
+      "textCharacter": null
     },
     {
       "id": "a0_t01",
@@ -1888,7 +1914,8 @@
           ]
         }
       ],
-      "textSfx": "cry"
+      "textSfx": "cry",
+      "textBg": "backgrounds/train_carriage_winter.webp"
     },
     {
       "id": "a0_t02",
@@ -2223,7 +2250,9 @@
             }
           ]
         }
-      ]
+      ],
+      "textBg": "backgrounds/tunnel_exit_dawn.webp",
+      "textCharacter": "characters/hoffman.webp"
     },
     {
       "id": "a0_s08",
@@ -2255,7 +2284,8 @@
             "flags": [
               "asked_father"
             ]
-          }
+          },
+          "character": null
         },
         {
           "text": "Ліна відтоді віталася з тобою першою. Навіть на вулиці, при всіх, хоч її мама казала, що з «гоями» так не можна.",
@@ -2315,7 +2345,9 @@
         }
       ],
       "character": "characters/father_switchman.webp",
-      "date": "Літо 1929"
+      "date": "Літо 1929",
+      "textBg": "backgrounds/home_kitchen_1926.webp",
+      "textCharacter": "characters/father_switchman.webp"
     }
   ]
 }

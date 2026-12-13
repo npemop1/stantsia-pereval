@@ -97,7 +97,8 @@
           ]
         }
       ],
-      "date": "Літо 1916"
+      "date": "Літо 1916",
+      "textBg": "backgrounds/pereval_panorama_1916.webp"
     },
     {
       "id": "pr_02",
@@ -109,7 +110,8 @@
           "bg": "backgrounds/pereval_shelling_1916.webp",
           "hit": "boom",
           "fx": "ash",
-          "sfx": "explosion"
+          "sfx": "explosion",
+          "character": null
         },
         {
           "text": "Тієї ночі коло мами збираються люди, яких ти знатимеш усе життя.\nДід Юра, провідник і контрабандист, приносить воду з потоку під обстрілом: «Мене куля не бере, вона мене знає».",
@@ -152,7 +154,8 @@
         }
       ],
       "date": "Вересень 1916",
-      "character": "characters/goldman_young_1916.webp"
+      "character": "characters/goldman_young_1916.webp",
+      "textCharacter": "characters/goldman_young_1916.webp"
     },
     {
       "id": "pr_02b",
@@ -350,7 +353,8 @@
           ]
         }
       ],
-      "date": "Листопад 1918"
+      "date": "Листопад 1918",
+      "textCharacter": null
     },
     {
       "id": "pr_04",
@@ -439,7 +443,9 @@
         }
       ],
       "date": "1925",
-      "character": null
+      "character": null,
+      "textBg": "backgrounds/kids_rails_1925.webp",
+      "textCharacter": null
     },
     {
       "id": "pr_05",

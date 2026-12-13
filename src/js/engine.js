@@ -159,6 +159,8 @@ export const professionLabel = (p) => manifest.professions[p] ?? p;
 export const statsMeta = () => manifest.stats;
 export const endingsMeta = () => manifest.endings || {};
 export const endingHints = () => manifest.endingHints || {};
+// Фони, де вже намальовані люди: портрет поверх них дублює обличчя — не показуємо.
+export const isCrowdBg = (bg) => !!bg && (manifest.crowdBg || []).includes(bg.split('/').pop().replace(/\.\w+$/, ''));
 const relationsMeta = () => manifest.relations || {};
 
 /** Хто з людей помітить цей вибір: [{name, delta}] за прапорцями з manifest.relations. */

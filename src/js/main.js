@@ -1,5 +1,5 @@
 import { CONFIG } from './config.js';
-import { loadManifest, getScene, actTitle, actEpigraph, newState, meetsRequires, isHidden, chanceOf, applyChoice, canChoose, redirectOf, fixState, choiceHints, professionLabel, statsMeta, endingsMeta, choiceRelations, relationsOf, endingHints } from './engine.js';
+import { loadManifest, getScene, actTitle, actEpigraph, newState, meetsRequires, isHidden, chanceOf, applyChoice, canChoose, redirectOf, fixState, choiceHints, professionLabel, statsMeta, endingsMeta, choiceRelations, relationsOf, endingHints, isCrowdBg } from './engine.js';
 import { initTelegram, haptic, hapticNote, HAPTIC_KEY, buyWithStars, testPayments, shareText, tg, isOwned, markOwned, restorePurchases } from './tg.js';
 import { icon } from './icons.js';
 import { initAudio, playAmbient, playMusic, volumes, setVolume, sfx, isMuted, toggleMuted } from './audio.js';
@@ -281,6 +281,7 @@ function particles(canvas, kind) {
 
 function setCharacter(src) {
   const el = $('character');
+  if (isCrowdBg(currentBg)) src = null;
   if (!src) { el.hidden = true; el.removeAttribute('src'); return; }
   el.onerror = () => { el.hidden = true; }; // зображення ще не згенероване
   if (el.getAttribute('src') === CONFIG.ASSET_PATH + src && !el.hidden) return; // той самий — не смикати
