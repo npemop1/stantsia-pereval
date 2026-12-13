@@ -200,7 +200,8 @@
         "cinema_fight": 1,
         "fortune_lina": 1,
         "told_lina_stay": 1,
-        "heart_lina": 2
+        "heart_lina": 2,
+        "kp_lina": 2
       }
     },
     "yaryna": {
@@ -219,7 +220,8 @@
         "saved_dmytro": 1,
         "jumped_river": 1,
         "wn_kiss": 2,
-        "wn_hand": 1
+        "wn_hand": 1,
+        "kp_yaryna": 2
       }
     },
     "tadek": {
@@ -394,7 +396,8 @@
         "refused_szabo": -1,
         "szabo_pow": 1,
         "szabo_free": 3,
-        "szabo_dead": -3
+        "szabo_dead": -3,
+        "fp_szabo": 1
       },
       "dead": "szabo_dead"
     },
@@ -787,6 +790,31 @@
     "zb_tavern_1933",
     "zb_lviv_station_1933",
     "m40_niche_lanterns_1933",
-    "m40_prosvita_night_1933"
+    "m40_prosvita_night_1933",
+    "ln_gallery_1936",
+    "ln_tram_rynok_1936",
+    "ln_cafe_kitchen_1936",
+    "ln_print_shop_1936",
+    "ty_lviv_station_1936",
+    "ty_turka_station_1936",
+    "ty_pass_skis_1936",
+    "ty_village_cordon_1936",
+    "ty_holy_supper_1937",
+    "fp_shed_forty_1939",
+    "fp_koliba_forty_1939",
+    "fp_ridge_trench_1939",
+    "fp_tunnel_forty_1939",
+    "fp_blizzard_line_1939",
+    "fp_bridge_szabo_1939",
+    "fp_under_bridge_1939",
+    "fp_freight_loading_1939",
+    "m40_xmas_street_1938",
+    "m40_cable_snow_1938",
+    "m40_death_lantern_1938",
+    "m40_carolers_1938",
+    "kp_bonfire_couple_1937",
+    "kp_river_carry_1937",
+    "kp_haystack_lina_1937",
+    "kp_haystack_yaryna_1937"
   ]
 }

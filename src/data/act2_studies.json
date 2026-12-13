@@ -459,6 +459,14 @@
               "character": "characters/abrahamowicz.webp"
             }
           ]
+        },
+        {
+          "text": "Підняти папірець, який Ромко впустив під галереєю",
+          "nextSceneId": "pd:law_note:01",
+          "premium": {
+            "product": "law_note",
+            "stars": 75
+          }
         }
       ],
       "ambient": "audio/ambient_office.mp3",
@@ -3388,6 +3396,14 @@
               "character": "characters/yurko.webp"
             }
           ]
+        },
+        {
+          "text": "Поїхати з експедицією за перевал, у засипане снігом село",
+          "nextSceneId": "pd:typhus:01",
+          "premium": {
+            "product": "typhus",
+            "stars": 75
+          }
         }
       ],
       "character": "characters/docent_schuster.webp"
@@ -5288,6 +5304,14 @@
               "character": null
             }
           ]
+        },
+        {
+          "text": "Зняти погони й самому вивести всіх сорок через гори до станції",
+          "nextSceneId": "pd:forty_path:01m",
+          "premium": {
+            "product": "forty_path",
+            "stars": 75
+          }
         }
       ],
       "date": "Березень 1939",
@@ -8821,6 +8845,14 @@
               "character": null
             }
           ]
+        },
+        {
+          "text": "«Нас було сорок», — каже він. Піти нагору по решту",
+          "nextSceneId": "pd:forty_path:01h",
+          "premium": {
+            "product": "forty_path",
+            "stars": 75
+          }
         }
       ],
       "date": "Березень 1939",
@@ -10598,9 +10630,35 @@
               "sfx": "bell"
             }
           ]
+        },
+        {
+          "text": "Стефко показує на гору: біля хреста над тунелем світло",
+          "nextSceneId": "pd:map40_3:01",
+          "premium": {
+            "product": "map40_3",
+            "stars": 75
+          },
+          "requires": {
+            "flags": [
+              "m40_2_done"
+            ]
+          },
+          "hideLocked": true
         }
       ],
-      "sfx": "carol"
+      "sfx": "carol",
+      "pages": [
+        {
+          "text": "На твоєму зап'ясті під рукавом червона вовняна нитка, зав'язана тричі. Ярина бачить її, коли ти береш звізду, і нічого не каже. Тільки тягне за неї пальцем, ніби перевіряє, чи міцна.",
+          "character": "characters/yaryna.webp",
+          "requires": {
+            "flags": [
+              "kp_yaryna",
+              "kp_promise"
+            ]
+          }
+        }
+      ]
     },
     {
       "id": "a2_xmas_05",
@@ -11327,6 +11385,40 @@
       "ambient": "audio/ambient_forest.mp3",
       "text": "Вогнища догорають аж до ранку. Хтось співає, хтось спить у сіні. Ти йдеш додому перед світанком і бачиш світло в будці на станції: батько сидить над якимось листом.",
       "choices": [
+        {
+          "text": "Не йти додому: з Ліною шукати цвіт папороті",
+          "nextSceneId": "pd:kupala:l01",
+          "premium": {
+            "product": "kupala",
+            "stars": 50
+          },
+          "requires": {
+            "flags": [
+              "heart_lina"
+            ],
+            "notFlags": [
+              "kp_done"
+            ]
+          },
+          "hideLocked": true
+        },
+        {
+          "text": "Не йти додому: з Яриною шукати цвіт папороті",
+          "nextSceneId": "pd:kupala:y01",
+          "premium": {
+            "product": "kupala",
+            "stars": 50
+          },
+          "requires": {
+            "flags": [
+              "heart_yaryna"
+            ],
+            "notFlags": [
+              "kp_done"
+            ]
+          },
+          "hideLocked": true
+        },
         {
           "text": "Не заважати батькові й піти спати",
           "nextSceneId": "RETURN",
