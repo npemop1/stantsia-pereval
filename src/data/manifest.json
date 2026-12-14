@@ -841,6 +841,16 @@
     "m40_armored_car_cross_1939",
     "m40_crates_carry_1939",
     "m40_truck_bridge_1939",
-    "m40_handover_bridge_1939"
+    "m40_handover_bridge_1939",
+    "es_blizzard_ridge_1940",
+    "td_echelon_snow_1940",
+    "td_wagon_inside_1940",
+    "td_birth_lamp_1940",
+    "td_station_letters_1940",
+    "td_steppe_camels_1940",
+    "ns_depot_lineup_1940",
+    "m40_portal_lorry_1941",
+    "m40_tunnel_shelter_1941",
+    "m40_detonator_dawn_1941"
   ]
 }
