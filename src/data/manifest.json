@@ -851,6 +851,16 @@
     "ns_depot_lineup_1940",
     "m40_portal_lorry_1941",
     "m40_tunnel_shelter_1941",
-    "m40_detonator_dawn_1941"
+    "m40_detonator_dawn_1941",
+    "ab_train_inside_1942",
+    "ab_andrassy_cafe_1942",
+    "ab_keleti_station_1942",
+    "ab_mukachevo_platform_1942",
+    "jd_fire_ravine_1941",
+    "mf_operation_lamps_1943",
+    "mf_raid_dogs_1943",
+    "da_raid_trucks_dawn_1943",
+    "ot_wagon_dark_1943",
+    "ot_forest_dawn_1943"
   ]
 }
