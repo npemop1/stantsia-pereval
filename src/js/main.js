@@ -556,8 +556,7 @@ async function choose(choice, btn) {
   state.history = state.iron ? [] : [...history, before].slice(-30);
   markSeen(state.sceneId, choice);
   logPush({ s: $('speaker').hidden ? '' : $('speaker').textContent, t: $('text').textContent, c: choice.text, a: currentAct, k: !!(choice.setFlags?.length || choice.setProfession || choice.setTitle) });
-  applyChoice(choice, state);
-  const lucky = !(choice.chance && state.sceneId === choice.chance.fail);
+  const lucky = applyChoice(choice, state);
   // Наслідок вибору: кілька рядків на тому ж кадрі, перш ніж нова сцена.
   const res = ((lucky ? choice.result : choice.failResult) || []).filter((r) => typeof r === 'string' || meetsRequires(r.requires, state));
   if (res.length) state.res = { lines: res, i: 0, bg: currentBg, fx: fxKind, character: $('character').hidden ? null : $('character').getAttribute('src')?.replace(CONFIG.ASSET_PATH, '') };
