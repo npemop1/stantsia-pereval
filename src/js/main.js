@@ -218,6 +218,8 @@ let fxStop = null;
 let fxKind = null;
 function setFx(fx, bg = '') {
   let kind = Array.isArray(fx) ? fx[0] : fx;
+  // Приміщення з «winter» у назві (кухня, кімната, вагон) — без снігу на екрані.
+  if (kind === undefined && /attic|kitchen|room|carriage/.test(bg || '')) kind = null;
   if (kind === undefined) kind = /blizzard|snowdrift/.test(bg || '') ? 'blizzard' : /winter|snow|zamet|frost/.test(bg || '') ? 'snow' : /storm/.test(bg || '') ? 'storm' : /rain/.test(bg || '') ? 'rain' : /autumn/.test(bg || '') ? 'leaves' : null;
   if (kind === 'none') kind = null;
   if (kind === fxKind) return;
@@ -337,7 +339,11 @@ async function show(id, prevStats, intro = false) {
   const bgChanged = setBackground(bgNow);
   setCharacter(chNow);
   // Погода сцени (fx) — лише поки на екрані її власний фон; сторінка може задати свою.
-  setFx(lastOf('fx', bgNow === scene.bg ? scene.fx : undefined), bgNow);
+  // Основний текст зі своїм кадром (textBg) не тягне погоду зі сторінок; textFx — явна погода тексту.
+  const fxNow = !reading && 'textFx' in scene ? scene.textFx
+    : !reading && scene.textBg ? (scene.textBg === scene.bg ? scene.fx : undefined)
+    : lastOf('fx', bgNow === scene.bg ? scene.fx : undefined);
+  setFx(fxNow, bgNow);
   const pgNow = reading ? pageList[state.page] : null;
   const who = reading ? (pgNow?.speaker || '') : scene.speaker;
   $('speaker').hidden = !who;
