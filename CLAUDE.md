@@ -41,7 +41,7 @@ STORY_BIBLE.md             світ, герої, акти, таємниця, ф�
 - Стосунки: `manifest.relations` {id: {name, flags:{прапорець: вага}, love?, dead?}} — рушій сам показує на кнопці «Ліна запам'ятає» і рахує статус у меню «Стосунки». Новий прапорець людини — додати сюди з вагою.
 - Старт гри: заставка (титульний екран у main.js → titleScreen), далі `co_01` (act_coldopen.json — флешфорвард 1942, гачок), потім пролог act_prologue.json, префікс `pr_`. Меню «Герой»: портрет героя за віком/фахом/прапорцями (heroPortraits у main.js, файли characters/andriy_*.webp). Стиль — книжкова новела: багато прози між виборами. `ambient`: "audio/x.mp3" — грати, null — тиша, немає поля — лишити поточний.
 - Вибір: `{text, nextSceneId, effects?, requires?, setProfession?, setTitle?, setFlags?, premium?, chance?}`.
-  - `chance`: `{"base":0.2,"bonus":{"resilience":0.03},"bonusFlags":{"trained":0.3},"fail":"a3_x_dead"}` — кидок; провал веде на `fail`. Вишкіл: `trained` (військова школа) > `basic_training` (доброволець) > нічого (мобілізований).
+  - `chance`: `{"base":0.2,"bonus":{"resilience":0.03},"bonusFlags":{"trained":0.3},"fail":"a3_x_dead"}` — кидок; провал веде на `fail`. Вишкіл: `trained` (військова школа) > `basic_training` (доброволець) > нічого (мобілізований). При провалі замість `effects`/`setFlags` діють `failEffects`/`failFlags`, якщо задані (прапорці успіху — лише в setFlags, у failFlags їх не писати).
   - `effects`: `{"wits":1,"health":-1}`; `requires`: `{"wits":3,"profession":["medic"],"flags":["x"],"notFlags":["y"]}`.
   - `currency`: `{"name":"руб.","rate":0.5}` — нова влада: гроші × rate, нова валюта.
   - Сцена `redirect`: `[{"requires":{"suspicion":8},"to":"a4_arrest"}]` — одразу перекидає, якщо умова виконана.

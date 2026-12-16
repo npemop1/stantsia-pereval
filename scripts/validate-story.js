@@ -29,7 +29,7 @@ if (!manifest) finish();
 const STATS = new Set(Object.keys(manifest.stats || {}));
 const PROFS = new Set(Object.keys(manifest.professions || {}));
 const REQ_EXTRA = new Set(['profession', 'flags', 'notFlags']);
-const CHOICE_KEYS = new Set(['text', 'nextSceneId', 'effects', 'requires', 'setProfession', 'setTitle', 'setFlags', 'premium', 'chance', 'currency', 'hideLocked', 'correct', 'result', 'failResult']);
+const CHOICE_KEYS = new Set(['text', 'nextSceneId', 'effects', 'requires', 'setProfession', 'setTitle', 'setFlags', 'premium', 'chance', 'currency', 'hideLocked', 'correct', 'result', 'failResult', 'failEffects', 'failFlags']);
 const SCENE_KEYS = new Set(['id', 'bg', 'character', 'ambient', 'speaker', 'text', 'choices', 'redirect', 'pages', 'date', 'exam', 'sfx', 'music', 'fx', 'hit', 'textBg', 'textCharacter', 'textSfx']);
 
 for (const act of manifest.acts || []) {
@@ -85,12 +85,14 @@ for (const [id, { scene, file }] of scenes) {
     if (!c.nextSceneId) err(`${where}: немає nextSceneId`);
     else if (c.nextSceneId !== 'END' && c.nextSceneId !== 'RETURN' && !c.nextSceneId.startsWith('pd:') && !scenes.has(c.nextSceneId)) err(`${where}: nextSceneId "${c.nextSceneId}" не існує`);
     checkStats(c.effects, where, 'effects');
+    checkStats(c.failEffects, where, 'failEffects');
     checkStats(c.requires, where, 'requires');
     const rp = c.requires && c.requires.profession;
     if (rp !== undefined) for (const p of [].concat(rp)) if (!PROFS.has(p)) err(`${where}: невідомий фах "${p}"`);
     if (c.setProfession !== undefined && !PROFS.has(c.setProfession)) err(`${where}: невідомий фах "${c.setProfession}"`);
     for (const key of ['flags', 'notFlags']) if (c.requires && c.requires[key] && !Array.isArray(c.requires[key])) err(`${where}: requires.${key} має бути масивом`);
     if (c.setFlags && !Array.isArray(c.setFlags)) err(`${where}: setFlags має бути масивом`);
+    if ((c.failFlags || c.failEffects) && !c.chance) warn(`${where}: failFlags/failEffects без chance нічого не роблять`);
     if (c.chance) {
       const ch = c.chance;
       if (typeof ch.base !== 'number' || ch.base < 0 || ch.base > 1) err(`${where}: chance.base має бути числом 0..1`);

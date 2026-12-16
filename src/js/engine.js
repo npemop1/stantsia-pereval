@@ -124,7 +124,10 @@ export function chanceOf(choice, st) {
 
 export function applyChoice(choice, st) {
   const lucky = Math.random() < chanceOf(choice, st); // рахуємо до зміни статів
-  for (const [k, d] of Object.entries(choice.effects || {})) {
+  // Провал кидка може мати свої наслідки: failEffects / failFlags замість effects / setFlags.
+  const effects = (!lucky && choice.failEffects) || choice.effects || {};
+  const flags = (!lucky && choice.failFlags) || choice.setFlags || [];
+  for (const [k, d] of Object.entries(effects)) {
     const [min, max] = limits(k);
     st.stats[k] = Math.min(max, Math.max(min, (st.stats[k] ?? 0) + d));
   }
@@ -136,12 +139,13 @@ export function applyChoice(choice, st) {
   }
   if (choice.setProfession) st.profession = choice.setProfession;
   if (choice.setTitle !== undefined) st.title = choice.setTitle; // посада: «Суддя», «Поручник»…
-  for (const f of choice.setFlags || []) if (!st.flags.includes(f)) st.flags.push(f);
+  for (const f of flags) if (!st.flags.includes(f)) st.flags.push(f);
   // Стат з'являється на панелі, щойно вперше змінився: гра знайомить з ними поступово.
-  st.revealed = Object.keys(choice.effects || {}).filter((k) => !st.known.includes(k) && manifest.stats[k]?.hud !== false);
+  st.revealed = Object.keys(effects).filter((k) => !st.known.includes(k) && manifest.stats[k]?.hud !== false);
   st.known.push(...st.revealed);
   st.page = 0;
   st.sceneId = lucky ? choice.nextSceneId : choice.chance.fail;
+  return lucky;
 }
 
 /** Підказки на кнопці: ефекти [{stat, delta}] і умови [{stat, value} | {profession: [..]}]. Приховані flags не показуються. */
