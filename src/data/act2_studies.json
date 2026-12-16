@@ -8228,7 +8228,7 @@
           "result": [
             {
               "text": "Поліцаї п'ють за твій кошт і розповідають анекдоти про жидів і гуцулів, однаково несмішні. Один на прощання плескає тебе по плечу:\n— Ти свій хлоп. Як що, кажи, що знаєш Ковальського.",
-              "character": "characters/hrytsenko.webp"
+              "character": "characters/hrytsenko_1930.webp"
             }
           ]
         },
@@ -8296,7 +8296,7 @@
                   "owes_hrytsenko"
                 ]
               },
-              "character": "characters/hrytsenko.webp"
+              "character": "characters/hrytsenko_1930.webp"
             }
           ]
         },
@@ -8596,7 +8596,7 @@
             {
               "text": "Гриценко приймає вас обох у корчмі, як кумів, і заказує на всіх. Петрусь п'є швидко, щоб не думати. Ти п'єш повільно, щоб пам'ятати кожне слово.",
               "bg": "backgrounds/tavern_1935.webp",
-              "character": "characters/hrytsenko.webp"
+              "character": "characters/hrytsenko_1930.webp"
             }
           ]
         },
@@ -8730,7 +8730,7 @@
           "result": [
             {
               "text": "Ти розповідаєш, хто купив нову корову, хто посварився з тещею, у кого кіт приблудився. Гриценко слухає уважно, ніби це державна таємниця. Гроші ти забираєш. Вони важать більше, ніж мали б.",
-              "character": "characters/hrytsenko.webp"
+              "character": "characters/hrytsenko_1930.webp"
             }
           ]
         },
@@ -8748,7 +8748,7 @@
           "result": [
             {
               "text": "Ти називаєш два прізвища. Не найгірші, кажеш собі, ці й так усім відомі. Гриценко записує їх олівцем і підсуває гроші. Олівець він слинить, і цей звук ти чутимеш ще довго.",
-              "character": "characters/hrytsenko.webp"
+              "character": "characters/hrytsenko_1930.webp"
             }
           ]
         },
@@ -8765,13 +8765,13 @@
           "result": [
             {
               "text": "Стілець скрипить, коли ти встаєш. Гриценко не підводить очей, тільки посуває гроші трохи ближче до себе.\n— Твоє діло, Мельничук. Я просто запам'ятаю.",
-              "character": "characters/hrytsenko.webp"
+              "character": "characters/hrytsenko_1930.webp"
             }
           ]
         }
       ],
       "ambient": "audio/ambient_home.mp3",
-      "character": "characters/hrytsenko.webp",
+      "character": "characters/hrytsenko_1930.webp",
       "redirect": [
         {
           "requires": {
@@ -8834,7 +8834,7 @@
             {
               "text": "Ганнуся міряє черевики посеред хати й ходить по колу, як пані. Тоді раптом сідає на лаву й плаче.\n— Та що ти? — питає мама.\n— Бо гарні, — каже Ганнуся.",
               "bg": "backgrounds/home_kitchen_1926.webp",
-              "character": "characters/hannusia.webp"
+              "character": "characters/hannusia_1937.webp"
             }
           ]
         }
@@ -8999,7 +8999,7 @@
           "result": [
             {
               "text": "Гриценко приходить сам, без постерункових. Дивиться на хлопця, потім на тебе.\n— Правильно, — каже він. — Правильно, Мельничук.\nХлопця ведуть уздовж вулиці, і він ні разу не обертається.",
-              "character": "characters/hrytsenko.webp"
+              "character": "characters/hrytsenko_1930.webp"
             }
           ]
         },
@@ -9579,7 +9579,7 @@
             {
               "text": "Ганнуся сідає читати просто на порозі, в нових чоботях, і не чує, коли її кличуть вечеряти. Книжка — «Тарас Бульба» польською, іншої в Самборі не було.",
               "bg": "backgrounds/home_kitchen_1926.webp",
-              "character": "characters/hannusia.webp"
+              "character": "characters/hannusia_1937.webp"
             }
           ]
         }
@@ -9589,7 +9589,7 @@
       "id": "a2_hstrike_01",
       "date": "Серпень 1937",
       "bg": "backgrounds/peasant_strike_1937.webp",
-      "character": "characters/hrytsenko.webp",
+      "character": "characters/hrytsenko_1930.webp",
       "speaker": "Гриценко",
       "ambient": "audio/ambient_mountains.mp3",
       "pages": [
@@ -10109,7 +10109,7 @@
           "result": [
             {
               "text": "Гриценко вислуховує тебе й посміхається, як кіт.\n— Гудзь? Я його знаю. Він мені платить, Мельничук. Але дякую, що прийшов. Буду знати, що ти людина корисна.",
-              "character": "characters/hrytsenko.webp"
+              "character": "characters/hrytsenko_1930.webp"
             }
           ]
         },
@@ -10254,7 +10254,7 @@
                   "mail_police"
                 ]
               },
-              "character": "characters/hrytsenko.webp"
+              "character": "characters/hrytsenko_1930.webp"
             }
           ]
         },
@@ -10624,7 +10624,7 @@
           "result": [
             {
               "text": "За вікном співають «Добрий вечір тобі», і Ганнуся зривається відчиняти, перекинувши лавку. Батько закриває кватирку. Ложка з кутею лишається на морозі.",
-              "character": "characters/hannusia.webp",
+              "character": "characters/hannusia_1937.webp",
               "sfx": "carol"
             }
           ]
@@ -11400,7 +11400,7 @@
     {
       "id": "a2_lina_01",
       "date": "Червень 1937",
-      "bg": "backgrounds/goldman_piano_1928.webp",
+      "bg": "backgrounds/letter_haifa_1937.webp",
       "ambient": "audio/ambient_home.mp3",
       "character": "characters/lina.webp",
       "speaker": "Ліна",
@@ -11411,7 +11411,7 @@
         },
         {
           "text": "Ліна кличе тебе до себе, коли лікаря нема вдома. Піаніно стоїть, де стояло. На ньому конверт з марками, яких ти ще не бачив: пальми й верблюд.",
-          "bg": "backgrounds/goldman_piano_1928.webp"
+          "bg": "backgrounds/letter_haifa_1937.webp"
         }
       ],
       "text": "— Дядько з Хайфи, — каже вона. — Мамин брат. Пише, що візьме нас усіх: тата, маму, мене. Каже, тут скоро буде погано, він читає німецькі газети. Тато сказав, що нікуди не поїде: «У мене тут пацієнти, а там своїх лікарів досить». Мама плаче. А я…\nВона не дивиться на тебе. Дивиться на конверт.\n— Скажи, щоб я лишилася, Андрію. Або скажи, щоб їхала. Мені треба, щоб хтось сказав.",
@@ -11484,7 +11484,7 @@
     },
     {
       "id": "a2_lina_02",
-      "bg": "backgrounds/goldman_piano_1928.webp",
+      "bg": "backgrounds/letter_haifa_1937.webp",
       "ambient": "audio/ambient_home.mp3",
       "character": null,
       "text": "Через місяць до Хайфи йде лист з одним рядком: «Дякуємо, дядьку. Ми лишаємося». Пише його Ліна. Почерк рівний, як на рецепті.",
@@ -12248,7 +12248,7 @@
           "result": [
             {
               "text": "Ти їси мамин борщ, і він гарячий, як у дитинстві. Ніхто нічого не питає. Ганнуся сидить поруч і тримає тебе за рукав, ніби ти от-от зникнеш.",
-              "character": "characters/hannusia.webp"
+              "character": "characters/hannusia_1937.webp"
             }
           ]
         },
