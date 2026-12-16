@@ -1656,7 +1656,7 @@
         {
           "requires": {
             "flags": [
-              "soldier39",
+              "sx39a",
               "front44"
             ],
             "notFlags": [
@@ -3525,7 +3525,7 @@
         {
           "requires": {
             "flags": [
-              "soldier39"
+              "sx39a"
             ],
             "notFlags": [
               "sx45"

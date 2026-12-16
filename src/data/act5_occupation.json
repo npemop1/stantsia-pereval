@@ -2122,7 +2122,8 @@
               "evader"
             ],
             "notFlags": [
-              "ev42"
+              "ev42",
+              "caught39"
             ]
           },
           "to": "a5_ev_kk1",
@@ -3416,7 +3417,8 @@
               "evader"
             ],
             "notFlags": [
-              "ev43"
+              "ev43",
+              "caught39"
             ]
           },
           "to": "a5_ev_x43",
