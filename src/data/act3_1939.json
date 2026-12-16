@@ -627,7 +627,7 @@
           "text": "Лізти під вагон",
           "nextSceneId": "a3_mob_03",
           "chance": {
-            "base": 0.35,
+            "base": 0.45,
             "bonus": {
               "wits": 0.03
             },
@@ -648,7 +648,7 @@
             "petro_close"
           ],
           "chance": {
-            "base": 0.45,
+            "base": 0.55,
             "bonus": {
               "health": 0.02
             },
@@ -666,7 +666,7 @@
           "text": "Впасти, де стоїш, і закрити голову руками",
           "nextSceneId": "a3_mob_03",
           "chance": {
-            "base": 0.4,
+            "base": 0.5,
             "bonus": {
               "resilience": 0.03
             },
