@@ -5609,6 +5609,10 @@
             {
               "text": "Стефко обіймає тебе міцно, по-братньому, і шепоче на вухо:\n— Вертайся. І не будь героєм. Героїв і так буде досить.",
               "character": "characters/stefko.webp"
+            },
+            {
+              "text": "Уже коли вагон смикається, Стефко сує тобі в кишеню шинелі згорнутий папірець.\n— Прочитаєш потім. Не тепер.",
+              "character": "characters/stefko.webp"
             }
           ],
           "requires": {
@@ -5616,7 +5620,10 @@
               "stefko_betrayed"
             ]
           },
-          "hideLocked": true
+          "hideLocked": true,
+          "setFlags": [
+            "stefko_note"
+          ]
         },
         {
           "text": "Сказати: «Наша. Бо це наша земля»",
@@ -5628,6 +5635,10 @@
             {
               "text": "Стефко довго дивиться на тебе.\n— Наша, — повторює він. — Ну, хай буде наша. Тоді бережи її.",
               "character": "characters/stefko.webp"
+            },
+            {
+              "text": "Уже коли вагон смикається, Стефко сує тобі в кишеню шинелі згорнутий папірець.\n— Прочитаєш потім. Не тепер.",
+              "character": "characters/stefko.webp"
             }
           ],
           "requires": {
@@ -5635,7 +5646,10 @@
               "stefko_betrayed"
             ]
           },
-          "hideLocked": true
+          "hideLocked": true,
+          "setFlags": [
+            "stefko_note"
+          ]
         },
         {
           "text": "Підняти руку у відповідь Стефкові",
