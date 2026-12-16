@@ -56,6 +56,18 @@
       "redirect": [
         {
           "requires": {
+            "flags": [
+              "role_judge"
+            ],
+            "notFlags": [
+              "jud41b"
+            ]
+          },
+          "to": "a4_jud_e1",
+          "ret": true
+        },
+        {
+          "requires": {
             "notFlags": [
               "father_jailed"
             ]
