@@ -153,7 +153,7 @@
     },
     {
       "id": "a3_vol_03",
-      "bg": "backgrounds/trenches_1939.webp",
+      "bg": "backgrounds/trench_shallow_1939.webp",
       "ambient": "audio/ambient_battle.mp3",
       "speaker": "Стефко",
       "text": "12 вересня. Позиції на пагорбі над річкою. Новий командир взводу — підхорунжий Ковальчук. Стефко. Підхорунжих резерву покликали всіх, і ніхто не питав, де хто був навесні. Він довго дивиться на тебе, а тоді сміється, хрипко й невесело.\n— Ти? Добровольцем? Ну… То тримайся мене й роби, що кажу. Тут ніхто нікому вже нічого не винен, крім цього.",
@@ -195,7 +195,7 @@
           "result": [
             {
               "text": "Ти копаєш до півночі. Стефко заглядає в окоп і хмикає:\n— Ти що, до Америки риєш?\nАле свій окоп він теж поглиблює.",
-              "character": "characters/stefko.webp"
+              "character": "characters/stefko_1939.webp"
             }
           ]
         },
@@ -211,18 +211,18 @@
           "result": [
             {
               "text": "Стефко бере клаптик з адресою й ховає в нагрудну кишеню, біля своїх.\n— Напишу, — каже він. — Тільки ти мені теж напиши, якщо що. Домовились?",
-              "character": "characters/stefko.webp"
+              "character": "characters/stefko_1939.webp"
             }
           ]
         }
       ],
-      "character": "characters/stefko.webp",
+      "character": "characters/stefko_1939.webp",
       "fx": "ash",
       "sfx": "cannon"
     },
     {
       "id": "a3_vol_04",
-      "bg": "backgrounds/trenches_1939.webp",
+      "bg": "backgrounds/trench_shallow_1939.webp",
       "speaker": "Стефко",
       "text": "14 вересня, світанок. Спершу міни, потім тиша, потім із туману йдуть сірі постаті, низько, вміло. Кулеметник праворуч від тебе осідає й більше не стріляє.\n— Тримати! — кричить Стефко. — Тримати, бо всім кінець!",
       "choices": [
@@ -303,7 +303,7 @@
         }
       ],
       "ambient": "audio/ambient_battle.mp3",
-      "character": "characters/stefko.webp",
+      "character": "characters/stefko_1939.webp",
       "fx": "ash",
       "sfx": "shot",
       "redirect": [
@@ -323,7 +323,7 @@
     },
     {
       "id": "a3_vol_wounded",
-      "bg": "backgrounds/field_hospital_1939.webp",
+      "bg": "backgrounds/school_ward_1939.webp",
       "ambient": "audio/ambient_battle.mp3",
       "text": "Ти отямлюєшся на соломі у шкільному класі. На дошці ще видно крейдою «Lekcja 1». Нога горить, ніби її тримають у печі. Між рядами ходить санітарка з тазом, і вода в ньому рожева.",
       "choices": [
@@ -416,7 +416,7 @@
           "result": [
             {
               "text": "Стефко киває й вручає тобі мапу з дірою від кулі.\n— На гору підемо вночі. Дід Юра казав би, що найкращі стежки — ті, яких нема на мапах.",
-              "character": "characters/stefko.webp"
+              "character": "characters/stefko_1939.webp"
             }
           ]
         },
@@ -449,12 +449,12 @@
           "result": [
             {
               "text": "Стефко дивиться на тебе довго, тоді плескає по плечу.\n— Ну, тримайся. Побачимось після.\nВін іде, а ви вдесятьох сидите й чекаєте, хто прийде першим.",
-              "character": "characters/stefko.webp"
+              "character": "characters/stefko_1939.webp"
             }
           ]
         }
       ],
-      "character": "characters/stefko.webp",
+      "character": "characters/stefko_1939.webp",
       "redirect": [
         {
           "requires": {
@@ -528,7 +528,7 @@
           "result": [
             {
               "text": "Ти стоїш у другій шерензі й дивишся в потилицю переднього. Сержант тебе не помічає. Цього досить.",
-              "character": "characters/petro.webp"
+              "character": "characters/petro_1939.webp"
             }
           ]
         },
@@ -591,7 +591,7 @@
           }
         }
       ],
-      "character": "characters/petro.webp",
+      "character": "characters/petro_1939.webp",
       "date": "Серпень 1939"
     },
     {
@@ -657,7 +657,7 @@
             {
               "text": "Ви біжите в поле, Петрусь попереду, ти за ним, і земля летить в обличчя.",
               "hit": "boom",
-              "character": "characters/petro.webp"
+              "character": "characters/petro_1939.webp"
             },
             {
               "text": "Він біжить, не озираючись, і тобі здається, що він був би радий тебе загубити. Але біля межі чекає, поки ти впадеш поруч.",
@@ -699,7 +699,7 @@
         }
       ],
       "ambient": "audio/ambient_station_war.mp3",
-      "character": "characters/petro.webp",
+      "character": "characters/petro_1939.webp",
       "sfx": "explosion",
       "date": "Вересень 1939",
       "pages": [
@@ -739,7 +739,7 @@
     },
     {
       "id": "a3_mob_03",
-      "bg": "backgrounds/trenches_1939.webp",
+      "bg": "backgrounds/trench_shallow_1939.webp",
       "ambient": "audio/ambient_battle.mp3",
       "speaker": "Петрусь",
       "text": "Перший бій. Ти не вмієш перезаряджати, затвор заїдає, пальці не слухаються. Справа хтось кличе маму польською, зліва Петрусь читає «Отче наш» і збивається на одному й тому самому місці.\nПотім Петрусь замовкає й хапається за живіт.",
@@ -807,7 +807,7 @@
           "result": [
             {
               "text": "Ти хапаєш Петруся під пахви й тягнеш. Він важкий і чомусь легкий водночас.",
-              "character": "characters/petro.webp",
+              "character": "characters/petro_1939.webp",
               "hit": "shake"
             },
             {
@@ -849,7 +849,7 @@
           ]
         }
       ],
-      "character": "characters/petro.webp",
+      "character": "characters/petro_1939.webp",
       "redirect": [
         {
           "requires": {
@@ -1003,7 +1003,7 @@
     {
       "id": "a3_sx_01",
       "date": "Вересень 1939",
-      "bg": "backgrounds/trench_night_1939.webp",
+      "bg": "backgrounds/trench_night_dark_1939.webp",
       "ambient": "audio/ambient_forest.mp3",
       "pages": [
         {
@@ -1012,11 +1012,11 @@
         },
         {
           "text": "Поруч троє, з якими ти за тиждень зрісся так, як не зростаються за роки. Капрал Іван Попадюк, гуцул із Косова, вусатий, сорок два роки, ще з австрійської війни: він єдиний, хто знає, що робити. Мойше Ляйзер, шевців син з вашої вулиці, тихий, в окулярах, обмотаних ниткою. І Збишек Квятковський, сурмач, шістнадцять років, з Перемишля: приписав собі два роки, щоб узяли.",
-          "bg": "backgrounds/trenches_1939.webp"
+          "bg": "backgrounds/trench_shallow_1939.webp"
         },
         {
           "text": "Попадюк ділить на чотирьох останній шматок солонини, розрізаючи його багнетом рівно, як аптекар. Мойше дістає з кишені губну гармошку й тримає в руках, не граючи. Збишек питає пошепки, чи дуже болить, коли куля.",
-          "bg": "backgrounds/trench_night_1939.webp"
+          "bg": "backgrounds/trench_night_dark_1939.webp"
         }
       ],
       "text": "— Не болить, — каже Попадюк. — Як болить, значить, живий. Спіть по черзі. Хто не спить, той пише мамі.",
@@ -1092,7 +1092,7 @@
       "pages": [
         {
           "text": "Під ранок Мойше все-таки грає. Тихенько, ледве чутно, «Ой, у гаю, при Дунаю». Ніхто йому не каже замовкнути: ні капрал, ні офіцер. Туман над річкою світлішає, рожевіє, і з нього, як із молока, починають проступати верби.",
-          "character": "characters/moyshe.webp"
+          "character": "characters/moyshe_1939.webp"
         },
         {
           "text": "А потім з того боку річки свистить перша міна.",
@@ -1341,7 +1341,7 @@
           "result": [
             {
               "text": "Ти не дихаєш. Гриценко знає, і ти знаєш, що він знає. Щабель скрипить ще раз.",
-              "character": "characters/hrytsenko.webp"
+              "character": "characters/hrytsenko_1930.webp"
             }
           ]
         },
@@ -1359,7 +1359,7 @@
           "result": [
             {
               "text": "Ти лежиш і чекаєш. Своїх він не здає, кажуть. Тільки ти не певен, чи ти для нього свій.",
-              "character": "characters/hrytsenko.webp"
+              "character": "characters/hrytsenko_1930.webp"
             }
           ]
         }
@@ -1397,7 +1397,7 @@
     },
     {
       "id": "a3_hide_03",
-      "bg": "backgrounds/home_kitchen_1926.webp",
+      "bg": "backgrounds/home_kitchen_morning_1939.webp",
       "ambient": "audio/ambient_home.mp3",
       "speaker": "Мама",
       "text": "10 вересня. Над перевалом гудуть літаки, станцію вже раз бомбили. Хліба немає. Мама ледве ходить: серце, ноги.\n— Зранку треба в крамницю, поки дають. Хтось мусить іти.\nГаннуся вже взуває черевики. Старі, латані: нові вона береже на свято.",
@@ -1577,7 +1577,7 @@
           "result": [
             {
               "text": "Ти лягаєш спати й бачиш перед очима свіжу землю під стіною повітки. Гриценко вже вітається з усіма на вулиці.",
-              "character": "characters/hrytsenko.webp"
+              "character": "characters/hrytsenko_1930.webp"
             }
           ]
         },
@@ -1745,7 +1745,7 @@
           "result": [
             {
               "text": "У льоху сидять дванадцятеро. Господиня молиться, сусід грає в карти сам із собою. Над головою гупає, і з стелі сиплеться пил.",
-              "bg": "backgrounds/cellar_hideout_1939.webp",
+              "bg": "backgrounds/cellar_crowd_1939.webp",
               "character": null,
               "hit": "boom"
             }
@@ -1785,7 +1785,7 @@
           "result": [
             {
               "text": "Ти біжиш до Кузьмича, через розбиті вітрини й поламані ліхтарі. Він чекає тебе на розі в капелюсі, наче призначив побачення.",
-              "character": "characters/kuzmych.webp"
+              "character": "characters/kuzmych_hat.webp"
             }
           ]
         },
@@ -1800,7 +1800,7 @@
           "result": [
             {
               "text": "У прокуратурі пахне горілим папером. Ти біжиш сходами нагору.",
-              "character": "characters/rozycki.webp"
+              "character": "characters/rozycki_soot_1939.webp"
             }
           ]
         },
@@ -1914,19 +1914,19 @@
           "result": [
             {
               "text": "Кузьмич дивиться на тебе з подивом.\n— Злочин? — перепитує він. — Пане колего, злочинів тут уже ніхто не рахує.\nІ відчиняє сам.",
-              "character": "characters/kuzmych.webp"
+              "character": "characters/kuzmych_hat.webp"
             }
           ]
         }
       ],
-      "character": "characters/kuzmych.webp",
+      "character": "characters/kuzmych_hat.webp",
       "sfx": "door_cell"
     },
     {
       "id": "a3_adv_01",
       "date": "Вересень 1939",
-      "bg": "backgrounds/adv_office_1939.webp",
-      "character": "characters/kuzmych.webp",
+      "bg": "backgrounds/adv_office_glass_1939.webp",
+      "character": "characters/kuzmych_hat.webp",
       "speaker": "Кузьмич",
       "ambient": "audio/ambient_city.mp3",
       "pages": [
@@ -2029,7 +2029,7 @@
       "id": "a3_adv_01b",
       "date": "Вересень 1939",
       "bg": "backgrounds/adv_office_1939.webp",
-      "character": "characters/kuzmych.webp",
+      "character": "characters/kuzmych_hat.webp",
       "speaker": "Кузьмич",
       "ambient": "audio/ambient_city.mp3",
       "text": "Постерункового Ґурського відпускають у самих шкарпетках: чоботи хтось уже приміряв. Він довго тисне тобі руку обома своїми, а потім іде додому серединою вулиці, бо ходити тротуаром боїться.\nУвечері Кузьмич наливає по чарці сливовиці й записує в книгу: «Ґурський Ю. Справу виграно». І дату.\n— Вона в нас перша і, мабуть, остання така проста, — каже він. — Запам'ятайте її, пане Андрію. Решту запам'ятовувати не захочеться.",
@@ -2046,7 +2046,7 @@
           "result": [
             {
               "text": "Сливовиця пече горло. Кузьмич закриває книгу, як Біблію.",
-              "character": "characters/kuzmych.webp"
+              "character": "characters/kuzmych_hat.webp"
             }
           ]
         }
@@ -2130,7 +2130,7 @@
           "result": [
             {
               "text": "Славко піднімає чарку.\n— За ту, якої ще нема. І за тих, хто її дочекається.",
-              "character": "characters/slavko.webp"
+              "character": "characters/slavko_1939.webp"
             }
           ]
         },
@@ -2163,7 +2163,7 @@
           "result": [
             {
               "text": "Зенек торкається козирка й усміхається.\n— Позичив, — каже він. — У того, кому вже не треба.",
-              "character": "characters/zenek.webp"
+              "character": "characters/zenek_1939.webp"
             }
           ]
         }
@@ -2171,7 +2171,7 @@
     },
     {
       "id": "a3_law_pros",
-      "bg": "backgrounds/courtroom_1936.webp",
+      "bg": "backgrounds/pros_office_1939.webp",
       "ambient": "audio/ambient_office.mp3",
       "speaker": "Ружицький",
       "text": "Ружицький палить у грубці папери. Рукави закасані, лице в сажі.\n— Списки агентури, — каже він, не обертаючись. — Як це знайдуть більшовики, половина міста піде в яму. Ми з вами першими.\nПід вікном чекає авто з повним баком.\n— До Румунії. Одне місце вільне. Вирішуйте, поки я догорю.",
@@ -2182,7 +2182,8 @@
           "result": [
             {
               "text": "Ти сідаєш в авто. Ружицький кидає останню теку в грубку і сідає поруч, не обтрушуючи сажі з рук.",
-              "character": "characters/rozycki.webp"
+              "character": "characters/rozycki_soot_1939.webp",
+              "bg": "backgrounds/road_romania_1939.webp"
             }
           ]
         },
@@ -2198,7 +2199,7 @@
           "result": [
             {
               "text": "Ви палите до світанку. Папір горить погано, коробиться, і ви підкидаєте його кочергою, як сіно.",
-              "character": "characters/rozycki.webp"
+              "character": "characters/rozycki_soot_1939.webp"
             }
           ]
         },
@@ -2216,12 +2217,12 @@
           "result": [
             {
               "text": "Одну теку ти засовуєш собі під пальто. Ружицький бачить і нічого не каже.",
-              "character": "characters/rozycki.webp"
+              "character": "characters/rozycki_soot_1939.webp"
             }
           ]
         }
       ],
-      "character": "characters/rozycki.webp",
+      "character": "characters/rozycki_soot_1939.webp",
       "music": "tension"
     },
     {
@@ -2549,7 +2550,7 @@
           "result": [
             {
               "text": "Потяг на Перевал іде двадцять годин замість восьми. На кожній станції червоні прапори й люди з клунками.",
-              "bg": "backgrounds/refugee_wagon_1939.webp",
+              "bg": "backgrounds/train_compartment_1939.webp",
               "character": null
             }
           ]
@@ -3800,7 +3801,7 @@
       "id": "a3_mx_sky",
       "date": "Вересень 1939",
       "bg": "backgrounds/p11_field_1939.webp",
-      "character": "characters/witek.webp",
+      "character": "characters/witek_pilot_1939.webp",
       "speaker": "Вітек",
       "ambient": "audio/ambient_battle.mp3",
       "pages": [
@@ -3839,7 +3840,7 @@
           "result": [
             {
               "text": "Ти ріжеш паси багнетом, і руки не слухаються. Перший пас тріскає.",
-              "character": "characters/witek.webp",
+              "character": "characters/witek_pilot_1939.webp",
               "hit": "shake"
             }
           ]
@@ -3863,7 +3864,7 @@
           "result": [
             {
               "text": "Замок там, де ти пам'ятав. Один поворот, і паси розходяться, а Вітек вивалюється тобі на руки.",
-              "character": "characters/witek.webp"
+              "character": "characters/witek_pilot_1939.webp"
             }
           ]
         }
@@ -3875,7 +3876,7 @@
     {
       "id": "a3_mx_sky2",
       "bg": "backgrounds/p11_field_1939.webp",
-      "character": "characters/witek.webp",
+      "character": "characters/witek_pilot_1939.webp",
       "speaker": "Вітек",
       "text": "Ви відбігаєте на тридцять кроків, коли літак спалахує, весь одразу, як сірник. Вітек сидить у стерні, дивиться на вогонь і грає на гармошці щось коротке, фальшиве.\n— Знаєш, скільки я їх збив? Одного. Майже. Він диміти почав. — Він витирає кров зі щоки. — А в них тисяча. Андрію, ми цю війну програли ще в повітрі, позавчора. Я туди полечу знову, якщо дадуть на чому. Через Румунію, кажуть, у Францію. Там дають.",
       "choices": [
@@ -3892,7 +3893,7 @@
           "result": [
             {
               "text": "Вітек усміхається і віддає тобі честь, кривувато.\n— За тебе, — каже він. — І за Маршала, і за маму.",
-              "character": "characters/witek.webp"
+              "character": "characters/witek_pilot_1939.webp"
             }
           ]
         },
@@ -3911,7 +3912,7 @@
           "result": [
             {
               "text": "Вітек бере компас, відкриває, дивиться на стрілку.\n— На південь, — каже він. — Ну, хоч щось у цій війні показує правильно.",
-              "character": "characters/witek.webp"
+              "character": "characters/witek_pilot_1939.webp"
             }
           ]
         }
@@ -3953,7 +3954,7 @@
         },
         {
           "text": "Шифрувальник поручник Сабат працює з таблицями всю ніч, а вранці каже тобі: «Ми передаємо в нікуди. Нам ніхто не відповідає з позавчора. Або всі мертві, або всі втекли, або нас не чують».",
-          "bg": "backgrounds/kriegsspiel_room_1936.webp"
+          "bg": "backgrounds/cipher_night_1939.webp"
         }
       ],
       "text": "О четвертій ранку приходить наказ. Не радіо: мотоцикліст, увесь у болоті, з пробитою кулею шиною. Наказ з армії «Мала Польща»: дивізії пробиватися на Львів, через ліси на Янів. Наказ датований позавчорашнім числом. Ти дивишся на карту й бачиш, що на Янів тепер німці. Генерал спить, бо не спав чотири доби.",
@@ -4044,7 +4045,7 @@
     {
       "id": "a3_mx_radio",
       "date": "Вересень 1939",
-      "bg": "backgrounds/staff_radio_1939.webp",
+      "bg": "backgrounds/gym_cellar_radio_1939.webp",
       "ambient": "audio/ambient_battle.mp3",
       "pages": [
         "«Двійка», відділ ІІ, контррозвідка, у вересні це троє офіцерів у підвалі гімназії в Самборі, приймач «Електрит» і стоси німецьких розмовників. Ти слухаєш ефір по шістнадцять годин. Німці говорять відкрито, без шифру: вони так швидко йдуть, що не встигають шифрувати.",
@@ -4150,7 +4151,7 @@
     },
     {
       "id": "a3_mil_02",
-      "bg": "backgrounds/retreat_pass_1939.webp",
+      "bg": "backgrounds/retreat_pass_sept_1939.webp",
       "ambient": "audio/ambient_mountains.mp3",
       "text": "17 вересня. Від Червоної армії приходять листівки: «Солдати, вбивайте своїх офіцерів». Деякі солдати читають їх і довго дивляться на тебе.\nДо твого перевалу день ходу. За ним Угорщина, табір для інтернованих, а може, Франція й нова армія. Позаду совіти, а вони вже беруть офіцерів окремо від рядових.",
       "choices": [
@@ -4176,7 +4177,7 @@
           "result": [
             {
               "text": "Ви йдете на перевал гуськом, у тумані. Позаду лишається Польща, якої вже нема.",
-              "bg": "backgrounds/retreat_pass_1939.webp",
+              "bg": "backgrounds/retreat_pass_sept_1939.webp",
               "character": null
             }
           ]
@@ -4288,7 +4289,7 @@
     },
     {
       "id": "a3_mil_lina",
-      "bg": "backgrounds/field_hospital_1939.webp",
+      "bg": "backgrounds/church_ward_1939.webp",
       "ambient": "audio/ambient_battle.mp3",
       "speaker": "Ліна",
       "text": "Тебе приносять на шинелі: осколок у плечі, кров у чоботі. Шпиталь у костелі, ряди нош між лавками. Над тобою схиляється хтось у білому, і ти впізнаєш її раніше, ніж обличчя: по руках, що пахнуть карболкою.\n— Не ворушися, герою, — каже Ліна й не дає тобі побачити, що в неї тремтить підборіддя. — Ти завжди ліз туди, де стріляють.",
@@ -4307,7 +4308,7 @@
           "result": [
             {
               "text": "Ліна не забирає руки. Її пальці холодні, а твої гарячі.\n— Мовчи, — каже вона. — Береги сили.",
-              "character": "characters/lina.webp"
+              "character": "characters/lina_white_1939.webp"
             }
           ]
         },
@@ -4323,7 +4324,7 @@
           "result": [
             {
               "text": "— Подряпина, — кажеш ти.\n— Подряпина, — повторює Ліна й ріже тобі бинт. — Ну то й лежи зі своєю подряпиною.",
-              "character": "characters/lina.webp"
+              "character": "characters/lina_white_1939.webp"
             }
           ]
         },
@@ -4339,12 +4340,12 @@
           "result": [
             {
               "text": "Ліна дивиться на тебе довго.\n— Добре, — каже вона. — Спершу твоїх. Ти лежи.",
-              "character": "characters/lina.webp"
+              "character": "characters/lina_white_1939.webp"
             }
           ]
         }
       ],
-      "character": "characters/lina.webp",
+      "character": "characters/lina_white_1939.webp",
       "fx": "none"
     }
   ]
