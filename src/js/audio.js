@@ -8,16 +8,20 @@ const AMBIENT_VOL = 0.35;
 const AMB_HOLD = 7;        // сек: на вході в сцену звук місця повний, далі стишується до AMB_BED — не заважає читати
 const AMB_BED = 0.1;       // тихий фон до кінця сцени (рішення користувача 19.12: не глушити до нуля)
 const SFX_VOL = 0.45;
-const SFX_GAP = 4;         // сек: сюжетні звуки не накладаються один на одного
-const MOOD_VOL = 0.3;      // музика настрою тиха, фоном під читання
+const SFX_GAP = 1.5;       // сек: сюжетні звуки не налазять один на одного
+const MOOD_VOL = 0.35;     // музика настрою тиха, фоном під читання
+const TITLE_VOL = 0.6;     // тема заставки трохи гучніша, але без провалу після «Почати»
 const SFX = { click: 'audio/sfx_click.mp3', choice: 'audio/sfx_choice.mp3', page: 'audio/sfx_page.mp3', reveal: 'audio/sfx_reveal.mp3', ending: 'audio/sfx_ending.mp3', chapter: 'audio/sfx_chapter.mp3', cry: 'audio/sfx_cry.mp3',
   whistle: 'audio/sfx_whistle.mp3', siren: 'audio/sfx_siren.mp3', bell: 'audio/sfx_bell.mp3',
   clank: 'audio/sfx_clank.mp3', cry_church: 'audio/sfx_cry_church.mp3', carol: 'audio/sfx_carol.mp3' }; // carol — чекаємо справжній запис
 // Решта звуків: ключ = файл audio/sfx_<ключ>.mp3 (поки файлу нема — просто тиша).
 ['flag', 'rooster', 'explosion', 'shot', 'mg', 'cannon', 'plane', 'tank', 'engine', 'thunder', 'knock', 'dogs', 'applause', 'whisper', 'laugh', 'crowd', 'glass',
   'train', 'brakes', 'sleigh', 'horse', 'trembita', 'accordion', 'violin', 'orchestra', 'gramophone', 'radio', 'typewriter', 'telegraph', 'phone',
-  'clock', 'fire', 'axe', 'chalk', 'door_cell', 'cough', 'water', 'wind', 'pen', 'coins', 'steps', 'whistle_mil'].forEach((k) => { SFX[k] = `audio/sfx_${k}.mp3`; });
+  'clock', 'fire', 'axe', 'chalk', 'door_cell', 'cough', 'water', 'wind', 'pen', 'coins', 'steps', 'whistle_mil',
+  'whistle2', 'tinnitus', 'tram_bell', 'steam', 'boots', 'door', 'pour', 'crowd_cheer'].forEach((k) => { SFX[k] = `audio/sfx_${k}.mp3`; });
 const LOOPED = new Set(['click', 'choice', 'page', 'reveal', 'ending', 'chapter']); // ці вантажимо одразу, решту — коли знадобляться
+// Файли вирівняно до −18 LUFS (19.12). Гармата й вибух — майже самі баси, у динаміку телефона тихіші: трохи підсилюємо.
+const SFX_GAIN = { cannon: 1.4, explosion: 1.25 };
 
 // Три гучності: музика (тема заставки), ембієнт, ефекти. 0..1, зберігаються між запусками.
 const VOL_KEY = 'pereval_vol_v1';
@@ -25,7 +29,8 @@ const vol = (() => { try { return { music: 0.7, amb: 1, sfx: 1, ...JSON.parse(lo
 let busAmb = null;
 let busMusic = null;
 let busSfx = null;
-let music = null;          // { path, src?, gain? }
+let music = null;          // { path, src?, gain?, t0?, off? }
+const musicPos = new Map(); // path -> де урвався трек: при поверненні настрою музика йде далі, а не з початку
 let wantedMusic = null;
 
 let ctx = null;
@@ -82,7 +87,7 @@ function resume() {
     const path = ambient?.path ?? wanted;
     const mpath = music?.path ?? wantedMusic;
     try { ctx.close(); } catch {}
-    ctx = null; ambient = null; music = null; buffers.clear();
+    ctx = null; ambient = null; music = null; active.clear(); buffers.clear();
     wanted = path; wantedMusic = mpath;
     unlock(); // спрацює одразу або на наступному дотику
   }, 400);
@@ -159,6 +164,10 @@ export async function playAmbient(path) {
 export async function playMusic(path) {
   wantedMusic = path;
   if (!ctx || music?.path === path) return;
+  if (music?.src) {
+    const { loopStart: a, loopEnd: b } = music.src;
+    musicPos.set(music.path, a + ((music.off - a + ctx.currentTime - music.t0) % (b - a)));
+  }
   fadeOut(music);
   music = path ? { path } : null;
   if (!path) return;
@@ -168,12 +177,13 @@ export async function playMusic(path) {
   src.buffer = buf;
   src.loop = true;
   [src.loopStart, src.loopEnd] = trimSilence(buf);
+  const off = musicPos.get(path) ?? src.loopStart;
   const gain = ctx.createGain();
   gain.gain.setValueAtTime(0, ctx.currentTime);
-  gain.gain.linearRampToValueAtTime(path.includes('title') ? 1 : MOOD_VOL, ctx.currentTime + 2.5);
+  gain.gain.linearRampToValueAtTime(path.includes('title') ? TITLE_VOL : MOOD_VOL, ctx.currentTime + 2.5);
   src.connect(gain).connect(busMusic);
-  src.start(0, src.loopStart);
-  Object.assign(music, { src, gain });
+  src.start(0, off);
+  Object.assign(music, { src, gain, t0: ctx.currentTime, off });
 }
 
 export const volumes = () => ({ ...vol });
@@ -185,20 +195,60 @@ export function setVolume(k, v) {
 }
 
 let lastSfx = -99;
-export async function sfx(name) {
+const active = new Set(); // сюжетні звуки, що ще звучать: { src, gain, t }
+/** free — поза чергою (грім погоди не забирає місце в сюжетних звуків). */
+export async function sfx(name, free = false) {
   if (!ctx || muted || !SFX[name]) return;
-  if (!LOOPED.has(name)) {
+  const ui = LOOPED.has(name);
+  if (!ui && !free && ctx.currentTime - lastSfx < SFX_GAP) return;
+  const buf = await load(SFX[name]);
+  if (!buf) return;
+  if (!ui && !free) {
     if (ctx.currentTime - lastSfx < SFX_GAP) return;
     lastSfx = ctx.currentTime;
   }
-  const buf = await load(SFX[name]);
-  if (!buf) return;
   const src = ctx.createBufferSource();
   const gain = ctx.createGain();
-  gain.gain.value = LOOPED.has(name) ? SFX_VOL * 0.6 : SFX_VOL;
+  gain.gain.value = ui ? SFX_VOL * 0.6 : SFX_VOL * (SFX_GAIN[name] || 1);
   src.buffer = buf;
   src.connect(gain).connect(busSfx);
   src.start();
+  if (ui) return;
+  const item = { src, gain, t: ctx.currentTime };
+  active.add(item);
+  src.onended = () => active.delete(item);
+  duck(Math.min(buf.duration, 3));
+}
+
+/** Нова сцена: довгі хвости попередніх звуків (гармата, натовп, колядка) м'яко гасимо. */
+export function cutSfx() {
+  if (!ctx) return;
+  const t = ctx.currentTime;
+  for (const it of active) {
+    if (t - it.t < 1.2) continue; // щойно почався — це звук нової сцени або наслідку
+    it.gain.gain.cancelScheduledValues(t);
+    it.gain.gain.setValueAtTime(it.gain.gain.value, t);
+    it.gain.gain.linearRampToValueAtTime(0, t + 0.8);
+    it.src.stop(t + 0.85);
+    active.delete(it);
+  }
+}
+
+// Під сюжетним звуком музика на мить стишується, щоб тихі звуки (стук, машинка) не тонули.
+function duck(len) {
+  if (!music?.gain) return;
+  const g = music.gain.gain, t = ctx.currentTime, v = path => (path.includes('title') ? TITLE_VOL : MOOD_VOL);
+  const full = v(music.path);
+  g.cancelScheduledValues(t);
+  g.setValueAtTime(g.value, t);
+  g.linearRampToValueAtTime(full * 0.5, t + 0.15);
+  g.setValueAtTime(full * 0.5, t + 0.15 + len);
+  g.linearRampToValueAtTime(full, t + 1.5 + len);
+}
+
+/** Підвантажити звук наперед (сусідні сцени), щоб він не запізнювався на мобільному інтернеті. */
+export function preloadSfx(name) {
+  if (ctx && SFX[name]) load(SFX[name]);
 }
 
 export const isMuted = () => muted;

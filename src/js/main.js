@@ -2,7 +2,7 @@ import { CONFIG } from './config.js';
 import { loadManifest, getScene, actTitle, actEpigraph, newState, meetsRequires, isHidden, chanceOf, applyChoice, canChoose, redirectOf, fixState, choiceHints, professionLabel, statsMeta, endingsMeta, choiceRelations, relationsOf, endingHints, isCrowdBg } from './engine.js';
 import { initTelegram, haptic, hapticNote, HAPTIC_KEY, buyWithStars, testPayments, shareText, tg, isOwned, markOwned, restorePurchases } from './tg.js';
 import { icon } from './icons.js';
-import { initAudio, playAmbient, playMusic, volumes, setVolume, sfx, isMuted, toggleMuted } from './audio.js';
+import { initAudio, playAmbient, playMusic, volumes, setVolume, sfx, cutSfx, preloadSfx, isMuted, toggleMuted } from './audio.js';
 
 const $ = (id) => document.getElementById(id);
 const ROMAN = ['I', 'II', 'III', 'IV', 'V', 'VI'];
@@ -118,11 +118,17 @@ function renderStats(prev) {
   $('badge').innerHTML = prof + (state.iron ? '<span class="iron" title="Залізний режим">🔒</span>' : '') + (CONFIG.BETA ? '<span class="test">БЕТА</span>' : testPayments ? '<span class="test">TEST</span>' : '');
 }
 
-// Музика за настроєм: поле сцени `music` ("calm"|"tension"|"battle"|"sad"|"holiday"|null), інакше — за звуком місця.
-let lastAmb = null;
-const MOOD_BY_AMB = { home: 'calm', school: 'calm', station_1928: 'calm', mountains: 'calm', city: 'calm', office: 'calm', train: 'calm',
-  bells: 'holiday', battle: 'battle', hall: 'calm', tavern: 'calm', church: 'holiday', hospital: 'tension', night: 'calm', river: 'calm', fire: 'calm', prison: 'tension', station_war: 'tension', forest: 'tension', rain: 'sad', wind: 'sad' };
-const RURAL = new Set(['home', 'mountains', 'forest', 'fire', 'river', 'night', 'wind', 'rain', 'station_1928', 'bells']);
+// Музика за настроєм: поле сцени `music` ("calm"|"tension"|"battle"|"sad"|"holiday"|null — тиша), інакше — за звуком місця.
+// Сторінка pages може мати свій `music`, основний текст після прози — `textMusic`.
+// Останній звук місця живе в state.amb: переживає перезапуск, слоти й «Крок назад».
+const MOOD_BY_AMB = { home: 'calm', school: 'calm', station_1928: 'calm', mountains: 'calm', city: 'calm', office: 'tension', train: 'calm',
+  bells: 'calm', battle: 'battle', hall: 'calm', tavern: 'calm', church: 'calm', hospital: 'tension', night: 'calm', river: 'calm', fire: 'calm',
+  prison: 'tension', station_war: 'tension', forest: 'tension', rain: 'calm', wind: 'sad', tunnel: 'tension' };
+// Без джазу: село, гори, ліс, церква, школа, зали (іспити й суди), тунель.
+const RURAL = new Set(['home', 'mountains', 'forest', 'fire', 'river', 'night', 'wind', 'rain', 'station_1928', 'bells', 'church', 'school', 'hall', 'hospital', 'tunnel']);
+const ambKey = (a) => (a || '').replace(/^.*ambient_|\.mp3$/g, '');
+// Місто й установи після вересня 1939 — уже не джазовий Львів.
+const warYears = () => { const y = +((state.date || '').match(/19\d\d/) || [0])[0]; return y > 1939 || (y === 1939 && /вер|жовт|лист|груд|осін/i.test(state.date)); };
 const AMB_BY_BG = [
   [/exam_(hall|desk)|lecture_hall|anatomy_theatre|tactics_classroom|seminar_room|courtroom|people_court|closed_trial|tribunal_hall|village_court|prosvita_hall/, 'hall'],
   [/tavern|_cafe|cafe_|shapiro_tavern|jazz_lviv/, 'tavern'],
@@ -133,17 +139,18 @@ const AMB_BY_BG = [
   [/koliba|kolyba|stove_fire|upa_forest_camp|dugout|internment_xmas|stable_hussar/, 'fire'],
 ];
 const ambByBg = (bg = '') => { const m = AMB_BY_BG.find(([rx]) => rx.test(bg)); return m ? `audio/ambient_${m[1]}.mp3` : undefined; };
-function moodTrack(id, scene) {
-  let mood = scene.music;
+function moodTrack(id, scene, amb, music) {
+  let mood = music;
   if (mood === undefined) {
     if (endingsMeta()[id]) mood = 'sad';
     else if (/easter/.test(id)) mood = 'calm'; // Великдень — тихе фортепіано, не різдвяний «Щедрик»
     else if (/xmas|_ny|_x4\d/.test(id)) mood = 'holiday';
-    else mood = MOOD_BY_AMB[(lastAmb || '').replace(/^.*ambient_|\.mp3$/g, '')] || 'calm';
+    else mood = MOOD_BY_AMB[ambKey(amb)] || 'calm';
   }
   // Село, гори, ліс: замість міського джазу — скрипка/фортепіано (calm) і віолончель (tension).
-  // Тиша (ambient null) теж без джазу.
-  if ((mood === 'calm' || mood === 'tension') && (!lastAmb || RURAL.has(lastAmb.replace(/^.*ambient_|\.mp3$/g, '')))) mood += '_rural';
+  // Тиша (ambient null) теж без джазу; місто воєнних років — теж.
+  const k = ambKey(amb);
+  if ((mood === 'calm' || mood === 'tension') && (!k || RURAL.has(k) || (mood === 'calm' && k !== 'tavern' && warYears()))) mood += '_rural';
   return mood ? `audio/music_${mood}.mp3` : null;
 }
 
@@ -161,11 +168,13 @@ function preloadImg(src) {
 function preloadScene(id, deep) {
   getScene(id).then((s) => {
     preloadImg(s.bg); preloadImg(s.textBg); preloadImg(s.character);
+    [s.sfx, s.textSfx, ...(s.pages || []).map((p) => p?.sfx)].forEach((k) => k && preloadSfx(k));
     if (deep) (s.redirect || []).forEach((r) => preloadScene(r.to, false));
   }).catch(() => {});
 }
 function preloadNext(scene) {
   const ids = new Set((scene.choices || []).flatMap((c) => [c.nextSceneId, c.chance?.fail]).filter((x) => x && x !== 'END' && x !== 'RETURN'));
+  (scene.choices || []).forEach((c) => (c.result || []).forEach((l) => l?.sfx && preloadSfx(l.sfx)));
   const go = () => ids.forEach((id) => preloadScene(id, true));
   if ('requestIdleCallback' in window) requestIdleCallback(go, { timeout: 1500 }); else setTimeout(go, 800);
 }
@@ -247,7 +256,7 @@ function particles(canvas, kind) {
   const ps = Array.from({ length: n }, () => ({ x: Math.random() * w, y: Math.random() * h, r: Math.random() * 2 + .5, s: Math.random() * .7 + .3, d: Math.random() * 6.28, c: LEAF[Math.floor(Math.random() * 4)] }));
   // Гроза: блискавка зі спалахом і громом раз на 7–16 секунд.
   let thunder = 0;
-  const strike = () => { thunder = setTimeout(() => { hit('flash'); setTimeout(() => sfx('thunder'), 300 + Math.random() * 900); strike(); }, 7000 + Math.random() * 9000); };
+  const strike = () => { thunder = setTimeout(() => { hit('flash'); setTimeout(() => sfx('thunder', true), 300 + Math.random() * 900); strike(); }, 7000 + Math.random() * 9000); };
   if (kind === 'storm') strike();
   (function tick() {
     ctx.clearRect(0, 0, w, h);
@@ -358,13 +367,21 @@ async function show(id, prevStats, intro = false) {
   const pg = reading ? pageList[state.page] : null;
   const pgAmb = pageList.slice(0, reading ? state.page + 1 : pageList.length).filter((p) => typeof p === 'object' && 'ambient' in p).pop();
   const amb = pgAmb ? pgAmb.ambient : scene.ambient;
-  if (amb !== undefined) lastAmb = amb;
+  if (amb !== undefined) state.amb = amb;
   // Без поля ambient звук місця підбирається за фоном (зала, корчма, шпиталь…), інакше — останній заданий.
-  playAmbient(amb !== undefined ? amb : (ambByBg(bgNow) || lastAmb));
-  playMusic(moodTrack(id, scene));
-  if (pg?.sfx) setTimeout(() => sfx(pg.sfx), 700);
-  else if (scene.sfx && entering && state.page === 0) setTimeout(() => sfx(scene.sfx), 700); // звук сцени — лише при вході в неї
-  else if (scene.textSfx && !reading && !entering) setTimeout(() => sfx(scene.textSfx), 500); // звук основного тексту після прози
+  const ambNow = amb !== undefined ? amb : (ambByBg(bgNow) || state.amb || null);
+  playAmbient(ambNow);
+  // Музика: сторінка > основний текст (textMusic) > сцена.
+  const pgMus = upto.filter((x) => 'music' in x).pop();
+  const mus = !reading && 'textMusic' in scene ? scene.textMusic : pgMus ? pgMus.music : scene.music;
+  playMusic(moodTrack(id, scene, ambNow, mus));
+  if (entering) cutSfx();
+  // Звуки: сцени (на вході), сторінки, основного тексту. Якщо їх кілька поспіль — по черзі, а не «перший з'їдає решту».
+  const queue = [];
+  if (entering && state.page === 0 && scene.sfx) queue.push(scene.sfx);
+  if (pg?.sfx) queue.push(pg.sfx);
+  if (scene.textSfx && !reading && (!entering || !pages.length)) queue.push(scene.textSfx);
+  queue.forEach((k, i) => setTimeout(() => sfx(k), (i ? 500 : 700) + i * 1600));
   if (scene.date) { state.date = scene.date; save(); }
   $('date').textContent = state.date || '';
   document.body.dataset.season = seasonOf(state.date);
