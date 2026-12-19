@@ -13,7 +13,7 @@ const MOOD_VOL = 0.35;     // музика настрою тиха, фоном �
 const TITLE_VOL = 0.6;     // тема заставки трохи гучніша, але без провалу після «Почати»
 const SFX = { click: 'audio/sfx_click.mp3', choice: 'audio/sfx_choice.mp3', page: 'audio/sfx_page.mp3', reveal: 'audio/sfx_reveal.mp3', ending: 'audio/sfx_ending.mp3', chapter: 'audio/sfx_chapter.mp3', cry: 'audio/sfx_cry.mp3',
   whistle: 'audio/sfx_whistle.mp3', siren: 'audio/sfx_siren.mp3', bell: 'audio/sfx_bell.mp3',
-  clank: 'audio/sfx_clank.mp3', cry_church: 'audio/sfx_cry_church.mp3', carol: 'audio/sfx_carol.mp3' }; // carol — чекаємо справжній запис
+  clank: 'audio/sfx_clank.mp3', cry_church: 'audio/sfx_cry_church.mp3', carol: 'audio/sfx_carol.mp3' };
 // Решта звуків: ключ = файл audio/sfx_<ключ>.mp3 (поки файлу нема — просто тиша).
 ['flag', 'rooster', 'explosion', 'shot', 'mg', 'cannon', 'plane', 'tank', 'engine', 'thunder', 'knock', 'dogs', 'applause', 'whisper', 'laugh', 'crowd', 'glass',
   'train', 'brakes', 'sleigh', 'horse', 'trembita', 'accordion', 'violin', 'orchestra', 'gramophone', 'radio', 'typewriter', 'telegraph', 'phone',
@@ -21,7 +21,7 @@ const SFX = { click: 'audio/sfx_click.mp3', choice: 'audio/sfx_choice.mp3', page
   'whistle2', 'tinnitus', 'tram_bell', 'steam', 'boots', 'door', 'pour', 'crowd_cheer', 'lash', 'bullets', 'piano2'].forEach((k) => { SFX[k] = `audio/sfx_${k}.mp3`; });
 const LOOPED = new Set(['click', 'choice', 'page', 'reveal', 'ending', 'chapter']); // ці вантажимо одразу, решту — коли знадобляться
 // Файли вирівняно до −18 LUFS (19.12). Гармата й вибух — майже самі баси, у динаміку телефона тихіші: трохи підсилюємо.
-const SFX_GAIN = { cannon: 1.4, explosion: 1.25 };
+const SFX_GAIN = { cannon: 1.15, explosion: 1.1 };
 
 // Три гучності: музика (тема заставки), ембієнт, ефекти. 0..1, зберігаються між запусками.
 const VOL_KEY = 'pereval_vol_v1';
