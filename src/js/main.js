@@ -137,11 +137,13 @@ function moodTrack(id, scene) {
   let mood = scene.music;
   if (mood === undefined) {
     if (endingsMeta()[id]) mood = 'sad';
-    else if (/xmas|_ny|easter|_x4\d/.test(id)) mood = 'holiday';
+    else if (/easter/.test(id)) mood = 'calm'; // Великдень — тихе фортепіано, не різдвяний «Щедрик»
+    else if (/xmas|_ny|_x4\d/.test(id)) mood = 'holiday';
     else mood = MOOD_BY_AMB[(lastAmb || '').replace(/^.*ambient_|\.mp3$/g, '')] || 'calm';
   }
   // Село, гори, ліс: замість міського джазу — скрипка/фортепіано (calm) і віолончель (tension).
-  if ((mood === 'calm' || mood === 'tension') && RURAL.has((lastAmb || '').replace(/^.*ambient_|\.mp3$/g, ''))) mood += '_rural';
+  // Тиша (ambient null) теж без джазу.
+  if ((mood === 'calm' || mood === 'tension') && (!lastAmb || RURAL.has(lastAmb.replace(/^.*ambient_|\.mp3$/g, '')))) mood += '_rural';
   return mood ? `audio/music_${mood}.mp3` : null;
 }
 
@@ -220,7 +222,7 @@ function setFx(fx, bg = '') {
   let kind = Array.isArray(fx) ? fx[0] : fx;
   // Приміщення з «winter» у назві (кухня, кімната, вагон) — без снігу на екрані.
   if (kind === undefined && /attic|kitchen|room|carriage/.test(bg || '')) kind = null;
-  if (kind === undefined) kind = /blizzard|snowdrift/.test(bg || '') ? 'blizzard' : /winter|snow|zamet|frost/.test(bg || '') ? 'snow' : /storm/.test(bg || '') ? 'storm' : /rain/.test(bg || '') ? 'rain' : /autumn/.test(bg || '') ? 'leaves' : null;
+  if (kind === undefined) kind = /blizzard|snowdrift/.test(bg || '') ? 'blizzard' : /winter|snow|zamet|frost/.test(bg || '') ? 'snow' : /storm/.test(bg || '') ? 'storm' : /(^|[/_])rain/.test(bg || '') ? 'rain' : /autumn/.test(bg || '') ? 'leaves' : null;
   if (kind === 'none') kind = null;
   if (kind === fxKind) return;
   fxKind = kind;
