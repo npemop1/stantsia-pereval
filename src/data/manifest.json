@@ -168,7 +168,7 @@
     "pd:epilogue_1991:end_flag": "Прапор на гаку",
     "pd:epilogue_1991:end_names": "Імена",
     "pd:epilogue_1991:end_quiet": "Цієї ночі колія нічого не бере",
-    "pd:epilogue_1991:k03": "Четвертий почерк",
+    "pd:epilogue_1991:k03": "П'ятий почерк",
     "pd:epilogue_1991:c30": "Ще один о п'ятій"
   },
   "relations": {
@@ -177,6 +177,7 @@
       "love": "lina_love",
       "flags": {
         "lina_met": 1,
+        "met_lina_war": 1,
         "lina_close": 2,
         "lina_kiss": 1,
         "lina_love": 2,
@@ -304,6 +305,7 @@
     "hannusia": {
       "name": "Ганнуся",
       "flags": {
+        "hannusia_risk": -1,
         "hannusia_close": 2,
         "hannusia_study": 1,
         "hannusia_home": 3,
@@ -632,6 +634,17 @@
     "pd:epilogue_1991:c30": "Епілог «1991»: дочитати будь-який фінал до кінця й заглянути на двадцять три роки вперед"
   },
   "crowdBg": [
+    "platform_couple_2022",
+    "maidan_barrel_2014",
+    "bus_paz_1991",
+    "evacuation_platform_2022",
+    "sequel_teaser",
+    "shed_night_1939",
+    "victory_station_1945",
+    "wedding_polonyna_1945",
+    "upa_forest_camp_1943",
+    "jb_ravine_night_1944",
+    "dp_camp_1945",
     "forester_hut_arrest_1934",
     "trench_night_dark_1939",
     "school_ward_1939",
