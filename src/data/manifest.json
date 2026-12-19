@@ -177,6 +177,7 @@
       "love": "lina_love",
       "flags": {
         "lina_met": 1,
+        "met_lina_war": 1,
         "lina_close": 2,
         "lina_kiss": 1,
         "lina_love": 2,
@@ -304,6 +305,7 @@
     "hannusia": {
       "name": "Ганнуся",
       "flags": {
+        "hannusia_risk": -1,
         "hannusia_close": 2,
         "hannusia_study": 1,
         "hannusia_home": 3,
