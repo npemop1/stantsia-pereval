@@ -49,7 +49,7 @@
           "result": [
             {
               "text": "На станції біля дошки юрба. Списки ще пахнуть клеєм. Ти шукаєш своє прізвище й боїшся його знайти.",
-              "bg": "backgrounds/assembly_point_1939.webp",
+              "bg": "backgrounds/station_lists_1944.webp",
               "character": null,
               "sfx": "crowd"
             }
@@ -118,7 +118,7 @@
       "id": "a6_sedov",
       "date": "Серпень 1944",
       "bg": "backgrounds/military_prosecutor_1944.webp",
-      "character": "characters/sedov.webp",
+      "character": "characters/sedov_1944.webp",
       "speaker": "Сєдов",
       "ambient": "audio/ambient_office.mp3",
       "pages": [
@@ -154,7 +154,7 @@
             ]
           },
           "bg": "backgrounds/father_notebook.webp",
-          "character": "characters/sedov.webp"
+          "character": "characters/sedov_1944.webp"
         },
         {
           "text": "Він питає про майора Сабо. Знає, що ти з ним говорив, знає навіть, скільки разів.",
@@ -193,7 +193,7 @@
           "result": [
             {
               "text": "Сєдов задоволено киває.\n— Трибунал. Ти ж юрист. Тепер побачиш, як судять по-справжньому.",
-              "character": "characters/sedov.webp"
+              "character": "characters/sedov_1944.webp"
             }
           ]
         },
@@ -219,7 +219,7 @@
           "result": [
             {
               "text": "Сєдов гортає теку.\n— Прокурором, — повторює він. — Ну, буде тобі робота. Повно роботи.",
-              "character": "characters/sedov.webp"
+              "character": "characters/sedov_1944.webp"
             }
           ],
           "currency": {
@@ -249,7 +249,7 @@
           "result": [
             {
               "text": "Сєдов сміється.\n— Захист. Для протоколу. Ну, хай буде для протоколу.",
-              "character": "characters/sedov.webp"
+              "character": "characters/sedov_1944.webp"
             }
           ],
           "currency": {
@@ -278,7 +278,7 @@
           "result": [
             {
               "text": "Сєдов киває.\n— Шпиталь. Добре. Лікарі нам потрібні. Живі лікарі.",
-              "character": "characters/sedov.webp"
+              "character": "characters/sedov_1944.webp"
             }
           ]
         },
@@ -308,7 +308,7 @@
           "result": [
             {
               "text": "Сєдов дивиться на тебе довго.\n— Офіцером, — каже він. — Ну, подивимось, чий ти офіцер.",
-              "character": "characters/sedov.webp"
+              "character": "characters/sedov_1944.webp"
             }
           ]
         },
@@ -325,7 +325,7 @@
           "result": [
             {
               "text": "— Як усі, — повторює Сєдов і записує. — Ну, всі в нас тепер під підозрою.",
-              "character": "characters/sedov.webp"
+              "character": "characters/sedov_1944.webp"
             }
           ]
         },
@@ -343,7 +343,7 @@
           "result": [
             {
               "text": "Ти мовчиш. Сєдов теж. Тоді він розкладає фотографії, одну за одною, як пасьянс.",
-              "character": "characters/sedov.webp"
+              "character": "characters/sedov_1944.webp"
             }
           ]
         }
@@ -839,7 +839,8 @@
           "result": [
             {
               "text": "Ти стаєш між жінками в чорному. Хтось подає тобі свічку.",
-              "character": null
+              "character": null,
+              "bg": "backgrounds/church_funeral_day_1944.webp"
             }
           ],
           "failFlags": []
@@ -1025,7 +1026,7 @@
               "hid_church"
             ]
           },
-          "bg": "backgrounds/church_cemetery.webp"
+          "bg": "backgrounds/church_funeral_day_1944.webp"
         },
         {
           "text": "Вода така холодна, що через хвилину ти вже не відчуваєш ні ніг, ні рук, ні страху. Чоботи стоять над тобою на березі, і хтось мочиться у воду, лається й іде геть. Ти вилазиш, коли вже сутеніє, і повзеш додому, і одяг на тобі замерзає, як бляха.",
@@ -2050,7 +2051,7 @@
       "id": "a6_law_02w",
       "date": "Грудень 1944",
       "bg": "backgrounds/pereval_winter_night.webp",
-      "character": "characters/sedov.webp",
+      "character": "characters/sedov_1944.webp",
       "speaker": "Сєдов",
       "ambient": "audio/ambient_prison.mp3",
       "text": "Увечері ти довго миєш руки під колонкою на подвір'ї. Вода крижана, від неї ломить пальці, і це добре, бо хоч щось болить по-справжньому.\nСєдов виходить на ґанок покурити.\n— Звикнеш, — каже він. — Я звик. Знаєш, коли перестаєш рахувати? Після тисячі. До тисячі рахуєш, а потім ні.",
@@ -2733,7 +2734,7 @@
           "result": [
             {
               "text": "Ти підписуєш дванадцять разів. Сєдов дякує й іде. Полуторка гуде на подвір'ї до ранку.",
-              "character": "characters/sedov.webp",
+              "character": "characters/sedov_1944.webp",
               "sfx": "pen"
             },
             {
@@ -2786,7 +2787,7 @@
           "result": [
             {
               "text": "Сєдов дивиться на тебе довго.\n— Пишіть, що бачите, — повторює він. — Ну, тоді бачте уважно.",
-              "character": "characters/sedov.webp"
+              "character": "characters/sedov_1944.webp"
             },
             {
               "text": "Уранці ширма в третьому класі порожня. Уночі жінка з полонини забрала «Петренка» на возі під сіном. Через місяць вона приносить тобі глечик масла й нічого не пояснює. Ти й не питаєш."
@@ -3811,7 +3812,7 @@
               "father_dead"
             ]
           },
-          "bg": "backgrounds/haivky_spring_1941.webp"
+          "bg": "backgrounds/pereval_street_may_1945.webp"
         },
         {
           "text": "Батько виходить на ґанок у чистій сорочці, з ліхтарем, хоча вже світло, і вперше на твоїй пам'яті не йде на зміну. Просто сидить і слухає, як гудуть паровози.",
@@ -3821,7 +3822,7 @@
               "cellar44"
             ]
           },
-          "bg": "backgrounds/haivky_spring_1941.webp"
+          "bg": "backgrounds/pereval_street_may_1945.webp"
         },
         {
           "text": "Увечері ти йдеш на запасну колію. Вагона «Kaschau» вже нема, його ще в сорок другому розібрали на дрова. Але земля та сама. Бляшанка заіржавіла, і кришку ти віддираєш цвяхом.\nВовчий зуб. Олов'яний улан, уже без голови. Петрусів ґудзик. Твоя річ. І Лінин папірець, складений учетверо. Ти розгортаєш його вперше за шістнадцять років. Дитячим почерком, з помилкою:\n«Хто це читає, той живий. Не сердься на тих, хто ні».",
@@ -3971,7 +3972,7 @@
           "result": [
             {
               "text": "Сєдов бере зошит і гортає його, задоволено мугикаючи.",
-              "character": "characters/sedov.webp"
+              "character": "characters/sedov_1944.webp"
             }
           ]
         },
@@ -4076,7 +4077,7 @@
       "id": "a6_book_nkvd",
       "date": "Літо 1945",
       "bg": "backgrounds/soviet_office_1940.webp",
-      "character": "characters/sedov.webp",
+      "character": "characters/sedov_1944.webp",
       "speaker": "Сєдов",
       "ambient": "audio/ambient_office.mp3",
       "pages": [
@@ -4105,7 +4106,7 @@
           "result": [
             {
               "text": "Ти читаєш правду. Сєдов записує, кивнувши.",
-              "character": "characters/sedov.webp"
+              "character": "characters/sedov_1944.webp"
             }
           ]
         },
@@ -4128,7 +4129,7 @@
           "result": [
             {
               "text": "Ти читаєш імена мертвих, рівно, як молитву.",
-              "character": "characters/sedov.webp"
+              "character": "characters/sedov_1944.webp"
             }
           ],
           "failFlags": []
@@ -4142,7 +4143,7 @@
           "result": [
             {
               "text": "Ти дивишся Сєдову в очі. Він дивиться в твої. Хтось має моргнути першим.",
-              "character": "characters/sedov.webp"
+              "character": "characters/sedov_1944.webp"
             }
           ]
         }
@@ -4975,7 +4976,7 @@
         },
         {
           "text": "Під справою записка, хімічним олівцем, рукою Сєдова: «Гриценко наш. Обвинувачення зняти. С.»",
-          "character": "characters/sedov.webp"
+          "character": "characters/sedov_1944.webp"
         },
         {
           "text": "Ти пам'ятаєш, як він тримав тебе в борг з сорок першого. Він теж пам'ятає. Сидить на лаві, наче на пероні, й дивиться на тебе з тою самою лагідністю.",
@@ -5073,7 +5074,7 @@
       "id": "a6_jud_01",
       "date": "Березень 1945",
       "bg": "backgrounds/military_prosecutor_1944.webp",
-      "character": "characters/sedov.webp",
+      "character": "characters/sedov_1944.webp",
       "speaker": "Сєдов",
       "ambient": "audio/ambient_office.mp3",
       "redirect": [
@@ -5103,7 +5104,7 @@
           "result": [
             {
               "text": "Сєдов сміється.\n— Не брав. Ну-ну.",
-              "character": "characters/sedov.webp"
+              "character": "characters/sedov_1944.webp"
             }
           ]
         },
@@ -5120,7 +5121,7 @@
           "result": [
             {
               "text": "Ти п'єш мовчки. Сєдов задоволено киває.",
-              "character": "characters/sedov.webp"
+              "character": "characters/sedov_1944.webp"
             }
           ]
         }
@@ -5130,7 +5131,7 @@
     {
       "id": "a6_jud_01g",
       "bg": "backgrounds/military_prosecutor_1944.webp",
-      "character": "characters/sedov.webp",
+      "character": "characters/sedov_1944.webp",
       "speaker": "Сєдов",
       "text": "Сєдов розкриває теку й читає вголос, як меню в ресторані:\n— Конверт від Вітюка, сороковий рік. Коробочка від пані Абрагамович. Застави з сейфа. Сало й злоті від Гуцуляка. Ліщук, Ріхтер. Весілля, і там примудрився. — Він закриває теку. — Знаєш, я тебе не осуджую. Я тебе ціную. Людина, яка бере, — це людина, яку можна взяти. Тепер ти мій, суддя. Цілком.",
       "choices": [
@@ -5149,7 +5150,7 @@
           "result": [
             {
               "text": "Сєдов кладе на стіл нову теку.\n— Почнемо з цього, — каже він.",
-              "character": "characters/sedov.webp"
+              "character": "characters/sedov_1944.webp"
             }
           ]
         },
@@ -5167,7 +5168,7 @@
           "result": [
             {
               "text": "Сєдов довго мовчить. Тоді закриває теку.\n— Судити, — повторює він. — Ні. Ти мені потрібен живий.",
-              "character": "characters/sedov.webp"
+              "character": "characters/sedov_1944.webp"
             }
           ]
         }
@@ -5244,7 +5245,7 @@
       "id": "a6_jud_03",
       "date": "Травень 1945",
       "bg": "backgrounds/easter_1945_dawn.webp",
-      "character": "characters/vanya.webp",
+      "character": "characters/vanya_1945.webp",
       "speaker": "Ваня",
       "ambient": "audio/ambient_bells.mp3",
       "pages": [
@@ -5277,7 +5278,7 @@
           "result": [
             {
               "text": "Ти благословляєш. Мама плаче, а Ганнуся сміється крізь сльози. Ваня цілує тобі руку, і ти не встигаєш її висмикнути.",
-              "character": "characters/vanya.webp",
+              "character": "characters/vanya_1945.webp",
               "sfx": "cough"
             }
           ]
@@ -5295,7 +5296,7 @@
           "result": [
             {
               "text": "Ганнуся встає й виходить. Ваня стоїть, крутячи пілотку в руках.",
-              "character": "characters/vanya.webp"
+              "character": "characters/vanya_1945.webp"
             }
           ]
         },
@@ -5556,7 +5557,7 @@
       "id": "a6_mx_oles",
       "date": "Лютий 1945",
       "bg": "backgrounds/night_kitchen_1942.webp",
-      "character": "characters/oles.webp",
+      "character": "characters/oles_1945.webp",
       "speaker": "Олесь",
       "ambient": "audio/ambient_home.mp3",
       "pages": [
@@ -5567,7 +5568,7 @@
         },
         {
           "text": "Олесь Дуб. У кожусі, з автоматом під полою, з обмороженими пальцями. Сотня, у якій він був, наскочила на облаву під Сколе, з шістдесяти лишилося дев'ятеро. Він ішов дві доби по снігу, і йти йому більше нікуди, крім як до тебе, бо ти єдиний, кого він тут знає.",
-          "character": "characters/oles.webp"
+          "character": "characters/oles_1945.webp"
         },
         {
           "text": "А в тебе на вішаку висить шинель із радянськими погонами. Він бачить її першою.",
@@ -5597,7 +5598,7 @@
             {
               "text": "Олесь лізе на горище. Мама приносить гусячого жиру для рук.",
               "bg": "backgrounds/attic_1939.webp",
-              "character": "characters/oles.webp"
+              "character": "characters/oles_1945.webp"
             }
           ]
         },
@@ -5615,7 +5616,7 @@
           "result": [
             {
               "text": "Олесь бере онучі й хліб, і йде до тунелю, озираючись.",
-              "character": "characters/oles.webp"
+              "character": "characters/oles_1945.webp"
             }
           ]
         },
@@ -5632,7 +5633,7 @@
           "result": [
             {
               "text": "Олесь довго дивиться на тебе.\n— Поручишся, — повторює він. — А хто поручиться за тебе?",
-              "character": "characters/oles.webp"
+              "character": "characters/oles_1945.webp"
             }
           ]
         },
@@ -5656,14 +5657,14 @@
           "result": [
             {
               "text": "Олесь гладить «Сокола», як коня.\n— Забираю, — каже він. — Як обіцяв.",
-              "character": "characters/oles.webp",
+              "character": "characters/oles_1945.webp",
               "bg": "backgrounds/shed_night_1939.webp"
             }
           ]
         }
       ],
       "textBg": "backgrounds/night_kitchen_1942.webp",
-      "textCharacter": "characters/oles.webp"
+      "textCharacter": "characters/oles_1945.webp"
     },
     {
       "id": "a6_ms_01",

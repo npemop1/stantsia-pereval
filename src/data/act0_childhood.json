@@ -12,7 +12,7 @@
         {
           "text": "Осінь 1926-го. Тобі десять, і батько вперше бере тебе на зміну.\nМама будить о пів на п'яту, ще затемна, загортає в полотнину хліб із салом і довго зав'язує тобі шалик, ніби ти їдеш до Америки, а не на станцію за двісті кроків.\nНадворі пахне мокрим листям, мазутом і димом з депо. Цей запах ти потім упізнаватимеш усе життя, навіть у Львові, навіть у таборі, навіть уві сні.",
           "bg": "backgrounds/home_kitchen_1926.webp",
-          "character": "characters/mother.webp",
+          "character": "characters/mother_1926.webp",
           "ambient": "audio/ambient_home.mp3"
         }
       ],
@@ -158,7 +158,7 @@
         }
       ],
       "ambient": "audio/ambient_home.mp3",
-      "character": "characters/mother.webp",
+      "character": "characters/mother_1926.webp",
       "textSfx": "coins"
     },
     {
@@ -354,14 +354,14 @@
     {
       "id": "a0_xh",
       "date": "Святвечір, січень 1927",
-      "bg": "backgrounds/christmas_supper_1926.webp",
+      "bg": "backgrounds/christmas_supper_four_1927.webp",
       "ambient": "audio/ambient_home.mp3",
       "music": "holiday",
       "fx": "none",
       "pages": [
         {
           "text": "Святвечір у Мельничуків починається з батька. Він заходить з морозу з дідухом у руках, великим, як сніп, і каже з порога те, що казав його батько й дід:\n— Добрий вечір, з Святим Вечором!\nМама відповідає з печі, і дідух ставлять на покуті, під образи. Під обрус кладуть сіно, а під стіл часник і сокиру, щоб ноги були міцні, як залізо.",
-          "bg": "backgrounds/christmas_supper_1926.webp",
+          "bg": "backgrounds/christmas_supper_four_1927.webp",
           "character": "characters/father_switchman.webp",
           "sfx": "axe"
         },
@@ -372,8 +372,8 @@
         },
         {
           "text": "Першу ложку куті батько підкидає до стелі. Скільки зерен прилипне, стільки буде роїв у пасіці, якої у вас нема.\nМама ставить зайву миску з ложкою. Для тих, кого нема за столом. Ти знаєш: для діда Івана, і для двох маминих братів, що не вернулися з тієї війни, і ще для когось, про кого мама ніколи не каже.",
-          "bg": "backgrounds/christmas_supper_1926.webp",
-          "character": "characters/mother.webp"
+          "bg": "backgrounds/christmas_supper_four_1927.webp",
+          "character": "characters/mother_1926.webp"
         },
         {
           "text": "Ви тільки доїдаєте узвар, коли під вікном рипить сніг і хтось низьким голосом питає дозволу колядувати.\nКолядники. Не діти, а дядьки з горішнього кута, четверо, з довгими вусами в інеї. Попереду старий Гнатюк, у якого голос, як дзвін у Стрию.",
@@ -398,7 +398,7 @@
           "result": [
             {
               "text": "Дядьки тупають на порозі, обтрушують сніг з постолів і сідають до столу, займаючи всю лаву. Мама виносить усе, що лишилось, і ще трохи того, що мало бути на Різдво.\nГнатюк п'є батькову сливовицю, хвалить, і до півночі вони з батьком співають старих колядок, яких ти ніколи не чув. Одну, про трьох царів і чорну кобилу, ти запам'ятовуєш назавжди.",
-              "bg": "backgrounds/christmas_supper_1926.webp",
+              "bg": "backgrounds/christmas_supper_four_1927.webp",
               "character": "characters/father_switchman.webp",
               "sfx": "carol",
               "fx": "none"
@@ -443,7 +443,7 @@
         }
       ],
       "textSfx": "carol",
-      "textBg": "backgrounds/christmas_supper_1926.webp"
+      "textBg": "backgrounds/christmas_supper_four_1927.webp"
     },
     {
       "id": "a0_x02",
@@ -529,7 +529,7 @@
               "goldman_carol"
             ]
           },
-          "bg": "backgrounds/carolers_goldman_porch_1926.webp",
+          "bg": "backgrounds/carolers_goldman_porch_1927.webp",
           "fx": "snow"
         },
         {
@@ -539,7 +539,7 @@
               "lina_wave"
             ]
           },
-          "bg": "backgrounds/carolers_goldman_porch_1926.webp",
+          "bg": "backgrounds/carolers_goldman_porch_1927.webp",
           "fx": "snow"
         }
       ],
@@ -634,7 +634,7 @@
           "result": [
             {
               "text": "Ліхтар зникає за поворотом, а ти стоїш біля шибки, поки не замерзають ноги. Вертається батько перед світанком, сам. Вішає кожух, довго миє руки, наче в нього на руках щось, що не відмивається.",
-              "bg": "backgrounds/home_kitchen_1926.webp"
+              "bg": "backgrounds/home_room_night_1927.webp"
             }
           ]
         },
@@ -647,8 +647,8 @@
           "result": [
             {
               "text": "Мама прокидається одразу, наче й не спала. Дивиться у вікно, на ліхтар, і каже тільки:\n— Лягай. Нічого ти не бачив.\nА сама до ранку сидить біля вікна, перебираючи вервицю.",
-              "bg": "backgrounds/home_kitchen_1926.webp",
-              "character": "characters/mother.webp"
+              "bg": "backgrounds/home_room_night_1927.webp",
+              "character": "characters/mother_1926.webp"
             }
           ]
         },
@@ -729,7 +729,7 @@
       "date": "Квітень 1927",
       "bg": "backgrounds/home_kitchen_1926.webp",
       "ambient": null,
-      "character": "characters/hrytsenko.webp",
+      "character": "characters/hrytsenko_1927.webp",
       "pages": [
         {
           "text": "Квітень 1927-го. Через три тижні після тієї ночі біля тунелю в двері грюкають так, що дзеленчать шибки. Ганнуся, на диво, спить.\nНа порозі постерунковий Возняк, вусатий, у мокрій пелерині, а з ним писар з гміни Василь Гриценко. Молодий, худий, у начищених чоботях. Кажуть, чистить він їх сам і щодня.",
@@ -789,7 +789,7 @@
     {
       "id": "a0_f02",
       "bg": "backgrounds/home_kitchen_1926.webp",
-      "character": "characters/hrytsenko.webp",
+      "character": "characters/hrytsenko_1927.webp",
       "speaker": "Гриценко",
       "text": "Гриценко присідає перед тобою навпочіпки, так що ваші очі на одному рівні. Від нього пахне ваксою і м'ятними цукерками.\n— А ти, малий, бачив, куди тато ходить уночі? — питає він лагідно, майже по-дружньому. — Діти ж не брешуть, правда?\nМама за його спиною перестає дихати.",
       "choices": [
@@ -802,7 +802,7 @@
           "result": [
             {
               "text": "Гриценко усміхається, ніби почув саме те, що хотів.\n— На стрілку. Молодець. Добрий син.\nВін підводиться й більше тебе не питає. Але щось записує в книжечку.",
-              "character": "characters/hrytsenko.webp"
+              "character": "characters/hrytsenko_1927.webp"
             }
           ]
         },
@@ -825,7 +825,7 @@
           "result": [
             {
               "text": "Возняк з кухні гигоче. Гриценко дивиться на свій чобіт, повільно, тоді на тебе. Витирає чобіт об мамин половик.\n— Гострий, — каже він. — Гострі довго не служать.",
-              "character": "characters/hrytsenko.webp"
+              "character": "characters/hrytsenko_1927.webp"
             }
           ]
         }
@@ -1108,7 +1108,7 @@
               "stayed_watch"
             ]
           },
-          "character": "characters/hrytsenko.webp",
+          "character": "characters/hrytsenko_1927.webp",
           "bg": "backgrounds/shapiro_room_1927.webp"
         },
         {
@@ -1119,7 +1119,7 @@
               "stayed_watch"
             ]
           },
-          "character": "characters/hrytsenko.webp",
+          "character": "characters/hrytsenko_1927.webp",
           "bg": "backgrounds/shapiro_room_1927.webp"
         },
         {
@@ -1149,7 +1149,7 @@
               "saw_murder"
             ]
           },
-          "character": "characters/hrytsenko.webp"
+          "character": "characters/hrytsenko_1927.webp"
         }
       ],
       "text": "Ти знаєш, де дід Юра був тієї ночі. Тієї серпневої ночі ти знову бачив з вікна, як батьків ліхтар пішов угору, до тупика, і дід поруч, у кептарі, з мішком. Вернулися вони перед світанком. Якщо Юра скаже правду, він видасть тунель. Тому Юра мовчить.\nБатько теж мовчить. Тільки курить на ґанку, і сірники в нього ламаються.",
@@ -1199,7 +1199,7 @@
           "result": [
             {
               "text": "Ти йдеш через усю станцію до кабінету начальника. Секретар пропускає тебе без питань: син стрілочника, мабуть, батько послав.",
-              "bg": "backgrounds/stationmaster_office_1927.webp",
+              "bg": "backgrounds/stationmaster_office_summer_1927.webp",
               "character": "characters/vyshnevsky.webp"
             }
           ]
@@ -1262,7 +1262,7 @@
               "vyshnevsky_fixed"
             ]
           },
-          "bg": "backgrounds/stationmaster_office_1927.webp"
+          "bg": "backgrounds/stationmaster_office_summer_1927.webp"
         },
         {
           "text": "Возняк реготить так, що трясеться черево.\n— Пан писар? У валізі? А може, сам пан воєвода?\nАле Юру за тиждень відпускають: сумнів є сумнів. Гриценко зустрічає тебе біля пошти й нічого не каже. Тільки дивиться довго, з цікавістю, як дивляться на вовченя, яке колись виросте.",
@@ -1271,7 +1271,7 @@
               "accused_hrytsenko"
             ]
           },
-          "character": "characters/hrytsenko.webp"
+          "character": "characters/hrytsenko_1927.webp"
         }
       ],
       "text": "Справу інженера закривають до Покрови: нещасний випадок. Хто він був насправді, так ніхто й не дізнався. Одні кажуть, шпигун. Інші кажуть, шукач скарбів.\nА на Покрову Василь Гриценко стоїть у церкві в новій жилетці, і через неї в нього тягнеться срібний ланцюжок до кишені.",
@@ -1313,7 +1313,7 @@
           ]
         }
       ],
-      "character": "characters/hrytsenko.webp",
+      "character": "characters/hrytsenko_1927.webp",
       "fx": "leaves",
       "textBg": "backgrounds/church_hill_1916.webp",
       "music": "tension"
@@ -1406,7 +1406,7 @@
               "myron_ran"
             ]
           },
-          "bg": "backgrounds/depot_night_1931.webp",
+          "bg": "backgrounds/freight_dark_1927.webp",
           "hit": "shake",
           "sfx": "whistle"
         },
@@ -1542,7 +1542,7 @@
       "pages": [
         {
           "text": "Зима 1928-го.\nЛікар Гольдман жив над аптекою, і світло в його вікні горіло до півночі. Лікував він усіх: євреїв і гуцулів, жандармів і злодіїв. З бідних брав яйцями, з багатих брав подвійно, і в Перевалі це вважалося справедливістю.\nДо Мельничуків він заходив без стуку. Ти знав чому: він приймав тебе на мішках з вугіллям і вважав, що має на тебе деяке право.",
-          "character": "characters/goldman.webp",
+          "character": "characters/goldman_1926.webp",
           "bg": "backgrounds/goldman_surgery_1935.webp"
         }
       ],
@@ -1598,13 +1598,13 @@
             {
               "text": "Ганнусина рука гаряча, як піч, і мала. Ти тримаєш її всю ніч і розповідаєш про паровози. Під ранок вона вперше впізнає тебе й питає, чи вже Різдво.",
               "character": "characters/hannusia_kid.webp",
-              "bg": "backgrounds/home_kitchen_1926.webp"
+              "bg": "backgrounds/home_room_night_1927.webp"
             }
           ]
         }
       ],
       "ambient": "audio/ambient_home.mp3",
-      "character": "characters/goldman.webp",
+      "character": "characters/goldman_1926.webp",
       "date": "Зима 1928",
       "sfx": "wind",
       "textBg": "backgrounds/blizzard_night_1928.webp",
@@ -1728,7 +1728,7 @@
           "result": [
             {
               "text": "Мама нічого не каже, тільки ставить перед тобою миску й гладить по голові, хоч ти відхиляєшся. Ганнуся за піччю шепоче «на-ре-че-на» по складах.",
-              "character": "characters/mother.webp"
+              "character": "characters/mother_1926.webp"
             }
           ]
         },
@@ -1741,7 +1741,7 @@
           "result": [
             {
               "text": "Мама слухає уважно. Про піаніно, про ноти, про Ліну. Потім каже:\n— Гарна дівчинка. Тільки її мама тобі гарною не буде. Пам'ятай.",
-              "character": "characters/mother.webp"
+              "character": "characters/mother_1926.webp"
             }
           ]
         },
@@ -1992,7 +1992,7 @@
           "result": [
             {
               "text": "У першому класі тепло й пахне сигарами. Пан у хутрі бере кухоль, не дивлячись на тебе, як беруть у кельнера.",
-              "bg": "backgrounds/train_carriage_winter.webp"
+              "bg": "backgrounds/train_first_class_winter_1929.webp"
             }
           ]
         },
@@ -2037,7 +2037,7 @@
               "snow_money"
             ]
           },
-          "bg": "backgrounds/train_carriage_winter.webp"
+          "bg": "backgrounds/train_first_class_winter_1929.webp"
         },
         {
           "text": "Жандарм дивиться на тебе довго, тоді на свої замерзлі черевики, і відступає. Не тому, що повірив. Просто йому теж холодно і теж є діти. Третій клас перебирається до першого, і пан у хутрі пересідає в куток, тримаючи записник, як щит.",
@@ -2073,7 +2073,7 @@
           "result": [
             {
               "text": "Ти засинаєш на лаві під годинником, і тобі сниться, що ти машиніст і що замет попереду білий і м'який, як подушка. Прокидаєшся в батьковому кожусі.",
-              "bg": "backgrounds/station_snow_morning_1941.webp"
+              "bg": "backgrounds/station_hall_1929.webp"
             }
           ]
         },
