@@ -674,7 +674,8 @@
             "fail": "a4_hide_dead2"
           },
           "setFlags": [
-            "hid_mountains"
+            "hid_mountains",
+            "hid_mountains41"
           ],
           "result": [
             {
