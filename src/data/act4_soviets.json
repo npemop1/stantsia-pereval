@@ -382,7 +382,7 @@
           "result": [
             {
               "text": "У призовній черзі ти стоїш у підштаниках, як колись у тридцять п'ятому. Тільки тепер лікар говорить по-російськи й нікуди не дивиться.",
-              "bg": "backgrounds/soviet_office_1940.webp",
+              "bg": "backgrounds/draft_board_soviet_1940.webp",
               "character": null
             }
           ]
@@ -546,7 +546,7 @@
           "result": [
             {
               "text": "Гриценко крутить годинник у пальцях, слухає, як цокає.\n— Добрий, — каже він. — Ще цісарський. Мішок борошна, Мельничук. І передай мамі уклін.",
-              "character": "characters/hrytsenko.webp"
+              "character": "characters/hrytsenko_1940.webp"
             }
           ]
         },
@@ -589,7 +589,7 @@
           "result": [
             {
               "text": "Гриценко підсуває аркуш і олівець.\n— Двоє, — каже він. — Можна й таких, що вже виїхали. Мені для звітності.",
-              "character": "characters/hrytsenko.webp"
+              "character": "characters/hrytsenko_1940.webp"
             }
           ]
         },
@@ -612,7 +612,7 @@
           "result": [
             {
               "text": "Гриценко перестає усміхатися. Довго дивиться на тебе, тоді наливає собі й п'є.\n— Борошна буде, — каже він. — І більше ми про повітку не говоримо. Ніколи.",
-              "character": "characters/hrytsenko.webp"
+              "character": "characters/hrytsenko_1940.webp"
             }
           ]
         }
@@ -1218,7 +1218,7 @@
                   "wed_threat"
                 ]
               },
-              "character": "characters/hrytsenko.webp"
+              "character": "characters/hrytsenko_1940.webp"
             }
           ]
         }
@@ -1590,7 +1590,7 @@
     },
     {
       "id": "a4_law_03",
-      "bg": "backgrounds/people_court_1940.webp",
+      "bg": "backgrounds/courtroom_soviet_1940.webp",
       "ambient": "audio/ambient_office.mp3",
       "text": "Лютий 1940-го. Тадек сидить на лаві підсудних у чужому пальті, такий худий, що видно, як ходить кадик. Він вернувся з війни пішки й жив під чужим прізвищем. Тепер він «колишній польський офіцер, що приховав своє минуле». За таке висилають далеко. Іноді назавжди.\nВін бачить тебе й ледь помітно хитає головою: не треба.",
       "redirect": [
@@ -1773,7 +1773,7 @@
     },
     {
       "id": "a4_law_tadek_saved",
-      "bg": "backgrounds/people_court_1940.webp",
+      "bg": "backgrounds/courtroom_soviet_1940.webp",
       "text": "Тадекові дають рік виправних робіт тут-таки, у місті: розбирати руїни на двірці. Не Сибір.\nЧерез тиждень його мати ловить тебе на вулиці й пхає в руки слоїк варення. Нічого не каже. Ти теж.\nА Сєдов на нараді довго дивиться на тебе поверх окулярів, яких зазвичай не носить.",
       "choices": [
         {
@@ -4066,7 +4066,7 @@
           "result": [
             {
               "text": "У соборі святого Юра темно й тепло від свічок. Ти стоїш позаду, біля дверей, у пальті з піднятим коміром. Тебе ніхто не впізнає. А може, всі.",
-              "bg": "backgrounds/bernardine_church_1935.webp",
+              "bg": "backgrounds/st_george_cathedral_night_1940.webp",
               "character": null
             }
           ]
@@ -4125,7 +4125,7 @@
           "result": [
             {
               "text": "Ти віддаєш честь Гриценкові. Вулиця застигає. Гриценко усміхається, як кіт, що знайшов сметану.",
-              "character": "characters/hrytsenko.webp"
+              "character": "characters/hrytsenko_militia_1941.webp"
             }
           ]
         },
@@ -4148,7 +4148,8 @@
           ]
         }
       ],
-      "textBg": "backgrounds/station_evening_1930.webp"
+      "textBg": "backgrounds/station_pereval_soviet_1941.webp",
+      "textCharacter": "characters/hrytsenko_militia_1941.webp"
     },
     {
       "id": "a4_jud_c1a",
@@ -4511,7 +4512,7 @@
       "id": "a4_jud_c2a",
       "date": "Квітень 1940",
       "bg": "backgrounds/closed_trial_1941.webp",
-      "character": "characters/abrahamowicz.webp",
+      "character": "characters/abrahamowicz_defendant_1940.webp",
       "speaker": "Абрагамович",
       "ambient": "audio/ambient_prison.mp3",
       "pages": [
@@ -4528,7 +4529,7 @@
             ]
           },
           "bg": "backgrounds/closed_trial_1941.webp",
-          "character": "characters/abrahamowicz.webp"
+          "character": "characters/abrahamowicz_defendant_1940.webp"
         },
         {
           "text": "Старого заводять у сірому піджаку без краватки. Ти пам'ятаєш його з університету: він читав у вас кримінальний процес і ставив двійки за «логіку перекупки». Він бачить тебе за столом і ледь помітно хилить голову, як колезі.",
@@ -4538,7 +4539,7 @@
             ]
           },
           "bg": "backgrounds/closed_trial_1941.webp",
-          "character": "characters/abrahamowicz.webp"
+          "character": "characters/abrahamowicz_defendant_1940.webp"
         }
       ],
       "text": "Сєдов сидить не на лаві, а збоку, біля вікна, як глядач.\n— Справа проста, суддя, — каже він. — Десять років. Свідок обвинувачення — товариш Штерн, якого цей пан засудив до шести років за листівки. Він усе розповість.\nШтерн, худий, у окулярах, з руками в кишенях, дивиться в підлогу.",
@@ -4580,7 +4581,7 @@
                   "c2_abr_word"
                 ]
               },
-              "character": "characters/abrahamowicz.webp"
+              "character": "characters/abrahamowicz_defendant_1940.webp"
             }
           ]
         },
@@ -4610,7 +4611,7 @@
     {
       "id": "a4_jud_c2b",
       "bg": "backgrounds/closed_trial_1941.webp",
-      "character": "characters/abrahamowicz.webp",
+      "character": "characters/abrahamowicz_defendant_1940.webp",
       "pages": [
         {
           "text": "Того вечора до тебе додому приходить пані Абрагамович. Ставить на стіл оксамитову коробочку. У ній кольє з гранатами й обручка.\n— Це все, що в нас лишилося, пане Мельничук. Я не прошу вас про неправду. Я прошу, щоб мій чоловік не помер у вагоні.",
@@ -4699,7 +4700,7 @@
           "result": [
             {
               "text": "Ти читаєш «десять років». Абрагамович не здивований. Він уклоняється суду, як колись уклонялися йому.",
-              "character": "characters/abrahamowicz.webp"
+              "character": "characters/abrahamowicz_defendant_1940.webp"
             }
           ]
         },
@@ -4723,7 +4724,7 @@
           "result": [
             {
               "text": "Три роки. Сєдов виходить, грюкнувши дверима. Фрося хреститься під столом.",
-              "character": "characters/abrahamowicz.webp"
+              "character": "characters/abrahamowicz_defendant_1940.webp"
             }
           ]
         },
@@ -4800,7 +4801,7 @@
     {
       "id": "a4_jud_c2d",
       "bg": "backgrounds/closed_trial_1941.webp",
-      "character": "characters/abrahamowicz.webp",
+      "character": "characters/abrahamowicz_defendant_1940.webp",
       "pages": [
         {
           "text": "Десять років. Старий слухає вирок стоячи, хоч йому дозволили сидіти. Виходячи, він каже тобі латиною, тихо: «Fiat iustitia». Ти не знаєш, це докір чи прощання.",
@@ -4819,7 +4820,7 @@
             ]
           },
           "sfx": "door_cell",
-          "character": "characters/abrahamowicz.webp"
+          "character": "characters/abrahamowicz_defendant_1940.webp"
         },
         {
           "text": "Абрагамовича відпускають просто з зали. Він виходить на Сикстуську, сідає на лавку й сидить, поки за ним не приходить Єва зі скрипковим футляром, бо прямо з уроку. Сєдов тобі нічого не каже. Він записує.",
@@ -7359,7 +7360,7 @@
           "result": [
             {
               "text": "Гриценко ховає гроші й гасить цигарку.\n— Груша як груша, — каже він. — Нічого під нею нема.",
-              "character": "characters/hrytsenko.webp"
+              "character": "characters/hrytsenko_1940.webp"
             }
           ]
         },
@@ -7376,7 +7377,7 @@
           "result": [
             {
               "text": "Гриценко перестає курити. Довго дивиться на тебе.\n— Ну, — каже він. — Тепер ми квити.",
-              "character": "characters/hrytsenko.webp"
+              "character": "characters/hrytsenko_1940.webp"
             }
           ]
         },
@@ -7430,7 +7431,7 @@
           }
         }
       ],
-      "character": "characters/hrytsenko.webp",
+      "character": "characters/hrytsenko_1940.webp",
       "redirect": [
         {
           "requires": {
@@ -7687,7 +7688,7 @@
     },
     {
       "id": "a4_mil_arrest",
-      "bg": "backgrounds/people_court_1940.webp",
+      "bg": "backgrounds/courtroom_soviet_1940.webp",
       "ambient": "audio/ambient_office.mp3",
       "speaker": "Тадек",
       "text": "Трибунал у колишньому повітовому суді. Тебе судять як «польського офіцера, що приховав приналежність до армії панської Польщі».\nПризначений захисник підводиться, і ти впізнаєш його по вухах, що червоніють, як у школі. Тадек. Він сам ледь уцілів, і йому зараз небезпечніше, ніж тобі.\n— Мій підзахисний — син стрілочника, — каже він тихо. — Пролетар, якого змусили служити панам.",
@@ -8385,7 +8386,7 @@
           "result": [
             {
               "text": "Гриценко усміхається.\n— Розумний хлопець. Розумні в нас не пропадають.",
-              "character": "characters/hrytsenko.webp"
+              "character": "characters/hrytsenko_1940.webp"
             }
           ]
         },
@@ -8405,7 +8406,7 @@
           ]
         }
       ],
-      "character": "characters/hrytsenko.webp",
+      "character": "characters/hrytsenko_1940.webp",
       "date": "Листопад 1939",
       "pages": [
         {
@@ -8931,7 +8932,7 @@
     },
     {
       "id": "a4_pow_02",
-      "bg": "backgrounds/lviv_street_1935.webp",
+      "bg": "backgrounds/krakow_spring_1940.webp",
       "ambient": "audio/ambient_city.mp3",
       "text": "Березень 1940-го. Тебе відпускають, але не додому: дім тепер за Сяном, у совітів. Ти в Кракові, у німців. Місто красиве, як листівка, тільки на трамваях таблички «Nur für Deutsche», а на рукавах у декого білі пов'язки з зіркою.\nУкраїнський комітет дає ліжко в гуртожитку. Там же ти бачиш знайоме обличчя з гімназії: Стефків товариш. Він уже знає, хто ти.",
       "choices": [
@@ -9232,7 +9233,7 @@
     },
     {
       "id": "a4_hungary_03",
-      "bg": "backgrounds/polonyna_summer_1932.webp",
+      "bg": "backgrounds/pusta_farm_1940.webp",
       "ambient": "audio/ambient_mountains.mp3",
       "speaker": "Офіцер",
       "text": "Літо 1940-го. Тебе з табору беруть працювати на хутір у Пусті: виноград, кукурудза, господиня-вдова, що годує як рідного і вчить лаятися по-угорськи. Тут тихо. Так тихо, що від цього страшно.\nНавесні 1941-го до хутора приходить угорський офіцер: армії потрібні перекладачі, що знають гори й русинську мову. «Скоро підемо туди, звідки ви прийшли».",
@@ -9275,7 +9276,7 @@
     },
     {
       "id": "a4_hungary_stay",
-      "bg": "backgrounds/polonyna_summer_1932.webp",
+      "bg": "backgrounds/pusta_farm_1940.webp",
       "ambient": null,
       "text": "Ти лишаєшся. Вдова Ілона довго мовчить, а тоді ставить на стіл другу тарілку назавжди.\nПро Перевал ти дізнаватимешся з газет, яких не розумієш до кінця. Може, так і краще.\n\nКінець. Андрій Мельничук, Ендре Мельнік на угорському хуторі.",
       "choices": [
@@ -10580,7 +10581,7 @@
                   "no_papers"
                 ]
               },
-              "character": "characters/hrytsenko.webp"
+              "character": "characters/hrytsenko_1940.webp"
             },
             {
               "text": "Наступного ранку мама каже, що Гриценко довго стояв біля вашої хвіртки й дивився на завішене вікно. Ти дві ночі після того спиш уривками й прислухаєшся до кожного кроку на драбині.",
@@ -10623,7 +10624,7 @@
                   "no_papers"
                 ]
               },
-              "character": "characters/hrytsenko.webp"
+              "character": "characters/hrytsenko_1940.webp"
             },
             {
               "text": "Наступного ранку мама каже, що Гриценко довго стояв біля вашої хвіртки й дивився на завішене вікно. Ти дві ночі після того спиш уривками й прислухаєшся до кожного кроку на драбині.",
@@ -10666,7 +10667,7 @@
                   "no_papers"
                 ]
               },
-              "character": "characters/hrytsenko.webp"
+              "character": "characters/hrytsenko_1940.webp"
             },
             {
               "text": "Наступного ранку мама каже, що Гриценко довго стояв біля вашої хвіртки й дивився на завішене вікно. Ти дві ночі після того спиш уривками й прислухаєшся до кожного кроку на драбині.",
@@ -11117,7 +11118,8 @@
               "hnat_hidden"
             ]
           },
-          "bg": "backgrounds/home_kitchen_spring_1934.webp"
+          "bg": "backgrounds/home_kitchen_spring_1934.webp",
+          "character": "characters/hnat_nkvd_1939.webp"
         },
         {
           "text": "Він питає про Остапа Дмитровича. Ти кажеш, що не знаєш, де той. Гнат киває:\n— Добре. Хай і далі ніхто не знає. І хай сюди не їде.\nЦе все, що він може для нього зробити. Або все, що хоче.",
@@ -11134,8 +11136,9 @@
               "hnat_returned"
             ]
           },
-          "bg": "backgrounds/station_war_1939.webp",
-          "sfx": "crowd"
+          "bg": "backgrounds/station_pereval_soviet_1941.webp",
+          "sfx": "crowd",
+          "character": "characters/hnat_nkvd_1939.webp"
         },
         {
           "text": "— А Оленка? — питає Гнат уже з порога, тихо, вперше без папки в голосі.\nВона стоїть у сінях, тринадцятирічна, з косою, і дивиться на брата, як на чужого. Він довго на неї дивиться.\n— Хай буде тут, — каже нарешті. — Тут їй безпечніше. Поки що.",
