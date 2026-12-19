@@ -3605,19 +3605,6 @@
         {
           "requires": {
             "flags": [
-              "tribunal44"
-            ],
-            "notFlags": [
-              "hr_tried",
-              "hrytsenko_dead"
-            ]
-          },
-          "to": "a6_law_02",
-          "ret": true
-        },
-        {
-          "requires": {
-            "flags": [
               "role_judge",
               "tribunal44"
             ],
@@ -3627,6 +3614,19 @@
             ]
           },
           "to": "a6_jud_01",
+          "ret": true
+        },
+        {
+          "requires": {
+            "flags": [
+              "tribunal44"
+            ],
+            "notFlags": [
+              "hr_tried",
+              "hrytsenko_dead"
+            ]
+          },
+          "to": "a6_law_02",
           "ret": true
         },
         {
@@ -3893,6 +3893,14 @@
             ]
           },
           "bg": "backgrounds/tunnel_door_1927.webp"
+        },
+        {
+          "text": "Іноді, коли вночі на станції гуде товарняк, тобі сниться Нюрнберг: навушники, скляна кабіна, Ніна Олександрівна шепоче «головне — не думати». Ти прокидаєшся й думаєш.",
+          "requires": {
+            "flags": [
+              "nuremberg46"
+            ]
+          }
         }
       ],
       "redirect": [
@@ -5400,7 +5408,13 @@
           "premium": {
             "product": "mil_sky",
             "stars": 75
-          }
+          },
+          "requires": {
+            "flags": [
+              "air_talent"
+            ]
+          },
+          "hideLocked": true
         }
       ],
       "textBg": "backgrounds/valley_of_death_1944.webp",
