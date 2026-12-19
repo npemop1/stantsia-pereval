@@ -5,7 +5,8 @@ import { CONFIG } from './config.js';
 const MUTE_KEY = 'pereval_muted';
 const FADE = 1.5;          // сек, перехід між ембієнтами
 const AMBIENT_VOL = 0.35;
-const AMB_HOLD = 7;        // сек: звук місця лише задає настрій на вході в сцену, далі затихає — не заважає читати
+const AMB_HOLD = 7;        // сек: на вході в сцену звук місця повний, далі стишується до AMB_BED — не заважає читати
+const AMB_BED = 0.1;       // тихий фон до кінця сцени (рішення користувача 19.12: не глушити до нуля)
 const SFX_VOL = 0.45;
 const SFX_GAP = 4;         // сек: сюжетні звуки не накладаються один на одного
 const MOOD_VOL = 0.3;      // музика настрою тиха, фоном під читання
@@ -120,11 +121,22 @@ function trimSilence(buf) {
   return [a / buf.sampleRate, (b + 1) / buf.sampleRate];
 }
 
+// Наростання до повної гучності, витримка, потім стишення до тихого фону.
+function swell(gain) {
+  const g = gain.gain, t = ctx.currentTime;
+  g.cancelScheduledValues(t);
+  g.setValueAtTime(g.value, t);
+  g.linearRampToValueAtTime(AMBIENT_VOL, t + FADE);
+  g.setValueAtTime(AMBIENT_VOL, t + FADE + AMB_HOLD);
+  g.linearRampToValueAtTime(AMB_BED, t + FADE + AMB_HOLD + 4);
+}
+
 /** path: 'audio/x.mp3' — грати; null — тиша; undefined — лишити поточний. */
 export async function playAmbient(path) {
   if (path === undefined) return;
   wanted = path;
-  if (!ctx || ambient?.path === path) return;
+  if (!ctx) return;
+  if (ambient?.path === path) { if (ambient.gain) swell(ambient.gain); return; } // те саме місце — знову підняти
   fadeOut(ambient);
   ambient = path ? { path } : null;
   if (!path) return;
@@ -137,9 +149,7 @@ export async function playAmbient(path) {
   [src.loopStart, src.loopEnd] = trimSilence(buf);
   const gain = ctx.createGain();
   gain.gain.setValueAtTime(0, ctx.currentTime);
-  gain.gain.linearRampToValueAtTime(AMBIENT_VOL, ctx.currentTime + FADE);
-  gain.gain.setValueAtTime(AMBIENT_VOL, ctx.currentTime + FADE + AMB_HOLD);
-  gain.gain.linearRampToValueAtTime(0, ctx.currentTime + FADE + AMB_HOLD + 4);
+  swell(gain);
   src.connect(gain).connect(busAmb);
   src.start(0, src.loopStart);
   Object.assign(ambient, { src, gain });
