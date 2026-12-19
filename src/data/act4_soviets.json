@@ -1129,7 +1129,8 @@
           ]
         }
       ],
-      "textBg": "backgrounds/polonyna_frost_1934.webp"
+      "textBg": "backgrounds/polonyna_frost_1934.webp",
+      "textMusic": null
     },
     {
       "id": "a4_ev_wed1",
@@ -1223,8 +1224,7 @@
           ]
         }
       ],
-      "textBg": "backgrounds/village_wedding_1941.webp",
-      "sfx": "violin"
+      "textBg": "backgrounds/village_wedding_1941.webp"
     },
     {
       "id": "a4_ev_wed2",
@@ -1479,7 +1479,8 @@
           "ret": true
         }
       ],
-      "date": "Жовтень 1939"
+      "date": "Жовтень 1939",
+      "music": "tension"
     },
     {
       "id": "a4_law_02",
@@ -1769,7 +1770,8 @@
           ]
         }
       ],
-      "date": "Лютий 1940"
+      "date": "Лютий 1940",
+      "music": "tension"
     },
     {
       "id": "a4_law_tadek_saved",
@@ -2100,7 +2102,7 @@
           "ret": true
         }
       ],
-      "sfx": "bell"
+      "sfx": "phone"
     },
     {
       "id": "a4_law_father_jailed",
@@ -3183,7 +3185,8 @@
             "adv40b"
           ]
         }
-      ]
+      ],
+      "music": "tension"
     },
     {
       "id": "a4_adv_07",
@@ -3760,8 +3763,7 @@
           "result": [
             {
               "text": "Ти співаєш, і голос губиться в тисячі інших. Капітонов не відводить очей. Ти теж.",
-              "character": "characters/kapitonov.webp",
-              "sfx": "applause"
+              "character": "characters/kapitonov.webp"
             }
           ]
         },
@@ -3777,8 +3779,7 @@
           "result": [
             {
               "text": "Ти дивишся на поле, де «Динамо» пропускає ще один. Капітонов дивиться на тебе. Через хвилину відвертається, задоволений.",
-              "character": "characters/kapitonov.webp",
-              "sfx": "applause"
+              "character": "characters/kapitonov.webp"
             }
           ]
         },
@@ -3803,7 +3804,7 @@
         }
       ],
       "fx": "leaves",
-      "textSfx": "applause"
+      "textSfx": "crowd_cheer"
     },
     {
       "id": "a4_pros_03",
@@ -4072,7 +4073,6 @@
           ]
         }
       ],
-      "sfx": "orchestra",
       "music": "holiday"
     },
     {
@@ -4241,7 +4241,8 @@
             }
           ]
         }
-      ]
+      ],
+      "music": "tension"
     },
     {
       "id": "a4_jud_c1b",
@@ -4480,7 +4481,8 @@
             }
           ]
         }
-      ]
+      ],
+      "music": "tension"
     },
     {
       "id": "a4_jud_c1d",
@@ -4885,7 +4887,8 @@
         },
         {
           "text": "В опері дають «Запорожця за Дунаєм». Ганнуся тримає програмку, як ікону. В антракті біля буфету її штовхає ліктем високий лейтенант з ямочкою на підборідді, розливає на неї лимонад, страшенно перепрошує й купує їй замість лимонаду тістечко, а потім іще одне.",
-          "bg": "backgrounds/lviv_opera_1940.webp"
+          "bg": "backgrounds/lviv_opera_1940.webp",
+          "sfx": "applause"
         }
       ],
       "text": "— Іван Соколов, — каже він тобі, козирнувши. — Можна Ваня. Я з Рязані. Я вашій сестрі сукню зіпсував, тепер мушу відпрацювати. Можна я вас до трамвая проведу? Обох, — швидко додає він.\nГаннуся червоніє так, що горошки на сукні зникають.",
@@ -4903,8 +4906,7 @@
           "result": [
             {
               "text": "Ви йдете вулицею: Ганнуся з Ванею попереду, ти позаду, як дуенья. Ваня весь час обертається, наче питає дозволу говорити.",
-              "character": "characters/vanya.webp",
-              "sfx": "applause"
+              "character": "characters/vanya.webp"
             }
           ]
         },
@@ -4921,8 +4923,7 @@
           "result": [
             {
               "text": "Ганнуся мовчить до самого дому. А вдома каже все, що думає, і ти вперше бачиш, що вона вже доросла.",
-              "character": "characters/hannusia.webp",
-              "sfx": "applause"
+              "character": "characters/hannusia.webp"
             }
           ]
         },
@@ -4940,8 +4941,7 @@
           "result": [
             {
               "text": "Ваня приходить у неділю з букетом і банкою згущеного молока. Мама дивиться на нього довго, тоді ставить ще одну тарілку.",
-              "character": "characters/vanya.webp",
-              "sfx": "applause"
+              "character": "characters/vanya.webp"
             }
           ]
         }
@@ -5136,8 +5136,7 @@
           "result": [
             {
               "text": "Гросбух важкий, як надгробок. Ісаак Маркович тримає його за один край, ти за другий, і так ви несете його через подвір'я під свист бомб.",
-              "character": null,
-              "hit": "boom"
+              "character": null
             }
           ]
         }
@@ -5492,7 +5491,7 @@
       "bg": "backgrounds/operating_room_1939.webp",
       "character": "characters/commissar_bolotov.webp",
       "speaker": "Комісар Болотов",
-      "ambient": "audio/ambient_office.mp3",
+      "ambient": "audio/ambient_hospital.mp3",
       "pages": [
         {
           "text": "Друга ночі, приймальний покій. Привозять двох одразу. Хлопчика, Михася, дев'ять років, син двірника: біль у животі з вечора, гарячка, блює. І комісара Болотова з обласного управління НКВС, якого привезли на «емці» з шофером і ад'ютантом: біль у животі з вечора, гарячка, блює.",
@@ -5566,7 +5565,8 @@
             }
           ]
         }
-      ]
+      ],
+      "music": "tension"
     },
     {
       "id": "a4_ms_c1b",
@@ -5681,7 +5681,8 @@
         }
       ],
       "textBg": "backgrounds/operating_room_1939.webp",
-      "textCharacter": null
+      "textCharacter": null,
+      "music": "tension"
     },
     {
       "id": "a4_ms_c1c",
@@ -6174,7 +6175,7 @@
       "bg": "backgrounds/hayloft_surgery_1940.webp",
       "character": "characters/stefko.webp",
       "speaker": "Стефко",
-      "ambient": "audio/ambient_rain.mp3",
+      "ambient": "audio/ambient_forest.mp3",
       "pages": [
         {
           "text": "Вночі по тебе приходить Ярина. Не до хвіртки, у вікно, по-дитячому, камінцем. «Андрію, бери свою сумку. Тільки ту, військову. Нікому не кажи».",
@@ -6359,7 +6360,7 @@
             {
               "text": "Слідчий усміхається.\n— Сєдову? Подзвонимо. Він, до речі, вже знає.",
               "character": "characters/investigator.webp",
-              "sfx": "bell"
+              "sfx": "phone"
             }
           ]
         },
@@ -6654,7 +6655,8 @@
           "to": "a4_pb_01",
           "ret": true
         }
-      ]
+      ],
+      "music": "tension"
     },
     {
       "id": "a4_med_01b",
@@ -7499,7 +7501,7 @@
     {
       "id": "a4_mil_02",
       "bg": "backgrounds/depot_1926.webp",
-      "ambient": "audio/ambient_station_1928.mp3",
+      "ambient": "audio/ambient_station_war.mp3",
       "text": "Зима 1940-го. Ти працюєш у депо в майстра Гофмана: він бере тебе без питань, бо «руки є руки». Кочегар, мастило, недосипання. Від підпоручника лишилася тільки постава, і її доводиться ховати.\nНа зміну приходить новий комісар депо й довго дивиться, як ти тримаєш спину.",
       "redirect": [
         {
@@ -7577,7 +7579,7 @@
     {
       "id": "a4_mil_03",
       "bg": "backgrounds/station_pereval_1928.webp",
-      "ambient": "audio/ambient_station_1928.mp3",
+      "ambient": "audio/ambient_station_war.mp3",
       "text": "Весна 1941-го. Масовий призов: беруть усіх хлопців шістнадцятого-двадцятого року народження. Твій теж. На медкомісії лікар не дивиться в папери, тільки в зуби.\nСтефко передає записку через Ганнусю: «У лісі є місце. Але звідти назад дороги нема».",
       "redirect": [
         {
@@ -7753,7 +7755,8 @@
           ]
         }
       ],
-      "character": "characters/tadek.webp"
+      "character": "characters/tadek.webp",
+      "music": "tension"
     },
     {
       "id": "a4_mil_camp",
@@ -8636,7 +8639,7 @@
     {
       "id": "a4_home_05",
       "bg": "backgrounds/station_pereval_1928.webp",
-      "ambient": "audio/ambient_station_1928.mp3",
+      "ambient": "audio/ambient_station_war.mp3",
       "text": "Весна 1941-го. Повістки приходять на всіх хлопців шістнадцятого-двадцятого року. Тобі теж. Цього разу в Червону армію, і ніхто не знає, куди повезуть. Кажуть, на Далекий Схід, або в Казахстан, або «на будівництво».\nМама вже не плаче. Мама пече в дорогу.",
       "redirect": [
         {
@@ -10052,7 +10055,7 @@
       "id": "a4_sx_ra1",
       "date": "Травень 1941",
       "bg": "backgrounds/redarmy_barracks_1941.webp",
-      "ambient": "audio/ambient_office.mp3",
+      "ambient": null,
       "pages": [
         "Учебка під Полтавою. Казарма на сто двадцять ліжок у два яруси, підйом о шостій, «Інтернаціонал» з гучномовця, обмотки, які ніяк не вдається намотати так, щоб не сповзали. Старшина, сибіряк, каже «западенці» з такою інтонацією, ніби ви з іншої планети.",
         "Ви вчитеся стріляти з гвинтівки, яку тут звуть «трьохлінійкою». Багато ходите строєм і багато співаєте: «Катюшу», «Если завтра война», «Три танкиста». Ти співаєш, бо за тих, хто не співає, береться політрук.",
@@ -10313,8 +10316,7 @@
                 "flags": [
                   "ny_opera"
                 ]
-              },
-              "sfx": "orchestra"
+              }
             }
           ]
         },
@@ -10460,13 +10462,13 @@
                 "flags": [
                   "ny_attic"
                 ]
-              }
+              },
+              "sfx": "accordion"
             }
           ]
         }
       ],
       "textBg": "backgrounds/pereval_winter_night.webp",
-      "sfx": "orchestra",
       "redirect": [
         {
           "requires": {
@@ -11201,14 +11203,15 @@
           "hideLocked": true
         }
       ],
-      "textBg": "backgrounds/home_room_1930.webp"
+      "textBg": "backgrounds/home_room_1930.webp",
+      "music": "tension"
     },
     {
       "id": "a4_pb_01",
       "date": "Жовтень 1939",
       "bg": "backgrounds/home_kitchen_1926.webp",
       "character": "characters/mother.webp",
-      "ambient": "audio/ambient_night.mp3",
+      "ambient": "audio/ambient_home.mp3",
       "music": "sad",
       "pages": [
         {

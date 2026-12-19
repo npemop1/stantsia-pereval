@@ -59,3 +59,9 @@ sfx_typewriter.mp3 | обрав користувач | |
 - sfx_flag — Pixabay «flag wind flapping» (https://cdn.pixabay.com/audio/2026/08/25/audio_b6f7de2c59.mp3)
 - music_calm_rural — Pixabay «Quiet Piano» AlexGrohl (https://pixabay.com/music/solo-piano-quiet-piano-629172/); 13.12 замінено «Melancholic Piano & Violin» — користувач хотів спокійнішу, задумливу
 - music_tension_rural — Pixabay «Slow Rise – Cinematic Tense Cello Masterpiece» (https://pixabay.com/music/dramatic-classical-slow-rise-cinematic-tense-cello-masterpiece-345244/)
+
+## 19.12.2026 — згенеровано користувачем (ElevenLabs Sound Effects, Gemini)
+Замінено: ambient_battle, ambient_bells, ambient_city, ambient_home, ambient_hospital, ambient_station_1928, sfx_bell, sfx_cannon, sfx_explosion, sfx_whistle, sfx_sleigh, sfx_laugh, sfx_whisper, sfx_carol («Бог предвічний», Gemini, перший куплет).
+Нові: ambient_tunnel, sfx_boots, sfx_bullets, sfx_crowd_cheer, sfx_door, sfx_lash, sfx_piano2, sfx_pour, sfx_tram_bell.
+Саморобні: sfx_whistle2 (вирізано з sfx_whistle), sfx_tinnitus, sfx_steam (синтез).
+Обробка: sfx −18 LUFS, фони −22 LUFS, піки −1 dBTP, фони — петля з кросфейдом 2 с.

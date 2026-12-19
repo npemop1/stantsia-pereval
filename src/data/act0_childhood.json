@@ -224,7 +224,8 @@
       ],
       "character": "characters/stefko_kid.webp",
       "textBg": "backgrounds/depot_1926.webp",
-      "textCharacter": "characters/stefko_kid.webp"
+      "textCharacter": "characters/stefko_kid.webp",
+      "textSfx": "steam"
     },
     {
       "id": "a0_s04",
@@ -297,8 +298,7 @@
         },
         {
           "text": "Вертеп у Перевалі завжди водили хлопці з горішнього кута. Цього року дяк сказав, що горішні повиростали й поїхали на заробітки до Франції, тож хай беруться малі. Скриню дістали з дзвіниці: маски облізли, в Ірода відпав картонний ніс, але зірка крутилася, як нова.",
-          "bg": "backgrounds/vertep_kids_1926.webp",
-          "sfx": "bell"
+          "bg": "backgrounds/vertep_kids_1926.webp"
         }
       ],
       "text": "Ролі ділите в депо за тендером, бо там тепло. Тадек одразу каже, що буде Іродом: удома в нього є батьків старий плащ з червоною підкладкою. Стефко хоче бути Смертю, бо Смерть носить косу.\nПетрусь стоїть з краю в батькових постолах, обмотаних ганчір'ям, і нічого не просить. Від хати до хати по снігу в таких далеко не зайде.\n— А ти ким? — питають тебе.",
@@ -380,7 +380,7 @@
           "bg": "backgrounds/pereval_winter_night.webp",
           "character": null,
           "fx": "snow",
-          "sfx": "carol",
+          "sfx": "steps",
           "ambient": null
         }
       ],
@@ -400,7 +400,6 @@
               "text": "Дядьки тупають на порозі, обтрушують сніг з постолів і сідають до столу, займаючи всю лаву. Мама виносить усе, що лишилось, і ще трохи того, що мало бути на Різдво.\nГнатюк п'є батькову сливовицю, хвалить, і до півночі вони з батьком співають старих колядок, яких ти ніколи не чув. Одну, про трьох царів і чорну кобилу, ти запам'ятовуєш назавжди.",
               "bg": "backgrounds/christmas_supper_four_1927.webp",
               "character": "characters/father_switchman.webp",
-              "sfx": "carol",
               "fx": "none"
             }
           ]
@@ -419,7 +418,7 @@
               "text": "Ти вибігаєш на мороз у самій сорочці й стаєш поруч із дядьками. Голос у тебе ламається на «во Вифлеємі», і Гнатюк кладе тобі на плече важку руку:\n— Нічого. Співай далі. Колядка ламаного не боїться.\nУвечері мама натирає тебе гусячим смальцем, щоб не застудився, і бурчить, але вперше за довгий час співає й сама.",
               "bg": "backgrounds/pereval_winter_night.webp",
               "fx": "snow",
-              "sfx": "carol"
+              "sfx": "steps"
             }
           ]
         },
@@ -600,7 +599,7 @@
     {
       "id": "a0_s05",
       "bg": "backgrounds/tunnel_wagon_1927.webp",
-      "ambient": "audio/ambient_rain.mp3",
+      "ambient": "audio/ambient_home.mp3",
       "pages": [
         {
           "text": "Про старий тунель на Перевалі говорили пошепки. Що там лишилися сорок душ і вони досі кладуть колію в нікуди. Що контрабандисти носять крізь гору спирт і тютюн з Угорщини. Що пан Вишневський знає більше, ніж каже.\nБатько про тунель не говорив ніколи. Коли хтось за столом його згадував, батько вставав і йшов курити на ґанок.",
@@ -666,7 +665,8 @@
       ],
       "textBg": "backgrounds/tunnel_wagon_1927.webp",
       "date": "Березень 1927",
-      "music": "tension"
+      "music": "tension",
+      "textSfx": "door"
     },
     {
       "id": "a0_s06",
@@ -1380,10 +1380,10 @@
           ]
         }
       ],
-      "sfx": "whistle",
       "character": null,
       "textBg": "backgrounds/depot_night_1931.webp",
-      "textCharacter": null
+      "textCharacter": null,
+      "textSfx": "whistle2"
     },
     {
       "id": "a0_d02",
@@ -1469,7 +1469,9 @@
       ],
       "textCharacter": "characters/father_switchman.webp",
       "fx": "none",
-      "music": "sad"
+      "music": "sad",
+      "textMusic": null,
+      "textSfx": "steam"
     },
     {
       "id": "a0_d03",
@@ -1533,7 +1535,8 @@
         }
       ],
       "fx": "none",
-      "textCharacter": "characters/did_yura.webp"
+      "textCharacter": "characters/did_yura.webp",
+      "textSfx": "whistle2"
     },
     {
       "id": "a0_s07",
@@ -1580,7 +1583,7 @@
               "bg": "backgrounds/blizzard_night_1928.webp",
               "character": "characters/lina_kid.webp",
               "fx": "snow",
-              "sfx": "wind"
+              "sfx": "knock"
             }
           ]
         },
@@ -1603,10 +1606,9 @@
           ]
         }
       ],
-      "ambient": "audio/ambient_home.mp3",
+      "ambient": "audio/ambient_wind.mp3",
       "character": "characters/goldman_1926.webp",
       "date": "Зима 1928",
-      "sfx": "wind",
       "textBg": "backgrounds/blizzard_night_1928.webp",
       "textCharacter": "characters/lina_kid.webp",
       "music": "tension"
@@ -1682,12 +1684,12 @@
             {
               "text": "Ти свистиш у два пальці, двічі, коротко, як будапештський. Ліна підскакує, а тоді сміється так, що падає з рейки. Удвох ви смієтеся, поки не вийде з будки сердитий батько.",
               "character": "characters/lina_kid.webp",
-              "sfx": "whistle"
+              "sfx": "whistle2"
             }
           ]
         }
       ],
-      "sfx": "whistle"
+      "textSfx": "whistle2"
     },
     {
       "id": "a0_l02",
@@ -1704,7 +1706,7 @@
             ]
           },
           "character": "characters/lina_kid.webp",
-          "sfx": "whistle"
+          "sfx": "piano2"
         },
         {
           "text": "На семафор ви лізете, поки ніхто не бачить. Звідти видно все: станцію, депо, три храми, потік і дорогу на перевал, що в'ється, як мотузка. Ліна довго мовчить, а тоді каже:\n— Звідси видно, куди все їде. А звідки — не видно.",
@@ -1853,7 +1855,8 @@
             ]
           },
           "bg": "backgrounds/lviv_fair_1928.webp",
-          "character": null
+          "character": null,
+          "sfx": "radio"
         },
         {
           "text": "Біля аероплана вартує солдат, але льотчик, молодий, з вусиками, підсаджує тебе на крило.\n— Хочеш літати, хлопче? Вчися математики. Бо в небі, як упадеш, другий раз не вчать.",
@@ -2018,7 +2021,7 @@
     {
       "id": "a0_t02",
       "bg": "backgrounds/train_snowdrift_1929.webp",
-      "ambient": "audio/ambient_station_1928.mp3",
+      "ambient": "audio/ambient_wind.mp3",
       "pages": [
         {
           "text": "Жінка п'є з твоїх рук, бо її пальці не гнуться. Дитина починає плакати, і всі в вагоні видихають: плаче, значить, жива.",
@@ -2093,8 +2096,7 @@
         }
       ],
       "textBg": "backgrounds/station_snow_morning_1941.webp",
-      "fx": "blizzard",
-      "sfx": "wind"
+      "fx": "blizzard"
     },
     {
       "id": "a0_o01",
@@ -2299,7 +2301,8 @@
           "text": "У тунелі темно так, що світиться лише червона щілина топки і Гофманове лице над нею, як у старого чорта на вертепі. Стукіт коліс б'ється об стіни і вертається, і здається, що поруч у темряві їде ще один потяг.",
           "bg": "backgrounds/tunnel_inside_1942.webp",
           "character": null,
-          "fx": "dust"
+          "fx": "dust",
+          "ambient": "audio/ambient_train.mp3"
         }
       ],
       "text": "А потім світло. Біле, різке, і за горою інший світ: полонина в останньому снігу, сонце, туман у долині, що лежить, як молоко в мисці.\nГофман уперше на твоїй пам'яті всміхається.\n— Ось. Тепер ти знаєш, навіщо люди лізуть у гору.",
