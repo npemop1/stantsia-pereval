@@ -871,7 +871,7 @@
             "health": -1
           },
           "chance": {
-            "base": 0.45,
+            "base": 0.6,
             "bonus": {
               "resilience": 0.05,
               "health": 0.03
@@ -2510,7 +2510,7 @@
             "held_beam"
           ],
           "chance": {
-            "base": 0.5,
+            "base": 0.65,
             "bonus": {
               "resilience": 0.05
             },
@@ -2877,7 +2877,7 @@
             "hunted"
           ],
           "chance": {
-            "base": 0.4,
+            "base": 0.55,
             "bonus": {
               "wits": 0.05
             },
@@ -3998,7 +3998,7 @@
             "misled_kovpak"
           ],
           "chance": {
-            "base": 0.5,
+            "base": 0.6,
             "bonus": {
               "wits": 0.05
             },
@@ -4023,7 +4023,7 @@
             "refused_kovpak"
           ],
           "chance": {
-            "base": 0.55,
+            "base": 0.65,
             "bonus": {
               "resilience": 0.04
             },
@@ -4074,6 +4074,18 @@
         {
           "text": "Розстрілюють одинадцятьох. Одинадцятий — Гофман: «за співчуття бандитам».",
           "requires": {
+            "notFlags": [
+              "hs_saved",
+              "hs_teacher"
+            ]
+          }
+        },
+        {
+          "text": "Розстрілюють десятьох. Учителя Гнатишина комендант відпустив ще вночі. А вранці список знову повний: одинадцятим дописано Гофмана, «за співчуття бандитам».",
+          "requires": {
+            "flags": [
+              "hs_teacher"
+            ],
             "notFlags": [
               "hs_saved"
             ]
@@ -4329,7 +4341,7 @@
             "switch44"
           ],
           "chance": {
-            "base": 0.5,
+            "base": 0.65,
             "bonus": {
               "resilience": 0.05
             },
@@ -8152,6 +8164,34 @@
           }
         },
         {
+          "text": "Піти з Гофманом до коменданта: просити хоч за учителя",
+          "nextSceneId": "a5_hs_free_ok",
+          "effects": {
+            "humanity": 1,
+            "suspicion": 2
+          },
+          "chance": {
+            "base": 0.3,
+            "bonus": {
+              "humanity": 0.03,
+              "influence": 0.04
+            },
+            "fail": "a5_hs_free_fail"
+          },
+          "setFlags": [
+            "hs_teacher"
+          ],
+          "failFlags": [
+            "hs_begged"
+          ],
+          "result": [
+            {
+              "text": "Гофман надягає святковий піджак, чорний від вугілля, бо іншого в нього нема. До управи ви йдете мовчки. Біля дверей він поправляє тобі комір, як синові.",
+              "character": "characters/hoffman.webp"
+            }
+          ]
+        },
+        {
           "text": "Нічого не вдієш. Сидіти вдома й чекати ранку",
           "nextSceneId": "RETURN",
           "setFlags": [
@@ -8159,6 +8199,40 @@
           ],
           "result": [
             "Ти не спиш до ранку. О шостій чути залп, один, короткий, і після нього так тихо, що чути, як капає з ринви."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "a5_hs_free_ok",
+      "bg": "backgrounds/szabo_office_1941.webp",
+      "character": "characters/hoffman.webp",
+      "speaker": "Гофман",
+      "music": "tension",
+      "text": "Комендант слухає Гофмана довго. Віденська німецька, двадцять років на цій станції, жодного дня прогулу. Потім мовчки бере список, викреслює одне прізвище й підписує наказ.\n— Ein Lehrer weniger, — каже він. — Ein Name mehr. Список має бути повним.\nНа сходах Гофман закурює й не дивиться на тебе.\n— So, — каже він. — Іди додому, хлопче.",
+      "choices": [
+        {
+          "text": "Іти додому",
+          "nextSceneId": "RETURN",
+          "setFlags": [
+            "hs_seen"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "a5_hs_free_fail",
+      "bg": "backgrounds/szabo_office_1941.webp",
+      "character": "characters/hoffman.webp",
+      "speaker": "Гофман",
+      "music": "sad",
+      "text": "Комендант навіть не підводить очей від паперів.\n— Herr Hoffmann, ви залізничник. Займайтеся залізницею.\nНа сходах Гофман довго мовчить, а тоді кладе тобі руку на плече.\n— Ми спробували, — каже він. — Тепер іди додому й не виходь до ранку.",
+      "choices": [
+        {
+          "text": "Іти додому",
+          "nextSceneId": "RETURN",
+          "setFlags": [
+            "hs_seen"
           ]
         }
       ]
