@@ -139,6 +139,7 @@ function swell(gain) {
 /** path: 'audio/x.mp3' — грати; null — тиша; undefined — лишити поточний. */
 export async function playAmbient(path) {
   if (path === undefined) return;
+  if (warOff && path?.includes('battle')) path = 'audio/ambient_wind.mp3'; // бій — лише вітер
   wanted = path;
   if (!ctx) return;
   if (ambient?.path === path) { if (ambient.gain) swell(ambient.gain); return; } // те саме місце — знову підняти
@@ -198,7 +199,7 @@ let lastSfx = -99;
 const active = new Set(); // сюжетні звуки, що ще звучать: { src, gain, t }
 /** free — поза чергою (грім погоди не забирає місце в сюжетних звуків). */
 export async function sfx(name, free = false) {
-  if (!ctx || muted || !SFX[name]) return;
+  if (!ctx || muted || !SFX[name] || (warOff && WAR.has(name))) return;
   const ui = LOOPED.has(name);
   if (!ui && !free && ctx.currentTime - lastSfx < SFX_GAP) return;
   const buf = await load(SFX[name]);
@@ -250,6 +251,11 @@ function duck(len) {
 export function preloadSfx(name) {
   if (ctx && SFX[name]) load(SFX[name]);
 }
+
+// «Звуки війни» можна вимкнути в Налаштуваннях: для тих, кому вибухи й постріли важко чути.
+const WAR = new Set(['explosion', 'shot', 'mg', 'cannon', 'siren', 'bullets', 'plane', 'tank']);
+let warOff = false;
+export function setWarSounds(on) { warOff = !on; if (warOff && ambient?.path?.includes('battle')) playAmbient('audio/ambient_wind.mp3'); }
 
 export const isMuted = () => muted;
 

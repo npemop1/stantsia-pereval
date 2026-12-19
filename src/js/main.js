@@ -2,7 +2,7 @@ import { CONFIG } from './config.js';
 import { loadManifest, getScene, actTitle, actEpigraph, newState, meetsRequires, isHidden, chanceOf, applyChoice, canChoose, redirectOf, fixState, choiceHints, professionLabel, statsMeta, endingsMeta, choiceRelations, relationsOf, endingHints, isCrowdBg } from './engine.js';
 import { initTelegram, haptic, hapticNote, HAPTIC_KEY, buyWithStars, testPayments, shareText, tg, isOwned, markOwned, restorePurchases } from './tg.js';
 import { icon } from './icons.js';
-import { initAudio, playAmbient, playMusic, volumes, setVolume, sfx, cutSfx, preloadSfx, isMuted, toggleMuted } from './audio.js';
+import { initAudio, playAmbient, playMusic, volumes, setVolume, sfx, cutSfx, preloadSfx, isMuted, toggleMuted, setWarSounds } from './audio.js';
 
 const $ = (id) => document.getElementById(id);
 const ROMAN = ['I', 'II', 'III', 'IV', 'V', 'VI'];
@@ -65,6 +65,7 @@ const PAUSES = [[2600, 'Довга'], [1300, 'Коротка'], [0, 'Без па
 const ui = (() => { try { return { fs: 1, pause: 0, ...JSON.parse(localStorage.getItem(UI_KEY)) }; } catch { return { fs: 1, pause: 0 }; } })();
 function applyUi() {
   document.documentElement.style.setProperty('--fs', FS[ui.fs]);
+  setWarSounds(ui.war !== false);
   localStorage.setItem(UI_KEY, JSON.stringify(ui));
 }
 const HINTS_KEY = 'pereval_hints_off';
@@ -697,6 +698,7 @@ function openMenu(view = 'main') {
       <div class="set-row"><span>Пауза на картинці перед текстом</span><div class="seg">${PAUSES.map(([, l], i) => `<button data-a="pause_${i}" class="${ui.pause === i ? 'on' : ''}">${l}</button>`).join('')}</div></div>
       ${[['music', 'Музика'], ['amb', 'Звуки місця'], ['sfx', 'Ефекти']].map(([k, l]) =>
         `<label class="set-row"><span>${l}</span><input type="range" min="0" max="100" step="5" data-v="${k}" value="${Math.round(volumes()[k] * 100)}"></label>`).join('')}
+      <button data-a="war">Звуки війни (вибухи, постріли, сирени): ${ui.war === false ? 'вимкнено' : 'увімкнено'}</button>
       ${openedEndings().length ? `<button data-a="ngp">Нова гра+ (позначка «нове»): ${ui.ngp === false ? 'вимкнено' : 'увімкнено'}</button>` : ''}
       <button data-a="haptic">Вібрація: ${localStorage.getItem(HAPTIC_KEY) === '1' ? 'вимкнено' : 'увімкнено'}</button>
       ${isReal() ? '' : `<button data-a="hints">Підказки статів: ${hintsOff ? 'вимкнено' : 'увімкнено'}</button>`}
@@ -752,6 +754,10 @@ function openMenu(view = 'main') {
       hintsOff = !hintsOff;
       localStorage.setItem(HINTS_KEY, hintsOff ? '1' : '0');
       if (!onTitleNow()) show(state.sceneId, null); // перемалювати кнопки
+      return openMenu('settings');
+    }
+    if (a === 'war') {
+      ui.war = ui.war === false; applyUi();
       return openMenu('settings');
     }
     if (a === 'ngp') {
@@ -854,6 +860,7 @@ function applyTheme() {
   applyUi();
   $('dialog').addEventListener('scroll', (e) => e.target.classList.toggle('scrolled', e.target.scrollTop > 4), { passive: true });
   initAudio();
+  setWarSounds(ui.war !== false);
   renderSoundBtn();
   $('soundBtn').onclick = () => { toggleMuted(); renderSoundBtn(); sfx('click'); };
   $('menuBtn').onclick = () => { sfx('click'); openMenu(); };
