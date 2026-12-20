@@ -19,6 +19,8 @@ public/assets/backgrounds/ фони 9:16 (.webp, q74)  characters/ персон�
 sw.js                      офлайн-кеш (код/сюжет — мережа першою, картинки/звук — кеш першим; ЗАМІНИВ картинку з тією ж назвою → підняти CACHE 'pereval-vN')
 scripts/validate-story.js  перевірка сюжету (npm run check)
 scripts/dev-server.js      локальний сервер (npm run dev → http://localhost:8080/?test=1)
+scripts/qa-walk.js         прохід гри в браузері посторінково: знімки + що реально грає (для atmosphere-agent; qa/walk/ не в git)
+docs/SOUND_CATALOG.md      що НАСПРАВДІ звучить у кожному аудіофайлі; замінив звук → виправ рядок
 VISUAL_ASSETS.md           черга зображень для генерації в Gemini
 STORY_BIBLE.md             світ, герої, акти, таємниця, фінали (читати лише потрібний розділ)
 ```
@@ -37,7 +39,8 @@ STORY_BIBLE.md             світ, герої, акти, таємниця, ф�
 - Звук сцени: `sfx`: "whistle"|"siren"|"bell"|"cry"… (грає при вході в сцену; список SFX в audio.js). Ембієнти: home, rain, city, battle, prison, forest, office, bells, mountains, school, station_1928, station_war, train, wind. Тема заставки music_title.mp3 (playMusic). Музика настрою: поле сцени `music` (calm|tension|battle|sad|holiday|null), без поля — за ембієнтом (MOOD_BY_AMB у main.js), фінали — sad, свята (id з xmas/_ny/easter) — holiday; файли audio/music_<настрій>.mp3 (зараз синтезовані заглушки — замінити справжніми треками). Гучності music/amb/sfx і вібрація — у Налаштуваннях.
 - Кадр живе: сторінка `pages` і рядок наслідку можуть мати `bg`, `character` (null — сховати), `speaker`, `fx` (snow|rain|ash|dust|none; без поля сніг/дощ — за назвою фону), `hit` (shake|flash|boom), `sfx`. Сцена теж може мати `fx`/`hit`. Зміни тримаються до кінця сцени. Правило користувача: картинка/портрет міняється кожні 3–5 реплік.
 - Наслідок вибору: `result`: ["рядок" | {text, bg?, character?, sfx?, hit?, requires?}] (і `failResult` для провалу chance) — показується на тому ж кадрі з «Далі», потім нова сцена. Користувач хоче наслідки ПІСЛЯ КОЖНОГО вибору в усіх актах (зроблено: пролог, акт 0).
-- `date`: "Осінь 1926" — дата в HUD, тримається до наступної сцени з датою. Сторінка `pages` може бути `{text, requires?, sfx?, ambient?}` (`sfx:"cry"` — звук на сторінці; `ambient` діє до кінця сцени).
+- `date`: "Осінь 1926" — дата в HUD, тримається до наступної сцени з датою. Сторінка `pages` може бути `{text, requires?, sfx?, ambient?}` (`sfx:"cry"` — звук на сторінці; `ambient`/`bg`/`character`/`music` сторінки діють до кінця сторінок). Основний текст після сторінок ВЕРТАЄТЬСЯ до кадру й звуку сцени (bg, character, fx, ambient, music; якщо сцена звуку не має — лишається звук сторінки) або бере свій: `textBg`, `textCharacter`, `textFx`, `textMusic`, `textAmbient`, `textSfx`.
+- `manifest.crowdBg` — фони з натовпом: на них ховається лише портрет, що лишився з попереднього кадру; портрет, заданий там само, де фон (сцена, сторінка, рядок наслідку), або пізніше, показується.
 - Стосунки: `manifest.relations` {id: {name, flags:{прапорець: вага}, love?, dead?}} — рушій сам показує на кнопці «Ліна запам'ятає» і рахує статус у меню «Стосунки». Новий прапорець людини — додати сюди з вагою.
 - Старт гри: заставка (титульний екран у main.js → titleScreen), далі `co_01` (act_coldopen.json — флешфорвард 1942, гачок), потім пролог act_prologue.json, префікс `pr_`. Меню «Герой»: портрет героя за віком/фахом/прапорцями (heroPortraits у main.js, файли characters/andriy_*.webp). Стиль — книжкова новела: багато прози між виборами. `ambient`: "audio/x.mp3" — грати, null — тиша, немає поля — лишити поточний.
 - Вибір: `{text, nextSceneId, effects?, requires?, setProfession?, setTitle?, setFlags?, premium?, chance?}`.

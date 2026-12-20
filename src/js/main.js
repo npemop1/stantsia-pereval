@@ -124,14 +124,21 @@ function renderStats(prev) {
 // Останній звук місця живе в state.amb: переживає перезапуск, слоти й «Крок назад».
 const MOOD_BY_AMB = { home: 'calm', school: 'calm', station_1928: 'calm', mountains: 'calm', city: 'calm', office: 'tension', train: 'calm',
   bells: 'calm', battle: 'battle', hall: 'calm', tavern: 'calm', church: 'calm', hospital: 'tension', night: 'calm', river: 'calm', fire: 'calm',
-  prison: 'tension', station_war: 'tension', forest: 'tension', rain: 'calm', wind: 'sad', tunnel: 'tension' };
-// Без джазу: село, гори, ліс, церква, школа, зали (іспити й суди), тунель.
-const RURAL = new Set(['home', 'mountains', 'forest', 'fire', 'river', 'night', 'wind', 'rain', 'station_1928', 'bells', 'church', 'school', 'hall', 'hospital', 'tunnel']);
+  prison: 'tension', station_war: 'tension', forest: 'tension', rain: 'calm', wind: 'calm', tunnel: 'tension',
+  village: 'calm', fair: 'calm', depot: 'calm', hall_adults: 'calm', cinema: 'calm' };
+// Сум і бій — лише коли сцена каже про це (music) або грає фон бою; вітер сам собою не горе.
+// Без джазу: село, гори, ліс, церква, школа, зали (іспити й суди), тунель, потяг, депо, ярмарок, читальня, кіно в містечку.
+const RURAL = new Set(['home', 'mountains', 'forest', 'fire', 'river', 'night', 'wind', 'rain', 'station_1928', 'bells', 'church', 'school', 'hall', 'hospital', 'tunnel',
+  'train', 'village', 'fair', 'depot', 'hall_adults', 'cinema']);
 const ambKey = (a) => (a || '').replace(/^.*ambient_|\.mp3$/g, '');
 // Місто й установи після вересня 1939 — уже не джазовий Львів.
 const warYears = () => { const y = +((state.date || '').match(/19\d\d/) || [0])[0]; return y > 1939 || (y === 1939 && /вер|жовт|лист|груд|осін/i.test(state.date)); };
 const AMB_BY_BG = [
-  [/exam_(hall|desk)|lecture_hall|anatomy_theatre|tactics_classroom|seminar_room|courtroom|people_court|closed_trial|tribunal_hall|village_court|prosvita_hall/, 'hall'],
+  // Дорослі зали (аудиторії, суди, читальня) — гомін дорослих, не дитячий клас.
+  [/exam_(hall|desk)|lecture_hall|anatomy_theatre|tactics_classroom|seminar_room|courtroom|people_court|closed_trial|tribunal_hall|village_court|prosvita_hall|prosvita_xmas|ujk_hall/, 'hall_adults'],
+  [/cinema/, 'cinema'],
+  [/depot_inside|depot_night|snowplow_depot/, 'depot'],
+  [/^(.*\/)?fair_/, 'fair'],
   [/tavern|_cafe|cafe_|shapiro_tavern|jazz_lviv/, 'tavern'],
   [/christening_church|christmas_1942_church|bernardine/, 'church'],
   [/hospital|transfusion|operating_room|surgery_theatre|maternity|ordinator/, 'hospital'],
@@ -152,8 +159,8 @@ function moodTrack(id, scene, amb, music) {
   // Тиша (ambient null) теж без джазу; місто воєнних років — теж.
   const k = ambKey(amb);
   if ((mood === 'calm' || mood === 'tension') && (!k || RURAL.has(k) || (mood === 'calm' && k !== 'tavern' && warYears()))) mood += '_rural';
-  // Міський саксофон-нуар (tension) — лише в місті й кабінетах; бій, обстріл, станція війни — віолончель.
-  else if (mood === 'tension' && !['office', 'city', 'tavern', 'prison'].includes(k)) mood = 'tension_rural';
+  // Міський саксофон-нуар (tension) — лише в місті й кабінетах; камера, бій, обстріл, станція війни — віолончель.
+  else if (mood === 'tension' && !['office', 'city', 'tavern'].includes(k)) mood = 'tension_rural';
   return mood ? `audio/music_${mood}.mp3` : null;
 }
 
@@ -295,9 +302,11 @@ function particles(canvas, kind) {
   return () => { cancelAnimationFrame(raf); clearTimeout(thunder); removeEventListener('resize', resize); };
 }
 
-function setCharacter(src) {
+// own = портрет задано там само або пізніше, ніж фон (сцена, сторінка, рядок наслідку).
+// На фоні з натовпом ховаємо лише портрет, що «приїхав» з попереднього кадру.
+function setCharacter(src, own = true) {
   const el = $('character');
-  if (isCrowdBg(currentBg)) src = null;
+  if (!own && isCrowdBg(currentBg)) src = null;
   if (!src) { el.hidden = true; el.removeAttribute('src'); return; }
   el.onerror = () => { el.hidden = true; }; // зображення ще не згенероване
   if (el.getAttribute('src') === CONFIG.ASSET_PATH + src && !el.hidden) return; // той самий — не смикати
@@ -347,15 +356,16 @@ async function show(id, prevStats, intro = false) {
   // Сторінка може змінити фон, портрет (null — сховати) і ефект; зміна тримається до кінця сцени.
   const upto = pageList.slice(0, reading ? state.page + 1 : pageList.length).filter((p) => typeof p === 'object');
   const lastOf = (k, dflt) => { const p = upto.filter((x) => k in x).pop(); return p ? p[k] : dflt; };
-  // textBg/textCharacter — свій кадр для основного тексту сцени після сторінок прози.
-  const bgNow = !reading && scene.textBg ? scene.textBg : lastOf('bg', scene.bg);
-  const chNow = !reading && 'textCharacter' in scene ? scene.textCharacter : lastOf('character', scene.character);
+  const lastAt = (k) => upto.map((x) => k in x).lastIndexOf(true); // -1 — задано на рівні сцени
+  // Основний текст після сторінок прози вертається до кадру сцени (або свого: textBg/textCharacter),
+  // а не тягне фон і портрет з останньої сторінки.
+  const bgNow = reading ? lastOf('bg', scene.bg) : scene.textBg || scene.bg || lastOf('bg'); // без bg сцени — фон останньої сторінки
+  const chNow = reading ? lastOf('character', scene.character) : 'textCharacter' in scene ? scene.textCharacter : scene.character;
   const bgChanged = setBackground(bgNow);
-  setCharacter(chNow);
+  setCharacter(chNow, !reading || lastAt('character') >= lastAt('bg'));
   // Погода сцени (fx) — лише поки на екрані її власний фон; сторінка може задати свою.
   // Основний текст зі своїм кадром (textBg) не тягне погоду зі сторінок; textFx — явна погода тексту.
-  const fxNow = !reading && 'textFx' in scene ? scene.textFx
-    : !reading && scene.textBg ? (scene.textBg === scene.bg ? scene.fx : undefined)
+  const fxNow = !reading ? ('textFx' in scene ? scene.textFx : bgNow === scene.bg ? scene.fx : undefined)
     : lastOf('fx', bgNow === scene.bg ? scene.fx : undefined);
   setFx(fxNow, bgNow);
   const pgNow = reading ? pageList[state.page] : null;
@@ -369,14 +379,18 @@ async function show(id, prevStats, intro = false) {
   // Сторінка може мати свій звук (sfx) і свій фон звуку (ambient, діє і далі в цій сцені).
   const pg = reading ? pageList[state.page] : null;
   const pgAmb = pageList.slice(0, reading ? state.page + 1 : pageList.length).filter((p) => typeof p === 'object' && 'ambient' in p).pop();
-  const amb = pgAmb ? pgAmb.ambient : scene.ambient;
+  // textAmbient — свій звук місця для основного тексту (сторінки були в хаті, текст — на пероні).
+  // Основний текст: textAmbient > звук сцени > звук останньої сторінки (якщо сцена свого не має).
+  const amb = !reading ? ('textAmbient' in scene ? scene.textAmbient : 'ambient' in scene ? scene.ambient : pgAmb?.ambient)
+    : pgAmb ? pgAmb.ambient : scene.ambient;
   if (amb !== undefined) state.amb = amb;
   // Без поля ambient звук місця підбирається за фоном (зала, корчма, шпиталь…), інакше — останній заданий.
   const ambNow = amb !== undefined ? amb : (ambByBg(bgNow) || state.amb || null);
   playAmbient(ambNow);
   // Музика: сторінка > основний текст (textMusic) > сцена.
   const pgMus = upto.filter((x) => 'music' in x).pop();
-  const mus = !reading && 'textMusic' in scene ? scene.textMusic : pgMus ? pgMus.music : scene.music;
+  const mus = !reading ? ('textMusic' in scene ? scene.textMusic : 'music' in scene ? scene.music : pgMus?.music)
+    : pgMus ? pgMus.music : scene.music;
   playMusic(moodTrack(id, scene, ambNow, mus));
   if (entering) cutSfx();
   // Звуки: сцени (на вході), сторінки, основного тексту. Якщо їх кілька поспіль — по черзі, а не «перший з'їдає решту».
@@ -611,14 +625,18 @@ async function showResult(prevStats) {
   const obj = typeof line === 'object' ? line : {};
   save();
   // Кадр наслідку тримається до кінця наслідків: новий фон — нова погода (за назвою фону).
-  if (obj.bg && obj.bg !== r.bg) { r.bg = obj.bg; r.fx = undefined; }
+  if (obj.bg && obj.bg !== r.bg) { r.bg = obj.bg; r.fx = undefined; r.own = 'character' in obj; }
   if ('fx' in obj) r.fx = obj.fx;
   const bgChanged = setBackground(r.bg);
-  if ('character' in obj) r.character = obj.character;
-  setCharacter(r.character);
+  if ('character' in obj) { r.character = obj.character; r.own = true; }
+  setCharacter(r.character, r.own !== false);
   setFx(r.fx, r.bg);
   if (obj.hit) hit(obj.hit);
   if (obj.sfx) setTimeout(() => sfx(obj.sfx), 300);
+  // Рядок наслідку може змінити звук місця, музику й дату (діють і на наступних рядках; нова сцена бере своє).
+  if ('ambient' in obj) { state.amb = obj.ambient; playAmbient(obj.ambient); }
+  if ('ambient' in obj || 'music' in obj) playMusic(moodTrack(state.sceneId, null, state.amb, 'music' in obj ? obj.music : undefined));
+  if (obj.date) { state.date = obj.date; $('date').textContent = obj.date; document.body.dataset.season = seasonOf(obj.date); }
   $('speaker').hidden = !obj.speaker;
   $('speaker').textContent = obj.speaker || '';
   document.querySelector('.narration').dataset.voice = voiceOf(obj.speaker);

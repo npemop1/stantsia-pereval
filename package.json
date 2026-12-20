@@ -6,6 +6,7 @@
   "scripts": {
     "dev": "node scripts/dev-server.js 8080",
     "check": "node scripts/validate-story.js",
-    "check:strict": "node scripts/validate-story.js --strict"
+    "check:strict": "node scripts/validate-story.js --strict",
+    "walk": "node scripts/qa-walk.js"
   }
 }

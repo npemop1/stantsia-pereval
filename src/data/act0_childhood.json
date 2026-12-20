@@ -75,7 +75,7 @@
           "result": [
             {
               "text": "Чоловік у пальті нахиляється до тебе. Від нього пахне одеколоном і поїздом.\n— Навіщо тунель? — перепитує він і довго думає, наче ти спитав щось розумне. — Бо там лежать люди, малий. І їх давно ніхто не рахував.\nВін дає тобі мідний гріш і йде. Батько бачить усе це від стрілки, і рука в нього на важелі білішає.",
-              "bg": "backgrounds/station_dawn_1926.webp",
+              "bg": "backgrounds/station_pereval_1928.webp",
               "character": "characters/engineer_1926.webp"
             }
           ]
@@ -84,8 +84,9 @@
       "character": "characters/father_switchman.webp",
       "date": "Осінь 1926",
       "fx": "leaves",
-      "textBg": "backgrounds/station_dawn_1926.webp",
-      "textCharacter": "characters/father_switchman.webp"
+      "textBg": "backgrounds/station_pereval_1928.webp",
+      "textCharacter": "characters/father_switchman.webp",
+      "textAmbient": "audio/ambient_station_1928.mp3"
     },
     {
       "id": "a0_s02",
@@ -362,8 +363,7 @@
         {
           "text": "Святвечір у Мельничуків починається з батька. Він заходить з морозу з дідухом у руках, великим, як сніп, і каже з порога те, що казав його батько й дід:\n— Добрий вечір, з Святим Вечором!\nМама відповідає з печі, і дідух ставлять на покуті, під образи. Під обрус кладуть сіно, а під стіл часник і сокиру, щоб ноги були міцні, як залізо.",
           "bg": "backgrounds/christmas_supper_four_1927.webp",
-          "character": "characters/father_switchman.webp",
-          "sfx": "axe"
+          "character": "characters/father_switchman.webp"
         },
         {
           "text": "Сідати не можна, поки не зійде перша зірка. Ганнуся висить на шибці, дихає на скло й щохвилини кричить: «Є!», а потім: «Ні, то ліхтар на станції».\nНа столі дванадцять страв, як велять. Правда, рахувати треба щедро: квасоля йде за дві, бо одна з часником, а друга без.",
@@ -508,13 +508,14 @@
           "result": [
             {
               "text": "Ти махаєш рукою в рукавиці, коротко, щоб ніхто не помітив. Стефко помічає, але нічого не каже, тільки штурхає тебе зіркою в спину.",
-              "character": "characters/lina_kid.webp",
+              "character": null,
               "fx": "snow"
             }
           ]
         }
       ],
-      "textBg": "backgrounds/pereval_winter_night.webp"
+      "textBg": "backgrounds/pereval_winter_night.webp",
+      "music": "holiday"
     },
     {
       "id": "a0_x03",
@@ -529,7 +530,8 @@
             ]
           },
           "bg": "backgrounds/carolers_goldman_porch_1927.webp",
-          "fx": "snow"
+          "fx": "snow",
+          "ambient": "audio/ambient_bells.mp3"
         },
         {
           "text": "Ліна махає тобі у відповідь обома руками, а потім малює пальцем на запітнілій шибці зірку. Кривеньку, як ваша.",
@@ -539,7 +541,8 @@
             ]
           },
           "bg": "backgrounds/carolers_goldman_porch_1927.webp",
-          "fx": "snow"
+          "fx": "snow",
+          "ambient": "audio/ambient_bells.mp3"
         }
       ],
       "text": "У Вишневських ялинка під саму стелю, і на ній електричні свічки, яких у Перевалі більше ніде нема. Пані Вишневська вислуховує колядку, хвалить, а тоді просить:\n— А тепер по-нашому, діти. «Bóg się rodzi».\nТадек червоніє у своєму плащі Ірода так, що підкладка здається блідою. Стефко дивиться на тебе: як ти, так і всі.",
@@ -588,13 +591,15 @@
           "result": [
             {
               "text": "Тадек співає сам, тонко й чисто, як у костелі, і в плащі Ірода стає схожим на ангела, що заблукав. Ви підтягуєте як можете. Пані Вишневська плаче й дає на зірку цілих три злоті.",
-              "character": "characters/tadek_kid.webp"
+              "character": null
             }
           ]
         }
       ],
       "textSfx": "carol",
-      "textBg": "backgrounds/vyshnevsky_tree_1926.webp"
+      "textBg": "backgrounds/vyshnevsky_tree_1926.webp",
+      "music": "holiday",
+      "textAmbient": "audio/ambient_home.mp3"
     },
     {
       "id": "a0_s05",
@@ -603,7 +608,7 @@
       "pages": [
         {
           "text": "Про старий тунель на Перевалі говорили пошепки. Що там лишилися сорок душ і вони досі кладуть колію в нікуди. Що контрабандисти носять крізь гору спирт і тютюн з Угорщини. Що пан Вишневський знає більше, ніж каже.\nБатько про тунель не говорив ніколи. Коли хтось за столом його згадував, батько вставав і йшов курити на ґанок.",
-          "bg": "backgrounds/tunnel_night_1927.webp",
+          "bg": "backgrounds/tunnel_bricked_1927.webp",
           "fx": "dust"
         }
       ],
@@ -663,7 +668,7 @@
           ]
         }
       ],
-      "textBg": "backgrounds/tunnel_wagon_1927.webp",
+      "textBg": "backgrounds/lantern_window_night_1927.webp",
       "date": "Березень 1927",
       "music": "tension",
       "textSfx": "door"
@@ -1095,7 +1100,7 @@
     {
       "id": "a0_m03",
       "date": "Серпень 1927",
-      "bg": "backgrounds/tunnel_night_1927.webp",
+      "bg": "backgrounds/tunnel_bricked_1927.webp",
       "ambient": "audio/ambient_rain.mp3",
       "pages": [
         {
@@ -1167,7 +1172,8 @@
           "result": [
             {
               "text": "Возняк записує твої слова повільно, по складах, висолопивши язика.\n— На зміні, кажеш. А хто ще бачив?\nТи кажеш, що ніхто. І розумієш, що зробив щось велике, а щось погане, і не знаєш, чого більше.",
-              "character": "characters/voznyak.webp"
+              "character": "characters/voznyak.webp",
+              "bg": "backgrounds/posterunok_1934.webp"
             }
           ]
         },
@@ -1183,7 +1189,8 @@
           "result": [
             {
               "text": "Ти мовчиш за вечерею, і мовчиш уночі, коли батько кашляє на ґанку. Мовчати, виявляється, найважче вночі.",
-              "sfx": "cough"
+              "sfx": "cough",
+              "bg": "backgrounds/home_kitchen_1926.webp"
             }
           ]
         },
@@ -1222,12 +1229,13 @@
           "result": [
             {
               "text": "Возняк перестає писати й дивиться на тебе з-під брів.",
-              "character": "characters/voznyak.webp"
+              "character": "characters/voznyak.webp",
+              "bg": "backgrounds/posterunok_1934.webp"
             }
           ]
         }
       ],
-      "textBg": "backgrounds/tunnel_night_1927.webp",
+      "textBg": "backgrounds/tunnel_bricked_1927.webp",
       "music": "tension"
     },
     {
@@ -1315,8 +1323,9 @@
       ],
       "character": "characters/hrytsenko_1927.webp",
       "fx": "leaves",
-      "textBg": "backgrounds/church_hill_1916.webp",
-      "music": "tension"
+      "textBg": "backgrounds/church_pokrova_1927.webp",
+      "music": "tension",
+      "textCharacter": "characters/hrytsenko_1927.webp"
     },
     {
       "id": "a0_d01",
@@ -1331,7 +1340,7 @@
         {
           "text": "Того вечора ти несеш батькові вечерю на стрілку. Мирон сидить на рейці запасної колії, хитається й щось розповідає ліхтарю. Побачивши тебе, махає:\n— Андрійку! Ходи сюди. Щось тобі скажу. Тільки тобі.",
           "character": "characters/myron.webp",
-          "bg": "backgrounds/switch_booth_fog.webp"
+          "bg": "backgrounds/myron_rail_evening_1927.webp"
         }
       ],
       "text": "Ти не йдеш: мама казала до п'яних не підходити. Стоїш на стежці з вузликом, а з-за повороту, від тунелю, виповзає товарний. Без вогнів, бо маневровий, і тихо, як товарні ніколи не ходять.\nПеред стрілкою він свистить. Двічі, коротко. Товарні так не свистять.\nТи бачиш, як батько налягає на важіль: товарний іде на запасну, як і належить за розкладом. На запасну, де в темряві сидить Мирон.\nДо стрілки сорок кроків. До Мирона двадцять.",
@@ -1381,9 +1390,10 @@
         }
       ],
       "character": null,
-      "textBg": "backgrounds/depot_night_1931.webp",
+      "textBg": "backgrounds/freight_dark_1927.webp",
       "textCharacter": null,
-      "textSfx": "whistle2"
+      "textSfx": "whistle2",
+      "textMusic": "tension"
     },
     {
       "id": "a0_d02",
@@ -1432,7 +1442,8 @@
           "result": [
             {
               "text": "Хоронять Мирона за цвинтарною огорожею, бо самогубців і пияків у Перевалі всередині не ховають. Вас семеро. Шапіро приносить пляшку й ставить на горбок.",
-              "bg": "backgrounds/church_cemetery.webp"
+              "bg": "backgrounds/church_cemetery.webp",
+              "character": null
             }
           ]
         },
@@ -1475,7 +1486,7 @@
     },
     {
       "id": "a0_d03",
-      "bg": "backgrounds/tavern_1935.webp",
+      "bg": "backgrounds/tavern_wake_1927.webp",
       "ambient": "audio/ambient_tavern.mp3",
       "speaker": "Дід Юра",
       "pages": [
@@ -1536,7 +1547,8 @@
       ],
       "fx": "none",
       "textCharacter": "characters/did_yura.webp",
-      "textSfx": "whistle2"
+      "textSfx": "whistle2",
+      "music": "sad"
     },
     {
       "id": "a0_s07",
@@ -1546,7 +1558,7 @@
         {
           "text": "Зима 1928-го.\nЛікар Гольдман жив над аптекою, і світло в його вікні горіло до півночі. Лікував він усіх: євреїв і гуцулів, жандармів і злодіїв. З бідних брав яйцями, з багатих брав подвійно, і в Перевалі це вважалося справедливістю.\nДо Мельничуків він заходив без стуку. Ти знав чому: він приймав тебе на мішках з вугіллям і вважав, що має на тебе деяке право.",
           "character": "characters/goldman_1926.webp",
-          "bg": "backgrounds/goldman_surgery_1935.webp"
+          "bg": "backgrounds/blizzard_night_1928.webp"
         }
       ],
       "text": "У Ганнусі скарлатина, вона горить третій день і вже не впізнає маму. Лікар Гольдман приходить уночі з донькою, бо та несе саквояж.\n— Потрібні ліки з аптеки на вокзалі, у нашій такого нема. Аптекар там спить, і будити його треба вміти. А мені від дитини йти не можна.\nЛіна стоїть у дверях у батьковому шарфі, і сніг тане в неї на віях. Вона мовчки знімає шарф і простягає тобі.",
@@ -1600,8 +1612,8 @@
           "result": [
             {
               "text": "Ганнусина рука гаряча, як піч, і мала. Ти тримаєш її всю ніч і розповідаєш про паровози. Під ранок вона вперше впізнає тебе й питає, чи вже Різдво.",
-              "character": "characters/hannusia_kid.webp",
-              "bg": "backgrounds/home_room_night_1927.webp"
+              "character": null,
+              "bg": "backgrounds/hannusia_sick_bed_1928.webp"
             }
           ]
         }
@@ -1609,9 +1621,10 @@
       "ambient": "audio/ambient_wind.mp3",
       "character": "characters/goldman_1926.webp",
       "date": "Зима 1928",
-      "textBg": "backgrounds/blizzard_night_1928.webp",
-      "textCharacter": "characters/lina_kid.webp",
-      "music": "tension"
+      "textBg": "backgrounds/home_room_night_1927.webp",
+      "textCharacter": "characters/goldman_1926.webp",
+      "music": "tension",
+      "textAmbient": "audio/ambient_wind.mp3"
     },
     {
       "id": "a0_l01",
@@ -1765,7 +1778,7 @@
         }
       ],
       "textBg": "backgrounds/home_kitchen_1926.webp",
-      "textCharacter": "characters/hannusia_kid.webp"
+      "textCharacter": "characters/mother_1926.webp"
     },
     {
       "id": "a0_v01",
@@ -1935,12 +1948,12 @@
       "textSfx": "tank",
       "textBg": "backgrounds/lviv_parade_1928.webp",
       "textCharacter": null,
-      "music": "tension"
+      "textMusic": "tension"
     },
     {
       "id": "a0_t01",
       "date": "Лютий 1929",
-      "bg": "backgrounds/train_carriage_winter.webp",
+      "bg": "backgrounds/train_carriage_1930.webp",
       "ambient": "audio/ambient_wind.mp3",
       "pages": [
         {
@@ -1978,7 +1991,7 @@
           "result": [
             {
               "text": "Ти наливаєш і наливаєш, поки бідон не стає легким, а тоді порожнім. Люди тягнуться до тебе з усіх лав, і ти вже не розбираєш, кому даєш.",
-              "bg": "backgrounds/train_carriage_winter.webp",
+              "bg": "backgrounds/train_carriage_night_crowd_1929.webp",
               "fx": "none"
             }
           ]
@@ -1995,7 +2008,8 @@
           "result": [
             {
               "text": "У першому класі тепло й пахне сигарами. Пан у хутрі бере кухоль, не дивлячись на тебе, як беруть у кельнера.",
-              "bg": "backgrounds/train_first_class_winter_1929.webp"
+              "bg": "backgrounds/train_first_class_winter_1929.webp",
+              "fx": "none"
             }
           ]
         },
@@ -2016,7 +2030,7 @@
           ]
         }
       ],
-      "textBg": "backgrounds/train_carriage_winter.webp"
+      "textBg": "backgrounds/train_carriage_night_crowd_1929.webp"
     },
     {
       "id": "a0_t02",
@@ -2030,7 +2044,7 @@
               "snow_mother"
             ]
           },
-          "bg": "backgrounds/train_carriage_winter.webp",
+          "bg": "backgrounds/train_carriage_night_crowd_1929.webp",
           "sfx": "cry"
         },
         {
@@ -2096,7 +2110,10 @@
         }
       ],
       "textBg": "backgrounds/station_snow_morning_1941.webp",
-      "fx": "blizzard"
+      "fx": "blizzard",
+      "textFx": "none",
+      "textMusic": "calm",
+      "textAmbient": "audio/ambient_station_1928.mp3"
     },
     {
       "id": "a0_o01",
@@ -2218,7 +2235,8 @@
         {
           "text": "Вступний іспит до гімназії ти складаєш восьмим зі ста двадцяти. Про це Гофман дізнається від батька й приходить до вас у неділю, в капелюсі, що буває з ним раз на рік. П'є мамин чай, хвалить, хоч не любить чаю, а потім каже:",
           "character": "characters/hoffman.webp",
-          "bg": "backgrounds/home_kitchen_1926.webp"
+          "bg": "backgrounds/home_kitchen_spring_1934.webp",
+          "ambient": "audio/ambient_home.mp3"
         }
       ],
       "text": "— Восьмий зі ста двадцяти. So. Такий пан має раз у житті подивитися на гору звідти, звідки її бачить машиніст.\nУ понеділок ти стоїш у будці «Оки» на маневровому до тунелю. Гофман сам за регулятором, кочегар Міхал з лопатою, а ти між ними, і тобі не можна нічого торкатися. Жар з топки б'є в обличчя, як з печі на Великдень, усе дзвенить і трясеться, а попереду росте чорна дірка в горі.",
@@ -2248,7 +2266,7 @@
           "result": [
             {
               "text": "Вітер б'є в обличчя так, що сльози течуть убік. Гора наближається, сіра, з плямами снігу, і чорна дірка тунелю розкривається, як рот.",
-              "bg": "backgrounds/tunnel_exit_dawn.webp",
+              "bg": "backgrounds/tunnel_exit_may_1929.webp",
               "character": null
             }
           ]
@@ -2271,11 +2289,13 @@
         }
       ],
       "textBg": "backgrounds/loco_cab_1929.webp",
-      "textCharacter": "characters/hoffman.webp"
+      "textCharacter": "characters/hoffman.webp",
+      "textAmbient": "audio/ambient_train.mp3",
+      "music": "calm_rural"
     },
     {
       "id": "a0_c02",
-      "bg": "backgrounds/tunnel_exit_dawn.webp",
+      "bg": "backgrounds/tunnel_exit_may_1929.webp",
       "ambient": "audio/ambient_mountains.mp3",
       "character": "characters/hoffman.webp",
       "speaker": "Гофман",
@@ -2362,8 +2382,10 @@
           }
         }
       ],
-      "textBg": "backgrounds/tunnel_exit_dawn.webp",
-      "textCharacter": "characters/hoffman.webp"
+      "textBg": "backgrounds/tunnel_exit_may_1929.webp",
+      "textCharacter": "characters/hoffman.webp",
+      "music": "calm_rural",
+      "textAmbient": "audio/ambient_mountains.mp3"
     },
     {
       "id": "a0_s08",
@@ -2409,7 +2431,7 @@
           "bg": "backgrounds/station_evening_1930.webp"
         }
       ],
-      "text": "Літо 1929-го. Ганнуся видужала, тільки стала тихішою і тепер боїться темряви. Восени тобі до гімназії, і батьків піджак уже перешито на тебе. Мама плаче над бляшанкою, вже порожньою, і не можна зрозуміти, від радості чи від того, що порожня.\nБатько веде тебе на перон і показує на ранковий потяг до міста.\n— Тепер це твоя колія. Не зіскакуй.",
+      "text": "Літо 1929-го. Ганнуся видужала, тільки стала тихішою і тепер боїться темряви. Восени тобі до гімназії, і батьків піджак уже перешито на тебе. Мама плаче над бляшанкою, вже порожньою, і не можна зрозуміти, від радості чи від того, що порожня.\nБатько веде тебе на перон і показує на вечірній потяг до міста.\n— Тепер це твоя колія. Не зіскакуй.",
       "choices": [
         {
           "text": "«Не зіскочу, тату»",
