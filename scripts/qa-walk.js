@@ -21,6 +21,7 @@ const PREFIX = arg('prefix', 'co_,pr_,a0_').split(',');
 const OUT = path.resolve(ROOT, arg('out', 'qa/walk/' + PREFIX.join('').replace(/_/g, '')));
 const RUNS = Number(arg('runs', 10));
 const MAX = Number(arg('max', 400));
+let scrollNote = false;
 const PORT = 8000 + Math.floor(Math.random() * 900);
 const inScope = (id) => PREFIX.some((p) => id.startsWith(p));
 
@@ -149,6 +150,7 @@ function pickChoice(st, taken) {
     const pathIds = [];
     let fresh = 0;
     let entered = false;
+    let lastScene = null; // сцена, де зроблено вибір (наслідок показується вже з id наступної)
     for (let step = 0; step < MAX; step++) {
       if (!(await ready(page))) { errors.push(`прохід ${run}: застряг після ${pathIds.at(-1)}`); break; }
       let st = await frameState(page);
@@ -163,6 +165,9 @@ function pickChoice(st, taken) {
       }
       entered = true;
       await page.waitForTimeout(400);
+      // клік Playwright прокручує контейнери, щоб показати кнопку (палець так не робить) — вертаємо, інакше знімок зсунутий
+      const scrolled = await page.evaluate(() => { const out = []; for (const el of [document.scrollingElement, ...document.querySelectorAll('body *')]) if (el && el.id !== 'dialog' && (el.scrollTop || el.scrollLeft)) { out.push(el.id || el.className || el.tagName); el.scrollTop = 0; el.scrollLeft = 0; } return out; });
+      if (scrolled.length && !scrollNote) { scrollNote = true; console.log('прокрутку скинуто:', scrolled.join(', ')); }
       st = await frameState(page);
       const key = `${st.scene}|${st.res !== null ? 'r' + st.res + ':' + st.text.slice(0, 40) : st.prose ? 'p' + st.page : 'text'}`;
       const isNew = !frames.has(key);
@@ -180,12 +185,14 @@ function pickChoice(st, taken) {
         }
         st.shot = shots.get(look);
         st.sfx = st.sfx.filter((f) => !UI_SFX.test(f));
+        if (st.res !== null) st.choiceIn = lastScene;
         st.first = frames.size + 1;
         st.from = pathIds.at(-1) || null; // звідки прийшли — для переходів звуку
         frames.set(key, st);
         fresh++;
       }
       pathIds.push(key);
+      if (st.res === null) lastScene = st.scene;
       taken.add('scene|' + st.scene);
       const btn = st.choices.length === 1 && /^Далі/.test(st.choices[0].text) ? { i: 0, text: 'Далі' } : pickChoice(st, taken);
       if (!btn) break;
@@ -210,7 +217,7 @@ function pickChoice(st, taken) {
     '', 'Звук: «музика» і «фон» — петлі, що реально звучать на цій сторінці; «ефекти» — разові звуки, що прозвучали на ній. Опис треку — з docs/SOUND_CATALOG.md.', ''];
   for (const f of list) {
     const prev = f.from ? frames.get(f.from) : null;
-    const where = f.res !== null ? `наслідок ${f.res + 1}` : f.prose ? `сторінка ${f.page + 1}` : 'основний текст';
+    const where = f.res !== null ? `наслідок ${f.res + 1} вибору в ${f.choiceIn || '?'} (далі — ця сцена)` : f.prose ? `сторінка ${f.page + 1}` : 'основний текст';
     md.push(`## ${f.first}. ${f.scene} · ${where} · ${f.date}`, `Знімок: ${f.shot}`,
       `Фон: ${f.bg || '—'} · Портрет: ${f.character || '—'} · Мовець: ${f.speaker || '—'} · Погода на екрані: ${f.particles ? 'є частинки' : 'нема'}${f.shake ? ' · трус' : ''}${f.flash ? ' · спалах' : ''}`,
       `Музика: ${sound(f.music)}${prev && prev.music !== f.music ? '  ← ЗМІНИЛАСЬ' : ''}`,
