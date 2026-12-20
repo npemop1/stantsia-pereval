@@ -6,7 +6,7 @@
       "id": "co_01",
       "date": "Серпень 1942",
       "bg": "backgrounds/tunnel_inside_1942.webp",
-      "ambient": null,
+      "ambient": "audio/ambient_tunnel.mp3",
       "fx": "dust",
       "music": "tension",
       "pages": [
@@ -55,7 +55,8 @@
           ]
         }
       ],
-      "textBg": "backgrounds/tunnel_girl_1942.webp"
+      "textBg": "backgrounds/tunnel_girl_1942.webp",
+      "textSfx": "whisper"
     },
     {
       "id": "co_02",
@@ -68,7 +69,7 @@
           "nextSceneId": "pr_01"
         }
       ],
-      "sfx": "dogs",
+      "sfx": "whistle2",
       "music": "tension"
     }
   ]
