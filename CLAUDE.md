@@ -19,6 +19,8 @@ public/assets/backgrounds/ фони 9:16 (.webp, q74)  characters/ персон�
 sw.js                      офлайн-кеш (код/сюжет — мережа першою, картинки/звук — кеш першим; ЗАМІНИВ картинку з тією ж назвою → підняти CACHE 'pereval-vN')
 scripts/validate-story.js  перевірка сюжету (npm run check)
 scripts/dev-server.js      локальний сервер (npm run dev → http://localhost:8080/?test=1)
+scripts/qa-walk.js         прохід гри в браузері посторінково: знімки + що реально грає (для atmosphere-agent; qa/walk/ не в git)
+docs/SOUND_CATALOG.md      що НАСПРАВДІ звучить у кожному аудіофайлі; замінив звук → виправ рядок
 VISUAL_ASSETS.md           черга зображень для генерації в Gemini
 STORY_BIBLE.md             світ, герої, акти, таємниця, фінали (читати лише потрібний розділ)
 ```
