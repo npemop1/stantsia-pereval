@@ -116,6 +116,17 @@ async function ready(page) {
   return false;
 }
 
+async function click(page, i) {
+  // Підсумок акту з'являється вже ПІСЛЯ того, як нова сцена записана: старі кнопки ще в DOM, а модалка їх накриває.
+  const modal = async () => !(await page.evaluate(() => document.getElementById('modal').hidden));
+  if (await modal()) return 'modal';
+  try { await page.locator('#choices button.choice').nth(i).click({ timeout: 10000 }); return true; } catch (e) {
+    if (await modal()) return 'modal';
+    await page.screenshot({ path: path.join(OUT, 'stuck.jpg'), type: 'jpeg' }).catch(() => {});
+    return false;
+  }
+}
+
 function pickChoice(st, taken) {
   const sc = scenes[st.scene];
   const opts = st.choices.map((c, i) => ({ ...c, i })).filter((c) => c.ok && !c.premium);
@@ -158,14 +169,16 @@ function pickChoice(st, taken) {
       if (!inScope(st.scene)) {
         if (entered) break; // ділянка скінчилась
         // ще не дійшли до ділянки: гортаємо швидко, нічого не записуємо
-        const b = st.choices.length === 1 ? { i: 0 } : pickChoice(st, taken);
-        if (!b) break;
-        await page.locator('#choices button.choice').nth(b.i).click();
+        const b = pickChoice(st, taken);
+        if (!b) { errors.push(`прохід ${run}: нема доступного вибору в ${st.scene}`); break; }
+        const ok = await click(page, b.i);
+        if (!ok) { errors.push(`прохід ${run}: кнопка не натискається в ${st.scene}`); break; }
         continue;
       }
       entered = true;
       const shownAt = Date.now();
       await page.waitForTimeout(400);
+      if (await page.evaluate(() => !document.getElementById('modal').hidden)) continue; // підсумок акту накрив екран — спершу закрити
       // клік Playwright прокручує контейнери, щоб показати кнопку (палець так не робить) — вертаємо, інакше знімок зсунутий
       const scrolled = await page.evaluate(() => { const out = []; for (const el of [document.scrollingElement, ...document.querySelectorAll('body *')]) if (el && el.id !== 'dialog' && (el.scrollTop || el.scrollLeft)) { out.push(el.id || el.className || el.tagName); el.scrollTop = 0; el.scrollLeft = 0; } return out; });
       if (scrolled.length && !scrollNote) { scrollNote = true; console.log('прокрутку скинуто:', scrolled.join(', ')); }
@@ -202,7 +215,8 @@ function pickChoice(st, taken) {
       if (/[sS]fx"/.test(JSON.stringify(scenes[st.scene] || ''))) await page.waitForTimeout(Math.max(0, 2400 - (Date.now() - shownAt)));
       // трус і спалах лишають клас після анімації — знімаємо, щоб на наступній сторінці бачити лише нові
       await page.evaluate(() => { document.getElementById('app').classList.remove('shake'); document.getElementById('flash').classList.remove('on'); });
-      await page.locator('#choices button.choice').nth(btn.i).click();
+      const ok = await click(page, btn.i);
+      if (!ok) { errors.push(`прохід ${run}: кнопка не натискається в ${st.scene}`); break; }
     }
     runs.push({ run, steps: pathIds.length, fresh, last: pathIds.at(-1) });
     dry = fresh ? 0 : dry + 1;
