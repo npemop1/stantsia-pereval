@@ -359,7 +359,7 @@ async function show(id, prevStats, intro = false) {
   const lastAt = (k) => upto.map((x) => k in x).lastIndexOf(true); // -1 — задано на рівні сцени
   // Основний текст після сторінок прози вертається до кадру сцени (або свого: textBg/textCharacter),
   // а не тягне фон і портрет з останньої сторінки.
-  const bgNow = reading ? lastOf('bg', scene.bg) : scene.textBg || scene.bg;
+  const bgNow = reading ? lastOf('bg', scene.bg) : scene.textBg || scene.bg || lastOf('bg'); // без bg сцени — фон останньої сторінки
   const chNow = reading ? lastOf('character', scene.character) : 'textCharacter' in scene ? scene.textCharacter : scene.character;
   const bgChanged = setBackground(bgNow);
   setCharacter(chNow, !reading || lastAt('character') >= lastAt('bg'));
@@ -633,6 +633,10 @@ async function showResult(prevStats) {
   setFx(r.fx, r.bg);
   if (obj.hit) hit(obj.hit);
   if (obj.sfx) setTimeout(() => sfx(obj.sfx), 300);
+  // Рядок наслідку може змінити звук місця, музику й дату (діють і на наступних рядках; нова сцена бере своє).
+  if ('ambient' in obj) { state.amb = obj.ambient; playAmbient(obj.ambient); }
+  if ('ambient' in obj || 'music' in obj) playMusic(moodTrack(state.sceneId, null, state.amb, 'music' in obj ? obj.music : undefined));
+  if (obj.date) { state.date = obj.date; $('date').textContent = obj.date; document.body.dataset.season = seasonOf(obj.date); }
   $('speaker').hidden = !obj.speaker;
   $('speaker').textContent = obj.speaker || '';
   document.querySelector('.narration').dataset.voice = voiceOf(obj.speaker);
