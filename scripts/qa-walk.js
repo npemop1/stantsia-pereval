@@ -184,6 +184,7 @@ function pickChoice(st, taken) {
         const b = pickChoice(st, taken);
         if (!b) { errors.push(`прохід ${run}: нема доступного вибору в ${st.scene}`); break; }
         taken.add(st.scene + '|' + b.text); // щоб наступне проходження пішло іншою дорогою (інший фах тощо)
+        await page.evaluate(() => { document.getElementById('app').classList.remove('shake'); document.getElementById('flash').classList.remove('on'); });
         const ok = await click(page, b.text);
         if (!ok) { errors.push(`прохід ${run}: кнопка не натискається в ${st.scene}`); break; }
         continue;
