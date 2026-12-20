@@ -87,7 +87,7 @@ async function frameState(page) {
     const loops = [...window.__qa.live].map((x) => x.file);
     const shots = window.__qa.shots.splice(0);
     return {
-      scene: st.sceneId, page: st.page || 0, res: st.res ? st.res.i : null, date: $('date').textContent,
+      scene: st.sceneId === 'RETURN' ? st.ret : st.sceneId, page: st.page || 0, res: st.res ? st.res.i : null, date: $('date').textContent,
       bg, character: ch.hidden ? null : ch.getAttribute('src')?.replace(/^.*assets\//, ''),
       speaker: $('speaker').hidden ? '' : $('speaker').textContent, text: $('text').textContent,
       prose: $('text').classList.contains('prose'), particles,
@@ -101,26 +101,38 @@ async function frameState(page) {
 }
 
 async function ready(page) {
+  let prevN = -1; // кнопки виїжджають по одній: чекаємо, доки їх кількість перестане рости
   for (let i = 0; i < 120; i++) {
     const s = await page.evaluate(() => ({
       modal: !document.getElementById('modal').hidden,
       busy: document.getElementById('app').classList.contains('leaving') || document.getElementById('curtain').classList.contains('show'),
       n: document.querySelectorAll('#choices button.choice').length,
     }));
-    if (s.modal) { // підсумок акту: «Далі»
+    if (s.modal) { // підсумок акту: «Далі»; тестова оплата (сюди не мали б потрапити) — «Скасувати»
+      const cancel = page.locator('#modal [data-r="cancelled"]');
+      if (await cancel.count()) { await cancel.click().catch(() => {}); await page.waitForTimeout(400); continue; }
       const go = page.locator('#modal [data-a="go"]');
       await ((await go.count()) ? go.first().click() : page.click('#modal', { position: { x: 20, y: 20 } })).catch(() => {}); await page.waitForTimeout(400); continue; }
-    if (!s.busy && s.n) return true;
+    if (!s.busy && s.n && s.n === prevN) return true;
+    prevN = s.n;
     await page.waitForTimeout(250);
   }
   return false;
 }
 
-async function click(page, i) {
+// Клік за текстом серед безплатних доступних кнопок; далі чекаємо, доки стара кнопка зникне з DOM.
+// Інакше наступний крок бачить старі кнопки, а клікає вже по нових (виходив завжди перший вибір, а то й платний).
+async function click(page, text) {
   // Підсумок акту з'являється вже ПІСЛЯ того, як нова сцена записана: старі кнопки ще в DOM, а модалка їх накриває.
   const modal = async () => !(await page.evaluate(() => document.getElementById('modal').hidden));
   if (await modal()) return 'modal';
-  try { await page.locator('#choices button.choice').nth(i).click({ timeout: 10000 }); return true; } catch (e) {
+  const btn = page.locator('#choices button.choice:not(.premium):not(.locked)').filter({ has: page.locator('.label', { hasText: text }) }).first();
+  try {
+    const h = await btn.elementHandle({ timeout: 10000 });
+    await btn.click({ timeout: 10000 });
+    await page.waitForFunction((el) => !el.isConnected, h, { timeout: 8000 }).catch(() => {});
+    return true;
+  } catch (e) {
     if (await modal()) return 'modal';
     await page.screenshot({ path: path.join(OUT, 'stuck.jpg'), type: 'jpeg' }).catch(() => {});
     return false;
@@ -167,11 +179,12 @@ function pickChoice(st, taken) {
       let st = await frameState(page);
       if (!st.scene) break;
       if (!inScope(st.scene)) {
-        if (entered) break; // ділянка скінчилась
+        if (entered) break; // ділянка скінчилась (вихід з ділянки — 'RETURN' сюди не потрапляє, див. frameState)
         // ще не дійшли до ділянки: гортаємо швидко, нічого не записуємо
         const b = pickChoice(st, taken);
         if (!b) { errors.push(`прохід ${run}: нема доступного вибору в ${st.scene}`); break; }
-        const ok = await click(page, b.i);
+        taken.add(st.scene + '|' + b.text); // щоб наступне проходження пішло іншою дорогою (інший фах тощо)
+        const ok = await click(page, b.text);
         if (!ok) { errors.push(`прохід ${run}: кнопка не натискається в ${st.scene}`); break; }
         continue;
       }
@@ -206,6 +219,8 @@ function pickChoice(st, taken) {
         fresh++;
       }
       pathIds.push(key);
+      // кружляння (та сама сторінка вчетверте за проходження) — нового не буде, закінчуємо проходження
+      if (pathIds.filter((k) => k === key).length > 3) { errors.push(`прохід ${run}: кружляє на ${key}`); break; }
       if (st.res === null) lastScene = st.scene;
       taken.add('scene|' + st.scene);
       const btn = st.choices.length === 1 && /^Далі/.test(st.choices[0].text) ? { i: 0, text: 'Далі' } : pickChoice(st, taken);
@@ -215,10 +230,11 @@ function pickChoice(st, taken) {
       if (/[sS]fx"/.test(JSON.stringify(scenes[st.scene] || ''))) await page.waitForTimeout(Math.max(0, 2400 - (Date.now() - shownAt)));
       // трус і спалах лишають клас після анімації — знімаємо, щоб на наступній сторінці бачити лише нові
       await page.evaluate(() => { document.getElementById('app').classList.remove('shake'); document.getElementById('flash').classList.remove('on'); });
-      const ok = await click(page, btn.i);
+      const ok = await click(page, btn.text);
       if (!ok) { errors.push(`прохід ${run}: кнопка не натискається в ${st.scene}`); break; }
     }
     runs.push({ run, steps: pathIds.length, fresh, last: pathIds.at(-1) });
+    console.log(`прохід ${run}: ${pathIds.length} сторінок, нових ${fresh}, останнє ${pathIds.at(-1)}`);
     dry = fresh ? 0 : dry + 1;
     await ctx.close();
   }
