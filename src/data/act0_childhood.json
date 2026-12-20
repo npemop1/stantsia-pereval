@@ -608,7 +608,7 @@
       "pages": [
         {
           "text": "Про старий тунель на Перевалі говорили пошепки. Що там лишилися сорок душ і вони досі кладуть колію в нікуди. Що контрабандисти носять крізь гору спирт і тютюн з Угорщини. Що пан Вишневський знає більше, ніж каже.\nБатько про тунель не говорив ніколи. Коли хтось за столом його згадував, батько вставав і йшов курити на ґанок.",
-          "bg": "backgrounds/tunnel_night_1927.webp",
+          "bg": "backgrounds/tunnel_bricked_1927.webp",
           "fx": "dust"
         }
       ],
@@ -668,7 +668,7 @@
           ]
         }
       ],
-      "textBg": "backgrounds/home_room_night_1927.webp",
+      "textBg": "backgrounds/lantern_window_night_1927.webp",
       "date": "Березень 1927",
       "music": "tension",
       "textSfx": "door"
@@ -1100,7 +1100,7 @@
     {
       "id": "a0_m03",
       "date": "Серпень 1927",
-      "bg": "backgrounds/tunnel_night_1927.webp",
+      "bg": "backgrounds/tunnel_bricked_1927.webp",
       "ambient": "audio/ambient_rain.mp3",
       "pages": [
         {
@@ -1235,7 +1235,7 @@
           ]
         }
       ],
-      "textBg": "backgrounds/tunnel_night_1927.webp",
+      "textBg": "backgrounds/tunnel_bricked_1927.webp",
       "music": "tension"
     },
     {
@@ -1323,7 +1323,7 @@
       ],
       "character": "characters/hrytsenko_1927.webp",
       "fx": "leaves",
-      "textBg": "backgrounds/church_hill_1916.webp",
+      "textBg": "backgrounds/church_pokrova_1927.webp",
       "music": "tension",
       "textCharacter": "characters/hrytsenko_1927.webp"
     },
@@ -1340,7 +1340,7 @@
         {
           "text": "Того вечора ти несеш батькові вечерю на стрілку. Мирон сидить на рейці запасної колії, хитається й щось розповідає ліхтарю. Побачивши тебе, махає:\n— Андрійку! Ходи сюди. Щось тобі скажу. Тільки тобі.",
           "character": "characters/myron.webp",
-          "bg": "backgrounds/switch_booth_fog.webp"
+          "bg": "backgrounds/myron_rail_evening_1927.webp"
         }
       ],
       "text": "Ти не йдеш: мама казала до п'яних не підходити. Стоїш на стежці з вузликом, а з-за повороту, від тунелю, виповзає товарний. Без вогнів, бо маневровий, і тихо, як товарні ніколи не ходять.\nПеред стрілкою він свистить. Двічі, коротко. Товарні так не свистять.\nТи бачиш, як батько налягає на важіль: товарний іде на запасну, як і належить за розкладом. На запасну, де в темряві сидить Мирон.\nДо стрілки сорок кроків. До Мирона двадцять.",
@@ -1486,7 +1486,7 @@
     },
     {
       "id": "a0_d03",
-      "bg": "backgrounds/tavern_1935.webp",
+      "bg": "backgrounds/tavern_wake_1927.webp",
       "ambient": "audio/ambient_tavern.mp3",
       "speaker": "Дід Юра",
       "pages": [
@@ -1613,7 +1613,7 @@
             {
               "text": "Ганнусина рука гаряча, як піч, і мала. Ти тримаєш її всю ніч і розповідаєш про паровози. Під ранок вона вперше впізнає тебе й питає, чи вже Різдво.",
               "character": null,
-              "bg": "backgrounds/home_room_night_1927.webp"
+              "bg": "backgrounds/hannusia_sick_bed_1928.webp"
             }
           ]
         }
@@ -1953,7 +1953,7 @@
     {
       "id": "a0_t01",
       "date": "Лютий 1929",
-      "bg": "backgrounds/train_carriage_winter.webp",
+      "bg": "backgrounds/train_carriage_1930.webp",
       "ambient": "audio/ambient_wind.mp3",
       "pages": [
         {
@@ -1991,7 +1991,7 @@
           "result": [
             {
               "text": "Ти наливаєш і наливаєш, поки бідон не стає легким, а тоді порожнім. Люди тягнуться до тебе з усіх лав, і ти вже не розбираєш, кому даєш.",
-              "bg": "backgrounds/train_carriage_winter.webp",
+              "bg": "backgrounds/train_carriage_night_crowd_1929.webp",
               "fx": "none"
             }
           ]
@@ -2030,7 +2030,7 @@
           ]
         }
       ],
-      "textBg": "backgrounds/train_carriage_winter.webp"
+      "textBg": "backgrounds/train_carriage_night_crowd_1929.webp"
     },
     {
       "id": "a0_t02",
@@ -2044,7 +2044,7 @@
               "snow_mother"
             ]
           },
-          "bg": "backgrounds/train_carriage_winter.webp",
+          "bg": "backgrounds/train_carriage_night_crowd_1929.webp",
           "sfx": "cry"
         },
         {
@@ -2266,7 +2266,7 @@
           "result": [
             {
               "text": "Вітер б'є в обличчя так, що сльози течуть убік. Гора наближається, сіра, з плямами снігу, і чорна дірка тунелю розкривається, як рот.",
-              "bg": "backgrounds/tunnel_exit_dawn.webp",
+              "bg": "backgrounds/tunnel_exit_may_1929.webp",
               "character": null
             }
           ]
@@ -2295,7 +2295,7 @@
     },
     {
       "id": "a0_c02",
-      "bg": "backgrounds/tunnel_exit_dawn.webp",
+      "bg": "backgrounds/tunnel_exit_may_1929.webp",
       "ambient": "audio/ambient_mountains.mp3",
       "character": "characters/hoffman.webp",
       "speaker": "Гофман",
@@ -2382,7 +2382,7 @@
           }
         }
       ],
-      "textBg": "backgrounds/tunnel_exit_dawn.webp",
+      "textBg": "backgrounds/tunnel_exit_may_1929.webp",
       "textCharacter": "characters/hoffman.webp",
       "music": "calm_rural",
       "textAmbient": "audio/ambient_mountains.mp3"
