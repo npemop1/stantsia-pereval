@@ -11956,6 +11956,39 @@
           "ambient": "audio/ambient_tavern.mp3"
         },
         {
+          "text": "Ти саме приїхав зі Львова до батьків на неділю. Того ж вечора у вікно стукають тричі.",
+          "requires": {
+            "flags": [
+              "path_surgeon"
+            ]
+          },
+          "bg": "backgrounds/home_kitchen_winter.webp",
+          "character": null,
+          "ambient": "audio/ambient_home.mp3"
+        },
+        {
+          "text": "Ти саме приїхав зі Львова до батьків на неділю. Того ж вечора у вікно стукають тричі.",
+          "requires": {
+            "profession": [
+              "lawyer"
+            ]
+          },
+          "bg": "backgrounds/home_kitchen_winter.webp",
+          "character": null,
+          "ambient": "audio/ambient_home.mp3"
+        },
+        {
+          "text": "Полк відпустив тебе додому на тиждень. Третього вечора у вікно стукають тричі.",
+          "requires": {
+            "profession": [
+              "military"
+            ]
+          },
+          "bg": "backgrounds/home_kitchen_winter.webp",
+          "character": null,
+          "ambient": "audio/ambient_home.mp3"
+        },
+        {
           "text": "Після того, що було між вами, Стефко приходить рідко й ненадовго. А тепер прийшов сам, уночі. Мабуть, тому, що більше не було до кого.",
           "requires": {
             "flags": [
