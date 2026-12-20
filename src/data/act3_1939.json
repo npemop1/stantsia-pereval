@@ -2588,7 +2588,9 @@
             {
               "text": "Потяг на Перевал іде двадцять годин замість восьми. На кожній станції червоні прапори й люди з клунками.",
               "bg": "backgrounds/train_compartment_1939.webp",
-              "character": null
+              "character": null,
+              "ambient": "audio/ambient_train.mp3",
+              "music": "tension"
             }
           ]
         }
