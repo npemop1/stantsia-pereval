@@ -369,7 +369,8 @@ async function show(id, prevStats, intro = false) {
   // Сторінка може мати свій звук (sfx) і свій фон звуку (ambient, діє і далі в цій сцені).
   const pg = reading ? pageList[state.page] : null;
   const pgAmb = pageList.slice(0, reading ? state.page + 1 : pageList.length).filter((p) => typeof p === 'object' && 'ambient' in p).pop();
-  const amb = pgAmb ? pgAmb.ambient : scene.ambient;
+  // textAmbient — свій звук місця для основного тексту (сторінки були в хаті, текст — на пероні).
+  const amb = !reading && 'textAmbient' in scene ? scene.textAmbient : pgAmb ? pgAmb.ambient : scene.ambient;
   if (amb !== undefined) state.amb = amb;
   // Без поля ambient звук місця підбирається за фоном (зала, корчма, шпиталь…), інакше — останній заданий.
   const ambNow = amb !== undefined ? amb : (ambByBg(bgNow) || state.amb || null);

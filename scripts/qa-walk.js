@@ -164,6 +164,7 @@ function pickChoice(st, taken) {
         continue;
       }
       entered = true;
+      const shownAt = Date.now();
       await page.waitForTimeout(400);
       // клік Playwright прокручує контейнери, щоб показати кнопку (палець так не робить) — вертаємо, інакше знімок зсунутий
       const scrolled = await page.evaluate(() => { const out = []; for (const el of [document.scrollingElement, ...document.querySelectorAll('body *')]) if (el && el.id !== 'dialog' && (el.scrollTop || el.scrollLeft)) { out.push(el.id || el.className || el.tagName); el.scrollTop = 0; el.scrollLeft = 0; } return out; });
@@ -197,6 +198,8 @@ function pickChoice(st, taken) {
       const btn = st.choices.length === 1 && /^Далі/.test(st.choices[0].text) ? { i: 0, text: 'Далі' } : pickChoice(st, taken);
       if (!btn) break;
       if (btn.text !== 'Далі') taken.add(st.scene + '|' + btn.text);
+      // звуки сторінки звучать із затримкою до ~2,3 с: якщо гортати швидше, вони «перескочать» на наступну сторінку
+      if (/[sS]fx"/.test(JSON.stringify(scenes[st.scene] || ''))) await page.waitForTimeout(Math.max(0, 2400 - (Date.now() - shownAt)));
       // трус і спалах лишають клас після анімації — знімаємо, щоб на наступній сторінці бачити лише нові
       await page.evaluate(() => { document.getElementById('app').classList.remove('shake'); document.getElementById('flash').classList.remove('on'); });
       await page.locator('#choices button.choice').nth(btn.i).click();
