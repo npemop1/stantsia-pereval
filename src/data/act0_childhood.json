@@ -2290,7 +2290,8 @@
       ],
       "textBg": "backgrounds/loco_cab_1929.webp",
       "textCharacter": "characters/hoffman.webp",
-      "textAmbient": "audio/ambient_train.mp3"
+      "textAmbient": "audio/ambient_train.mp3",
+      "music": "calm_rural"
     },
     {
       "id": "a0_c02",
@@ -2383,7 +2384,8 @@
       ],
       "textBg": "backgrounds/tunnel_exit_dawn.webp",
       "textCharacter": "characters/hoffman.webp",
-      "music": "calm_rural"
+      "music": "calm_rural",
+      "textAmbient": "audio/ambient_mountains.mp3"
     },
     {
       "id": "a0_s08",
