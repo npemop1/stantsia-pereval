@@ -146,7 +146,8 @@
               "text": "Перший потяг іде о п'ятій ранку. Ти стоїш у тамбурі всю дорогу й дивишся, як за вікном горять села.",
               "bg": "backgrounds/train_carriage_1930.webp",
               "character": null,
-              "sfx": "train"
+              "sfx": "train",
+              "ambient": "audio/ambient_train.mp3"
             }
           ]
         }
@@ -323,7 +324,7 @@
     },
     {
       "id": "a5_med_02",
-      "bg": "backgrounds/exam_corridor_med_1936.webp",
+      "bg": "backgrounds/hospital_ward_1936.webp",
       "text": "Наступного ранку з шпиталю зникають усі, хто був у списку. Хто не був, ходять тихіше, ніж учора.",
       "choices": [
         {
@@ -333,7 +334,8 @@
             {
               "text": "Потяг на Перевал іде з німецькими солдатами. Ти сидиш у кутку з саквояжем на колінах і нікому не кажеш, що лікар.",
               "bg": "backgrounds/train_carriage_1930.webp",
-              "character": null
+              "character": null,
+              "ambient": "audio/ambient_train.mp3"
             }
           ]
         }
@@ -343,7 +345,7 @@
     },
     {
       "id": "a5_mil_01",
-      "date": "Липень 1941",
+      "date": "Червень 1941",
       "bg": "backgrounds/station_flag_1918.webp",
       "ambient": "audio/ambient_station_war.mp3",
       "text": "Унизу плачуть, хтось дістає трембіту, і на мить ти думаєш, що війна скінчилася.\nЧерез три дні в містечко в'їжджають угорці на велосипедах. Молоденький лейтенант показує на дах і кричить щось своєю мовою. Стефко клацає затвором.",
@@ -409,7 +411,8 @@
               "took_station"
             ]
           },
-          "sfx": "bell"
+          "sfx": "bell",
+          "bg": "backgrounds/station_war_1939.webp"
         },
         {
           "text": "Тридцятого червня ви спускаєтеся з гір у Перевал, шестеро з лісу, і ти сам лізеш на дах станції. Прапор той самий, що батько сховав під дошку в дев'ятнадцятому: складений учетверо, пахне мишами й нафталіном.",
@@ -418,7 +421,7 @@
               "flag_hrytsenko"
             ]
           },
-          "bg": "backgrounds/forest_1939.webp"
+          "bg": "backgrounds/station_war_1939.webp"
         },
         {
           "text": "Тридцятого червня ви спускаєтеся з гір у Перевал, шестеро з лісу. Біля станції чекає Гриценко, уже без польського мундира, з пакунком під пахвою. Мовчки подає тобі. Батьків прапор, той, що він забрав навесні двадцять сьомого: випрасуваний, складений учетверо. «Чотирнадцять років пролежав, — каже. — Лізь, ти молодший». І ти лізеш на дах.",
@@ -427,7 +430,7 @@
               "flag_hrytsenko"
             ]
           },
-          "bg": "backgrounds/forest_1939.webp"
+          "bg": "backgrounds/station_war_1939.webp"
         }
       ],
       "textBg": "backgrounds/flag_station_1941.webp",
@@ -497,7 +500,8 @@
             ]
           }
         }
-      ]
+      ],
+      "ambient": "audio/ambient_home.mp3"
     },
     {
       "id": "a5_ev_kk1",
@@ -510,7 +514,7 @@
         {
           "text": "Німці пам'ятають усе, що записали совіти, і ще трохи свого. На дверях управи висять списки: молодь від вісімнадцяти до тридцяти п'яти на роботу до Райху, «добровільно». Тебе в тих списках поки нема. Але після першої ж облави ти знову живеш, як на горищі: тихо, боком, через город. Рятує тільки те, що ніхто ще не спитав документ.",
           "character": null,
-          "bg": "backgrounds/division_poster_1943.webp"
+          "bg": "backgrounds/police_list_1941.webp"
         },
         {
           "text": "Документ продає пан Ціпріан, годинникар на базарі в повітовому місті. У нього за прилавком кімнатка з лупою на штативі, печатками з вирізаної гуми й баночками чорнила всіх кольорів. Він працює повільно, як над годинником, і насвистує щось із оперети.",
@@ -630,20 +634,24 @@
       "id": "a5_ev_x43",
       "date": "Різдво 1943",
       "bg": "backgrounds/tunnel_hideout_1943.webp",
-      "ambient": "audio/ambient_bells.mp3",
+      "ambient": "audio/ambient_tunnel.mp3",
       "pages": [
         {
           "text": "Перед Різдвом сорок третього Арбайтсамт робить облави просто по хатах: на Захід бракує рук, і нікого вже не питають, чи хоче. Картка не рятує, бо картки дивляться вже не очима, а списками. Ти знову ховаєшся, тепер у старому тунелі, в ніші за другим поворотом, про яку знали тільки батько й дід Юра.",
-          "bg": "backgrounds/pereval_winter_night.webp"
+          "bg": "backgrounds/pereval_winter_night.webp",
+          "music": "tension",
+          "ambient": "audio/ambient_wind.mp3"
         },
         {
           "text": "Темрява там така густа, що через годину починаєш бачити в ній кольори. Капає вода. Холод пробирає не зовні, а зсередини, від кісток. Ти рахуєш краплі, бо більше нема чого рахувати. Тисяча краплин — це приблизно година.",
-          "bg": "backgrounds/tunnel_inside_1942.webp"
+          "bg": "backgrounds/tunnel_inside_1942.webp",
+          "ambient": "audio/ambient_tunnel.mp3"
         },
         {
           "text": "На Святвечір у тунелі з'являється світло. Спершу тобі здається, що це знову кольори в темряві. Потім чуєш спів. Колядники: Ганнуся, двоє сусідських хлопців у кожухах навиворіт і маленький Федораків онук зі звіздою на палиці. Вони колядують тобі «Бог предвічний» у тунелі, і луна йде аж до замурованого кінця, і там вертається назад, ніби хтось співає з того боку.",
           "bg": "backgrounds/tunnel_hideout_1943.webp",
-          "sfx": "carol"
+          "sfx": "carol",
+          "music": "holiday"
         }
       ],
       "text": "Свічка горить до кінця. Ти не гасиш її, хоч гасу й свічок у вас тепер мало.",
@@ -685,7 +693,7 @@
           ]
         }
       ],
-      "textBg": "backgrounds/tunnel_mother_son_1943.webp"
+      "textBg": "backgrounds/tunnel_hideout_1943.webp"
     },
     {
       "id": "a5_sx_moyshe",
@@ -780,11 +788,12 @@
           ]
         }
       ],
-      "textBg": "backgrounds/home_kitchen_winter.webp"
+      "textBg": "backgrounds/home_kitchen_winter.webp",
+      "music": "tension"
     },
     {
       "id": "a5_sx_moyshe2",
-      "bg": "backgrounds/tunnel_night_1927.webp",
+      "bg": "backgrounds/night_kitchen_1942.webp",
       "text": "До ранку ти не можеш заснути й слухаєш, як мете.",
       "choices": [
         {
@@ -816,7 +825,8 @@
             }
           ]
         }
-      ]
+      ],
+      "ambient": "audio/ambient_station_war.mp3"
     },
     {
       "id": "a5_redarmy41_01",
@@ -900,7 +910,7 @@
       "id": "a5_pow41_01",
       "date": "Серпень 1941",
       "bg": "backgrounds/pow_camp_1939.webp",
-      "ambient": "audio/ambient_prison.mp3",
+      "ambient": "audio/ambient_wind.mp3",
       "text": "Табір просто неба: сотні тисяч у полі за дротом. Воду дають раз на день, хліба не дають зовсім. Люди їдять траву, кору, ремені. Уночі хтось тихо помирає поруч, і вранці ти забираєш його обмотки, бо твої розлізлися.\nУ вересні по табору ходить чутка: німці відпускають українців із Галичини, якщо хтось за них поручиться.",
       "choices": [
         {
@@ -944,7 +954,8 @@
             }
           ]
         }
-      ]
+      ],
+      "music": "tension"
     },
     {
       "id": "a5_pow_dead",
@@ -973,7 +984,8 @@
             {
               "text": "Ти йдеш на захід, від села до села. Дороги повні таких, як ти.",
               "bg": "backgrounds/valley_autumn_1939.webp",
-              "character": null
+              "character": null,
+              "ambient": "audio/ambient_village.mp3"
             }
           ],
           "currency": {
@@ -1064,7 +1076,7 @@
               "flag_hoisted"
             ]
           },
-          "bg": "backgrounds/station_pereval_1928.webp"
+          "bg": "backgrounds/flag_station_1941.webp"
         }
       ],
       "text": "На третій день хлопці з новоствореної міліції відбивають замок на дверях колишнього райвідділу НКВС. Звідти вже два дні тягне солодкавим, і собаки на тій вулиці виють уночі.\nПід будинком підвал. Мама хапає тебе за рукав:\n— Не ходи. Там нема нікого живого.",
@@ -1086,7 +1098,8 @@
                   "cellar_went"
                 ]
               },
-              "character": "characters/ostap.webp"
+              "character": null,
+              "bg": "backgrounds/nkvd_cellar_1941.webp"
             }
           ]
         },
@@ -1142,11 +1155,11 @@
           "ret": true
         }
       ],
-      "textBg": "backgrounds/flag_station_1941.webp"
+      "textBg": "backgrounds/police_list_1941.webp"
     },
     {
       "id": "a5_cellar",
-      "bg": "backgrounds/nkvd_cellar_1941.webp",
+      "bg": "backgrounds/kuzmych_empty_office_1940.webp",
       "ambient": null,
       "text": "Нагорі, в кабінеті, лишилися папки: тікали так швидко, що не встигли спалити. Міліціонер гортає їх і раптом свистить.\n— Мельничук, глянь. Тут ваші.\nСписок на вивезення, датований двадцять дев'ятим червня. Михайло Мельничук, Параска Мельничук, Ганна Мельничук, Андрій Мельничук. Вас мали забрати того дня, коли совіти вже тікали.\nА під списком розписка в отриманні ста карбованців. Підпис: «агент Стрілочник». Цей почерк ти знаєш з дитинства. Так батько підписує квитанції на вугілля.",
       "choices": [
@@ -1216,7 +1229,6 @@
           ]
         }
       ],
-      "sfx": "door_cell",
       "music": "tension"
     },
     {
@@ -1233,7 +1245,9 @@
             ]
           },
           "bg": "backgrounds/goldman_surgery_1935.webp",
-          "character": null
+          "character": null,
+          "ambient": "audio/ambient_home.mp3",
+          "music": "tension"
         }
       ],
       "text": "Мертвих ховають наступного дня, усім Перевалом. Отець Теодорович не може дочитати молитву і передає книжку дякові.\nА після похорону на цвинтарній брамі стає Гриценко. На рукаві в нього синьо-жовта пов'язка, хоча рік тому він носив червону.\n— Хто їх убив? — кричить він. — Комуністи! А хто в нас був за комуністів? Ви знаєте хто! Ходімо спитаємо!\nЧастина людей іде за ним униз, до вулиці коло синагоги. Більшість просто розходиться по домах. Але ті, хто йде, несуть палиці.",
@@ -1348,7 +1362,8 @@
         }
       ],
       "sfx": "crowd",
-      "music": "tension"
+      "music": "tension_rural",
+      "hit": "shake"
     },
     {
       "id": "a5_crowd2",
@@ -1410,7 +1425,7 @@
         }
       ],
       "textSfx": "shot",
-      "music": "tension"
+      "music": "tension_rural"
     },
     {
       "id": "a5_szabo_01",
@@ -1732,7 +1747,8 @@
           "result": [
             {
               "text": "Стефко слухає, жуючи травинку.\n— Склад, — каже він. — Добре. Хлопцям давно хочеться.",
-              "character": "characters/stefko.webp"
+              "character": "characters/stefko.webp",
+              "bg": "backgrounds/forest_1939.webp"
             }
           ]
         },
@@ -2058,7 +2074,8 @@
           ]
         }
       ],
-      "textBg": "backgrounds/ghetto_fence_1941.webp"
+      "textBg": "backgrounds/ghetto_fence_1941.webp",
+      "textFx": "snow"
     },
     {
       "id": "a5_tunnel_01",
@@ -2223,7 +2240,7 @@
           "result": [
             {
               "text": "Ти читаєш до ранку. Рядок за рядком, прізвище за прізвищем. На останній сторінці твоя рука тремтить.",
-              "bg": "backgrounds/study_night_1940.webp",
+              "bg": "backgrounds/tunnel_inside_1942.webp",
               "character": null
             }
           ]
@@ -2914,8 +2931,7 @@
           "result": [
             {
               "text": "Гриценко зважує годинник на долоні.\n— Цісарський, — каже він. — Пам'ятаю.",
-              "character": "characters/hrytsenko.webp",
-              "bg": "backgrounds/silver_watch_1944.webp"
+              "character": "characters/hrytsenko.webp"
             }
           ]
         },
@@ -2971,7 +2987,8 @@
           "result": [
             {
               "text": "Гофман чекає біля дверей без мотоцикла й без годинника. Він бере тебе під руку й веде додому, як колись вів після котлів.",
-              "character": "characters/hoffman.webp"
+              "character": "characters/hoffman.webp",
+              "bg": "backgrounds/station_war_1939.webp"
             }
           ]
         }
@@ -3016,7 +3033,8 @@
           "text": "Почати спочатку",
           "nextSceneId": "END"
         }
-      ]
+      ],
+      "sfx": "shot"
     },
     {
       "id": "a5_action_pass",
@@ -3128,7 +3146,7 @@
       "id": "a5_action_attic",
       "date": "Серпень 1942",
       "bg": "backgrounds/attic_1939.webp",
-      "character": "characters/hrytsenko.webp",
+      "character": null,
       "text": "Ліна лізе на ваше горище о першій ночі, в позиченій хустці, з маленьким вузликом. Батьки не пішли з нею.\n— Лікар не тікає з палати, — сказав доктор Гольдман. — А мама не тікає від тата.\nО шостій ранку на вашому подвір'ї Гриценко з двома поліцаями. «Перевірка». Вони лізуть по драбині.",
       "choices": [
         {
@@ -3151,7 +3169,7 @@
           "result": [
             {
               "text": "Ти стаєш на драбині.",
-              "character": "characters/hrytsenko.webp"
+              "character": null
             }
           ],
           "failFlags": []
@@ -3175,7 +3193,7 @@
           "result": [
             {
               "text": "Ти показуєш на сіно й позіхаєш.",
-              "character": "characters/hrytsenko.webp"
+              "character": null
             }
           ],
           "failFlags": []
@@ -3322,14 +3340,14 @@
           "result": [
             {
               "text": "Осінь, тоді зима. Сніг засипає номери на дошках синагоги.",
-              "bg": "backgrounds/rf_pereval_view_1939.webp",
+              "bg": "backgrounds/pereval_winter_fog.webp",
               "character": null
             }
           ]
         }
       ],
       "textBg": "backgrounds/synagogue_street_1941.webp",
-      "textSfx": "chalk"
+      "textAmbient": "audio/ambient_village.mp3"
     },
     {
       "id": "a5_ost_01",
@@ -3653,8 +3671,7 @@
             "flags": [
               "hannusia_ost"
             ]
-          },
-          "bg": "backgrounds/station_pereval_1928.webp"
+          }
         },
         {
           "text": "Ганнуся лишається вдома. А список мусить бути повним, і замість неї в ньому з'являється інше прізвище. Ти бачиш, чиє, коли вагони рушають: Гриценкова похресниця, та сама подружка, якій колись похвалилася Ганнуся. Гриценко стоїть на пероні й не махає.",
@@ -3707,7 +3724,8 @@
           ]
         }
       ],
-      "textBg": "backgrounds/ost_train_1943.webp"
+      "textBg": "backgrounds/ost_train_1943.webp",
+      "textSfx": "accordion"
     },
     {
       "id": "a5_43_01",
@@ -3745,7 +3763,8 @@
               "text": "У суботу ти йдеш на полонину. Біля ватри сидить Стефко, тепер «Сокіл», і всміхається, побачивши тебе.",
               "bg": "backgrounds/forest_school_1943.webp",
               "character": "characters/stefko.webp",
-              "sfx": "fire"
+              "sfx": "fire",
+              "ambient": "audio/ambient_fire.mp3"
             }
           ]
         },
@@ -3860,12 +3879,13 @@
           "text": "Почати спочатку",
           "nextSceneId": "END"
         }
-      ]
+      ],
+      "ambient": "audio/ambient_wind.mp3"
     },
     {
       "id": "a5_forest_01",
       "date": "Липень 1943",
-      "bg": "backgrounds/upa_forest_camp_1943.webp",
+      "bg": "backgrounds/forest_school_1943.webp",
       "character": "characters/stefko.webp",
       "speaker": "Стефко",
       "ambient": "audio/ambient_forest.mp3",
@@ -4016,7 +4036,7 @@
     },
     {
       "id": "a5_sydoruk_shot",
-      "bg": "backgrounds/upa_forest_camp_1943.webp",
+      "bg": "backgrounds/forest_school_1943.webp",
       "text": "Стефко вислуховує тебе до кінця, киває, а тоді каже:\n— Може, й не він. Але хтось мусить бути він. Інакше хлопці перестануть вірити, що зрадників карають.\nСидорука ведуть за смереки. Він обертається й махає тобі рукою, як махав дітям із-під ялинки.",
       "choices": [
         {
@@ -4188,7 +4208,7 @@
           "result": [
             {
               "text": "Уночі ти приходиш до водокачки. Гофман лежить з відкритими очима, і ти закриваєш їх, як він колись закривав люк котла: обережно, з повагою.",
-              "bg": "backgrounds/rail_night_1945.webp",
+              "bg": "backgrounds/pereval_autumn_1943.webp",
               "character": null
             }
           ]
@@ -4261,7 +4281,7 @@
             ]
           },
           "bg": "backgrounds/silver_watch_1944.webp",
-          "character": "characters/hrytsenko.webp"
+          "character": null
         },
         {
           "text": "А ти бачив його ще раз. У ніч на Спаса, при світлі ліхтаря, коли ця сама рука повільно, рукав за рукавом, знімала з мертвого пальто. Тобі тоді було десять. Тепер ти старший, ніж був той інженер.",
@@ -4352,13 +4372,14 @@
               "text": "Ти зачиняєш двері на засув. Гриценко обертається, і вперше за тридцять років ти бачиш у його очах страх.",
               "character": "characters/hrytsenko.webp",
               "hit": "shake",
-              "sfx": "door_cell"
+              "sfx": "door"
             }
           ]
         }
       ],
       "textBg": "backgrounds/home_kitchen_winter.webp",
-      "textSfx": "knock"
+      "textSfx": "knock",
+      "textMusic": "tension"
     },
     {
       "id": "a5_fake_fail",
@@ -4433,7 +4454,9 @@
                 ]
               },
               "character": "characters/father_switchman.webp",
-              "sfx": "explosion"
+              "sfx": "explosion",
+              "music": "sad",
+              "ambient": null
             },
             {
               "text": "Ти сам на стрілці. Важіль іде туго, як завжди, і ти чуєш у голові батьків голос: «Руки в кишені не ховай. Тут усе або гаряче, або важке, або їде». Ешелон котиться в тупик.",
@@ -4442,7 +4465,8 @@
                   "switch44",
                   "father_dead"
                 ]
-              }
+              },
+              "music": "tension"
             }
           ],
           "failFlags": []
@@ -4468,7 +4492,9 @@
                 ]
               },
               "character": "characters/mother.webp",
-              "sfx": "explosion"
+              "sfx": "explosion",
+              "music": "sad",
+              "ambient": null
             },
             {
               "text": "Ешелон так ніхто й не відкочує. Бомби лягають навколо, у депо, на міст, на склади, і жодна не влучає в нього. Уранці ти не віриш, поки не бачиш сам. Ваша хата стоїть, тільки без вікон.",
@@ -4477,7 +4503,8 @@
                   "cellar44",
                   "father_dead"
                 ]
-              }
+              },
+              "music": "tension"
             }
           ]
         }
@@ -4498,7 +4525,8 @@
           "to": "a5_m40_01",
           "ret": true
         }
-      ]
+      ],
+      "textSfx": "plane"
     },
     {
       "id": "a5_dead_station",
@@ -4517,7 +4545,7 @@
     {
       "id": "a5_44_end",
       "bg": "backgrounds/station_after_bombing_1944.webp",
-      "ambient": "audio/ambient_station_war.mp3",
+      "ambient": "audio/ambient_wind.mp3",
       "text": "Ранок після бомбардування тихий, як після дуже великого свята. Над депо стоїть дим, міст висить в одну сторону, у вікнах ні скла. Ешелон стоїть у тупику під горою, цілий.\nА на сході, над обрієм, ночами стоїть заграва. Фронт. Це вже не угорці й не німці. Це ті, що були тут у тридцять дев'ятому, і коли прийдуть, то знатимуть про Перевал усе, що забули тоді.",
       "choices": [
         {
@@ -4584,7 +4612,8 @@
           ]
         }
       ],
-      "fx": "none"
+      "fx": "none",
+      "music": "sad"
     },
     {
       "id": "a5_paid_german_01",
@@ -4621,7 +4650,8 @@
       "pages": [
         {
           "text": "Квітень 1943-го. Німцям потрібен ліс: на шпали, на бараки, на Східний фронт. З Перевалу через полонину тягнуть вузькоколійку до лісосіки, і на шарварок зганяють усіх чоловіків, кого ще не забрали деінде. Ти тягаєш шпали з людьми, яких знаєш змалку, а наглядає фольксдойч з Дрогобича, що кричить однаково українською й німецькою, тільки німецькою голосніше.",
-          "bg": "backgrounds/logging_winter_1936.webp"
+          "bg": "backgrounds/forest_railway_1943.webp",
+          "fx": "none"
         },
         {
           "text": "Вагонетки з колодами спускають з гори самопливом, на гальмі. На гальмі стоїть хлопчина, найменший, бо найлегший.",
@@ -4730,7 +4760,8 @@
                 "flags": [
                   "cart_left"
                 ]
-              }
+              },
+              "hit": "shake"
             }
           ]
         },
@@ -4756,7 +4787,7 @@
                   "cart_derail"
                 ]
               },
-              "character": "characters/hoffman.webp"
+              "character": null
             }
           ]
         },
@@ -4782,7 +4813,8 @@
           ]
         }
       ],
-      "textBg": "backgrounds/forest_railway_1943.webp"
+      "textBg": "backgrounds/forest_railway_1943.webp",
+      "textSfx": "clank"
     },
     {
       "id": "a5_cart_02",
@@ -5135,7 +5167,8 @@
           ]
         }
       ],
-      "textBg": "backgrounds/night_kitchen_1942.webp"
+      "textBg": "backgrounds/night_kitchen_1942.webp",
+      "music": "tension"
     },
     {
       "id": "a5_adv_02b",
@@ -5253,7 +5286,7 @@
       "bg": "backgrounds/cow_yard_1942.webp",
       "character": "characters/horpyna.webp",
       "speaker": "Горпина",
-      "ambient": "audio/ambient_home.mp3",
+      "ambient": "audio/ambient_village.mp3",
       "pages": [
         {
           "text": "Справу приводять просто на мотузку. Руда корова з білою латкою на лобі, звати Красуля, стоїть посеред вашого подвір'я, жує мамину м'яту з грядки й дивиться на тебе так, наче це вона прийшла по пораду.",
@@ -5333,7 +5366,7 @@
                   "cow_split"
                 ]
               },
-              "bg": "backgrounds/kitchen_office_1941.webp",
+              "bg": "backgrounds/kitchen_office_empty_1941.webp",
               "character": null
             }
           ]
@@ -5558,7 +5591,8 @@
             }
           ]
         }
-      ]
+      ],
+      "hit": "shake"
     },
     {
       "id": "a5_pros_02",
@@ -5566,7 +5600,10 @@
       "bg": "backgrounds/flour_train_1942.webp",
       "ambient": "audio/ambient_station_war.mp3",
       "pages": [
-        "Голод цієї зими тихий. Ніхто не падає на вулиці, як розповідали про Наддніпрянщину в тридцять третьому. Просто діти перестають бігати, а старі перестають виходити. Хліб по картках сірий, з тирсою. У Ганнусі на руках проступають кісточки, і вона ховає руки в рукави.",
+        {
+          "text": "Голод цієї зими тихий. Ніхто не падає на вулиці, як розповідали про Наддніпрянщину в тридцять третьому. Просто діти перестають бігати, а старі перестають виходити. Хліб по картках сірий, з тирсою. У Ганнусі на руках проступають кісточки, і вона ховає руки в рукави.",
+          "bg": "backgrounds/home_kitchen_winter.webp"
+        },
         {
           "text": "Митро Кишка тепер торгує всім, чим можна, і знає розклад на станції краще за батька.\n— Пане прокуроре, у четвер о другій ночі на запасній стоятиме вагон із борошном, на Райх. Двадцять мішків, пломба, один вартовий з Баншуцу, старий, глухий на ліве вухо. Мені треба людина, яка вміє говорити по-німецьки, якщо що. А вам треба борошно. Ну?",
           "requires": {
@@ -5830,7 +5867,7 @@
     {
       "id": "a5_pros_03",
       "date": "Березень 1943",
-      "bg": "backgrounds/upa_forest_camp_1943.webp",
+      "bg": "backgrounds/forest_dark_1940.webp",
       "ambient": "audio/ambient_forest.mp3",
       "pages": [
         {
@@ -5840,7 +5877,7 @@
         },
         {
           "text": "— Мельничук Андрій, — читає один з паперу. — Помічник прокурора при більшовиках. Вимагав вироків нашим людям. Сьогодні суд народу. Як тоді у вас, тільки навпаки.",
-          "bg": "backgrounds/upa_forest_camp_1943.webp"
+          "bg": "backgrounds/forest_dark_1940.webp"
         },
         {
           "text": "За столом посередині сидить Славко. Борода, кожух, ті самі пальці, що не згинаються. Він дивиться на тебе довго, а потім каже своїм: «Цей пістолет у моїй справі загубив. Я б тут не сидів, якби не він».",
@@ -5954,7 +5991,7 @@
     },
     {
       "id": "a5_pros_03b",
-      "bg": "backgrounds/upa_forest_camp_1943.webp",
+      "bg": "backgrounds/forest_dark_1940.webp",
       "text": "Суд радиться недовго, пошепки, біля ватри. Тоді тобі дають кухоль гарячого чаю з малиновим листям і кусень хліба з салом.\n— Іди. Але пам'ятай: ти тепер нашим людям теж винен. Колись прийдуть, попросять. Не відмов.\nДодому тебе ведуть іншою стежкою, без мішка. На узліссі провідник повертається й зникає між буками так тихо, наче його й не було.",
       "choices": [
         {
@@ -5970,7 +6007,7 @@
     },
     {
       "id": "a5_pros_03c",
-      "bg": "backgrounds/upa_forest_camp_1943.webp",
+      "bg": "backgrounds/forest_dark_1940.webp",
       "text": "Вирок: двадцять п'ять буків. Б'ють при всіх, біля ватри, рахуючи вголос по-військовому. Ти не кричиш, бо на дванадцятому вже не можеш. Потім тебе кидають на віз і під ранок скидають у рів біля Ясениці, накривши твоїм же пальтом.\nДодому ти доповзаєш сам. Мама три тижні прикладає до спини капусту. Ніхто в Перевалі не питає, що сталося. Всі знають.",
       "choices": [
         {
@@ -5986,7 +6023,9 @@
           ]
         }
       ],
-      "sfx": "lash"
+      "sfx": "lash",
+      "music": "tension_rural",
+      "hit": "shake"
     },
     {
       "id": "a5_jud_c3a",
@@ -6308,7 +6347,7 @@
       "bg": "backgrounds/shapiro_tavern_1942.webp",
       "character": "characters/treuhander.webp",
       "speaker": "Пан Ріхтер",
-      "ambient": "audio/ambient_tavern.mp3",
+      "ambient": "audio/ambient_hall_adults.mp3",
       "pages": [
         {
           "text": "Корчма Шапіро стоїть на розі біля двірця з тисяча вісімсот вісімдесят сьомого, відколи збудували тунель. Двоповерхова, з галереєю й вивіскою, з якої вже здерли літери, але сліди від них видно: «Szapiro. Pokoje gościnne». Самого Шапіро з родиною в листопаді відвели за дріт. Будинок порожній, вікна забиті навхрест.",
@@ -6665,7 +6704,6 @@
                   "c5_just"
                 ]
               },
-              "bg": "backgrounds/haivky_spring_1941.webp",
               "character": null
             }
           ]
@@ -6735,7 +6773,7 @@
       "id": "a5_jud_w1",
       "date": "Січень 1943",
       "bg": "backgrounds/winter_wedding_1943.webp",
-      "ambient": "audio/ambient_bells.mp3",
+      "ambient": "audio/ambient_fair.mp3",
       "pages": [
         {
           "text": "Після Йордану в Перевалі грають весілля, перше за два роки, бо хто ж женився, коли війна. Сусідська Марічка Бойко виходить за Дмитра-коваля, і старостою кличуть тебе. «Бо пан суддя, — каже старий Бойко, — вміє говорити так, що ніхто не сперечається».",
@@ -6919,7 +6957,8 @@
             }
           ]
         }
-      ]
+      ],
+      "music": "tension"
     },
     {
       "id": "a5_mx_ammo",
@@ -7031,7 +7070,8 @@
             "ammo_failed"
           ]
         }
-      ]
+      ],
+      "sfx": "dogs"
     },
     {
       "id": "a5_mx_easter",
@@ -7190,7 +7230,6 @@
         }
       ],
       "textCharacter": null,
-      "textSfx": "gramophone",
       "textBg": "backgrounds/forest_school_1943.webp"
     },
     {
@@ -7280,7 +7319,8 @@
           ],
           "failFlags": []
         }
-      ]
+      ],
+      "music": "tension"
     },
     {
       "id": "a5_ms_01x",
@@ -7614,7 +7654,8 @@
             }
           ]
         }
-      ]
+      ],
+      "music": "tension"
     },
     {
       "id": "a5_mc_weigl_x",
@@ -8159,12 +8200,11 @@
             }
           ]
         }
-      ],
-      "sfx": "door_cell"
+      ]
     },
     {
       "id": "a5_adv_04c",
-      "bg": "backgrounds/kripo_office_1943.webp",
+      "bg": "backgrounds/prison_cell_1940.webp",
       "character": "characters/hrytsenko.webp",
       "speaker": "Гриценко",
       "text": "Ніч у камері внизу, з трьома спекулянтами й одним хлопцем, який весь час питає по-польськи, котра година. Під ранок тебе бере за комір черговий і вдаряє головою об одвірок, не зі злості, а так, щоб запам'ятав.\nО дев'ятій двері відчиняє Гриценко, у новій шинелі. Він розписується за тебе в книзі, як за посилку.\n— Я ж казав, адвокате, усе прийде до мене назад. Тепер ти мені винен. А я борги пам'ятаю краще, ніж почерки.",
@@ -8207,14 +8247,16 @@
           ]
         }
       ],
-      "sfx": "door_cell"
+      "sfx": "door_cell",
+      "ambient": "audio/ambient_prison.mp3",
+      "hit": "shake"
     },
     {
       "id": "a5_hs_01",
       "date": "Жовтень 1943",
       "bg": "backgrounds/pereval_autumn_1943.webp",
       "character": null,
-      "ambient": "audio/ambient_night.mp3",
+      "ambient": "audio/ambient_rain.mp3",
       "music": "tension",
       "pages": [
         {
@@ -8289,10 +8331,10 @@
     },
     {
       "id": "a5_hs_free_ok",
-      "bg": "backgrounds/szabo_office_1941.webp",
+      "bg": "backgrounds/kripo_office_1943.webp",
       "character": "characters/hoffman.webp",
       "speaker": "Гофман",
-      "music": "tension",
+      "music": "tension_rural",
       "text": "Комендант слухає Гофмана довго. Віденська німецька, двадцять років на цій станції, жодного дня прогулу. Потім мовчки бере список, викреслює одне прізвище й підписує наказ.\n— Ein Lehrer weniger, — каже він. — Ein Name mehr. Список має бути повним.\nНа сходах Гофман закурює й не дивиться на тебе.\n— So, — каже він. — Іди додому, хлопче.",
       "choices": [
         {
@@ -8302,14 +8344,15 @@
             "hs_seen"
           ]
         }
-      ]
+      ],
+      "ambient": "audio/ambient_office.mp3"
     },
     {
       "id": "a5_hs_free_fail",
-      "bg": "backgrounds/szabo_office_1941.webp",
+      "bg": "backgrounds/kripo_office_1943.webp",
       "character": "characters/hoffman.webp",
       "speaker": "Гофман",
-      "music": "sad",
+      "music": "tension_rural",
       "text": "Комендант навіть не підводить очей від паперів.\n— Herr Hoffmann, ви залізничник. Займайтеся залізницею.\nНа сходах Гофман довго мовчить, а тоді кладе тобі руку на плече.\n— Ми спробували, — каже він. — Тепер іди додому й не виходь до ранку.",
       "choices": [
         {
@@ -8319,7 +8362,8 @@
             "hs_seen"
           ]
         }
-      ]
+      ],
+      "ambient": "audio/ambient_office.mp3"
     },
     {
       "id": "a5_m40_01",
