@@ -3736,7 +3736,7 @@
       "choices": [
         {
           "text": "Записатися до Дивізії",
-          "nextSceneId": "a5_paid_div_01",
+          "nextSceneId": "pd:div_galizien:01",
           "premium": {
             "product": "div_galizien",
             "stars": 75
@@ -3869,18 +3869,6 @@
           }
         }
       ]
-    },
-    {
-      "id": "a5_paid_div_01",
-      "bg": "backgrounds/military_school_1934.webp",
-      "text": "Нейгаммер, Гайделягер, нова форма й старі гвинтівки. Тебе вчать воювати німці, які вже знають, що програють, а ти ще ні. Попереду Броди, липень сорок четвертого, оточення, з якого вийде кожен п'ятий.\n\nПродовження платної гілки «Дивізія» — у роботі.",
-      "choices": [
-        {
-          "text": "Почати спочатку",
-          "nextSceneId": "END"
-        }
-      ],
-      "ambient": "audio/ambient_wind.mp3"
     },
     {
       "id": "a5_forest_01",
