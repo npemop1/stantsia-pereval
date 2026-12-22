@@ -71,7 +71,7 @@
               "flag_hrytsenko"
             ]
           },
-          "bg": "backgrounds/home_kitchen_morning_1939.webp",
+          "bg": "backgrounds/home_kitchen_autumn_1939.webp",
           "ambient": "audio/ambient_home.mp3",
           "character": null
         },
@@ -82,7 +82,7 @@
               "flag_hrytsenko"
             ]
           },
-          "bg": "backgrounds/home_kitchen_morning_1939.webp",
+          "bg": "backgrounds/home_kitchen_autumn_1939.webp",
           "ambient": "audio/ambient_home.mp3",
           "character": null
         }
@@ -91,7 +91,7 @@
     },
     {
       "id": "a3_vol_02",
-      "bg": "backgrounds/station_war_1939.webp",
+      "bg": "backgrounds/echelon_air_raid_1939.webp",
       "speaker": "Капрал Зелінський",
       "text": "6 вересня. Ешелон стоїть на чужій станції вже третю годину. Хтось перший чує виття з неба, а потім воно вже всюди. Вагон попереду спалахує, як сірник.\n— У кювет! Голову в землю! — реве Зелінський.",
       "choices": [
@@ -645,7 +645,7 @@
     },
     {
       "id": "a3_mob_02",
-      "bg": "backgrounds/station_war_1939.webp",
+      "bg": "backgrounds/echelon_air_raid_1939.webp",
       "speaker": "Петрусь",
       "text": "Над станцією вже ревуть мотори. Думати нема коли.",
       "choices": [
@@ -1535,7 +1535,7 @@
           "result": [
             {
               "text": "Ти злазиш, і ноги не тримають. Мама садить тебе за стіл і ставить миску. Перший раз за місяць ти їси при світлі.",
-              "bg": "backgrounds/home_kitchen_morning_1939.webp",
+              "bg": "backgrounds/home_kitchen_autumn_1939.webp",
               "character": "characters/mother.webp"
             }
           ]
@@ -1710,7 +1710,7 @@
               "hr_mother"
             ]
           },
-          "bg": "backgrounds/home_kitchen_morning_1939.webp"
+          "bg": "backgrounds/home_kitchen_autumn_1939.webp"
         },
         {
           "text": "Уночі в слухове віконце хтось кидає дрібні камінці. Ярина. Вона лізе по драбині в чоловічих штанях, з торбою яблук, і сідає поруч на сінник так, ніби так і треба.\n— Мама твоя каже всім, що ти у Львові. А я знала, що ти тут. Ти завжди ховався там, де вище.\nВи сидите до третіх півнів і говорите пошепки про все, крім війни.",
@@ -2118,7 +2118,7 @@
     {
       "id": "a3_adv_02",
       "date": "Вересень 1939",
-      "bg": "backgrounds/scotch_cafe_1939.webp",
+      "bg": "backgrounds/scotch_cafe_siege_1939.webp",
       "character": "characters/irena.webp",
       "speaker": "Ірена",
       "ambient": "audio/ambient_rain.mp3",

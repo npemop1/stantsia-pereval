@@ -1129,7 +1129,7 @@
       "id": "a6_ev_caught",
       "date": "Листопад 1944",
       "bg": "backgrounds/nkvd_cellar_1944.webp",
-      "character": "characters/investigator.webp",
+      "character": "characters/investigator_1944.webp",
       "speaker": "Слідчий",
       "ambient": "audio/ambient_prison.mp3",
       "pages": [
@@ -1164,7 +1164,7 @@
         {
           "text": "Підвал комендатури, колишня бакалія Ліберманів. Лампочка без абажура. Слідчий молодий, у новій гімнастерці, з чорнильними пальцями. Він питає, де ти був п'ять років. Ти кажеш правду. Він сміється.\n— На горищі? П'ять років? Таких казок я ще не чув. У лісі ти був. У банді. Хто з тобою? Де схрон? Хто носить їжу?",
           "bg": "backgrounds/nkvd_cellar_1944.webp",
-          "character": "characters/investigator.webp",
+          "character": "characters/investigator_1944.webp",
           "requires": {
             "notFlags": [
               "kk_rail"
@@ -1176,7 +1176,7 @@
         {
           "text": "Підвал комендатури, колишня бакалія Ліберманів. Лампочка без абажура. Слідчий молодий, у новій гімнастерці, з чорнильними пальцями. Він питає, що ти робив при німцях. Ти кажеш правду: стрілки, потім горище. Він сміється.\n— Стрілки при німцях. Ешелони їм на фронт пропускав, значить. А тоді раптом на горище? Таких казок я ще не чув. У лісі ти був. У банді. Хто з тобою? Де схрон? Хто носить їжу?",
           "bg": "backgrounds/nkvd_cellar_1944.webp",
-          "character": "characters/investigator.webp",
+          "character": "characters/investigator_1944.webp",
           "requires": {
             "flags": [
               "kk_rail"
@@ -1200,7 +1200,7 @@
           "result": [
             {
               "text": "Слідчий записує, кивнувши.\n— Боягуз, — повторює він. — Чесно. Рідко хто так каже.",
-              "character": "characters/investigator.webp"
+              "character": "characters/investigator_1944.webp"
             }
           ]
         },
@@ -1216,7 +1216,7 @@
           "result": [
             {
               "text": "Ти мовчиш. Слідчий закурює й чекає. Він уміє чекати.",
-              "character": "characters/investigator.webp"
+              "character": "characters/investigator_1944.webp"
             }
           ]
         },
@@ -1234,7 +1234,7 @@
           "result": [
             {
               "text": "Ти називаєш схрон. Слідчий записує, гарним почерком.",
-              "character": "characters/investigator.webp"
+              "character": "characters/investigator_1944.webp"
             }
           ]
         }
@@ -1291,7 +1291,7 @@
           "result": [
             {
               "text": "Ти підписуєш, не читаючи. Рука майже не тремтить.",
-              "character": "characters/investigator.webp",
+              "character": "characters/investigator_1944.webp",
               "sfx": "pen"
             }
           ]
@@ -1564,7 +1564,7 @@
     {
       "id": "a6_sx_45",
       "date": "Квітень 1945",
-      "bg": "backgrounds/home_kitchen_spring_1934.webp",
+      "bg": "backgrounds/letter_spring_1945.webp",
       "ambient": "audio/ambient_home.mp3",
       "pages": [
         {
@@ -1578,7 +1578,7 @@
               "ra_oksana"
             ]
           },
-          "bg": "backgrounds/home_kitchen_spring_1934.webp"
+          "bg": "backgrounds/letter_spring_1945.webp"
         },
         {
           "text": "Тобі приходить листівка з Палестини, з верблюдом і пальмою, через Червоний Хрест. Без підпису. Тільки ноти, п'ять тактів, олівцем: «Ой, у гаю, при Дунаю». І приписка дрібно, по-українськи, з помилками: «Михайло Лисак живий. Дякую твоєму татові».",
@@ -1587,7 +1587,7 @@
               "moyshe_tunnel"
             ]
           },
-          "bg": "backgrounds/home_kitchen_spring_1934.webp"
+          "bg": "backgrounds/letter_spring_1945.webp"
         },
         {
           "text": "Тобі приходить лист польською, з Перемишля. Пані Квятковська пише, що Збишек дійшов тоді додому, восени тридцять дев'ятого, з твоєю адресою на клаптику, і що зараз він живий, вчиться на машиніста, і що вона щодня молиться за пана Андрія.",
@@ -1596,7 +1596,7 @@
               "zb_home"
             ]
           },
-          "bg": "backgrounds/home_kitchen_spring_1934.webp"
+          "bg": "backgrounds/letter_spring_1945.webp"
         },
         {
           "text": "Листів тобі ніхто не пише. Ти й не чекаєш. Тільки щоранку чомусь виходиш назустріч листоноші.",
@@ -1607,7 +1607,7 @@
               "zb_home"
             ]
           },
-          "bg": "backgrounds/home_kitchen_spring_1934.webp"
+          "bg": "backgrounds/letter_spring_1945.webp"
         }
       ],
       "text": "Мама кладе лист за ікону, як кладе всі листи, що варті того.",
@@ -1624,7 +1624,7 @@
           "result": [
             {
               "text": "Ти пишеш до півночі. Мама сидить поруч і штопає.",
-              "bg": "backgrounds/home_kitchen_spring_1934.webp",
+              "bg": "backgrounds/letter_spring_1945.webp",
               "character": "characters/mother.webp"
             }
           ]
@@ -1646,7 +1646,7 @@
           ]
         }
       ],
-      "textBg": "backgrounds/home_kitchen_spring_1934.webp"
+      "textBg": "backgrounds/letter_spring_1945.webp"
     },
     {
       "id": "a6_dukla_01",
@@ -1816,7 +1816,7 @@
       "id": "a6_dukla_02",
       "date": "Жовтень 1944",
       "bg": "backgrounds/trench_autumn_1944.webp",
-      "character": "characters/szabo.webp",
+      "character": "characters/szabo_1944.webp",
       "speaker": "Майор Сабо",
       "ambient": "audio/ambient_mountains.mp3",
       "pages": [
@@ -1842,7 +1842,7 @@
           "result": [
             {
               "text": "Сабо п'є жадібно, тоді віддає флягу.\n— Дякую. Полон, то полон. Твій батько теж колись так казав.",
-              "character": "characters/szabo.webp"
+              "character": "characters/szabo_1944.webp"
             }
           ]
         },
@@ -1866,7 +1866,7 @@
           "result": [
             {
               "text": "Ти киваєш у туман. Сабо дивиться на тебе секунду, тоді зникає між деревами.",
-              "character": "characters/szabo.webp"
+              "character": "characters/szabo_1944.webp"
             }
           ],
           "failFlags": []
@@ -1884,7 +1884,7 @@
           "result": [
             {
               "text": "Ти піднімаєш гвинтівку. Сабо не відвертається.",
-              "character": "characters/szabo.webp"
+              "character": "characters/szabo_1944.webp"
             }
           ]
         }
@@ -1970,7 +1970,8 @@
             "flags": [
               "lina_evacuated"
             ]
-          }
+          },
+          "character": "characters/lina_1944.webp"
         },
         {
           "text": "Це не Ліна. Ти три роки дивишся в кожне жіноче обличчя, сподіваючись, і три роки помиляєшся. Лікарка втомлена, з Рязані, і каже тобі «потерпи, миленький», як казала вже сотні разів.",
@@ -2015,7 +2016,8 @@
               "yaryna_love"
             ]
           },
-          "bg": "backgrounds/tribunal_hall_1944.webp"
+          "bg": "backgrounds/tribunal_table_empty_1944.webp",
+          "character": "characters/mariyka.webp"
         }
       ],
       "text": "Військовий трибунал засідає в залі «Просвіти». На сцені, де ти колись грав у вертепі Ірода, стоїть стіл під червоним сукном. За ним троє: голова, майор із Харкова, що весь час кашляє, ти й секретарка, яка друкує вироки наперед, лишаючи пропуск для прізвища.\nДесять справ на день. Сєдов приносить їх сам, стосиком, і кладе тобі на край стола:\n— Тут усе ясно. Пособники.\nПерша справа: Марійка Палійчук, сімнадцять років. Носила хліб у ліс. Ярининої тітки донька.",
@@ -2036,7 +2038,8 @@
             {
               "text": "Ти підписуєш. Марійка. Іван. Степан. Ще. Ще. До вечора рука перестає боліти.",
               "character": "characters/mariyka.webp",
-              "sfx": "pen"
+              "sfx": "pen",
+              "bg": "backgrounds/tribunal_table_empty_1944.webp"
             }
           ]
         },
@@ -2206,7 +2209,7 @@
     {
       "id": "a6_adv_01",
       "date": "Листопад 1944",
-      "bg": "backgrounds/tribunal_hall_1944.webp",
+      "bg": "backgrounds/tribunal_table_empty_1944.webp",
       "character": "characters/mariyka.webp",
       "speaker": "Марійка",
       "ambient": "audio/ambient_hall_adults.mp3",
@@ -2306,12 +2309,12 @@
           ]
         }
       ],
-      "textBg": "backgrounds/tribunal_hall_1944.webp",
+      "textBg": "backgrounds/tribunal_table_empty_1944.webp",
       "music": "tension"
     },
     {
       "id": "a6_adv_01b",
-      "bg": "backgrounds/pereval_winter_night.webp",
+      "bg": "backgrounds/gate_jug_evening_1944.webp",
       "character": null,
       "text": "Увечері біля твоєї хвіртки стоїть жінка в чорному. Ти її не знаєш. Вона мовчки ставить на перелаз глечик молока, накритий хлібиною, і йде, не озираючись. Мама каже, що це Палійчукова, з-під Ясениці. Пішки, шістнадцять кілометрів.",
       "choices": [
@@ -2343,7 +2346,7 @@
     {
       "id": "a6_adv_02",
       "date": "Лютий 1945",
-      "bg": "backgrounds/tribunal_hall_1944.webp",
+      "bg": "backgrounds/tribunal_table_empty_1944.webp",
       "character": "characters/slavko_upa_1945.webp",
       "speaker": "Славко",
       "ambient": "audio/ambient_hall_adults.mp3",
@@ -2355,7 +2358,7 @@
         },
         {
           "text": "— Пане магістре, — каже Славко, коли конвоїр відходить до вікна курити. — А я вже думав, що мені вдруге не пощастить на такого адвоката. Ви ж мене тоді з-під стінки витягли. Тепер що, знову?",
-          "bg": "backgrounds/tribunal_hall_1944.webp",
+          "bg": "backgrounds/tribunal_table_empty_1944.webp",
           "character": "characters/slavko_upa_1945.webp"
         },
         {
@@ -2408,7 +2411,7 @@
                   "slavko_camp"
                 ]
               },
-              "bg": "backgrounds/tribunal_hall_1944.webp",
+              "bg": "backgrounds/tribunal_table_empty_1944.webp",
               "character": "characters/slavko_upa_1945.webp",
               "sfx": "cough"
             }
@@ -2439,7 +2442,7 @@
                   "slavko_camp"
                 ]
               },
-              "bg": "backgrounds/tribunal_hall_1944.webp",
+              "bg": "backgrounds/tribunal_table_empty_1944.webp",
               "character": "characters/slavko_upa_1945.webp",
               "sfx": "cough"
             }
@@ -2902,7 +2905,7 @@
       "id": "a6_forest_01",
       "date": "Жовтень 1944",
       "bg": "backgrounds/valley_autumn_1939.webp",
-      "character": "characters/stefko.webp",
+      "character": "characters/stefko_1944.webp",
       "ambient": "audio/ambient_forest.mp3",
       "pages": [
         {
@@ -2926,7 +2929,7 @@
             {
               "text": "Перший рейд — на склад біля станції. Ти лежиш у снігу й дивишся на вартового, якого знав хлопчиком.",
               "bg": "backgrounds/forest_winter_dugout_1941.webp",
-              "character": "characters/stefko.webp"
+              "character": "characters/stefko_1944.webp"
             },
             {
               "text": "На світанку від Ясениці чути собак. Ярина приходить до колиб аж надвечір, мокра по пояс: перебрела потік, поки облава йшла дорогою. Діда Василя, що її сховав, у селі вже нема. Про нього ніхто не питає вголос.",
@@ -3171,7 +3174,8 @@
           "result": [
             {
               "text": "Майстра звуть Карл. Він Францовий молодший брат. Двадцять років вони писали один одному листи, і в кожному листі Франц писав про хлопця Мельничука, що «має руки, тільки голова в книжках».",
-              "bg": "backgrounds/munich_yard_1943.webp"
+              "bg": "backgrounds/munich_yard_1943.webp",
+              "character": "characters/karl_hofmann_1944.webp"
             },
             {
               "text": "Карл довго мовчить. Тоді простягає руку, чорну від мастила.\n— Він мене теж учив, — каже він. — Брат.",
@@ -3188,7 +3192,8 @@
           "result": [
             {
               "text": "Майстра звуть Карл. Він Францовий молодший брат. Двадцять років вони писали один одному листи, і в кожному листі Франц писав про хлопця Мельничука, що «має руки, тільки голова в книжках».",
-              "bg": "backgrounds/munich_yard_1943.webp"
+              "bg": "backgrounds/munich_yard_1943.webp",
+              "character": "characters/karl_hofmann_1944.webp"
             },
             {
               "text": "Ти мовчиш. Карл киває, ніби зрозумів, і йде. Через тиждень приносить тобі хліба й нічого не питає.",
@@ -3228,7 +3233,8 @@
                 "flags": [
                   "lina_taken"
                 ]
-              }
+              },
+              "character": null
             },
             {
               "text": "Співає дівчина з Ворохти, Оксана, онука дідового брата. Вона тебе не пам'ятає, а ти її пам'ятаєш маленькою, з козою на мотузку. Ви говорите крізь дріт про Перевал, і вперше за рік ти чуєш, як хтось вимовляє назву твого дому правильно.",
@@ -3236,7 +3242,8 @@
                 "notFlags": [
                   "lina_taken"
                 ]
-              }
+              },
+              "character": null
             }
           ]
         },
@@ -3248,7 +3255,8 @@
           },
           "result": [
             {
-              "text": "Пісня з Перевалу, тут, за дротом у Ляймі. Але вартовий на вишці вже обертає прожектор, і ти лишаєшся в тіні."
+              "text": "Пісня з Перевалу, тут, за дротом у Ляймі. Але вартовий на вишці вже обертає прожектор, і ти лишаєшся в тіні.",
+              "character": null
             },
             {
               "text": "Ти лягаєш на нари й слухаєш пісню, поки вона не стихне. Сон не йде.",
@@ -3256,12 +3264,13 @@
             }
           ]
         }
-      ]
+      ],
+      "character": "characters/karl_hofmann_1944.webp"
     },
     {
       "id": "a6_germany_03",
       "date": "Квітень 1945",
-      "bg": "backgrounds/munich_yard_1943.webp",
+      "bg": "backgrounds/laim_yard_burning_1945.webp",
       "ambient": "audio/ambient_battle.mp3",
       "text": "Квітень 1945-го. Американські літаки приходять щоночі, і Ляйм горить так, що можна читати газету о другій ночі. Вартові тікають першими. Карл приходить до бараку з ключем від воріт.\n— Ідіть на південь, до гір, — каже він. — Американці будуть за три дні. Есесівці будуть раніше.\nВ останню ніч на колії вибухає ешелон із пальним.",
       "choices": [
@@ -3285,7 +3294,7 @@
           "result": [
             {
               "text": "Ти біжиш до жіночого бараку. Двері замкнені. Ключ у тебе.",
-              "bg": "backgrounds/munich_yard_1943.webp",
+              "bg": "backgrounds/laim_yard_burning_1945.webp",
               "character": null
             }
           ],
@@ -3307,12 +3316,13 @@
         }
       ],
       "sfx": "siren",
-      "fx": "ash"
+      "fx": "ash",
+      "character": "characters/karl_hofmann_1944.webp"
     },
     {
       "id": "a6_dead_germany",
       "date": "Квітень 1945",
-      "bg": "backgrounds/munich_yard_1943.webp",
+      "bg": "backgrounds/laim_yard_burning_1945.webp",
       "ambient": null,
       "text": "Ти виводиш одинадцятьох. На дванадцятій дах бараку складається, як картковий будиночок.\nЧерез місяць Карл Гофман напише в Перевал, мамі, листа німецькою. Мама понесе його до вчительки, і вчителька прочитає вголос: «Ваш син був як мій брат. Він знав, куди перевести стрілку».\nМама попросить прочитати ще раз.\n\nКінець.",
       "choices": [
@@ -3471,7 +3481,8 @@
               "lina_evacuated"
             ]
           },
-          "bg": "backgrounds/field_hospital_1944.webp"
+          "bg": "backgrounds/field_hospital_1944.webp",
+          "character": "characters/lina_1944.webp"
         },
         {
           "text": "Ти колядуєш у трьох хатах, де нема чоловіків. Більше хат таких на вулиці нема, бо в решті нема й жінок: їх вивезли восени.",
@@ -3889,7 +3900,7 @@
               "oath_five"
             ]
           },
-          "bg": "backgrounds/dw_empty_siding_dawn_1940.webp"
+          "bg": "backgrounds/siding_tin_box_1945.webp"
         },
         {
           "text": "Того ж вечора ти відкопуєш під хрестом над тунелем промаслений мішок. Прапор полку цілий, тільки орел вицвів і в ньому дірка від кулі. Повісити його ніде: того полку вже нема, і тієї Польщі теж. Ти загортаєш його знову. Хай чекає.",
@@ -4032,7 +4043,7 @@
             {
               "text": "Сєдов бере зошит і гортає його, задоволено мугикаючи.",
               "character": "characters/sedov_1944.webp",
-              "bg": "backgrounds/soviet_office_1940.webp"
+              "bg": "backgrounds/military_prosecutor_1944.webp"
             }
           ]
         },
@@ -4073,7 +4084,7 @@
           "result": [
             {
               "text": "Ліна кладе зошит у валізу, між бинтами.\n— Довезу, — каже вона. — Я вже раз пройшла крізь гору.",
-              "character": "characters/lina.webp"
+              "character": "characters/lina_1944.webp"
             }
           ]
         },
@@ -4092,7 +4103,7 @@
           "result": [
             {
               "text": "Стефко бере зошит і ховає в скриньку з набоями.\n— Тут цілий, — каже він. — Поки цілі ми.",
-              "character": "characters/stefko.webp"
+              "character": "characters/stefko_1944.webp"
             }
           ]
         },
@@ -4138,7 +4149,7 @@
     {
       "id": "a6_book_nkvd",
       "date": "Літо 1945",
-      "bg": "backgrounds/soviet_office_1940.webp",
+      "bg": "backgrounds/military_prosecutor_1944.webp",
       "character": "characters/sedov_1944.webp",
       "speaker": "Сєдов",
       "ambient": "audio/ambient_office.mp3",
@@ -4363,7 +4374,8 @@
               "lina_evacuated"
             ]
           },
-          "bg": "backgrounds/field_hospital_1944.webp"
+          "bg": "backgrounds/field_hospital_1944.webp",
+          "character": "characters/lina_1944.webp"
         },
         {
           "text": "Доктор Гольдман отримає зошит у Будапешті, взимку, з рук угорського провідника, і довго сидітиме над ним, водячи пальцем по рядках. Потім скаже Ліні: «Тут і моє ім'я. Твоєю рукою. Він записав нас останніми».",
@@ -4372,7 +4384,7 @@
               "goldmans_saved"
             ]
           },
-          "bg": "backgrounds/budapest_1942.webp"
+          "bg": "backgrounds/budapest_ruins_winter_1945.webp"
         }
       ],
       "text": "Зошит їде на Захід у валізі з бинтами, через угорський кордон, через Відень, через Італію, у трюмі старого пароплава, разом із тими, чиї імена в ньому записані.\nУ шістдесят третьому в Єрусалимі відкриють алею Праведників. У вісімдесят першому на ній посадять дерево. Ріжкове, бо інші там не ростуть. Табличка: «Михайло і Параска Мельничуки та їхній син Андрій. Перевал, Карпати».\nТи про це не знатимеш. До тебе той лист не дійде, бо в Перевалі пошту з Ізраїлю тоді відкривали й палили. Але дерево буде.\n\nКінець.",
@@ -4494,7 +4506,7 @@
               "dead_names"
             ]
           },
-          "bg": "backgrounds/szabo_office_1941.webp"
+          "bg": "backgrounds/military_prosecutor_1944.webp"
         }
       ],
       "text": "Ти живеш тихо. У сорок дев'ятому, коли в Перевалі створюють колгосп «Шлях Ілліча», тебе обирають головою, бо ти грамотний і «без плям». Ти виконуєш план. Ти не виступаєш на зборах. Ти здаєш лісовиків, яких уже не можна врятувати, і рятуєш тих, кого ще можна, і ніхто ніколи не бачить різниці.\nНа горищі в бляшанці з-під монпансьє лежить зошит. Ти жодного разу його не відкриваєш. Ти помираєш у вісімдесят шостому, у квітні, в той тиждень, коли над Чорнобилем горить реактор. Ганнусин онук знайде бляшанку, коли з батьком перекриватиме дах.\n\nКінець.",
@@ -5240,7 +5252,7 @@
     {
       "id": "a6_jud_02",
       "date": "Квітень 1945",
-      "bg": "backgrounds/home_kitchen_spring_1934.webp",
+      "bg": "backgrounds/letter_spring_1945.webp",
       "ambient": null,
       "pages": [
         {
@@ -5251,7 +5263,8 @@
             ]
           },
           "character": "characters/abrahamowicz.webp",
-          "sfx": "violin"
+          "sfx": "violin",
+          "bg": "backgrounds/letter_spring_1945.webp"
         },
         {
           "text": "Лист з Лондона, через Червоний Хрест. Єва Абрагамович. «Дідуся випустили з табору за амністією в сорок першому. Він дійшов з армією Андерса до Тегерану, сімдесят чотири роки, пішки. Там і помер, на руках у мами, у таборі біля моря. Останнє, що він сказав, було латиною. Мама не зрозуміла. Я думаю, ви б зрозуміли».",
@@ -5260,7 +5273,8 @@
               "abr_3"
             ]
           },
-          "character": "characters/abrahamowicz.webp"
+          "character": "characters/abrahamowicz.webp",
+          "bg": "backgrounds/letter_spring_1945.webp"
         },
         {
           "text": "Лист із Казахстану, через Червоний Хрест. Єва Абрагамович. «Дідусь помер у першу ж зиму в таборі під Карагандою. Мене з мамою вивезли слідом. Ми живі. Пишу не для того, щоб докорити. Просто дідусь колись сказав, що ви зрозумієте більше, ніж скажете».",
@@ -5269,7 +5283,8 @@
               "abr_10"
             ]
           },
-          "character": "characters/abrahamowicz.webp"
+          "character": "characters/abrahamowicz.webp",
+          "bg": "backgrounds/letter_spring_1945.webp"
         },
         {
           "text": "Лист із Казахстану, через Червоний Хрест. Єва Абрагамович. «Дідусь помер у першу ж зиму. Не за ваш вирок: за той, що прийшов з Москви. Ми це знаємо. Дякуємо, що ви тоді прочитали голосно».",
@@ -5278,7 +5293,8 @@
               "abr_osso"
             ]
           },
-          "character": "characters/abrahamowicz.webp"
+          "character": "characters/abrahamowicz.webp",
+          "bg": "backgrounds/letter_spring_1945.webp"
         },
         {
           "text": "Лист із Кракова. Єва Абрагамович. «Дідуся не стало в Бригідках, двадцять шостого червня сорок першого. Справу ж так і не досліджували до кінця. Не знаю, чи краще було б, якби тоді засудили і вивезли. Мама каже, що так. Я не знаю».",
@@ -5287,7 +5303,8 @@
               "abr_delay"
             ]
           },
-          "character": "characters/abrahamowicz.webp"
+          "character": "characters/abrahamowicz.webp",
+          "bg": "backgrounds/letter_spring_1945.webp"
         }
       ],
       "text": "Ти перечитуєш лист і кладеш його в шухляду, до старих справ, які ніхто вже не відкриє.",
@@ -5547,8 +5564,8 @@
     {
       "id": "a6_mx_letter",
       "date": "Квітень 1945",
-      "bg": "backgrounds/home_kitchen_spring_1934.webp",
-      "character": "characters/witek_pilot_1939.webp",
+      "bg": "backgrounds/letter_spring_1945.webp",
+      "character": "characters/witek_raf_1945.webp",
       "speaker": "Вітек",
       "ambient": null,
       "pages": [
@@ -5559,7 +5576,7 @@
               "witek_france"
             ]
           },
-          "character": "characters/witek_pilot_1939.webp"
+          "character": "characters/witek_raf_1945.webp"
         },
         {
           "text": "Лист приходить через Червоний Хрест, з англійською маркою з королем. Почерк Вітека, той самий, з кривими «ł». «Андрію! Ти живий, мені написали з Кракова. Я в 303-й ескадрильї, Нортолт, під Лондоном. Літаю на «Спітфайрі». Пам'ятаєш, як ти тягнув мене під руку на нічному марші в Коморові? Я тепер тягну інших. Небо, виявляється, теж треба тягнути під руку».",
@@ -5571,7 +5588,7 @@
               "witek_france"
             ]
           },
-          "character": "characters/witek_pilot_1939.webp"
+          "character": "characters/witek_raf_1945.webp"
         },
         {
           "text": "«Компас твій досі зі мною. Він показує на схід, хоч я його трушу».",
@@ -5612,8 +5629,8 @@
           ]
         }
       ],
-      "textBg": "backgrounds/home_kitchen_spring_1934.webp",
-      "textCharacter": "characters/witek.webp"
+      "textBg": "backgrounds/letter_spring_1945.webp",
+      "textCharacter": "characters/witek_raf_1945.webp"
     },
     {
       "id": "a6_mx_oles",

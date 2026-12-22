@@ -887,7 +887,7 @@
           "result": [
             {
               "text": "Ти піднімаєш руки. Німецький солдат дивиться на тебе байдуже й показує на колону таких самих.",
-              "bg": "backgrounds/pow_camp_1939.webp",
+              "bg": "backgrounds/pow_field_camp_1941.webp",
               "character": null
             }
           ]
@@ -909,7 +909,7 @@
     {
       "id": "a5_pow41_01",
       "date": "Серпень 1941",
-      "bg": "backgrounds/pow_camp_1939.webp",
+      "bg": "backgrounds/pow_field_camp_1941.webp",
       "ambient": "audio/ambient_wind.mp3",
       "text": "Табір просто неба: сотні тисяч у полі за дротом. Воду дають раз на день, хліба не дають зовсім. Люди їдять траву, кору, ремені. Уночі хтось тихо помирає поруч, і вранці ти забираєш його обмотки, бо твої розлізлися.\nУ вересні по табору ходить чутка: німці відпускають українців із Галичини, якщо хтось за них поручиться.",
       "choices": [
@@ -931,7 +931,7 @@
           "result": [
             {
               "text": "Ти рахуєш дні. Кожен день — це ще один день.",
-              "bg": "backgrounds/pow_camp_1939.webp",
+              "bg": "backgrounds/pow_field_camp_1941.webp",
               "character": null
             }
           ]
@@ -949,7 +949,7 @@
           "result": [
             {
               "text": "Тобі дають пов'язку й палицю. Хліба дають більше. Дивитися на своїх ти перестаєш на третій день.",
-              "bg": "backgrounds/pow_camp_1939.webp",
+              "bg": "backgrounds/pow_field_camp_1941.webp",
               "character": null
             }
           ]
@@ -959,7 +959,7 @@
     },
     {
       "id": "a5_pow_dead",
-      "bg": "backgrounds/pow_camp_1939.webp",
+      "bg": "backgrounds/pow_field_camp_1941.webp",
       "ambient": null,
       "text": "Тиф приходить у табір разом з першими заморозками. Ти лежиш на землі під дротом і рахуєш вагони, що проходять колією за полем: вони йдуть на захід, порожні. Один, другий, двадцятий. На двадцять першому ти збиваєшся.\nВідпустку для галичан привезуть через тиждень. Твоє прізвище в списку буде, і хтось навпроти нього поставить хрестик.\n\nКінець. Дріт у полі.",
       "choices": [
@@ -971,7 +971,7 @@
     },
     {
       "id": "a5_pow41_02",
-      "bg": "backgrounds/pow_camp_1939.webp",
+      "bg": "backgrounds/pow_field_camp_1941.webp",
       "text": "За тебе ручається комітет зі Стрия: священник привозить список і довго, по складах, вичитує прізвища. Ти виходиш за браму на ногах, які не тримають. До Перевалу чотириста кілометрів. Ти йдеш їх місяць.",
       "choices": [
         {
@@ -1120,7 +1120,8 @@
                   "cellar_kept"
                 ]
               },
-              "character": "characters/hannusia.webp"
+              "character": "characters/hannusia.webp",
+              "bg": "backgrounds/nkvd_building_1941.webp"
             }
           ]
         },
@@ -1155,7 +1156,7 @@
           "ret": true
         }
       ],
-      "textBg": "backgrounds/police_list_1941.webp"
+      "textBg": "backgrounds/nkvd_building_1941.webp"
     },
     {
       "id": "a5_cellar",
@@ -1234,7 +1235,7 @@
     {
       "id": "a5_crowd",
       "bg": "backgrounds/church_cemetery.webp",
-      "character": "characters/hrytsenko.webp",
+      "character": "characters/hrytsenko_1941.webp",
       "ambient": "audio/ambient_bells.mp3",
       "pages": [
         {
@@ -1267,7 +1268,7 @@
           "result": [
             {
               "text": "Ти стаєш на ґанку, розставивши руки. Натовп зупиняється.",
-              "character": "characters/hrytsenko.webp",
+              "character": "characters/hrytsenko_1941.webp",
               "sfx": "crowd"
             }
           ]
@@ -1310,7 +1311,7 @@
           "result": [
             {
               "text": "Ти кричиш, і голос зривається на півслові.",
-              "character": "characters/hrytsenko.webp"
+              "character": "characters/hrytsenko_1941.webp"
             }
           ],
           "failFlags": [
@@ -1363,7 +1364,8 @@
       ],
       "sfx": "crowd",
       "music": "tension_rural",
-      "hit": "shake"
+      "hit": "shake",
+      "character": "characters/hrytsenko_1941.webp"
     },
     {
       "id": "a5_crowd2",
@@ -1395,7 +1397,7 @@
               "hrytsenko_shamed"
             ]
           },
-          "character": "characters/hrytsenko.webp",
+          "character": "characters/hrytsenko_1941.webp",
           "sfx": "crowd"
         },
         {
@@ -1863,7 +1865,7 @@
     {
       "id": "a5_lina_41",
       "date": "Листопад 1941",
-      "bg": "backgrounds/ghetto_fence_1941.webp",
+      "bg": "backgrounds/ghetto_fence_winter_night_1941.webp",
       "character": "characters/lina_1941.webp",
       "speaker": "Ліна",
       "pages": [
@@ -1973,13 +1975,13 @@
             {
               "text": "Ти не приходиш. Тиждень, другий. Тоді біля дроту хтось передає записку: «Дякую. Л.»",
               "character": null,
-              "bg": "backgrounds/ghetto_fence_1941.webp"
+              "bg": "backgrounds/ghetto_fence_winter_night_1941.webp"
             }
           ]
         }
       ],
       "ambient": null,
-      "textBg": "backgrounds/ghetto_fence_1941.webp",
+      "textBg": "backgrounds/ghetto_fence_winter_night_1941.webp",
       "textCharacter": "characters/lina_1941.webp",
       "fx": "snow",
       "music": "tension"
@@ -1987,7 +1989,7 @@
     {
       "id": "a5_lina_41e",
       "date": "Листопад 1941",
-      "bg": "backgrounds/ghetto_fence_1941.webp",
+      "bg": "backgrounds/ghetto_fence_winter_night_1941.webp",
       "text": "Ліна далеко: її шпиталь евакуювали на схід ще в червні, і від неї жодного листа. Пані Гольдман підходить до дроту сама, із хусткою на голові, як сільська.\n— Ми не знаємо, чи вона знає, що ми тут, — каже вона. — Якщо колись... Ви їй скажіть, що ми не боялися. Навіть якщо боялися.",
       "choices": [
         {
@@ -2074,7 +2076,7 @@
           ]
         }
       ],
-      "textBg": "backgrounds/ghetto_fence_1941.webp",
+      "textBg": "backgrounds/ghetto_fence_winter_night_1941.webp",
       "textFx": "snow"
     },
     {
@@ -2559,7 +2561,7 @@
       "pages": [
         {
           "text": "Через дріт ви проходите о першій ночі, там, де молодий Сидорук відвертається покурити. Він бачить вас. Ти бачиш, що він бачить. Він закурює другу цигарку.\nЛюдей тридцять дві душі: усі, кого встигли зібрати за годину. Старі, жінки, діти. Доктор Гольдман іде останнім, із саквояжем, бо «без нього я не лікар». Мотя тримається за твій пояс.",
-          "bg": "backgrounds/ghetto_fence_1941.webp"
+          "bg": "backgrounds/ghetto_fence_winter_night_1941.webp"
         },
         {
           "text": "У тунелі хтось із жінок запалює свічку, і ти змушений її загасити. У темряві плаче немовля, тихо, а потім голосно, і від того звуку під склепінням у тебе холоне все. Мати притискає його до грудей, щоб не чути. Ти не знаєш, чи воно дихає.",
@@ -2852,7 +2854,7 @@
       "id": "a5_betray",
       "date": "Серпень 1942",
       "bg": "backgrounds/tunnel_night_1927.webp",
-      "character": "characters/hrytsenko.webp",
+      "character": "characters/hrytsenko_police_1942.webp",
       "speaker": "Гриценко",
       "ambient": null,
       "pages": [
@@ -2885,7 +2887,7 @@
               "petro_refused"
             ]
           },
-          "character": "characters/hrytsenko.webp"
+          "character": "characters/hrytsenko_police_1942.webp"
         }
       ],
       "text": "О пів на п'яту, коли ти вертаєшся до похиленого хреста, там уже світять ліхтарі. Гриценко сидить на рейці й курить, і з ним шестеро поліцаїв.\n— Доброго ранку, пане Мельничук, — каже він. — Двадцять шість років. Я ж знав. Я з двадцять сьомого знав, тільки довести не міг.",
@@ -2910,7 +2912,7 @@
           "result": [
             {
               "text": "— Це я, — кажеш ти. Гриценко дивиться на тебе з повагою й жалем.",
-              "character": "characters/hrytsenko.webp"
+              "character": "characters/hrytsenko_police_1942.webp"
             }
           ],
           "failFlags": []
@@ -2931,7 +2933,7 @@
           "result": [
             {
               "text": "Гриценко зважує годинник на долоні.\n— Цісарський, — каже він. — Пам'ятаю.",
-              "character": "characters/hrytsenko.webp"
+              "character": "characters/hrytsenko_police_1942.webp"
             }
           ]
         },
@@ -2965,7 +2967,7 @@
         }
       ],
       "textBg": "backgrounds/tunnel_door_1927.webp",
-      "textCharacter": "characters/hrytsenko.webp",
+      "textCharacter": "characters/hrytsenko_police_1942.webp",
       "music": "tension"
     },
     {
@@ -3169,7 +3171,7 @@
           "result": [
             {
               "text": "Ти стаєш на драбині.",
-              "character": null
+              "character": "characters/hrytsenko_police_1942.webp"
             }
           ],
           "failFlags": []
@@ -3193,7 +3195,7 @@
           "result": [
             {
               "text": "Ти показуєш на сіно й позіхаєш.",
-              "character": null
+              "character": "characters/hrytsenko_police_1942.webp"
             }
           ],
           "failFlags": []
@@ -3392,7 +3394,7 @@
           "result": [
             {
               "text": "Гриценко рахує злоті, слинячи палець, і викреслює Ганнусине прізвище одним рухом олівця.\n— Бачиш, як просто, — каже він. — Все в житті має ціну.",
-              "character": "characters/hrytsenko.webp"
+              "character": "characters/hrytsenko_police_1942.webp"
             }
           ]
         },
@@ -3469,7 +3471,7 @@
           "result": [
             {
               "text": "Гриценко простягає тобі руку. Ти тиснеш її, і вона суха й тепла.\n— Щочетверга, — каже він. — Як у церкву.",
-              "character": "characters/hrytsenko.webp"
+              "character": "characters/hrytsenko_police_1942.webp"
             }
           ]
         },
@@ -4974,7 +4976,7 @@
           "result": [
             {
               "text": "Гриценко гасить цигарку об лавку й підводиться.\n— Консультацію? — Він сміється. — Ні, адвокате. Я сам консультую.",
-              "character": "characters/hrytsenko.webp"
+              "character": "characters/hrytsenko_police_1942.webp"
             }
           ]
         }
@@ -4984,7 +4986,7 @@
     {
       "id": "a5_adv_01b",
       "bg": "backgrounds/kitchen_office_empty_1941.webp",
-      "character": "characters/hrytsenko.webp",
+      "character": "characters/hrytsenko_police_1942.webp",
       "speaker": "Гриценко",
       "text": "Гриценко стоїть над тобою й струшує попіл тобі під ноги, на щойно підметене.\n— Консультація... — смакує він слово. — Ти, пане адвокате, знаєш, скільки тепер коштує печатка? Я знаю. Бо я їх ставлю. Пиши людям, що хочеш. Але як напишеш щось таке, що прийде до мене назад, я впізнаю твій почерк. Я його ще з гімназійних зошитів пам'ятаю.\nВін іде, не попрощавшись. На лавці лишається недопалок і тиша: троє інших клієнтів дивляться на тебе вже трохи інакше.",
       "choices": [
@@ -5233,7 +5235,7 @@
           "result": [
             {
               "text": "Гриценко називає ціну. Вона завжди та сама: усе.",
-              "character": "characters/hrytsenko.webp"
+              "character": "characters/hrytsenko_police_1942.webp"
             }
           ]
         },
@@ -5251,7 +5253,7 @@
           "result": [
             {
               "text": "Ти мовчиш. Гриценко докурює, кладе кенкарту в кишеню й іде.",
-              "character": "characters/hrytsenko.webp"
+              "character": "characters/hrytsenko_police_1942.webp"
             }
           ]
         }
@@ -5421,7 +5423,7 @@
       "id": "a5_pros_01",
       "date": "Вересень 1941",
       "bg": "backgrounds/police_list_1941.webp",
-      "character": "characters/hrytsenko.webp",
+      "character": "characters/hrytsenko_police_1942.webp",
       "speaker": "Гриценко",
       "ambient": "audio/ambient_station_war.mp3",
       "pages": [
@@ -5550,7 +5552,7 @@
           ]
         }
       ],
-      "textCharacter": "characters/hrytsenko.webp"
+      "textCharacter": "characters/hrytsenko_police_1942.webp"
     },
     {
       "id": "a5_pros_01b",
@@ -5569,7 +5571,7 @@
     {
       "id": "a5_pros_01c",
       "bg": "backgrounds/police_list_1941.webp",
-      "character": "characters/hrytsenko.webp",
+      "character": "characters/hrytsenko_police_1942.webp",
       "speaker": "Гриценко",
       "text": "Комендант слухає тебе пів хвилини, а тоді махає рукою. Ніч у підвалі управи. Під ранок тебе б'ють, але без злості, по черзі, як дрова рубають. Гриценко приходить о дев'ятій, з ключами.\n— Я ж казав. Тепер ти мені віддаватимеш. Не честь. Усе інше.",
       "choices": [
@@ -5587,7 +5589,7 @@
           "result": [
             {
               "text": "Ти виходиш на сонце. Гриценко стоїть на ґанку управи й дивиться тобі вслід.",
-              "character": "characters/hrytsenko.webp"
+              "character": "characters/hrytsenko_police_1942.webp"
             }
           ]
         }
@@ -6492,7 +6494,7 @@
     {
       "id": "a5_jud_c4f",
       "bg": "backgrounds/shapiro_tavern_1942.webp",
-      "character": "characters/hrytsenko.webp",
+      "character": "characters/hrytsenko_police_1942.webp",
       "speaker": "Гриценко",
       "text": "Ухвалу на користь кооперативи Ріхтер скасовує через три дні одним підписом. Корчму отримує Ліщук. А до тебе ввечері заходить Гриценко й довго мовчки сидить на лаві.\n— Ти, суддя, гарно говорив про громаду. Я записав. Я тепер усе записую, як Сєдов учив.",
       "choices": [
@@ -8205,7 +8207,7 @@
     {
       "id": "a5_adv_04c",
       "bg": "backgrounds/prison_cell_1940.webp",
-      "character": "characters/hrytsenko.webp",
+      "character": "characters/hrytsenko_police_1942.webp",
       "speaker": "Гриценко",
       "text": "Ніч у камері внизу, з трьома спекулянтами й одним хлопцем, який весь час питає по-польськи, котра година. Під ранок тебе бере за комір черговий і вдаряє головою об одвірок, не зі злості, а так, щоб запам'ятав.\nО дев'ятій двері відчиняє Гриценко, у новій шинелі. Він розписується за тебе в книзі, як за посилку.\n— Я ж казав, адвокате, усе прийде до мене назад. Тепер ти мені винен. А я борги пам'ятаю краще, ніж почерки.",
       "choices": [
@@ -8223,7 +8225,7 @@
           "result": [
             {
               "text": "Гриценко усміхається.\n— Все, адвокате. Я ж казав.",
-              "character": "characters/hrytsenko.webp"
+              "character": "characters/hrytsenko_police_1942.webp"
             }
           ]
         },
@@ -8242,7 +8244,7 @@
           "result": [
             {
               "text": "Ти плюєш. Гриценко дивиться на плювок, тоді на тебе, і записує щось у книжечку.",
-              "character": "characters/hrytsenko.webp"
+              "character": "characters/hrytsenko_police_1942.webp"
             }
           ]
         }
