@@ -4321,15 +4321,14 @@
           }
         },
         {
-          "text": "Перейти до Червоної армії: їм теж потрібні командири",
-          "nextSceneId": "a4_paid_redarmy_01",
+          "text": "Вийти до червоної колони: їм потрібен хтось, хто знає гори",
+          "nextSceneId": "pd:mil_redarmy:01",
           "premium": {
             "product": "mil_redarmy",
-            "stars": 50
+            "stars": 75
           },
-          "setTitle": "Комвзводу РСЧА",
           "setFlags": [
-            "paid_redarmy"
+            "ra39"
           ]
         },
         {
