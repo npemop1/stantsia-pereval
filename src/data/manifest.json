@@ -322,7 +322,12 @@
         "hannusia_wed": 3,
         "hannusia_refused": -3,
         "hannusia_choice": 2,
-        "xmas43_tunnel": 1
+        "xmas43_tunnel": 1,
+        "hannusia_pulled": 2,
+        "hannusia_paid": 2,
+        "hannusia_sorry": 2,
+        "hannusia_egg": 2,
+        "hannusia_quiet45": 2
       }
     },
     "mother": {
