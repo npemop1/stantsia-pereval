@@ -4332,11 +4332,11 @@
           ]
         },
         {
-          "text": "Пройти весь шлях: польська армія, червона, полон, ліс",
-          "nextSceneId": "a4_paid_chain_01",
+          "text": "Помінятися кителем із загиблим погоничем і піти з рядовими",
+          "nextSceneId": "pd:mil_chain:01",
           "premium": {
             "product": "mil_chain",
-            "stars": 120
+            "stars": 75
           },
           "setFlags": [
             "paid_chain"

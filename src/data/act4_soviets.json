@@ -8235,21 +8235,6 @@
       "sfx": "shot"
     },
     {
-      "id": "a4_paid_chain_01",
-      "bg": "backgrounds/trenches_1939.webp",
-      "ambient": "audio/ambient_battle.mp3",
-      "text": "Вересень 1939-го. Перша армія. Попереду ще три, і в кожній тебе вважатимуть чужим. Це історія людини, що виживала, міняючи мундири, і щоразу платила за це частиною себе.\n\nПлатний сюжет — у роботі.",
-      "choices": [
-        {
-          "text": "Почати спочатку",
-          "nextSceneId": "END"
-        }
-      ],
-      "date": "Вересень 1939",
-      "fx": "ash",
-      "sfx": "cannon"
-    },
-    {
       "id": "a4_home_01",
       "bg": "backgrounds/home_kitchen_1926.webp",
       "ambient": "audio/ambient_home.mp3",
