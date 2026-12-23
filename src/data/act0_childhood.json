@@ -1171,6 +1171,20 @@
           "requires": {
             "flags": [
               "saw_murder"
+            ],
+            "notFlags": [
+              "m40_ran_station"
+            ]
+          },
+          "bg": "backgrounds/tunnel_bricked_1927.webp",
+          "character": null
+        },
+        {
+          "text": "Ти знаєш, де дід Юра був тієї ночі. Уже сіріло, коли ви зі Стефком ішли від батькової будки, і від старого тупика спускався дід, у кептарі, з порожнім мішком. Він водив людей на той бік. Сам, бо батько стояв на зміні. Біля потоку його не було.",
+          "requires": {
+            "flags": [
+              "saw_murder",
+              "m40_ran_station"
             ]
           },
           "bg": "backgrounds/tunnel_bricked_1927.webp",
