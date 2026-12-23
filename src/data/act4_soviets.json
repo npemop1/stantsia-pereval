@@ -8163,16 +8163,22 @@
           ]
         },
         {
-          "text": "Лишитися в лісі назавжди: буде своя армія",
-          "nextSceneId": "a5_paid_upa_01",
+          "text": "Лишитися в лісі самому, поки інші святкують",
+          "nextSceneId": "pd:mil_upa:01",
           "premium": {
             "product": "mil_upa",
-            "stars": 50
+            "stars": 75
           },
-          "setTitle": "Сотенний",
+          "setTitle": "Сторож",
           "setFlags": [
             "paid_upa"
-          ]
+          ],
+          "requires": {
+            "profession": [
+              "military"
+            ]
+          },
+          "hideLocked": true
         }
       ],
       "character": "characters/stefko.webp",
