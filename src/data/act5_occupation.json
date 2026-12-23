@@ -3701,20 +3701,6 @@
           "hideLocked": true
         },
         {
-          "text": "Ярина шепоче: хвостовий вагон без охорони, а дрезина в депо",
-          "nextSceneId": "pd:ost_wagon:01",
-          "premium": {
-            "product": "ost_wagon",
-            "stars": 75
-          },
-          "requires": {
-            "flags": [
-              "petro_dead"
-            ]
-          },
-          "hideLocked": true
-        },
-        {
           "text": "Жити далі",
           "nextSceneId": "a5_43_01",
           "result": [
