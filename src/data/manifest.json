@@ -165,6 +165,8 @@
     "a6_end_sun": "Один сонячний день",
     "a6_end_cellar": "Підвал комендатури",
     "a6_end_penal": "Штрафна рота",
+    "pd:div_galizien:end_rye": "Жито під Княжем",
+    "pd:div_galizien:end_arm": "Довгі рукави",
     "pd:epilogue_1991:end_flag": "Прапор на гаку",
     "pd:epilogue_1991:end_names": "Імена",
     "pd:epilogue_1991:end_quiet": "Цієї ночі колія нічого не бере",
@@ -585,6 +587,16 @@
         "moyshe_attic": 2,
         "moyshe_away": -1
       }
+    },
+    "les": {
+      "name": "Лесь Турянський",
+      "flags": {
+        "dv_les_friend": 1,
+        "dv_les_alone": -1,
+        "dv_les_carry": 3,
+        "dv_les_horse": 2,
+        "dv_les_lost": -4
+      }
     }
   },
   "endingHints": {
@@ -632,6 +644,8 @@
     "a6_end_sun": "Ухилянт, який вийшов удень. Утеча через потік.",
     "a6_end_cellar": "Ухилянта спіймали. Підвал і мовчання.",
     "a6_end_penal": "Ухилянта спіймали й кинули на фронт.",
+    "pd:div_galizien:end_rye": "Гілка «Дивізія»: липень 1944, шістсот метрів до насипу",
+    "pd:div_galizien:end_arm": "Гілка «Дивізія»: одна літера під пахвою",
     "pd:epilogue_1991:end_flag": "Епілог «1991»: завтра постояти під ним",
     "pd:epilogue_1991:end_names": "Епілог «1991»: щоб імена знали всі",
     "pd:epilogue_1991:end_quiet": "Епілог «1991»: нічого не казати",
