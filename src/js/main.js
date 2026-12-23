@@ -402,7 +402,8 @@ async function show(id, prevStats, intro = false) {
   if (scene.date) { state.date = scene.date; save(); }
   $('date').textContent = state.date || '';
   document.body.dataset.season = seasonOf(state.date);
-  $('text').textContent = reading ? pages[state.page] : scene.text;
+  // textAgain — короткий рядок замість основного тексту, коли запитання повернуло гравця в ту саму сцену.
+  $('text').textContent = reading ? pages[state.page] : state.again === id && scene.textAgain || scene.text;
   $('text').classList.toggle('prose', reading);
   renderStats(prevStats);
   (state.revealed || []).forEach((k, i) => setTimeout(() => toast(k), 900 + i * 700));
@@ -592,6 +593,7 @@ async function choose(choice, btn) {
   busy = true;
   btn.classList.add('picked');
   $('app').classList.add('leaving');
+  const scene0 = state.sceneId;
   const prev = { ...state.stats };
   const { history = [], log = [], ...snap } = state;
   const before = JSON.stringify(snap);
@@ -599,6 +601,7 @@ async function choose(choice, btn) {
   markSeen(state.sceneId, choice);
   logPush({ s: $('speaker').hidden ? '' : $('speaker').textContent, t: $('text').textContent, c: choice.text, a: currentAct, k: !!(choice.setFlags?.length || choice.setProfession || choice.setTitle) });
   const lucky = applyChoice(choice, state);
+  state.again = state.sceneId === scene0 ? scene0 : null;
   // Наслідок вибору: кілька рядків на тому ж кадрі, перш ніж нова сцена.
   const res = ((lucky ? choice.result : choice.failResult) || []).filter((r) => typeof r === 'string' || meetsRequires(r.requires, state));
   if (res.length) state.res = { lines: res, i: 0, bg: currentBg, fx: fxKind, character: $('character').hidden ? null : $('character').getAttribute('src')?.replace(CONFIG.ASSET_PATH, '') };
