@@ -8152,15 +8152,20 @@
         },
         {
           "text": "Піти в український батальйон у німецькій формі",
-          "nextSceneId": "a5_paid_german_01",
+          "nextSceneId": "pd:mil_german:01",
           "premium": {
             "product": "mil_german",
-            "stars": 50
+            "stars": 75
           },
-          "setTitle": "Хорунжий батальйону",
           "setFlags": [
             "paid_german"
-          ]
+          ],
+          "requires": {
+            "profession": [
+              "military"
+            ]
+          },
+          "hideLocked": true
         },
         {
           "text": "Лишитися в лісі самому, поки інші святкують",
