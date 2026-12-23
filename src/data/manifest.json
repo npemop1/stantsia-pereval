@@ -167,6 +167,8 @@
     "a6_end_penal": "Штрафна рота",
     "pd:div_galizien:end_rye": "Жито під Княжем",
     "pd:div_galizien:end_arm": "Довгі рукави",
+    "pd:mil_redarmy:end_north": "Зайва тарілка",
+    "pd:mil_redarmy:end_trib": "Два свистки на північ",
     "pd:epilogue_1991:end_flag": "Прапор на гаку",
     "pd:epilogue_1991:end_names": "Імена",
     "pd:epilogue_1991:end_quiet": "Цієї ночі колія нічого не бере",
@@ -592,6 +594,20 @@
         "dv_les_horse": 2,
         "dv_les_lost": -4
       }
+    },
+    "kibets": {
+      "name": "Грицько Кібець",
+      "flags": {
+        "ra_kib_crust": 1,
+        "ra_kib_cover": 1,
+        "ra_hnat_told": 1,
+        "ra_kib_shield": 2,
+        "ra_told_crust": -3,
+        "ra_val_kib": 2,
+        "ra_kib_saved": 3,
+        "ra_kib_left": -4
+      },
+      "dead": "ra_kib_lost"
     }
   },
   "endingHints": {
@@ -641,6 +657,8 @@
     "a6_end_penal": "Ухилянта спіймали й кинули на фронт.",
     "pd:div_galizien:end_rye": "Гілка «Дивізія»: липень 1944, шістсот метрів до насипу",
     "pd:div_galizien:end_arm": "Гілка «Дивізія»: одна літера під пахвою",
+    "pd:mil_redarmy:end_north": "Гілка «Червона армія»: школа за дротом, чоловік у мазепинці",
+    "pd:mil_redarmy:end_trib": "Гілка «Червона армія»: слідчий, якому потрібна причина",
     "pd:epilogue_1991:end_flag": "Епілог «1991»: завтра постояти під ним",
     "pd:epilogue_1991:end_names": "Епілог «1991»: щоб імена знали всі",
     "pd:epilogue_1991:end_quiet": "Епілог «1991»: нічого не казати",
