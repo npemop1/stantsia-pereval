@@ -885,3 +885,6 @@
 
 ## Імпортовано 24.12, фінальний тест актів 2 і 3
 У грі 1216–1228: ammo_depot_night_1936, czech_classroom_night_1938, station_office_night_1937, zelena_school_guard_1939, court_stairs_candle_1939, bridge_yavoriv_1939, rally_square_1939, pereval_street_1939, attic_night_1939, pass_night_wounded_1939, vyshnevski_porch_1939, officers_wagons_1939, assembly_barn_night_1939. Промпти: beta/PROMPTS_act2_act3_final.md у файлах проєкту.
+
+## Імпортовано 24.12, операційна
+1229 `operating_room_lamps_1939` — операційна у Львові без електрики: карбідні лампи, свічки, темні вікна (акт 3, вересень 1939). 1230 `operating_room_1939` — перемальовано (була сучасна крапельниця, каталка й розетки): та сама операційна вдень, 1930-ті. `kupala_morning_1937` більше не вживати: сучасний одяг.
