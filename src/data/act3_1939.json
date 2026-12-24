@@ -2356,7 +2356,7 @@
           ]
         }
       ],
-      "music": "calm"
+      "music": null
     },
     {
       "id": "a3_adv_01c",
@@ -2478,7 +2478,8 @@
             }
           ]
         }
-      ]
+      ],
+      "music": "sad"
     },
     {
       "id": "a3_law_pros",

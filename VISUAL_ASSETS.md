@@ -882,3 +882,6 @@
 
 ## Імпортовано 24.12, шкільне життя (акт 1)
 У грі 1200–1215: gym_class_1930, gym_desk_1930, gym_portrait_1931, gym_latin_1932, gym_chem_1932, gym_chem_flash_1932, gym_hall_1933, gym_notebook_1933, gym_chestnuts_1931, gym_rink_1932, gym_farewell_1932, gym_gang_1932; портрети lukasiewicz_1932, havlik_1932, zosia_1931, kobyliak_1932. `gym_portrait_clean_1931` — той самий портрет графа, вуса перефарбовано з синіх на руді. Промпти: beta/PROMPTS_school.md у файлах проєкту.
+
+## Імпортовано 24.12, фінальний тест актів 2 і 3
+У грі 1216–1228: ammo_depot_night_1936, czech_classroom_night_1938, station_office_night_1937, zelena_school_guard_1939, court_stairs_candle_1939, bridge_yavoriv_1939, rally_square_1939, pereval_street_1939, attic_night_1939, pass_night_wounded_1939, vyshnevski_porch_1939, officers_wagons_1939, assembly_barn_night_1939. Промпти: beta/PROMPTS_act2_act3_final.md у файлах проєкту.
