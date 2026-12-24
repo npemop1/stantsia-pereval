@@ -9883,7 +9883,8 @@
       ],
       "character": "characters/mother.webp",
       "date": "Серпень 1939",
-      "textBg": "backgrounds/mobilization_poster_1939.webp"
+      "textBg": "backgrounds/mobilization_poster_1939.webp",
+      "music": "tension"
     },
     {
       "id": "a2_hdep_01",
@@ -12646,9 +12647,13 @@
             ]
           },
           "bg": "backgrounds/kupala_morning_1937.webp",
-          "sfx": "rooster"
+          "sfx": "rooster",
+          "ambient": "audio/ambient_river.mp3"
         }
-      ]
+      ],
+      "textBg": "backgrounds/station_office_night_1937.webp",
+      "textAmbient": "audio/ambient_night.mp3",
+      "textCharacter": null
     },
     {
       "id": "a2_dad_01",
