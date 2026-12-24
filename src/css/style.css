@@ -38,13 +38,15 @@ html, body {
 .bg.show { opacity: 1; animation: drift 40s ease-in-out infinite alternate; }
 /* Ледь помітний рух «камери», щоб кадр жив. */
 @keyframes drift { from { transform: scale(1.03); } to { transform: scale(1.09) translate(-1.5%, -1%); } }
+/* Портрет збоку: картинку за ним видно. Бік обирає рушій (manifest.portraitRight / portraitHide). */
 .character {
-  position: absolute; left: 50%; bottom: 30%; transform: translateX(-50%);
-  /* Портрет починається під HUD, щоб стати не лягали на обличчя. */
-  height: calc(70% - 150px - var(--safe-top)); max-width: 92%; object-fit: contain; pointer-events: none;
-  filter: drop-shadow(0 12px 24px rgba(0, 0, 0, .55)); animation: charIn .8s ease-out both;
+  --from: -34%;
+  position: absolute; left: 22%; top: calc(112px + var(--safe-top)); /* під HUD, щоб стати не лягали на обличчя */
+  height: 62%; pointer-events: none; opacity: 0; transform: translateX(calc(-50% + var(--from)));
+  filter: drop-shadow(0 12px 24px rgba(0, 0, 0, .55)); transition: opacity .25s ease;
 }
-@keyframes charIn { from { opacity: 0; transform: translate(-50%, 12px); } to { opacity: 1; transform: translate(-50%, 0); } }
+.character.right { left: 78%; --from: 34%; }
+.character.in { opacity: 1; transform: translateX(-50%); transition: opacity .6s ease-out, transform .8s cubic-bezier(.2,.8,.2,1); }
 .shade {
   position: absolute; inset: 0; pointer-events: none;
   background:
@@ -127,7 +129,7 @@ html, body {
 .collapsed .dialog { pointer-events: none; }
 .shade { transition: opacity .45s; }
 .collapsed .shade { opacity: .25; }
-.collapsed .character { bottom: 6%; height: calc(94% - 150px - var(--safe-top)); transition: all .45s; }
+.collapsed .character { opacity: 0; } /* діалог згорнуто — гравець дивиться на картинку */
 
 /* --- Діалог --- */
 .dialog {

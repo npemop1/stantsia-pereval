@@ -1,5 +1,5 @@
 import { CONFIG } from './config.js';
-import { loadManifest, getScene, actTitle, actEpigraph, newState, meetsRequires, isHidden, chanceOf, applyChoice, canChoose, redirectOf, fixState, choiceHints, professionLabel, statsMeta, endingsMeta, choiceRelations, relationsOf, endingHints, isCrowdBg } from './engine.js';
+import { loadManifest, getScene, actTitle, actEpigraph, newState, meetsRequires, isHidden, chanceOf, applyChoice, canChoose, redirectOf, fixState, choiceHints, professionLabel, statsMeta, endingsMeta, choiceRelations, relationsOf, endingHints, isCrowdBg, portraitSide } from './engine.js';
 import { initTelegram, haptic, hapticNote, HAPTIC_KEY, buyWithStars, testPayments, shareText, tg, isOwned, markOwned, restorePurchases } from './tg.js';
 import { icon } from './icons.js';
 import { initAudio, playAmbient, playMusic, volumes, setVolume, sfx, cutSfx, preloadSfx, isMuted, toggleMuted, setWarSounds } from './audio.js';
@@ -311,14 +311,38 @@ function particles(canvas, kind) {
 
 // own = портрет задано там само або пізніше, ніж фон (сцена, сторінка, рядок наслідку).
 // На фоні з натовпом ховаємо лише портрет, що «приїхав» з попереднього кадру.
+// Портрет стоїть збоку, де на фоні вільно (portraitSide), і з'являється разом із текстом (showCharacter у reveal):
+// нову картинку спершу видно цілою.
+let character = null; // портрет кадру за сюжетом (навіть якщо на цьому фоні його не видно)
+let portrait = ''; // що зараз на екрані: портрет + бік + фон
+let portraitReady = Promise.resolve();
 function setCharacter(src, own = true) {
   const el = $('character');
   if (!own && isCrowdBg(currentBg)) src = null;
-  if (!src) { el.hidden = true; el.removeAttribute('src'); return; }
-  el.onerror = () => { el.hidden = true; }; // зображення ще не згенероване
-  if (el.getAttribute('src') === CONFIG.ASSET_PATH + src && !el.hidden) return; // той самий — не смикати
-  el.onload = () => { el.hidden = false; el.style.animation = 'none'; void el.offsetWidth; el.style.animation = ''; };
-  el.src = CONFIG.ASSET_PATH + src;
+  character = src || null;
+  const side = portraitSide(currentBg);
+  const next = src && side ? [src, side, currentBg].join('|') : '';
+  if (next === portrait) return; // той самий — не смикати
+  portrait = next;
+  const wasVisible = el.classList.contains('in');
+  el.classList.remove('in');
+  portraitReady = (async () => {
+    if (wasVisible) await wait(250); // попередній портрет тане
+    if (portrait !== next) return;
+    if (!next) { el.hidden = true; el.removeAttribute('src'); return; }
+    el.src = CONFIG.ASSET_PATH + src;
+    el.classList.toggle('right', side === 'right');
+    try { await el.decode(); } catch { if (portrait === next) el.hidden = true; return; } // зображення ще не згенероване
+    if (portrait === next) el.hidden = false;
+  })();
+}
+async function showCharacter() {
+  const now = portrait;
+  await portraitReady;
+  if (!now || portrait !== now) return;
+  const el = $('character');
+  void el.offsetWidth; // щоб поява почалася зі схованого стану
+  el.classList.add('in');
 }
 
 /** intro = true — показати заставку акту навіть без зміни акту (нова гра). */
@@ -462,6 +486,7 @@ function waitOrTap(ms) {
 async function reveal(bgChanged, newAct) {
   if (newAct) { await bgChanged; $('curtain').classList.remove('show'); await wait(900); await waitOrTap(Math.max(0, sceneryMs() - 900)); }
   else if ((await bgChanged) && sceneryMs()) await waitOrTap(sceneryMs());
+  showCharacter();
   const dialog = $('dialog');
   dialog.classList.remove('enter'); void dialog.offsetWidth; dialog.classList.add('enter');
   $('app').classList.remove('leaving');
@@ -614,7 +639,7 @@ async function choose(choice, btn) {
   state.again = state.sceneId === scene0 ? scene0 : null;
   // Наслідок вибору: кілька рядків на тому ж кадрі, перш ніж нова сцена.
   const res = ((lucky ? choice.result : choice.failResult) || []).filter((r) => typeof r === 'string' || meetsRequires(r.requires, state));
-  if (res.length) state.res = { lines: res, i: 0, snd, bg: currentBg, fx: fxKind, character: $('character').hidden ? null : $('character').getAttribute('src')?.replace(CONFIG.ASSET_PATH, '') };
+  if (res.length) state.res = { lines: res, i: 0, snd, bg: currentBg, fx: fxKind, character };
   if (!lucky) hapticNote('error');
   else if (choice.setFlags?.length || choice.setProfession || choice.chance) haptic('medium');
   await wait(450); // інші вибори гаснуть, діалог іде вниз

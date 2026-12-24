@@ -164,7 +164,10 @@ export const statsMeta = () => manifest.stats;
 export const endingsMeta = () => manifest.endings || {};
 export const endingHints = () => manifest.endingHints || {};
 // Фони, де вже намальовані люди: портрет поверх них дублює обличчя — не показуємо.
-export const isCrowdBg = (bg) => !!bg && (manifest.crowdBg || []).includes(bg.split('/').pop().replace(/\.\w+$/, ''));
+const bgName = (bg) => (bg || '').split('/').pop().replace(/\.\w+$/, '');
+export const isCrowdBg = (bg) => (manifest.crowdBg || []).includes(bgName(bg));
+/** З якого боку фону вільно для портрета; null — ніде: людина там уже намальована або закрила б головне. */
+export const portraitSide = (bg) => (manifest.portraitHide || []).includes(bgName(bg)) ? null : (manifest.portraitRight || []).includes(bgName(bg)) ? 'right' : 'left';
 const relationsMeta = () => manifest.relations || {};
 
 /** Хто з людей помітить цей вибір: [{name, delta}] за прапорцями з manifest.relations. */
