@@ -394,14 +394,18 @@ async function show(id, prevStats, intro = false) {
 
   const act = actTitle(id);
   const newAct = intro || (currentAct !== null && act !== currentAct);
-  const prevAct = currentAct;
+  // Платна гілка — вставка всередині акту: вхід у неї не кінець акту, повернення не початок.
+  const paid = id.startsWith('pd:');
+  const prevAct = state.mainAct || currentAct;
+  const back = !intro && !paid && act === prevAct;
   currentAct = act;
+  if (!paid) state.mainAct = act;
   $('app').classList.add('leaving');
-  if (newAct) {
-    if (!intro && prevAct && prevAct !== actTitle('co_01') && state.page === 0) await actSummary(prevAct); // флешфорвард — не акт
+  if (newAct && !back) {
+    if (!paid && !intro && prevAct && prevAct !== actTitle('co_01') && state.page === 0) await actSummary(prevAct); // флешфорвард — не акт
     if (!state.actStart) state.actStart = { ...state.stats };
     // «Продовжити» й завантажений слот — не початок акту: автозбереження не чіпаємо.
-    if (!isReal() && !state.iron && state.page === 0 && (!intro || !(state.log || []).length)) writeSlot('auto');
+    if (!paid && !isReal() && !state.iron && state.page === 0 && (!intro || !(state.log || []).length)) writeSlot('auto');
     await curtainIn(act, actEpigraph(id));
   }
 
@@ -528,7 +532,7 @@ async function reveal(bgChanged, newAct) {
 function actSummary(act) {
   const was = state.actStart || {};
   state.actStart = { ...state.stats };
-  const picks = (state.log || []).filter((e) => e.a === act && e.c && e.c.length > 8); // «Далі» не рахуємо
+  const picks = (state.log || []).filter((e) => (e.m || e.a) === act && e.c && e.c.length > 8); // «Далі» не рахуємо
   const key = picks.filter((e) => e.k);
   const shown = (key.length ? key : picks).slice(-6);
   const meta = statsMeta();
@@ -560,7 +564,7 @@ function note(text, cls = '') {
   const n = document.createElement('div');
   n.className = 'ending-note ' + cls;
   const total = Object.keys(endingsMeta()).length;
-  n.innerHTML = `<b>${text}</b>` + (cls ? '' : `<span>Відкрито фіналів: ${openedEndings().length} / ${total}</span>`);
+  n.innerHTML = `<b>${text}</b>` + (cls ? '' : `<span>Відкрито фіналів: ${openedEndings().filter((id) => id in endingsMeta()).length} / ${total}</span>`);
   return n;
 }
 
@@ -666,7 +670,7 @@ async function choose(choice, btn) {
   const before = JSON.stringify(snap);
   state.history = state.iron ? [] : [...history, before].slice(-30);
   markSeen(state.sceneId, choice);
-  logPush({ s: $('speaker').hidden ? '' : $('speaker').textContent, t: $('text').textContent, c: choice.text, a: currentAct, k: !!(choice.setFlags?.length || choice.setProfession || choice.setTitle) });
+  logPush({ s: $('speaker').hidden ? '' : $('speaker').textContent, t: $('text').textContent, c: choice.text, a: currentAct, m: state.mainAct, k: !!(choice.setFlags?.length || choice.setProfession || choice.setTitle) });
   const lucky = applyChoice(choice, state);
   state.again = state.sceneId === scene0 ? scene0 : null;
   // Наслідок вибору: кілька рядків на тому ж кадрі, перш ніж нова сцена.
