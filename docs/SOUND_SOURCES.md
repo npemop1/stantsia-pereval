@@ -80,7 +80,9 @@ sfx_typewriter.mp3 | обрав користувач | |
 - People talking from Distant — https://pixabay.com/sound-effects/people-people-talking-from-distant-271396/
 - people talking — https://pixabay.com/sound-effects/people-people-talking-20327/
 - Four_Voices_Whispering — https://pixabay.com/sound-effects/horror-four-voices-whispering-6943/
-- Donkey Braying — https://pixabay.com/sound-effects/nature-donkey-braying-506204/
+- Horse Snort — https://pixabay.com/sound-effects/nature-horse-snort-364469/
+- Horse snort — https://pixabay.com/sound-effects/film-special-effects-horse-snort-533214/
+- Horse Walking — https://pixabay.com/sound-effects/nature-horse-walking-123782/
 - River Frogs and Dogs [Part 1] — https://pixabay.com/sound-effects/nature-river-frogs-and-dogs-part-1-57420/
 - Desert  wind 2 — https://pixabay.com/sound-effects/nature-desert-wind-2-350417/
 - Camel male sound effect — https://pixabay.com/sound-effects/nature-camel-male-sound-effect-370202/
