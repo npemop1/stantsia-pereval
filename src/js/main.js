@@ -345,6 +345,13 @@ async function showCharacter() {
   el.classList.add('in');
 }
 
+/** Книжкова сторінка: з буквицею, крім реплік — інакше буквицею стає тире. */
+function proseText(on) {
+  const el = $('text');
+  el.classList.toggle('prose', on);
+  el.classList.toggle('line', on && el.textContent.startsWith('—'));
+}
+
 /** intro = true — показати заставку акту навіть без зміни акту (нова гра). */
 async function show(id, prevStats, intro = false) {
   if (state.res) return showResult(prevStats);
@@ -438,7 +445,7 @@ async function show(id, prevStats, intro = false) {
   document.body.dataset.season = seasonOf(state.date);
   // textAgain — короткий рядок замість основного тексту, коли запитання повернуло гравця в ту саму сцену.
   $('text').textContent = reading ? pages[state.page] : state.again === id && scene.textAgain || scene.text;
-  $('text').classList.toggle('prose', reading);
+  proseText(reading);
   renderStats(prevStats);
   (state.revealed || []).forEach((k, i) => setTimeout(() => toast(k), 900 + i * 700));
   state.revealed = [];
@@ -688,7 +695,7 @@ async function showResult(prevStats) {
   $('speaker').textContent = obj.speaker || '';
   document.querySelector('.narration').dataset.voice = voiceOf(obj.speaker);
   $('text').textContent = obj.text || line;
-  $('text').classList.add('prose');
+  proseText(true);
   renderStats(prevStats);
   (state.revealed || []).forEach((k, i) => setTimeout(() => toast(k), 900 + i * 700));
   state.revealed = [];

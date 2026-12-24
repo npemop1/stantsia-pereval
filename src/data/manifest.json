@@ -262,6 +262,7 @@
         "stefko_trust": 2,
         "stefko_saved": 2,
         "stefko_distance": -2,
+        "blamed_stefko": -1,
         "stefko_reported": -4,
         "stefko_betrayed": -4,
         "friends_xmas": 1,

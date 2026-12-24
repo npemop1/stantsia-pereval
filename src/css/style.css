@@ -232,7 +232,7 @@ html, body {
 
 /* Сторінки прози: як у книжці */
 .text.prose { font-family: var(--serif); font-size: 1.12rem; line-height: 1.6; text-align: left; }
-.text.prose::first-letter { float: left; font-size: 3.1em; line-height: .9; padding: 4px 8px 0 0; color: var(--gold, #e9c46a); }
+.text.prose:not(.line)::first-letter { float: left; font-size: 3.1em; line-height: .9; padding: 4px 8px 0 0; color: var(--gold, #e9c46a); }
 .dialog.turn .narration { opacity: 0; transform: translateX(-18px); transition: opacity .28s, transform .28s; }
 /* Плівкове зерно й віньєтка — відчуття старої світлини */
 #app::after { content: ''; position: absolute; inset: -50%; z-index: 5; pointer-events: none; opacity: .07; mix-blend-mode: overlay;

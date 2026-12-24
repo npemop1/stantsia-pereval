@@ -1809,6 +1809,29 @@
               "sfx": "whistle"
             }
           ]
+        },
+        {
+          "text": "Піти до Гофмана в депо: кочегаром, а там і машиністом",
+          "nextSceneId": "a2_drv_01",
+          "setProfession": "none",
+          "setTitle": "Кочегар",
+          "requires": {
+            "flags": [
+              "dream_driver"
+            ],
+            "notFlags": [
+              "want_driver"
+            ]
+          },
+          "hideLocked": true,
+          "result": [
+            {
+              "text": "Гофман простягає тобі руку, чорну від мастила.\n— Котел не бреше, хлопче. Люди брешуть, а котел ні. Завтра о п'ятій.",
+              "bg": "backgrounds/depot_inside_1936.webp",
+              "character": "characters/hoffman.webp",
+              "sfx": "whistle"
+            }
+          ]
         }
       ],
       "character": "characters/father_injured_1932.webp",
