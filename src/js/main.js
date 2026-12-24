@@ -230,15 +230,28 @@ async function curtainIn(title, epigraph = '') {
 }
 
 // Коротка підказка, коли гравець уперше бачить новий стат.
-function toast(k) {
+function toast(k, hold) {
   const m = statsMeta()[k];
   const t = document.createElement('div');
   t.className = 'toast';
   sfx('reveal');
   t.innerHTML = `${icon(k)}<span><b>${m.label}</b>${m.about || ''}</span>`;
   $('app').append(t);
-  setTimeout(() => t.classList.add('out'), 5200);
-  setTimeout(() => t.remove(), 6000);
+  setTimeout(() => t.classList.add('out'), hold - 600);
+  setTimeout(() => t.remove(), hold);
+}
+
+// Кілька нових статів одразу — підказки по черзі: в одному місці екрана вони налазили одна на одну.
+let toastFree = 0;
+function showToasts() {
+  const list = state.revealed || [];
+  const hold = list.length > 1 ? 3600 : 5800;
+  for (const k of list) {
+    const at = Math.max(Date.now() + 900, toastFree);
+    toastFree = at + hold;
+    setTimeout(() => toast(k, hold), at - Date.now());
+  }
+  state.revealed = [];
 }
 
 // Ефекти кадру: тло-частинки (snow | rain | ash | dust | none) і разові удари (shake | flash | boom).
@@ -451,8 +464,7 @@ async function show(id, prevStats, intro = false) {
   $('text').textContent = reading ? pages[state.page] : state.again === id && scene.textAgain || scene.text;
   proseText(reading && !pgNow?.game);
   renderStats(prevStats);
-  (state.revealed || []).forEach((k, i) => setTimeout(() => toast(k), 900 + i * 700));
-  state.revealed = [];
+  showToasts();
 
   setCollapsed(false);
   $('dialog').scrollTop = 0;
@@ -708,8 +720,7 @@ async function showResult(prevStats) {
   $('text').textContent = obj.text || line;
   proseText(true);
   renderStats(prevStats);
-  (state.revealed || []).forEach((k, i) => setTimeout(() => toast(k), 900 + i * 700));
-  state.revealed = [];
+  showToasts();
   setCollapsed(false);
   $('dialog').scrollTop = 0;
   const box = $('choices');
