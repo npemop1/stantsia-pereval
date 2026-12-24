@@ -374,3 +374,27 @@ html, body {
 /* Камера: виразніший повільний наїзд, кожен фон у свій бік */
 .bg.show { animation: drift 26s ease-in-out infinite alternate; }
 @keyframes drift { from { transform: scale(1.04); } to { transform: scale(1.14) translate(var(--dx, -2%), var(--dy, -1.5%)); } }
+
+/* Лампа згасла: темніє лише картинка, текст читається */
+.dark { position: absolute; inset: 0; background: #050302; opacity: 0; pointer-events: none; transition: opacity .7s ease; }
+
+/* Міні-гра «Дихати разом» */
+.narration:has(+ .choices .breath) .text { text-align: center; }
+.breath { display: grid; justify-items: center; gap: 8px; padding: 2px 0 4px; }
+.breath-pad { position: relative; width: 148px; height: 148px; padding: 0; border: 0; border-radius: 50%; background: rgba(8,22,21,.5); cursor: pointer;
+  touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; -webkit-tap-highlight-color: transparent; }
+.breath-pad:focus-visible { outline: 2px solid var(--gold, #e9c46a); outline-offset: 4px; }
+.breath-rim, .breath-core { position: absolute; inset: 0; border-radius: 50%; pointer-events: none; }
+.breath-rim { border: 2px dashed rgba(233,196,106,.6); transition: border-color .2s, box-shadow .2s; }
+.breath-core { background: radial-gradient(circle, rgba(255,214,140,.95), rgba(226,150,70,.6) 60%, rgba(226,150,70,.12)); }
+.breath.ripe .breath-rim { border-color: #ffe3a3; border-style: solid; box-shadow: 0 0 22px rgba(255,205,120,.6); }
+.breath-word { position: absolute; inset: 0; display: grid; place-items: center; font: 700 13px/1 var(--sans); color: #20140a; pointer-events: none; }
+.breath-dots { display: flex; gap: 8px; }
+.breath-dots i { width: 9px; height: 9px; border-radius: 50%; border: 1px solid var(--gold, #e9c46a); }
+.breath-dots i.on { background: rgba(233,196,106,.4); }
+.breath-dots i.even { background: var(--gold, #e9c46a); box-shadow: 0 0 8px rgba(233,196,106,.7); }
+.breath-tip { margin: 0; min-height: 2.7em; display: grid; align-items: center; text-align: center; font: 500 14px/1.35 var(--sans); color: var(--ink, #dfeeea); text-shadow: 0 1px 4px #000; }
+.breath-skip { min-height: 40px; padding: 0 18px; border: 0; background: none; color: var(--ink-dim, #a9c2bd); font: 500 13px var(--sans); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+.breath.over .breath-pad { display: none; }
+.breath.over .breath-tip { min-height: 0; }
+@media (max-height: 640px) { .breath { gap: 4px; } .breath-pad { width: 112px; height: 112px; } }

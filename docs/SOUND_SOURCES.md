@@ -63,7 +63,7 @@ sfx_typewriter.mp3 | обрав користувач | |
 ## 19.12.2026 — згенеровано користувачем (ElevenLabs Sound Effects, Gemini)
 Замінено: ambient_battle, ambient_bells, ambient_city, ambient_home, ambient_hospital, ambient_station_1928, sfx_bell, sfx_cannon, sfx_explosion, sfx_whistle, sfx_sleigh, sfx_laugh, sfx_whisper, sfx_carol («Бог предвічний», Gemini, перший куплет).
 Нові: ambient_tunnel, sfx_boots, sfx_bullets, sfx_crowd_cheer, sfx_door, sfx_lash, sfx_piano2, sfx_pour, sfx_tram_bell.
-Саморобні: sfx_whistle2 (вирізано з sfx_whistle), sfx_tinnitus, sfx_steam (синтез).
+Саморобні: sfx_whistle2 (вирізано з sfx_whistle), sfx_tinnitus, sfx_steam, sfx_breath_in, sfx_breath_out (синтез).
 Обробка: sfx −18 LUFS, фони −22 LUFS, піки −1 dBTP, фони — петля з кросфейдом 2 с.
 Музика 20.12.2026 (користувач): music_holiday (Suno/Eleven, петля з кросфейдом 4 с, −18 LUFS); sfx_orchestra, sfx_violin, sfx_accordion — 9-секундні уривки з довгих треків (−18 LUFS).
 

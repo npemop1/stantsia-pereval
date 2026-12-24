@@ -116,6 +116,8 @@ async function ready(page) {
       const go = page.locator('#modal [data-a="go"]');
       await ((await go.count()) ? go.first().click() : page.click('#modal', { position: { x: 20, y: 20 } })).catch(() => {}); await page.waitForTimeout(400); continue; }
     if (!s.busy && s.n && s.n === prevN) return true;
+    // міні-гра: прохід її не грає, а пропускає
+    if (!s.busy && !s.n) await page.locator('.breath-skip').click({ timeout: 300 }).catch(() => {});
     prevN = s.n;
     await page.waitForTimeout(250);
   }

@@ -2,6 +2,7 @@ import { CONFIG } from './config.js';
 import { loadManifest, getScene, actTitle, actEpigraph, newState, meetsRequires, isHidden, chanceOf, applyChoice, canChoose, redirectOf, fixState, choiceHints, professionLabel, statsMeta, endingsMeta, choiceRelations, relationsOf, endingHints, isCrowdBg, portraitSide } from './engine.js';
 import { initTelegram, haptic, hapticNote, HAPTIC_KEY, buyWithStars, testPayments, shareText, tg, isOwned, markOwned, restorePurchases } from './tg.js';
 import { icon } from './icons.js';
+import { breathGame } from './minigame.js';
 import { initAudio, playAmbient, playMusic, volumes, setVolume, sfx, cutSfx, preloadSfx, isMuted, toggleMuted, setWarSounds } from './audio.js';
 
 const $ = (id) => document.getElementById(id);
@@ -252,11 +253,14 @@ function setFx(fx, bg = '') {
   if (kind === 'none') kind = null;
   if (kind === fxKind) return;
   fxKind = kind;
+  setDark(kind === 'dark' ? 1 : 0);
   fxStop?.(); fxStop = null;
   const c = $('fx');
   c.getContext('2d').clearRect(0, 0, c.width, c.height);
-  if (kind && !matchMedia('(prefers-reduced-motion: reduce)').matches) fxStop = particles(c, kind);
+  if (kind && kind !== 'dark' && !matchMedia('(prefers-reduced-motion: reduce)').matches) fxStop = particles(c, kind);
 }
+// Темрява в кадрі: 1 — лампа згасла, 0 — видно все.
+function setDark(v) { $('dark').style.opacity = v * 0.95; }
 function hit(kind) {
   for (const k of [].concat(kind)) {
     if (k === 'shake' || k === 'boom') { $('app').classList.remove('shake'); void $('app').offsetWidth; $('app').classList.add('shake'); haptic('heavy'); }
@@ -445,7 +449,7 @@ async function show(id, prevStats, intro = false) {
   document.body.dataset.season = seasonOf(state.date);
   // textAgain — короткий рядок замість основного тексту, коли запитання повернуло гравця в ту саму сцену.
   $('text').textContent = reading ? pages[state.page] : state.again === id && scene.textAgain || scene.text;
-  proseText(reading);
+  proseText(reading && !pgNow?.game);
   renderStats(prevStats);
   (state.revealed || []).forEach((k, i) => setTimeout(() => toast(k), 900 + i * 700));
   state.revealed = [];
@@ -458,7 +462,14 @@ async function show(id, prevStats, intro = false) {
   const box = $('choices');
   box.innerHTML = '';
   if (reading) {
-    box.append(card({ text: state.page + 1 < pages.length ? 'Далі' : 'Далі', page: true }, true, 0));
+    const next = card({ text: 'Далі', page: true }, true, 0);
+    if (pgNow?.game === 'breath') {
+      box.append(breathGame({
+        onLight: (v) => setDark(0.55 * (1 - v)),
+        onDone: () => box.append(next),
+        onSkip: () => { setDark(0); next.click(); },
+      }));
+    } else box.append(next);
     return reveal(bgChanged, newAct);
   }
   const endings = endingsMeta();
