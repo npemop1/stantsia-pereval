@@ -125,17 +125,21 @@ function renderStats(prev) {
 const MOOD_BY_AMB = { home: 'calm', school: 'calm', station_1928: 'calm', mountains: 'calm', city: 'calm', office: 'tension', train: 'calm',
   bells: 'calm', battle: 'battle', hall: 'calm', tavern: 'calm', church: 'calm', hospital: 'tension', night: 'calm', river: 'calm', fire: 'calm',
   prison: 'tension', station_war: 'tension', forest: 'tension', rain: 'calm', wind: 'calm', tunnel: 'tension',
-  village: 'calm', fair: 'calm', depot: 'calm', hall_adults: 'calm', cinema: 'calm' };
+  village: 'calm', fair: 'calm', depot: 'calm', hall_adults: 'calm', cinema: 'calm',
+  lecture_hall: 'calm', ballroom: 'calm', range: 'calm', airfield: 'calm', cab: 'calm', barracks: 'calm', deport_night: 'tension', aktion_night: 'tension',
+  winter_night: 'calm', csarda: 'calm', dp_camp: 'calm', churchyard_vigil: 'calm', desert_camp: 'calm', frogs_river: 'calm', quarry: 'tension', steamer: 'calm' };
 // Сум і бій — лише коли сцена каже про це (music) або грає фон бою; вітер сам собою не горе.
 // Без джазу: село, гори, ліс, церква, школа, зали (іспити й суди), тунель, потяг, депо, ярмарок, читальня, кіно в містечку.
 const RURAL = new Set(['home', 'mountains', 'forest', 'fire', 'river', 'night', 'wind', 'rain', 'station_1928', 'bells', 'church', 'school', 'hall', 'hospital', 'tunnel',
-  'train', 'village', 'fair', 'depot', 'hall_adults', 'cinema']);
+  'train', 'village', 'fair', 'depot', 'hall_adults', 'cinema', 'lecture_hall', 'range', 'airfield', 'cab', 'barracks', 'deport_night', 'aktion_night', 'winter_night', 'csarda',
+  'dp_camp', 'churchyard_vigil', 'desert_camp', 'frogs_river', 'quarry', 'steamer']);
 const ambKey = (a) => (a || '').replace(/^.*ambient_|\.mp3$/g, '');
 // Місто й установи після вересня 1939 — уже не джазовий Львів.
 const warYears = () => { const y = +((state.date || '').match(/19\d\d/) || [0])[0]; return y > 1939 || (y === 1939 && /вер|жовт|лист|груд|осін/i.test(state.date)); };
 const AMB_BY_BG = [
   // Дорослі зали (аудиторії, суди, читальня) — гомін дорослих, не дитячий клас.
-  [/exam_(hall|desk)|lecture_hall|anatomy_theatre|tactics_classroom|seminar_room|courtroom|people_court|closed_trial|tribunal_hall|village_court|prosvita_hall|prosvita_xmas|ujk_hall/, 'hall_adults'],
+  [/exam_(hall|desk)|courtroom|people_court|closed_trial|tribunal_hall|village_court|prosvita_hall|prosvita_xmas/, 'hall_adults'],
+  [/lecture_hall|anatomy_theatre|tactics_classroom|seminar_room|ujk_hall/, 'lecture_hall'],
   [/cinema/, 'cinema'],
   [/depot_inside|depot_night|snowplow_depot/, 'depot'],
   [/^(.*\/)?fair_/, 'fair'],

@@ -66,3 +66,61 @@ sfx_typewriter.mp3 | обрав користувач | |
 Саморобні: sfx_whistle2 (вирізано з sfx_whistle), sfx_tinnitus, sfx_steam (синтез).
 Обробка: sfx −18 LUFS, фони −22 LUFS, піки −1 dBTP, фони — петля з кросфейдом 2 с.
 Музика 20.12.2026 (користувач): music_holiday (Suno/Eleven, петля з кросфейдом 4 с, −18 LUFS); sfx_orchestra, sfx_violin, sfx_accordion — 9-секундні уривки з довгих треків (−18 LUFS).
+
+## 24.12.2026 — 33 звуки, зведені з записів Pixabay
+Спосіб зведення: файл проєкту tools/mix-sounds.py (синтез: ambient_winter_night, сирена stuka, цимбали csarda, дзвін victory_whistles). Записи, що пішли в роботу:
+- Crows — https://pixabay.com/sound-effects/nature-crows-387253/
+- Flock of Crows  —  Ravens Cawing
+- Mortar Shell 5 — https://pixabay.com/sound-effects/film-special-effects-mortar-shell-5-371037/
+- Old train-steam-whistle — https://pixabay.com/sound-effects/film-special-effects-old-train-steam-whistle-256872/
+- steam-train-whistle — https://pixabay.com/sound-effects/city-steam-train-whistle-75853/
+- Rocket Launch — https://pixabay.com/sound-effects/film-special-effects-rocket-launch-76003/
+- War Planes Overhead! — https://pixabay.com/sound-effects/film-special-effects-war-planes-overhead-33188/
+- Male Croud Talking — https://pixabay.com/sound-effects/people-male-croud-talking-22444/
+- People talking from Distant — https://pixabay.com/sound-effects/people-people-talking-from-distant-271396/
+- people talking — https://pixabay.com/sound-effects/people-people-talking-20327/
+- Four_Voices_Whispering — https://pixabay.com/sound-effects/horror-four-voices-whispering-6943/
+- Donkey Braying — https://pixabay.com/sound-effects/nature-donkey-braying-506204/
+- River Frogs and Dogs [Part 1] — https://pixabay.com/sound-effects/nature-river-frogs-and-dogs-part-1-57420/
+- Desert  wind 2 — https://pixabay.com/sound-effects/nature-desert-wind-2-350417/
+- Camel male sound effect — https://pixabay.com/sound-effects/nature-camel-male-sound-effect-370202/
+- Army Marching Steps Ambience Noise — https://pixabay.com/sound-effects/film-special-effects-army-marching-steps-ambience-noise-442715/
+- Stone strikes — https://pixabay.com/sound-effects/film-special-effects-stone-strikes-321447/
+- Mine Stone with a Pickaxe — https://pixabay.com/sound-effects/film-special-effects-mine-stone-with-a-pickaxe-333694/
+- Falling and rolling stones — https://pixabay.com/sound-effects/film-special-effects-falling-and-rolling-stones-71371/
+- Stones Falling — https://pixabay.com/sound-effects/film-special-effects-stones-falling-6375/
+- ferry outside deck motor — https://pixabay.com/sound-effects/technology-ferry-outside-deck-motor-23153/
+- seagulls — https://pixabay.com/sound-effects/seagulls-435999/
+- Chicken Cackling — https://pixabay.com/sound-effects/nature-chicken-cackling-81831/
+- Chicken Single Alarm Call — https://pixabay.com/sound-effects/nature-chicken-single-alarm-call-6056/
+- Fossil Wrist Watch Ticking  —  Studio Quality Timepiece Sound FX
+- Bicycle Bell — https://pixabay.com/sound-effects/film-special-effects-bicycle-bell-105044/
+- bicycle — https://pixabay.com/sound-effects/film-special-effects-bicycle-75499/
+- Horse Neigh — https://pixabay.com/sound-effects/nature-horse-neigh-515279/
+- Horse Neigh — https://pixabay.com/sound-effects/nature-horse-neigh-123780/
+- Footsteps on gravel — https://pixabay.com/sound-effects/film-special-effects-footsteps-on-gravel-29332/
+- R16-19-Motorcycle Run By — https://pixabay.com/sound-effects/city-r16-19-motorcycle-run-by-28727/
+- Noisy Rolling Metal Cart on Rubber Wheels — https://pixabay.com/sound-effects/film-special-effects-noisy-rolling-metal-cart-on-rubber-wheels-30687/
+- FOLEY - Heavily Laden Cart Moving Over Cobblestones Sound Effect — https://pixabay.com/sound-effects/film-special-effects-foley-heavily-laden-cart-moving-over-cobblestones-sound-effect-246657/
+- Pistol Shot — https://pixabay.com/sound-effects/film-special-effects-pistol-shot-278821/
+- Big Band Uplifting - 30 Seconds — https://pixabay.com/sound-effects/musical-big-band-uplifting-30-seconds-649320/
+- Muffled Talking — https://pixabay.com/sound-effects/people-muffled-talking-6161/
+- harmonica — https://pixabay.com/sound-effects/musical-harmonica-54784/
+- Sound Effect - WW2 UK Bomb Blast — https://pixabay.com/sound-effects/film-special-effects-sound-effect-ww2-uk-bomb-blast-164351/
+- staff canteen background — https://pixabay.com/sound-effects/film-special-effects-staff-canteen-background-33214/
+- small steam locomotive hiss and honk sound effect — https://pixabay.com/sound-effects/film-special-effects-small-steam-locomotive-hiss-and-honk-sound-effect-62097/
+- Female Crying — https://pixabay.com/sound-effects/people-female-crying-291098/
+- Dog Barking In Distant — https://pixabay.com/sound-effects/nature-dog-barking-in-distant-502561/
+- Dog Barking In Distant — https://pixabay.com/sound-effects/nature-dog-barking-in-distant-502555/
+- Fire Crackling Sound — https://pixabay.com/sound-effects/nature-fire-crackling-sound-499636/
+- Skiing (cross country) — https://pixabay.com/sound-effects/film-special-effects-skiing-cross-country-30800/
+- Tent Flapping in wind — https://pixabay.com/sound-effects/film-special-effects-tent-flapping-in-wind-350429/
+- jaw_harp22 — https://pixabay.com/sound-effects/musical-jaw-harp22-87784/
+- Falling Bomb — https://pixabay.com/sound-effects/film-special-effects-falling-bomb-41038/
+- Crying Baby — https://pixabay.com/sound-effects/people-crying-baby-320170/
+- Bolt Action Rifle — https://pixabay.com/sound-effects/film-special-effects-bolt-action-rifle-643744/
+- Spoon on a Bowl — https://pixabay.com/sound-effects/household-spoon-on-a-bowl-96914/
+- Туман яром (Tuman yarom) — https://pixabay.com/sound-effects/musical-%D1%82%D1%83%D0%BC%D0%B0%D0%BD-%D1%8F%D1%80%D0%BE%D0%BC-tuman-yarom-71708/
+- B-25 FLYOVER — https://pixabay.com/sound-effects/city-b-25-flyover-33114/
+
+ElevenLabs, безкоштовний план (без комерційної ліцензії, перед продажем замінити або перегенерувати на платному плані): ambient_airfield, ambient_ballroom, ambient_cab, ambient_lecture_hall, ambient_range, sfx_carol2, sfx_trembita, sfx_wires_frost.

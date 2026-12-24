@@ -18,7 +18,9 @@ const SFX = { click: 'audio/sfx_click.mp3', choice: 'audio/sfx_choice.mp3', page
 ['flag', 'rooster', 'explosion', 'shot', 'mg', 'cannon', 'plane', 'tank', 'engine', 'thunder', 'knock', 'dogs', 'applause', 'whisper', 'laugh', 'crowd', 'glass',
   'train', 'brakes', 'sleigh', 'horse', 'trembita', 'accordion', 'violin', 'orchestra', 'gramophone', 'radio', 'typewriter', 'telegraph', 'phone',
   'clock', 'fire', 'axe', 'chalk', 'door_cell', 'cough', 'water', 'wind', 'pen', 'coins', 'steps', 'whistle_mil',
-  'whistle2', 'tinnitus', 'tram_bell', 'steam', 'boots', 'door', 'pour', 'crowd_cheer', 'lash', 'bullets', 'piano2'].forEach((k) => { SFX[k] = `audio/sfx_${k}.mp3`; });
+  'whistle2', 'tinnitus', 'tram_bell', 'steam', 'boots', 'door', 'pour', 'crowd_cheer', 'lash', 'bullets', 'piano2',
+  'volley', 'katyusha', 'victory_whistles', 'stuka', 'mortar', 'hen', 'watch', 'bicycles', 'horse_neigh', 'steps_street', 'motorcycle', 'cart_runaway',
+  'pistol_mag', 'jazz_band', 'radio_speech', 'harmonica', 'bombers_night', 'drymba', 'ski', 'march_song', 'mule', 'flare', 'wires_frost', 'carol2'].forEach((k) => { SFX[k] = `audio/sfx_${k}.mp3`; });
 const LOOPED = new Set(['click', 'choice', 'page', 'reveal', 'ending', 'chapter']); // ці вантажимо одразу, решту — коли знадобляться
 // Файли вирівняно до −18 LUFS (19.12). Гармата й вибух — майже самі баси, у динаміку телефона тихіші: трохи підсилюємо.
 const SFX_GAIN = { cannon: 1.15, explosion: 1.1 };
@@ -253,7 +255,8 @@ export function preloadSfx(name) {
 }
 
 // «Звуки війни» можна вимкнути в Налаштуваннях: для тих, кому вибухи й постріли важко чути.
-const WAR = new Set(['explosion', 'shot', 'mg', 'cannon', 'siren', 'bullets', 'plane', 'tank']);
+const WAR = new Set(['explosion', 'shot', 'mg', 'cannon', 'siren', 'bullets', 'plane', 'tank',
+  'volley', 'katyusha', 'stuka', 'mortar', 'pistol_mag', 'bombers_night']);
 let warOff = false;
 export function setWarSounds(on) { warOff = !on; if (warOff && ambient?.path?.includes('battle')) playAmbient('audio/ambient_wind.mp3'); }
 

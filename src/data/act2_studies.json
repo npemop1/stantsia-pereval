@@ -5,7 +5,7 @@
     {
       "id": "a2_law_01",
       "bg": "backgrounds/law_lecture_hall_1934.webp",
-      "ambient": "audio/ambient_hall_adults.mp3",
+      "ambient": "audio/ambient_lecture_hall.mp3",
       "text": "Львів, жовтень 1934-го. Університет пахне вологим каменем і чужими парфумами. Професор римського права кладе на кафедру годинник на ланцюжку й каже, не дивлячись на залу:\n— Закон сліпий, панове. Хто хоче бачити, той помилився факультетом.\nТадек тримає тобі місце в третьому ряду. Українці сидять гуртом під вікном, позаду.",
       "choices": [
         {
@@ -479,7 +479,7 @@
     {
       "id": "a2_law_06",
       "bg": "backgrounds/ujk_hall_1934.webp",
-      "ambient": "audio/ambient_hall_adults.mp3",
+      "ambient": "audio/ambient_lecture_hall.mp3",
       "text": "Жовтень 1937-го. Ректор дозволив окремі лави для студентів-євреїв, ліві ряди. Корпоранти в шапочках стоять біля дверей і дивляться, хто куди сідає.\nТи заходиш по Ліну після лекції. Вона з двома подругами стоїть під стіною. Не сідає, і так уже третій тиждень.\nОдин корпорант стукає палицею по лаві, як по бочці.\n— Панна має своє місце. Ліворуч.",
       "choices": [
         {
@@ -1315,7 +1315,7 @@
     {
       "id": "a2_lst_01b",
       "bg": "backgrounds/ujk_hall_1934.webp",
-      "ambient": "audio/ambient_hall_adults.mp3",
+      "ambient": "audio/ambient_lecture_hall.mp3",
       "character": "characters/irena.webp",
       "pages": [
         {
@@ -1381,7 +1381,7 @@
       "id": "a2_lst_02",
       "date": "Листопад 1934",
       "bg": "backgrounds/law_lecture_hall_1934.webp",
-      "ambient": "audio/ambient_hall_adults.mp3",
+      "ambient": "audio/ambient_lecture_hall.mp3",
       "character": "characters/prof_lipski.webp",
       "pages": [
         "Історію польського права читає професор Ліпський у великій аудиторії, де лави йдуть угору до самих вікон. Він не дивиться в записи, тільки в монокль, а через монокль на студентів, ніби на документи сумнівного походження.",
@@ -1454,7 +1454,7 @@
     {
       "id": "a2_lst_02b",
       "bg": "backgrounds/ujk_hall_1934.webp",
-      "ambient": "audio/ambient_hall_adults.mp3",
+      "ambient": "audio/ambient_lecture_hall.mp3",
       "character": "characters/slavko.webp",
       "speaker": "Славко",
       "text": "— Я знаю, що треба було сказати, — Славко б'є кулаком по підвіконню. — Що Галичина — це Галицько-Волинське князівство, Данило, Лев, сам Львів від Лева. А польською вона стала тільки в тисяча триста сорокових, коли Казимир прийшов з військом. Факти! Він би нічого не зміг заперечити. А я замість того бовкнув, як дурень.\nВін дивиться на тебе.\n— Запам'ятай за мене. Тебе він теж спитає.",
@@ -1667,7 +1667,7 @@
       "id": "a2_lst_05",
       "date": "Жовтень 1936",
       "bg": "backgrounds/law_seminar_room_1936.webp",
-      "ambient": "audio/ambient_hall_adults.mp3",
+      "ambient": "audio/ambient_lecture_hall.mp3",
       "pages": [
         "Третій курс, і нарешті справжнє право. Кримінальне читає сам професор Макаревич, той, що написав новий Карний кодекс тридцять другого року. Його так і називають — «кодекс Макаревича», і старий професор удає, що це його дратує.",
         "— Обвинувачення в суді підтримує прокурор, панове, а не потерпілий, не поліцейський і не газета, — повторює Макаревич, як повторював ще на першому курсі, бо, каже, з першого разу цього ніхто не чує. — А суддя не грає ні за кого. Суддя питає себе одне: чи доведено вину. Якщо є сумнів — in dubio pro reo. Сумнів на користь обвинуваченого. Краще відпустити десятьох винних, ніж посадити одного невинного. Хто з вас із цим не згоден, тому краще в поліцію."
@@ -1740,7 +1740,7 @@
     {
       "id": "a2_lst_05b",
       "bg": "backgrounds/law_seminar_room_1936.webp",
-      "ambient": "audio/ambient_hall_adults.mp3",
+      "ambient": "audio/ambient_lecture_hall.mp3",
       "character": "characters/david.webp",
       "text": "Давид виносить вирок, поправивши окуляри, точнісінько як справжній суддя:\n— Виправдати. Непрямих доказів замало. In dubio pro reo.\nАсистент аплодує. Ірена надувається, а потім сміється. Славко, підсудний, раптом серйозно каже:\n— У нас у селі за такий вирок суддю б на руках носили. А справжній суддя дав би шість років і пішов обідати.",
       "choices": [
@@ -1856,7 +1856,7 @@
       "id": "a2_lst_07",
       "date": "Лютий 1938",
       "bg": "backgrounds/law_ball_1938.webp",
-      "ambient": "audio/ambient_tavern.mp3",
+      "ambient": "audio/ambient_ballroom.mp3",
       "pages": [
         {
           "text": "Останній карнавал студентства. Бал правників у залі на Академічній: кришталь, вальси, оркестр на балконі й серпантин, який потім тиждень знаходиш у кишенях. Фрак ти позичив у Давидового батька, і він сидить на тобі, як улитий: старий кравець довго міряв і ні гроша не взяв."
@@ -1949,13 +1949,12 @@
         }
       ],
       "textBg": "backgrounds/law_ball_1938.webp",
-      "textSfx": "orchestra",
-      "music": "calm"
+      "music": null
     },
     {
       "id": "a2_med_01",
       "bg": "backgrounds/anatomy_theatre_1934.webp",
-      "ambient": "audio/ambient_hall_adults.mp3",
+      "ambient": "audio/ambient_lecture_hall.mp3",
       "text": "Львів, жовтень 1934-го. Анатомічний театр: лави амфітеатром, холодно, як у льоху, і запах, який потім тиждень сидить у волоссі. Професор знімає простирадло без жодного попередження.\nХтось позаду тихо сповзає з лави. Ліна стоїть поруч і не відводить очей, коли інші відводять. Тільки пальці в неї побіліли на поручні.",
       "choices": [
         {
@@ -2278,7 +2277,7 @@
     {
       "id": "a2_med_05",
       "bg": "backgrounds/anatomy_theatre_1934.webp",
-      "ambient": "audio/ambient_hall_adults.mp3",
+      "ambient": "audio/ambient_lecture_hall.mp3",
       "text": "Жовтень 1937-го. Корпоранти вимагають, щоб студенти-євреї різали лише «своїх» небіжчиків, а як нема, то нехай не вчаться зовсім. У прозекторській сварка, когось штовхнули на стіл із інструментами.\nЛіну не пускають до її стола. Вона стоїть з фартухом у руці й дивиться не на них, а на тебе.",
       "choices": [
         {
@@ -2506,7 +2505,7 @@
     {
       "id": "a2_med_07",
       "bg": "backgrounds/exam_steps_lviv_1936.webp",
-      "ambient": "audio/ambient_hall_adults.mp3",
+      "ambient": "audio/ambient_lecture_hall.mp3",
       "text": "Червень 1938-го. Диплом доктора всіх медичних наук. Мама в листі вперше пише тобі «пане докторе» і, видно, довго вагалася, чи можна.\nТри дороги. Професор Островський бере тебе в хірургію: «Руки у вас добрі, голова теж. Решту доробимо». Гольдман пише з Перевалу: «Я старію, а люди хворіють так само». А в повітовій комісії пропонують піти лікарем до війська: платня, мундир, і жодних черг до професора.",
       "choices": [
         {
@@ -2978,7 +2977,7 @@
       "id": "a2_mst_01",
       "date": "Жовтень 1934",
       "bg": "backgrounds/med_lecture_hall_1934.webp",
-      "ambient": "audio/ambient_hall_adults.mp3",
+      "ambient": "audio/ambient_lecture_hall.mp3",
       "pages": [
         {
           "text": "Перша лекція з анатомії о восьмій ранку, а о пів на восьму в амфітеатрі вже немає де сісти. Перші ряди зайняли ті, хто прийшов о сьомій. Біля кафедри на залізному стояку висить скелет, і хтось уже начепив йому на череп студентську шапку.",
@@ -3064,7 +3063,7 @@
     {
       "id": "a2_mst_01b",
       "bg": "backgrounds/med_lecture_hall_1934.webp",
-      "ambient": "audio/ambient_hall_adults.mp3",
+      "ambient": "audio/ambient_lecture_hall.mp3",
       "speaker": "Мар'ян",
       "text": "— І ще, — каже Мар'ян, уже встаючи. — Не бійся мерців. Бійся живих професорів.",
       "choices": [
@@ -3104,7 +3103,7 @@
       "id": "a2_mst_02",
       "date": "Зима 1935",
       "bg": "backgrounds/physiology_lab_1935.webp",
-      "ambient": "audio/ambient_hall_adults.mp3",
+      "ambient": "audio/ambient_lecture_hall.mp3",
       "pages": [
         {
           "text": "Фізіологію читає професор Беньковський у старому корпусі на Пекарській. У лабораторії пахне спиртом і мокрою землею: в акваріумах уздовж вікна сидять жаби. Жаб тут більше, ніж студентів, і живуть вони, кажуть, довше.",
@@ -3181,7 +3180,7 @@
     {
       "id": "a2_mst_02b",
       "bg": "backgrounds/physiology_lab_1935.webp",
-      "ambient": "audio/ambient_hall_adults.mp3",
+      "ambient": "audio/ambient_lecture_hall.mp3",
       "text": "Увечері ти довго сидиш над малюнком серця, поки гасова лампа не починає чадіти. Праве, ліве, мале, велике. До ригорозу ще півтора року, а в голові вже тісно.",
       "choices": [
         {
@@ -3720,7 +3719,7 @@
       "id": "a2_mex1_00",
       "date": "Червень 1936",
       "bg": "backgrounds/exam_corridor_med_1936.webp",
-      "ambient": "audio/ambient_hall_adults.mp3",
+      "ambient": "audio/ambient_lecture_hall.mp3",
       "pages": [
         {
           "text": "Перескладання. Той самий коридор, та сама лава під вікном, тільки тепер ти сидиш на ній сам: твій курс уже склав. Другого перескладання не буде.",
@@ -3792,7 +3791,7 @@
     {
       "id": "a2_mex1_pass",
       "bg": "backgrounds/exam_corridor_med_1936.webp",
-      "ambient": "audio/ambient_hall_adults.mp3",
+      "ambient": "audio/ambient_lecture_hall.mp3",
       "pages": [
         {
           "text": "— Bardzo dobry, — каже голова комісії і вперше за весь іспит знімає окуляри. Відмінно, усі п'ять.",
@@ -3895,7 +3894,7 @@
     {
       "id": "a2_mex1_q3",
       "bg": "backgrounds/exam_hall_med_1936.webp",
-      "ambient": "audio/ambient_hall_adults.mp3",
+      "ambient": "audio/ambient_lecture_hall.mp3",
       "speaker": "Професор Корнацький",
       "exam": true,
       "text": "— Скільки пар черепних нервів?\nУ голові в тебе раптом крутиться Казьків віршик про пані з Личакова, і ти ледве стримуєш сміх.",
@@ -3951,7 +3950,7 @@
     {
       "id": "a2_mex1_q5",
       "bg": "backgrounds/exam_hall_med_1936.webp",
-      "ambient": "audio/ambient_hall_adults.mp3",
+      "ambient": "audio/ambient_lecture_hall.mp3",
       "speaker": "Професор Беньковський",
       "exam": true,
       "text": "— І хімія. Що в крові переносить кисень і який метал у ньому є?\nКазьо за сусіднім столом показує тобі під партою пальці, складені в якесь слово.",
@@ -4008,7 +4007,7 @@
       "id": "a2_mex2_00",
       "date": "Червень 1937",
       "bg": "backgrounds/exam_corridor_med_1936.webp",
-      "ambient": "audio/ambient_hall_adults.mp3",
+      "ambient": "audio/ambient_lecture_hall.mp3",
       "pages": [
         {
           "text": "Перескладання. Той самий коридор, та сама лава під вікном, тільки тепер ти сидиш на ній сам: твій курс уже склав. Другого перескладання не буде.",
@@ -4081,7 +4080,7 @@
     {
       "id": "a2_mex2_pass",
       "bg": "backgrounds/exam_corridor_med_1936.webp",
-      "ambient": "audio/ambient_hall_adults.mp3",
+      "ambient": "audio/ambient_lecture_hall.mp3",
       "pages": [
         {
           "text": "— Bardzo dobry, — каже голова комісії і вперше за весь іспит знімає окуляри. Відмінно, усі п'ять.",
@@ -4213,7 +4212,7 @@
     {
       "id": "a2_mex2_q4",
       "bg": "backgrounds/exam_hall_med_1936.webp",
-      "ambient": "audio/ambient_hall_adults.mp3",
+      "ambient": "audio/ambient_lecture_hall.mp3",
       "speaker": "Професор Ґрабовський",
       "exam": true,
       "text": "— Пологова гарячка, стрептокок. Мийте руки, звичайно. А якщо вже почалося зараження крові, що нового пропонує наука?\nВін питає з усмішкою, наче знає, що ніхто не знає.",
@@ -4286,7 +4285,7 @@
       "id": "a2_mex3_00",
       "date": "Травень 1938",
       "bg": "backgrounds/exam_corridor_med_1936.webp",
-      "ambient": "audio/ambient_hall_adults.mp3",
+      "ambient": "audio/ambient_lecture_hall.mp3",
       "pages": [
         {
           "text": "Перескладання. Той самий коридор, та сама лава під вікном, тільки тепер ти сидиш на ній сам: твій курс уже склав. Другого перескладання не буде.",
@@ -4359,7 +4358,7 @@
     {
       "id": "a2_mex3_pass",
       "bg": "backgrounds/exam_corridor_med_1936.webp",
-      "ambient": "audio/ambient_hall_adults.mp3",
+      "ambient": "audio/ambient_lecture_hall.mp3",
       "pages": [
         {
           "text": "— Bardzo dobry, — каже голова комісії і вперше за весь іспит знімає окуляри. Відмінно, усі п'ять.",
@@ -4435,7 +4434,7 @@
     {
       "id": "a2_mex3_q2",
       "bg": "backgrounds/exam_hall_med_1936.webp",
-      "ambient": "audio/ambient_hall_adults.mp3",
+      "ambient": "audio/ambient_lecture_hall.mp3",
       "speaker": "Професор Мончак",
       "exam": true,
       "text": "— Чому в тисяча вісімсот сорокових у віденській клініці породіллі вмирали частіше там, де працювали студенти, і що зробив Земмельвайс?",
@@ -4492,7 +4491,7 @@
     {
       "id": "a2_mex3_q4",
       "bg": "backgrounds/exam_hall_med_1936.webp",
-      "ambient": "audio/ambient_hall_adults.mp3",
+      "ambient": "audio/ambient_lecture_hall.mp3",
       "speaker": "Професор Островський",
       "exam": true,
       "text": "— Казус. Двоє на операційний стіл одночасно: купець із Городоцької з пораненою рукою і візник з проламаним черепом. Купець обіцяє лікарні нову рентгенівську лампу. Кого першим?",
@@ -5950,7 +5949,7 @@
       "id": "a2_cad_02",
       "date": "Листопад 1934",
       "bg": "backgrounds/shooting_range_1934.webp",
-      "ambient": "audio/ambient_forest.mp3",
+      "ambient": "audio/ambient_range.mp3",
       "character": "characters/sergeant_mroz.webp",
       "pages": [
         "Стрільбище за сосняком, і туди бігом, з гвинтівкою, по піску, в якому грузнуть чоботи. Сержант Мруз, низенький, рябий, з ухом, від якого лишилась половина, — це ще з двадцятого року, з-під Варшави, — знає про зброю все і більше нічого знати не хоче.",
@@ -6027,7 +6026,7 @@
     {
       "id": "a2_cad_02b",
       "bg": "backgrounds/shooting_range_1934.webp",
-      "ambient": "audio/ambient_forest.mp3",
+      "ambient": "audio/ambient_range.mp3",
       "character": "characters/sergeant_mroz.webp",
       "speaker": "Сержант Мруз",
       "text": "— З гір? — питає він. — Там у вас усі з дитинства на кабанів ходять. Добре. Хто вміє стріляти, той живе на тиждень довше. Іноді це багато.",
@@ -6053,7 +6052,7 @@
     {
       "id": "a2_cad_02c",
       "bg": "backgrounds/shooting_range_1934.webp",
-      "ambient": "audio/ambient_forest.mp3",
+      "ambient": "audio/ambient_range.mp3",
       "character": "characters/sergeant_mroz.webp",
       "speaker": "Сержант Мруз",
       "text": "Усі п'ять пішли в пісок за мішенню. Мруз мовчки встає, обтрушує коліна й підходить так близько, що ти бачиш кожну рябинку на його щоці.\n— На війні ти б зараз лежав і думав, чому ворог ще живий. Недовго б думав. Чистити карабін до відбою, курсанте. Двічі.",
@@ -6181,7 +6180,7 @@
       "id": "a2_cad_04",
       "date": "Березень 1935",
       "bg": "backgrounds/tactics_classroom_1935.webp",
-      "ambient": "audio/ambient_hall_adults.mp3",
+      "ambient": "audio/ambient_lecture_hall.mp3",
       "character": "characters/major_strzelecki.webp",
       "pages": [
         "Тактику й топографію читає майор Стшелецький, високий, сивий, з орденом Virtuti Militari, який він носить тільки на свята. Курсанти кажуть, що в двадцятому році він із півротою тримав міст цілу добу. Сам він про це не говорить ніколи.",
@@ -6392,7 +6391,7 @@
       "id": "a2_cad_06",
       "date": "Жовтень 1935",
       "bg": "backgrounds/tactics_classroom_1935.webp",
-      "ambient": "audio/ambient_hall_adults.mp3",
+      "ambient": "audio/ambient_lecture_hall.mp3",
       "character": "characters/major_strzelecki.webp",
       "speaker": "Майор Стшелецький",
       "pages": [
@@ -6689,7 +6688,7 @@
       "id": "a2_cad_10",
       "date": "Березень 1936",
       "bg": "backgrounds/assault_course_1936.webp",
-      "ambient": "audio/ambient_forest.mp3",
+      "ambient": "audio/ambient_range.mp3",
       "character": "characters/sergeant_mroz.webp",
       "pages": [
         {
@@ -6786,7 +6785,7 @@
     {
       "id": "a2_cad_10b",
       "bg": "backgrounds/assault_course_1936.webp",
-      "ambient": "audio/ambient_forest.mp3",
+      "ambient": "audio/ambient_range.mp3",
       "character": "characters/sergeant_mroz.webp",
       "speaker": "Сержант Мруз",
       "text": "— На війні, — каже Мруз, витираючи тобі з обличчя бруд власним рукавом, — штурмовики живуть коротко, але про них потім співають. Подумай, чи тобі потрібні пісні.",
@@ -6804,7 +6803,7 @@
     {
       "id": "a2_cad_10c",
       "bg": "backgrounds/assault_course_1936.webp",
-      "ambient": "audio/ambient_forest.mp3",
+      "ambient": "audio/ambient_range.mp3",
       "character": "characters/sergeant_mroz.webp",
       "speaker": "Сержант Мруз",
       "text": "На третій стінці нога зісковзує, і ти падаєш спиною в яму з водою. Граната-болванка котиться тобі під ноги. Мруз стоїть над ямою.\n— Ти вбитий, курсанте. Своєю ж гранатою. Вилазь, мертвий, і біжи ще раз.",
@@ -6827,7 +6826,7 @@
       "id": "a2_cad_09",
       "date": "Квітень 1936",
       "bg": "backgrounds/deblin_airfield_1936.webp",
-      "ambient": "audio/ambient_mountains.mp3",
+      "ambient": "audio/ambient_airfield.mp3",
       "character": "characters/pilot_kalinowski.webp",
       "pages": [
         {
@@ -6897,7 +6896,7 @@
     {
       "id": "a2_cad_09b",
       "bg": "backgrounds/cockpit_vistula_1936.webp",
-      "ambient": "audio/ambient_mountains.mp3",
+      "ambient": "audio/ambient_airfield.mp3",
       "character": null,
       "speaker": "Поручник Каліновський",
       "text": "Десять хвилин ти ведеш літак сам. Він слухається, як добрий кінь: м'яко, без смикання. Каліновський на землі довго мовчить, а потім стягує свій шарф і пов'язує тобі на шию.\n— Таке або є, або нема, курсанте. У вас є. Запам'ятайте моє прізвище. Якщо колись світ перевернеться і списки стануть не важливі, знайдіть мене.",
@@ -6926,7 +6925,7 @@
     {
       "id": "a2_cad_09c",
       "bg": "backgrounds/deblin_airfield_1936.webp",
-      "ambient": "audio/ambient_mountains.mp3",
+      "ambient": "audio/ambient_airfield.mp3",
       "character": "characters/pilot_kalinowski.webp",
       "pages": [
         {
@@ -7314,7 +7313,7 @@
       "id": "a2_xex1_00",
       "date": "Червень 1935",
       "bg": "backgrounds/exam_corridor_mil_1935.webp",
-      "ambient": "audio/ambient_hall_adults.mp3",
+      "ambient": "audio/ambient_lecture_hall.mp3",
       "character": "characters/witek.webp",
       "pages": [
         {
@@ -7492,7 +7491,7 @@
     {
       "id": "a2_xex1_q3",
       "bg": "backgrounds/exam_hall_mil_1935.webp",
-      "ambient": "audio/ambient_hall_adults.mp3",
+      "ambient": "audio/ambient_lecture_hall.mp3",
       "speaker": "Майор Стшелецький",
       "exam": true,
       "text": "— Яке звання ви отримаєте, якщо закінчите школу?",
@@ -7592,7 +7591,7 @@
       "id": "a2_xex2_00",
       "date": "Червень 1936",
       "bg": "backgrounds/exam_corridor_mil_1935.webp",
-      "ambient": "audio/ambient_hall_adults.mp3",
+      "ambient": "audio/ambient_lecture_hall.mp3",
       "character": "characters/witek.webp",
       "pages": [
         {
@@ -7770,7 +7769,7 @@
     {
       "id": "a2_xex2_q3",
       "bg": "backgrounds/exam_hall_mil_1935.webp",
-      "ambient": "audio/ambient_hall_adults.mp3",
+      "ambient": "audio/ambient_lecture_hall.mp3",
       "speaker": "Капітан Вєжбицький",
       "exam": true,
       "text": "Вєжбицький перестає крутити олівець.\n— Основна гармата дивізійної артилерії, курсанте. Калібр?",
@@ -7855,7 +7854,7 @@
       "id": "a2_xex3_00",
       "date": "Червень 1937",
       "bg": "backgrounds/exam_corridor_mil_1935.webp",
-      "ambient": "audio/ambient_hall_adults.mp3",
+      "ambient": "audio/ambient_lecture_hall.mp3",
       "character": "characters/witek.webp",
       "pages": [
         {
@@ -8006,7 +8005,7 @@
     {
       "id": "a2_xex3_q2",
       "bg": "backgrounds/exam_hall_mil_1935.webp",
-      "ambient": "audio/ambient_hall_adults.mp3",
+      "ambient": "audio/ambient_lecture_hall.mp3",
       "speaker": "Полковник",
       "exam": true,
       "text": "— Батальйон на марші. Скільки кілометрів на годину і скільки привалу?",
@@ -8062,7 +8061,7 @@
     {
       "id": "a2_xex3_q4",
       "bg": "backgrounds/exam_hall_mil_1935.webp",
-      "ambient": "audio/ambient_hall_adults.mp3",
+      "ambient": "audio/ambient_lecture_hall.mp3",
       "speaker": "Полковник",
       "exam": true,
       "text": "— Казус. Ви командир взводу. Солдат-русин відмовляється співати на вечірній молитві «Боже, що Польщу». Ваші дії?",
@@ -10262,7 +10261,8 @@
             }
           ]
         }
-      ]
+      ],
+      "textSfx": "wires_frost"
     },
     {
       "id": "a2_hmail_01",
@@ -10749,7 +10749,7 @@
         {
           "text": "На Різдво Перевал не спить. Від хати до хати ходять колядники із восьмикутною звіздою на палиці: всередині свічка, і паперові промені світяться жовтим і червоним. Співають «Бог предвічний», а як господар скупий, то й щось таке, від чого дівчата пирхають у рукави.\nВертеп цього року ставить Остап Дмитрович. Ірода грає Стефко: голос у нього найгучніший, і він нікому не дає про це забути. Чорта грає Петрусь: в нього, як сказав учитель, «природний хист». Звізду несе Ярина. А Смерть із косою дісталася тобі, бо в неї немає жодного слова.",
           "bg": "backgrounds/vertep_snow_1938.webp",
-          "sfx": "carol"
+          "sfx": "carol2"
         }
       ],
       "text": "Вертеп іде через усе містечко, від церкви до станції. Біля пошти вас зупиняє постерунковий Ковальський, вусатий і змерзлий.\n— Дозвіл на виставу є?\nОстап Дмитрович показує папірець. Усе гаразд, аж поки Стефко-Ірод, підкрутивши паперову корону, не гукає на всю вулицю:\n— Хто тут цар? Я тут цар! А польський хай собі сидить у Варшаві!\nЛюди сміються. Ковальський не сміється. Він дістає записника.",
@@ -11073,7 +11073,7 @@
       "id": "a2_drv_02",
       "date": "Зима 1936",
       "bg": "backgrounds/loco_cab_night_snow_1938.webp",
-      "ambient": "audio/ambient_train.mp3",
+      "ambient": "audio/ambient_cab.mp3",
       "character": "characters/hoffman.webp",
       "pages": [
         {
@@ -11214,7 +11214,7 @@
       "id": "a2_drv_04",
       "date": "Святвечір 1938",
       "bg": "backgrounds/loco_cab_night_snow_1938.webp",
-      "ambient": "audio/ambient_bells.mp3",
+      "ambient": "audio/ambient_cab.mp3",
       "character": "characters/hoffman.webp",
       "speaker": "Гофман",
       "text": "Святвечір 1938-го. Останній пасажирський з Будапешта, і ти за регулятором, а Гофман сидить на твоєму колишньому місці й удає, що дрімає. Сніг такий густий, що світло ліхтаря впирається в нього, як у стіну.\nНа станції чекають люди з вузликами: хтось везе кутю родині, хтось їде до дітей. Біля пакгаузу колядують, і через гуркіт ти чуєш тільки уривки.\n— Сьогодні ти машиніст, — каже Гофман, не розплющуючи очей. — Я напишу в книзі. З Різдвом, пане машиністе.",
@@ -12524,7 +12524,7 @@
           ]
         }
       ],
-      "sfx": "radio",
+      "sfx": "radio_speech",
       "redirect": [
         {
           "requires": {
@@ -12553,7 +12553,7 @@
       "id": "a2_ex1_00",
       "date": "Червень 1936",
       "bg": "backgrounds/exam_corridor_law_1936.webp",
-      "ambient": "audio/ambient_hall_adults.mp3",
+      "ambient": "audio/ambient_lecture_hall.mp3",
       "pages": [
         {
           "text": "Перескладання. Та сама аудиторія, той самий стіл під зеленим сукном, тільки тепер на тебе дивляться інакше: як на того, хто вже раз не зміг. Другого перескладання не буде.",
@@ -12728,7 +12728,7 @@
     {
       "id": "a2_ex1_q3",
       "bg": "backgrounds/exam_hall_law_1936.webp",
-      "ambient": "audio/ambient_hall_adults.mp3",
+      "ambient": "audio/ambient_lecture_hall.mp3",
       "speaker": "Професор Ліпський",
       "text": "Професор гортає твою залікову, бачить «гр.-кат.» і ледь помітно всміхається.\n— Пан, бачу, русин. Тоді поясніть комісії, чому Галичина споконвіку польська земля.",
       "choices": [
@@ -12794,7 +12794,7 @@
     {
       "id": "a2_ex1_q5",
       "bg": "backgrounds/exam_hall_law_1936.webp",
-      "ambient": "audio/ambient_hall_adults.mp3",
+      "ambient": "audio/ambient_lecture_hall.mp3",
       "speaker": "Професор Ліпський",
       "text": "— І останнє. Конституцію 3 травня ухвалено котрого року?\nСусід по лаві, рудий Зенек, ледь посуває до тебе долоню. На ній чорнилом щось написано.",
       "choices": [
@@ -12851,7 +12851,7 @@
       "id": "a2_ex2_00",
       "date": "Травень 1938",
       "bg": "backgrounds/exam_corridor_law_1936.webp",
-      "ambient": "audio/ambient_hall_adults.mp3",
+      "ambient": "audio/ambient_lecture_hall.mp3",
       "pages": [
         {
           "text": "Перескладання. Та сама аудиторія, той самий стіл під зеленим сукном, тільки тепер на тебе дивляться інакше: як на того, хто вже раз не зміг. Другого перескладання не буде.",
@@ -12996,7 +12996,7 @@
     {
       "id": "a2_ex2_q2",
       "bg": "backgrounds/exam_hall_law_1936.webp",
-      "ambient": "audio/ambient_hall_adults.mp3",
+      "ambient": "audio/ambient_lecture_hall.mp3",
       "speaker": "Суддя Абрагамович",
       "text": "— Чиїм ім'ям у Львові називають новий Карний кодекс 1932 року?",
       "choices": [
@@ -13055,7 +13055,7 @@
     {
       "id": "a2_ex2_q4",
       "bg": "backgrounds/exam_hall_law_1936.webp",
-      "ambient": "audio/ambient_hall_adults.mp3",
+      "ambient": "audio/ambient_lecture_hall.mp3",
       "speaker": "Радник",
       "text": "Ти починаєш відповідати, і член комісії праворуч, молодий радник з напомадженим проділом, перебиває:\n— Proszę mówić po ludzku. Пане кандидате, говоріть по-людськи, без цього вашого співу.",
       "choices": [
@@ -13121,7 +13121,7 @@
       "id": "a2_ex3_00",
       "date": "Червень 1938",
       "bg": "backgrounds/exam_corridor_law_1936.webp",
-      "ambient": "audio/ambient_hall_adults.mp3",
+      "ambient": "audio/ambient_lecture_hall.mp3",
       "pages": [
         {
           "text": "Перескладання. Та сама аудиторія, той самий стіл під зеленим сукном, тільки тепер на тебе дивляться інакше: як на того, хто вже раз не зміг. Другого перескладання не буде.",
@@ -13237,7 +13237,7 @@
     {
       "id": "a2_ex3_q1",
       "bg": "backgrounds/exam_hall_law_1936.webp",
-      "ambient": "audio/ambient_hall_adults.mp3",
+      "ambient": "audio/ambient_lecture_hall.mp3",
       "speaker": "Професор Вольський",
       "text": "— Яку валюту запровадив уряд у 1924 році замість польської марки?",
       "choices": [
@@ -13294,7 +13294,7 @@
     {
       "id": "a2_ex3_q3",
       "bg": "backgrounds/exam_hall_law_1936.webp",
-      "ambient": "audio/ambient_hall_adults.mp3",
+      "ambient": "audio/ambient_lecture_hall.mp3",
       "speaker": "Професор Вольський",
       "text": "— А тепер скажіть, як пан оцінює політику уряду щодо національних меншин?\nПрофесор кладе олівець і чекає.",
       "choices": [
@@ -13375,7 +13375,7 @@
     {
       "id": "a2_ex3_q5",
       "bg": "backgrounds/exam_hall_law_1936.webp",
-      "ambient": "audio/ambient_hall_adults.mp3",
+      "ambient": "audio/ambient_lecture_hall.mp3",
       "speaker": "Професор Вольський",
       "text": "— Останнє. Що таке «Маслосоюз»?",
       "choices": [
