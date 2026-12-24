@@ -10379,6 +10379,42 @@
           "bg": "backgrounds/attic_winter_1940.webp",
           "sfx": "accordion",
           "fx": "none"
+        },
+        {
+          "text": "У вашій гімназії тепер десятирічка. Графа Потоцького зняли, і на тому самому цвяху висить Сталін. Вуса йому домальовувати не треба, кажуть старшокласники. Дуже тихо кажуть.",
+          "requires": {
+            "flags": [
+              "count_moustache"
+            ]
+          },
+          "bg": "backgrounds/gymnasium_1930.webp",
+          "character": null,
+          "ambient": "audio/ambient_school.mp3"
+        },
+        {
+          "text": "А професора Корчинського вивезли ще навесні. Дозволили взяти одну валізу. Педель бачив: зошит він ніс окремо, під пахвою, щоб не зім'явся.",
+          "requires": {
+            "flags": [
+              "korcz_truth"
+            ]
+          },
+          "bg": "backgrounds/gymnasium_1930.webp",
+          "character": null,
+          "ambient": "audio/ambient_school.mp3"
+        },
+        {
+          "text": "А тобі приходить листівка з Кракова, з німецькою маркою. Українською. «Тато в Казахстані. Пише, що каштанів там нема. А в тебе ще є?»\nПомилок жодної. Ти перечитуєш двічі, шукаєш хоч одну.",
+          "requires": {
+            "flags": [
+              "zosia_letters"
+            ],
+            "notFlags": [
+              "no_papers"
+            ]
+          },
+          "bg": "backgrounds/station_snow_morning_1941.webp",
+          "character": null,
+          "ambient": "audio/ambient_station_1928.mp3"
         }
       ],
       "text": "Тридцять перше грудня 1940-го. Мороз такий, що сніг рипить, як нові чоботи. Новий рік велено зустрічати весело.",
@@ -10611,7 +10647,9 @@
           },
           "to": "a4_ny_02"
         }
-      ]
+      ],
+      "textAmbient": "audio/ambient_home.mp3",
+      "textCharacter": null
     },
     {
       "id": "a4_ny_02",

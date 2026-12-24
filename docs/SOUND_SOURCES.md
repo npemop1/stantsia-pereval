@@ -124,5 +124,14 @@ sfx_typewriter.mp3 | обрав користувач | |
 - Spoon on a Bowl — https://pixabay.com/sound-effects/household-spoon-on-a-bowl-96914/
 - Туман яром (Tuman yarom) — https://pixabay.com/sound-effects/musical-%D1%82%D1%83%D0%BC%D0%B0%D0%BD-%D1%8F%D1%80%D0%BE%D0%BC-tuman-yarom-71708/
 - B-25 FLYOVER — https://pixabay.com/sound-effects/city-b-25-flyover-33114/
+- Hand Bell — https://pixabay.com/sound-effects/film-special-effects-hand-bell-61097/
+- Ice skating in Annen — https://pixabay.com/sound-effects/film-special-effects-ice-skating-in-annen-54930/
+- Ice Skating on Frozen Lake Loop — https://pixabay.com/sound-effects/film-special-effects-ice-skating-on-frozen-lake-loop-632005/
+- boxing with bag — https://pixabay.com/sound-effects/film-special-effects-boxing-with-bag-75715/
+- Group walking in auditorium — https://pixabay.com/sound-effects/people-group-walking-in-auditorium-75855/
+- gymnasium2 — https://pixabay.com/sound-effects/people-gymnasium2-78570/
+- small explosion — https://pixabay.com/sound-effects/film-special-effects-small-explosion-103779/
+- Loud Pop Sound — https://pixabay.com/sound-effects/film-special-effects-loud-pop-sound-195609/
+- Punch 2 — https://pixabay.com/sound-effects/film-special-effects-punch-2-37333/
 
 ElevenLabs, безкоштовний план (без комерційної ліцензії, перед продажем замінити або перегенерувати на платному плані): ambient_airfield, ambient_ballroom, ambient_cab, ambient_lecture_hall, ambient_range, sfx_carol2, sfx_trembita, sfx_wires_frost.

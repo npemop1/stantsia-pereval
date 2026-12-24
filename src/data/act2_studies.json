@@ -2041,6 +2041,17 @@
           "bg": "backgrounds/ujk_hall_1934.webp",
           "character": null,
           "ambient": "audio/ambient_lecture_hall.mp3"
+        },
+        {
+          "text": "На хімії тобі першому дають підпалити водень. Ти підносиш скіпку й відступаєш рівно на крок.\n— Бачу, хтось вас уже вчив, — каже асистент.\nТи мацаєш брови. Відросли.",
+          "requires": {
+            "flags": [
+              "chem_brave"
+            ]
+          },
+          "bg": "backgrounds/exam_corridor_med_1936.webp",
+          "character": null,
+          "ambient": "audio/ambient_lecture_hall.mp3"
         }
       ],
       "date": "Жовтень 1934",
@@ -4729,9 +4740,19 @@
               "stefko_betrayed"
             ]
           }
+        },
+        {
+          "text": "У твоїй теці, внизу, хтось дописав олівцем: «Ліва гарна. Голова гаряча. Вронка». Писар читає це вголос і вперше за ранок усміхається.",
+          "requires": {
+            "flags": [
+              "boxing_left"
+            ]
+          },
+          "character": null
         }
       ],
-      "date": "Жовтень 1934"
+      "date": "Жовтень 1934",
+      "textCharacter": null
     },
     {
       "id": "a2_mil_02",

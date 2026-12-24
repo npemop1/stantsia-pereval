@@ -238,6 +238,17 @@
         "engaged_yaryna": 2
       }
     },
+    "zosia": {
+      "name": "Зося",
+      "flags": {
+        "zosia": 1,
+        "zosia_hand": 2,
+        "zosia_waltz": 2,
+        "zosia_hid": -1,
+        "zosia_dict": 2,
+        "zosia_letters": 2
+      }
+    },
     "tadek": {
       "name": "Тадек",
       "dead": "tadek_dead",
@@ -253,7 +264,9 @@
         "friends_xmas": 1,
         "tadek_carol": 1,
         "tadek_fair": 1,
-        "helped_tadek": 1
+        "helped_tadek": 1,
+        "moustache_blame": 2,
+        "moustache_silent": 1
       }
     },
     "stefko": {
@@ -685,6 +698,9 @@
     "pd:epilogue_1991:c30": "Епілог «1991»: дочитати будь-який фінал до кінця й заглянути на двадцять три роки вперед"
   },
   "portraitRight": [
+    "gym_gang_1932",
+    "gym_portrait_1931",
+    "gym_portrait_clean_1931",
     "ab_chain_bridge_night_1942",
     "armored_train_1940",
     "at_bridge_iron_1939",
@@ -888,6 +904,10 @@
     "zb_split_town_1933"
   ],
   "portraitHide": [
+    "gym_latin_1932",
+    "gym_chem_flash_1932",
+    "gym_hall_1933",
+    "gym_farewell_1932",
     "ashes_night_1930",
     "assault_course_1936",
     "beggar_platform_1926",
@@ -983,6 +1003,14 @@
     "zb_tavern_1933"
   ],
   "crowdBg": [
+    "gym_portrait_1931",
+    "gym_portrait_clean_1931",
+    "gym_latin_1932",
+    "gym_chem_flash_1932",
+    "gym_hall_1933",
+    "gym_farewell_1932",
+    "gym_rink_1932",
+    "gym_gang_1932",
     "m40_people_meadow_1941",
     "ra_kyiv_platform_1939",
     "gb_burnt_bench_1942",

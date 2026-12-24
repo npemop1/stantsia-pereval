@@ -2,7 +2,7 @@ import { CONFIG } from './config.js';
 import { loadManifest, getScene, actTitle, actEpigraph, newState, meetsRequires, isHidden, chanceOf, applyChoice, canChoose, redirectOf, fixState, choiceHints, professionLabel, statsMeta, endingsMeta, choiceRelations, relationsOf, endingHints, isCrowdBg, portraitSide } from './engine.js';
 import { initTelegram, haptic, hapticNote, HAPTIC_KEY, buyWithStars, testPayments, shareText, tg, isOwned, markOwned, restorePurchases } from './tg.js';
 import { icon } from './icons.js';
-import { breathGame } from './minigame.js';
+import { breathGame, noteGame } from './minigame.js';
 import { initAudio, playAmbient, playMusic, volumes, setVolume, sfx, cutSfx, preloadSfx, isMuted, toggleMuted, setWarSounds } from './audio.js';
 
 const $ = (id) => document.getElementById(id);
@@ -131,12 +131,12 @@ const MOOD_BY_AMB = { home: 'calm', school: 'calm', station_1928: 'calm', mounta
   prison: 'tension', station_war: 'tension', forest: 'tension', rain: 'calm', wind: 'calm', tunnel: 'tension',
   village: 'calm', fair: 'calm', depot: 'calm', hall_adults: 'calm', cinema: 'calm',
   lecture_hall: 'calm', ballroom: 'calm', range: 'calm', airfield: 'calm', cab: 'calm', barracks: 'calm', deport_night: 'tension', aktion_night: 'tension',
-  winter_night: 'calm', csarda: 'calm', dp_camp: 'calm', churchyard_vigil: 'calm', desert_camp: 'calm', frogs_river: 'calm', quarry: 'tension', steamer: 'calm' };
+  winter_night: 'calm', csarda: 'calm', dp_camp: 'calm', churchyard_vigil: 'calm', desert_camp: 'calm', frogs_river: 'calm', quarry: 'tension', steamer: 'calm', rink: 'calm', gym_hall: 'calm' };
 // Сум і бій — лише коли сцена каже про це (music) або грає фон бою; вітер сам собою не горе.
 // Без джазу: село, гори, ліс, церква, школа, зали (іспити й суди), тунель, потяг, депо, ярмарок, читальня, кіно в містечку.
 const RURAL = new Set(['home', 'mountains', 'forest', 'fire', 'river', 'night', 'wind', 'rain', 'station_1928', 'bells', 'church', 'school', 'hall', 'hospital', 'tunnel',
   'train', 'village', 'fair', 'depot', 'hall_adults', 'cinema', 'lecture_hall', 'range', 'airfield', 'cab', 'barracks', 'deport_night', 'aktion_night', 'winter_night', 'csarda',
-  'dp_camp', 'churchyard_vigil', 'desert_camp', 'frogs_river', 'quarry', 'steamer']);
+  'dp_camp', 'churchyard_vigil', 'desert_camp', 'frogs_river', 'quarry', 'steamer', 'rink', 'gym_hall']);
 const ambKey = (a) => (a || '').replace(/^.*ambient_|\.mp3$/g, '');
 // Місто й установи після вересня 1939 — уже не джазовий Львів.
 const warYears = () => { const y = +((state.date || '').match(/19\d\d/) || [0])[0]; return y > 1939 || (y === 1939 && /вер|жовт|лист|груд|осін/i.test(state.date)); };
@@ -481,6 +481,8 @@ async function show(id, prevStats, intro = false) {
         onDone: () => box.append(next),
         onSkip: () => { setDark(0); next.click(); },
       }));
+    } else if (pgNow?.game === 'note') {
+      box.append(noteGame({ onDone: () => box.append(next), onSkip: () => next.click() }));
     } else box.append(next);
     return reveal(bgChanged, newAct);
   }
@@ -945,8 +947,8 @@ function setCollapsed(on) {
 
 const VOICES = [
   ['family', /^(Мама|Батько|Тато|Ганнуся|Дід Юра)$/],
-  ['friend', /Стефко|Петрусь|Ліна|Тадек|Ярина|Гольдман|Гофман|Остап|Кузьмич|Казьо|Юрко|Мар'ян|Славко|Ірена|Давид|Зенек|Вітек|Олесь|Вуйко Дмитро|Митро Кишка|Пані Ядзя|Горпина|Ваня|Ніна Кравченко|Іван Гуцуляк|Микола Пташник|Соломія|Катя|Мойше|Оксана|Попадюк/],
-  ['power', /Сєдов|Гриценко|Слідчий|Сабо|Ружицький|Рубцова|Капрал|Фельдфебель|Сержант|Професор|Політрук|Офіцер|Командир|Голова суду|Ад'ютант|Абрагамович|Островський|Писар|Возняк|Доцент|Асистент|Радник|Педель|Суддя|Майор|Капітан|Поручник|Хорунжий|Полковник|Комісар|Капітонов|Ріхтер|Гауптман|Вайгль/],
+  ['friend', /Стефко|Петрусь|Ліна|Зося|Тадек|Ярина|Гольдман|Гофман|Остап|Кузьмич|Казьо|Юрко|Мар'ян|Славко|Ірена|Давид|Зенек|Вітек|Олесь|Вуйко Дмитро|Митро Кишка|Пані Ядзя|Горпина|Ваня|Ніна Кравченко|Іван Гуцуляк|Микола Пташник|Соломія|Катя|Мойше|Оксана|Попадюк/],
+  ['power', /Сєдов|Гриценко|Директор|Лукасевич|Слідчий|Сабо|Ружицький|Рубцова|Капрал|Фельдфебель|Сержант|Професор|Політрук|Офіцер|Командир|Голова суду|Ад'ютант|Абрагамович|Островський|Писар|Возняк|Доцент|Асистент|Радник|Педель|Суддя|Майор|Капітан|Поручник|Хорунжий|Полковник|Комісар|Капітонов|Ріхтер|Гауптман|Вайгль/],
 ];
 const voiceOf = (name) => (name ? (VOICES.find(([, re]) => re.test(name))?.[0] || 'other') : '');
 
