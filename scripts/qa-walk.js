@@ -7,6 +7,7 @@
 //   node scripts/qa-walk.js --prefix co_,pr_,a0_ --out qa/walk/opening
 //   --runs 8      скільки проходжень (кожне обирає ще не випробувані вибори); за замовчуванням — доки є нове, до 10
 //   --max 400     кроків в одному проходженні
+//   --start 1     з якого за рахунком вибору починати: щоб кілька паралельних проходів ішли різними дорогами
 // Результат: <out>/walk.md (таблиця по сторінках), <out>/walk.json, <out>/f###.jpg.
 // Потрібен Playwright (у хмарному середовищі вже стоїть). Гру не змінює.
 'use strict';
@@ -21,6 +22,7 @@ const PREFIX = arg('prefix', 'co_,pr_,a0_').split(',');
 const OUT = path.resolve(ROOT, arg('out', 'qa/walk/' + PREFIX.join('').replace(/_/g, '')));
 const RUNS = Number(arg('runs', 10));
 const MAX = Number(arg('max', 400));
+const START = Number(arg('start', 1)) - 1;
 let scrollNote = false;
 const PORT = 8000 + Math.floor(Math.random() * 900);
 const inScope = (id) => PREFIX.some((p) => id.startsWith(p));
@@ -114,6 +116,8 @@ async function ready(page) {
       const go = page.locator('#modal [data-a="go"]');
       await ((await go.count()) ? go.first().click() : page.click('#modal', { position: { x: 20, y: 20 } })).catch(() => {}); await page.waitForTimeout(400); continue; }
     if (!s.busy && s.n && s.n === prevN) return true;
+    // міні-гра: прохід її не грає, а пропускає
+    if (!s.busy && !s.n) await page.locator('.breath-skip').click({ timeout: 300 }).catch(() => {});
     prevN = s.n;
     await page.waitForTimeout(250);
   }
@@ -144,7 +148,7 @@ function pickChoice(st, taken) {
   const opts = st.choices.map((c, i) => ({ ...c, i })).filter((c) => c.ok && !c.premium);
   if (!opts.length) return null;
   const target = (c) => sc?.choices?.find((x) => x.text === c.text)?.nextSceneId;
-  const score = (c) => (taken.has(st.scene + '|' + c.text) ? 2 : 0) + (taken.has('scene|' + target(c)) ? 1 : 0) + Math.random() * 0.5;
+  const score = (c) => (taken.has(st.scene + '|' + c.text) ? 2 : 0) + (taken.has('scene|' + target(c)) ? 1 : 0) + (arg('start') ? ((c.i - START + 8) % 4) * 0.2 : Math.random() * 0.5);
   return opts.sort((a, b) => score(a) - score(b))[0];
 }
 
