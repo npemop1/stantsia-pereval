@@ -58,6 +58,8 @@ body { background: #071413; font-family: var(--sans); }
 .hud { position: relative; }
 .sound-btn { position: absolute; top: calc(8px + var(--safe-top)); left: 14px; width: 26px; height: 26px; color: var(--gold); }
 .sound-btn .ic { width: 14px; height: 14px; }
+/* Маленькі кнопки: видно як раніше, а влучити пальцем легше. */
+.sound-btn::after, .toggle::after { content: ''; position: absolute; inset: -9px; }
 .menu-btn { display: inline-flex; align-items: center; cursor: pointer; }
 .menu-btn:hover { border-color: var(--edge-hi); }
 

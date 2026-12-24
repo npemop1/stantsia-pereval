@@ -12,6 +12,8 @@ let currentBg;
 let bgLayer = 0;
 let busy = false;
 let newHere = false;
+let snd = {}; // що зараз грає: { amb, mus }
+let quiet = true; // запуск, заставка чи слот: звук сцени треба ввімкнути заново, навіть посеред наслідку вибору
 let entered = null; // id сцени, яку вже показали (для звуку й удару при вході) // «Нова гра+» у поточній сцені
 const wait = (ms) => new Promise((r) => setTimeout(r, ms));
 
@@ -350,7 +352,8 @@ async function show(id, prevStats, intro = false) {
   if (newAct) {
     if (!intro && prevAct && prevAct !== actTitle('co_01') && state.page === 0) await actSummary(prevAct); // флешфорвард — не акт
     if (!state.actStart) state.actStart = { ...state.stats };
-    if (!isReal() && !state.iron && state.page === 0) writeSlot('auto');
+    // «Продовжити» й завантажений слот — не початок акту: автозбереження не чіпаємо.
+    if (!isReal() && !state.iron && state.page === 0 && (!intro || !(state.log || []).length)) writeSlot('auto');
     await curtainIn(act, actEpigraph(id));
   }
 
@@ -397,7 +400,9 @@ async function show(id, prevStats, intro = false) {
   const pgMus = upto.filter((x) => 'music' in x).pop();
   const mus = !reading ? ('textMusic' in scene ? scene.textMusic : 'music' in scene ? scene.music : pgMus?.music)
     : pgMus ? pgMus.music : scene.music;
-  playMusic(moodTrack(id, scene, ambNow, mus));
+  snd = { amb: ambNow, mus: moodTrack(id, scene, ambNow, mus) };
+  playMusic(snd.mus);
+  quiet = false;
   if (entering) cutSfx();
   // Звуки: сцени (на вході), сторінки, основного тексту. Якщо їх кілька поспіль — по черзі, а не «перший з'їдає решту».
   const queue = [];
@@ -609,7 +614,7 @@ async function choose(choice, btn) {
   state.again = state.sceneId === scene0 ? scene0 : null;
   // Наслідок вибору: кілька рядків на тому ж кадрі, перш ніж нова сцена.
   const res = ((lucky ? choice.result : choice.failResult) || []).filter((r) => typeof r === 'string' || meetsRequires(r.requires, state));
-  if (res.length) state.res = { lines: res, i: 0, bg: currentBg, fx: fxKind, character: $('character').hidden ? null : $('character').getAttribute('src')?.replace(CONFIG.ASSET_PATH, '') };
+  if (res.length) state.res = { lines: res, i: 0, snd, bg: currentBg, fx: fxKind, character: $('character').hidden ? null : $('character').getAttribute('src')?.replace(CONFIG.ASSET_PATH, '') };
   if (!lucky) hapticNote('error');
   else if (choice.setFlags?.length || choice.setProfession || choice.chance) haptic('medium');
   await wait(450); // інші вибори гаснуть, діалог іде вниз
@@ -642,8 +647,17 @@ async function showResult(prevStats) {
   if (obj.hit) hit(obj.hit);
   if (obj.sfx) setTimeout(() => sfx(obj.sfx), 300);
   // Рядок наслідку може змінити звук місця, музику й дату (діють і на наступних рядках; нова сцена бере своє).
-  if ('ambient' in obj) { state.amb = obj.ambient; playAmbient(obj.ambient); }
-  if ('ambient' in obj || 'music' in obj) playMusic(moodTrack(state.sceneId, null, state.amb, 'music' in obj ? obj.music : undefined));
+  if (quiet) { // гру відкрили посеред наслідку: вертаємо звук, що грав
+    const was = r.snd || { amb: state.amb ?? null, mus: moodTrack(state.sceneId, null, state.amb) };
+    playAmbient(was.amb); playMusic(was.mus);
+    quiet = false;
+  }
+  if ('ambient' in obj) { state.amb = obj.ambient; playAmbient(obj.ambient); r.snd = { ...r.snd, amb: obj.ambient }; }
+  if ('ambient' in obj || 'music' in obj) {
+    const mus = moodTrack(state.sceneId, null, state.amb, 'music' in obj ? obj.music : undefined);
+    playMusic(mus); r.snd = { ...r.snd, mus };
+  }
+  save();
   if (obj.date) { state.date = obj.date; $('date').textContent = obj.date; document.body.dataset.season = seasonOf(obj.date); }
   $('speaker').hidden = !obj.speaker;
   $('speaker').textContent = obj.speaker || '';
@@ -770,6 +784,7 @@ function openMenu(view = 'main') {
       <button data-a="settings">Налаштування</button>
       ${CONFIG.BETA ? '<button data-a="bug">Повідомити про помилку</button>' : ''}
       ${isReal() ? '<button data-a="easywarn">Режим: реалістичний · перейти на «Історію»</button>' : ''}
+      <button data-a="home">На головний екран</button>
       <button data-a="confirm">Нова гра</button>
     </div>`;
   modal.hidden = false;
@@ -836,6 +851,7 @@ function openMenu(view = 'main') {
       modal.hidden = true; modal.onclick = null;
       if (onTitle) leaveTitle();
       state = fixState(JSON.parse(JSON.stringify(sl.st)));
+      quiet = true;
       save(); show(state.sceneId, null, true);
       return;
     }
@@ -854,6 +870,7 @@ function openMenu(view = 'main') {
       state.flags = state.flags.filter((f) => f !== 'mode_real');
       save(); show(state.sceneId, null);
     }
+    if (a === 'home') goHome();
     if (a === 'back' && !busy) paidBack();
   };
 }
@@ -932,7 +949,7 @@ function titleScreen(saved) {
   const stopSnow = snow($('snow'));
   const opened = openedEndings().filter((id) => id in endingsMeta()).length;
   const total = Object.keys(endingsMeta()).length;
-  const cont = saved && saved.sceneId !== 'co_01';
+  const cont = saved && (saved.sceneId !== 'co_01' || saved.page > 0);
   $('titleBtns').innerHTML = (cont
     ? `<button data-t="continue" class="main">Продовжити<small>${[state.date, state.title].filter(Boolean).join(' · ')}</small></button>
        <button data-t="new">Нова гра</button>`
@@ -959,7 +976,20 @@ function titleScreen(saved) {
 function leaveTitle(stopSnow = titleScreen.stop) {
   $('title').classList.add('out');
   playMusic(null);
-  setTimeout(() => { stopSnow?.(); $('title').hidden = true; }, 1300);
+  leaveTitle.timer = setTimeout(() => { stopSnow?.(); $('title').hidden = true; }, 1300);
+}
+
+// З гри на заставку: прогрес уже збережено, «Продовжити» поверне в ту саму сцену.
+async function goHome() {
+  while (busy) await wait(100); // сцена ще проявляється — інакше її звук наздожене заставку
+  clearTimeout(leaveTitle.timer);
+  titleScreen.stop?.();
+  save();
+  cutSfx(); playAmbient(null); setFx('none'); quiet = true;
+  delete document.body.dataset.season;
+  $('title').hidden = false; void $('title').offsetWidth;
+  $('title').classList.remove('out');
+  titleScreen(state);
 }
 
 function snow(canvas) {

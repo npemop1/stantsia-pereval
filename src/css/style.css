@@ -117,7 +117,7 @@ html, body {
 .curtain.show span { opacity: 1; transform: none; transition-delay: .6s; }
 .panel > .dialog { margin-top: 0; max-height: none; flex: 1 1 auto; min-height: 0; }
 .toggle {
-  align-self: center; flex: 0 0 auto; width: 54px; height: 26px; margin-bottom: 6px; padding: 0; display: grid; place-items: center;
+  position: relative; align-self: center; flex: 0 0 auto; width: 54px; height: 26px; margin-bottom: 6px; padding: 0; display: grid; place-items: center;
   color: var(--paper); background: rgba(15,12,9,.55); border: 1px solid var(--line); border-radius: 999px; cursor: pointer;
   backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
 }
