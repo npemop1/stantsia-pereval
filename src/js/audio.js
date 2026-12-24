@@ -24,6 +24,9 @@ const SFX = { click: 'audio/sfx_click.mp3', choice: 'audio/sfx_choice.mp3', page
 const LOOPED = new Set(['click', 'choice', 'page', 'reveal', 'ending', 'chapter']); // ці вантажимо одразу, решту — коли знадобляться
 // Файли вирівняно до −18 LUFS (19.12). Гармата й вибух — майже самі баси, у динаміку телефона тихіші: трохи підсилюємо.
 const SFX_GAIN = { cannon: 1.15, explosion: 1.1 };
+// Фони записано з різною гучністю (хата −31 LUFS, дощ −16): вирівнюємо до −22, щоб дощ не глушив, а хату було чути.
+const AMB_GAIN = { home: 2.2, winter_night: 1.8, fire: 1.7, range: 1.5, village: 1.4, churchyard_vigil: 1.4, tunnel: 1.3, hall_adults: 1.25, depot: 1.25,
+  river: 0.85, prison: 0.8, wind: 0.75, mountains: 0.6, forest: 0.5, station_war: 0.5, rain: 0.45 };
 
 // Три гучності: музика (тема заставки), ембієнт, ефекти. 0..1, зберігаються між запусками.
 const VOL_KEY = 'pereval_vol_v1';
@@ -39,6 +42,7 @@ let ctx = null;
 let master = null;
 let ambient = null;        // { path, src?, gain? }
 let wanted;                // ембієнт, запитаний ще до першого дотику
+let asked;                 // що просила сцена (бій), навіть якщо «Звуки війни» вимкнено
 let muted = localStorage.getItem(MUTE_KEY) === '1';
 const buffers = new Map(); // url -> Promise<AudioBuffer | null>
 
@@ -48,7 +52,7 @@ function load(path) {
     buffers.set(url, fetch(url)
       .then((r) => (r.ok ? r.arrayBuffer() : Promise.reject(new Error(r.status))))
       .then((data) => ctx.decodeAudioData(data))
-      .catch(() => null)); // файлу ще немає — просто тиша
+      .catch(() => { buffers.delete(url); return null; })); // нема файлу чи зв'язку — тиша, наступного разу пробуємо знову
   }
   return buffers.get(url);
 }
@@ -129,35 +133,38 @@ function trimSilence(buf) {
 }
 
 // Наростання до повної гучності, витримка, потім стишення до тихого фону.
-function swell(gain) {
+function swell(gain, path) {
   const g = gain.gain, t = ctx.currentTime;
+  const k = AMB_GAIN[path.replace(/^.*ambient_|\.mp3$/g, '')] || 1;
   g.cancelScheduledValues(t);
   g.setValueAtTime(g.value, t);
-  g.linearRampToValueAtTime(AMBIENT_VOL, t + FADE);
-  g.setValueAtTime(AMBIENT_VOL, t + FADE + AMB_HOLD);
-  g.linearRampToValueAtTime(AMB_BED, t + FADE + AMB_HOLD + 4);
+  g.linearRampToValueAtTime(AMBIENT_VOL * k, t + FADE);
+  g.setValueAtTime(AMBIENT_VOL * k, t + FADE + AMB_HOLD);
+  g.linearRampToValueAtTime(AMB_BED * k, t + FADE + AMB_HOLD + 4);
 }
 
 /** path: 'audio/x.mp3' — грати; null — тиша; undefined — лишити поточний. */
 export async function playAmbient(path) {
   if (path === undefined) return;
+  asked = path;
   if (warOff && path?.includes('battle')) path = 'audio/ambient_wind.mp3'; // бій — лише вітер
   wanted = path;
   if (!ctx) return;
-  if (ambient?.path === path) { if (ambient.gain) swell(ambient.gain); return; } // те саме місце — знову підняти
+  if (ambient?.path === path) { if (ambient.gain) swell(ambient.gain, path); return; } // те саме місце — знову підняти
   fadeOut(ambient);
   ambient = path ? { path } : null;
   if (!path) return;
 
   const buf = await load(path);
-  if (!buf || ambient?.path !== path) return; // поки вантажили, сцена вже інша
+  if (ambient?.path !== path) return; // поки вантажили, сцена вже інша
+  if (!buf) { ambient = null; return; }
   const src = ctx.createBufferSource();
   src.buffer = buf;
   src.loop = true;
   [src.loopStart, src.loopEnd] = trimSilence(buf);
   const gain = ctx.createGain();
   gain.gain.setValueAtTime(0, ctx.currentTime);
-  swell(gain);
+  swell(gain, path);
   src.connect(gain).connect(busAmb);
   src.start(0, src.loopStart);
   Object.assign(ambient, { src, gain });
@@ -175,7 +182,8 @@ export async function playMusic(path) {
   music = path ? { path } : null;
   if (!path) return;
   const buf = await load(path);
-  if (!buf || music?.path !== path) return;
+  if (music?.path !== path) return;
+  if (!buf) { music = null; return; }
   const src = ctx.createBufferSource();
   src.buffer = buf;
   src.loop = true;
@@ -258,7 +266,11 @@ export function preloadSfx(name) {
 const WAR = new Set(['explosion', 'shot', 'mg', 'cannon', 'siren', 'bullets', 'plane', 'tank',
   'volley', 'katyusha', 'stuka', 'mortar', 'pistol_mag', 'bombers_night']);
 let warOff = false;
-export function setWarSounds(on) { warOff = !on; if (warOff && ambient?.path?.includes('battle')) playAmbient('audio/ambient_wind.mp3'); }
+export function setWarSounds(on) {
+  if (warOff === !on) return;
+  warOff = !on;
+  if (asked?.includes('battle')) playAmbient(asked); // перемкнути бій ↔ вітер одразу
+}
 
 export const isMuted = () => muted;
 

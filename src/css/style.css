@@ -23,7 +23,7 @@ html, body {
   font: 17px/1.5 var(--serif); -webkit-font-smoothing: antialiased; -webkit-tap-highlight-color: transparent;
 }
 #app {
-  position: relative; height: var(--vh); max-width: 520px; margin: 0 auto; overflow: hidden;
+  position: relative; height: var(--vh); max-width: 520px; margin: 0 auto; overflow: hidden; overflow: clip; /* clip: екран не можна зсунути навіть фокусом чи клавіатурою */
   display: flex; flex-direction: column; background: var(--coal);
 }
 @media (min-width: 560px) { #app { box-shadow: 0 0 80px rgba(0, 0, 0, .8); } }
@@ -186,7 +186,8 @@ html, body {
 
 /* --- Модалка тестової оплати --- */
 .modal {
-  position: absolute; inset: 0; z-index: 50; display: grid; place-items: center; padding: 20px;
+  position: absolute; inset: 0; z-index: 50; display: grid; place-items: center; overflow-y: auto; overscroll-behavior: contain;
+  padding: calc(20px + var(--safe-top)) 20px calc(20px + var(--safe-bottom));
   background: rgba(5, 4, 3, .7); backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px);
 }
 .modal[hidden] { display: none; }
@@ -260,7 +261,7 @@ html, body {
 
 /* Заставка: титульний екран */
 .title-screen { position: absolute; inset: 0; z-index: 40; display: flex; align-items: flex-end; justify-content: center;
-  padding: 0 24px calc(48px + var(--safe-bottom)); background: #050403; transition: opacity 1.2s ease; overflow: hidden; }
+  padding: calc(12px + var(--safe-top)) 24px calc(48px + var(--safe-bottom)); background: #050403; transition: opacity 1.2s ease; overflow: hidden; }
 .title-screen.out { opacity: 0; pointer-events: none; }
 .title-bg { position: absolute; inset: -4%; background: url("../../public/assets/backgrounds/title_pereval.webp") center/cover, url("../../public/assets/backgrounds/pereval_winter_fog.webp") center/cover;
   animation: titleDrift 40s ease-in-out infinite alternate; }
@@ -268,11 +269,13 @@ html, body {
   background: linear-gradient(180deg, rgba(5,4,3,.55) 0%, rgba(5,4,3,0) 30%, rgba(5,4,3,.2) 55%, rgba(5,4,3,.92) 85%); }
 @keyframes titleDrift { from { transform: scale(1.02) translateY(0); } to { transform: scale(1.12) translateY(-2%); } }
 .snow { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
-.title-box { position: relative; width: 100%; max-width: 360px; text-align: center; animation: fadeUp 1.6s .3s ease-out both; }
-.title-box small { font: 500 11px/1 'Oswald', sans-serif; letter-spacing: .42em; text-transform: uppercase; color: var(--brass-hi, #e9c46a); }
+.title-box { position: relative; width: 100%; max-width: 360px; max-height: 100%; overflow-y: auto; scrollbar-width: none; text-align: center; animation: fadeUp 1.6s .3s ease-out both; }
+.title-box small { font: 500 11px/1 'Oswald', sans-serif; letter-spacing: .42em; text-transform: uppercase; color: var(--brass-hi, #e9c46a);
+  text-shadow: 0 1px 3px #000, 0 0 12px rgba(0,0,0,.9); }
 .title-box h1 { margin: 14px 0 10px; font: 700 46px/1.02 var(--serif); letter-spacing: .02em; color: var(--paper, #f3ead8);
   text-shadow: 0 4px 30px rgba(0,0,0,.8); }
-.title-line { margin: 0 auto 30px; max-width: 280px; font: italic 400 15px/1.5 var(--serif); color: var(--ink-dim, #c9d6d2); opacity: .9; }
+.title-line { margin: 0 auto 30px; max-width: 280px; font: italic 500 16px/1.5 var(--serif); color: var(--paper, #f3ead8);
+  text-shadow: 0 1px 3px #000, 0 0 12px rgba(0,0,0,.9); }
 .title-btns { display: grid; gap: 10px; }
 .title-sound { margin: 16px 0 0; font: 400 12.5px/1.4 var(--sans); color: var(--ink-dim, #c9d6d2); opacity: .75; }
 .title-war { margin-top: 6px; font-size: 11.5px; }
@@ -282,8 +285,21 @@ html, body {
 .title-btns button { padding: 14px 18px; font: 500 15px/1.2 var(--sans); color: var(--paper, #f3ead8); cursor: pointer;
   background: rgba(15,12,9,.5); border: 1px solid var(--line, rgba(233,196,106,.35)); border-radius: 14px;
   backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); }
-.title-btns button.main { background: rgba(233,196,106,.18); border-color: rgba(233,196,106,.7); font-weight: 700; }
-.title-btns button small { display: block; margin-top: 4px; font: 400 11px/1.2 var(--sans); letter-spacing: 0; text-transform: none; color: var(--ink-dim, #c9d6d2); }
+.title-btns button.main { background: linear-gradient(rgba(233,196,106,.2), rgba(233,196,106,.2)), rgba(15,12,9,.5); border-color: rgba(233,196,106,.7); font-weight: 700; }
+.title-btns button small { text-shadow: 0 1px 2px #000; display: block; margin-top: 4px; font: 400 11px/1.2 var(--sans); letter-spacing: 0; text-transform: none; color: var(--ink-dim, #c9d6d2); }
+
+#titleSoundBtn { z-index: 1; width: 38px; height: 38px; }
+#titleSoundBtn .ic { width: 19px; height: 19px; }
+/* Низькі екрани: щільніше, другорядні кнопки по дві в ряд, щоб назва не ховалась за край. */
+@media (max-height: 720px) {
+  .title-screen { padding-bottom: calc(18px + var(--safe-bottom)); }
+  .title-box h1 { font-size: 38px; margin: 10px 0 6px; }
+  .title-line { margin-bottom: 16px; }
+  .title-btns { grid-template-columns: 1fr 1fr; gap: 8px; }
+  .title-btns button { padding: 12px 8px; }
+  .title-btns button.main, .title-btns button:last-child:nth-child(even) { grid-column: 1 / -1; }
+  .title-sound { margin-top: 10px; }
+}
 
 /* Картка героя в меню */
 .hero-card { display: flex; gap: 14px; align-items: flex-end; text-align: left; margin-bottom: 6px; }
@@ -319,14 +335,14 @@ html, body {
 .text { font-size: calc(15px * var(--fs, 1)) !important; }
 .label { font-size: calc(14.5px * var(--fs, 1)) !important; }
 @media (max-height: 700px) { .text { font-size: calc(14px * var(--fs, 1)) !important; } }
-.log-item p, .set-sample { font-size: calc(14px * var(--fs, 1)); }
+.log-item p { font-size: calc(14px * var(--fs, 1)); }
 
 /* Налаштування */
 .set-row { display: grid; gap: 6px; text-align: left; font: 500 13px var(--sans); }
 .seg { display: flex; gap: 6px; }
 .seg button { flex: 1; padding: 7px 4px; }
 .seg button.on { background: linear-gradient(135deg, var(--gold, #e9c46a), #d99a2b); color: #1b1408; border-color: transparent; }
-.set-sample { margin: 0; text-align: left; font-family: var(--read, serif); line-height: 1.55; opacity: .85; }
+.modal-box .set-sample { font-size: calc(14px * var(--fs, 1)); margin: 0; text-align: left; font-family: var(--read, serif); line-height: 1.55; opacity: .85; }
 
 /* Фінали: підказка до невідкритого */
 .endings-list li small { display: block; margin-top: 3px; font: 400 12px/1.35 var(--sans); opacity: .9; }

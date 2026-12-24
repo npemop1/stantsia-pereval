@@ -147,7 +147,7 @@ body { background: #071413; font-family: var(--sans); }
 /* Модалка */
 .modal { background: rgba(4,14,13,.6); backdrop-filter: blur(6px); }
 .modal-box { background: var(--glass); border: 1px solid var(--edge); border-radius: 22px; backdrop-filter: blur(16px); text-align: center; }
-.modal-title { font: 600 20px var(--serif); letter-spacing: .14em; color: var(--gold); }
+.modal-title { font: 600 20px var(--serif); font-variant-numeric: lining-nums; letter-spacing: .14em; color: var(--gold); }
 .modal-box button { border-radius: 14px; border-color: var(--edge); color: var(--ink); font: 600 14px var(--sans); letter-spacing: .04em; }
 .modal-box button.pay { background: linear-gradient(135deg, #e2c58c, #b98f4b); color: #10201f; }
 .muted { color: var(--ink-dim); }
@@ -176,6 +176,9 @@ body { background: #071413; font-family: var(--sans); }
 .stats .stat i { position: static; min-width: 0; height: auto; padding: 0; background: none; box-shadow: none;
   font: 700 13px/1 var(--sans); color: var(--ink); }
 .stats .stat + .stat { border-left: 1px solid rgba(255,255,255,.08); border-radius: 0; }
+.stats .stat i { white-space: nowrap; }
+@media (max-width: 380px) { .stats .stat { padding: 0 5px; gap: 3px; } }
+@media (max-width: 340px) { .stats { padding: 3px 2px; } .stats .stat { padding: 0 3px; } .stats .stat i { font-size: 12px; } }
 .toast { top: calc(150px + var(--safe-top)); }
 
 /* Три шрифти, у кожного своя роль: розповідь — книжковий (--read), вибір — рубаний (Manrope),

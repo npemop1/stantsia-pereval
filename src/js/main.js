@@ -37,6 +37,7 @@ const realEndings = () => { try { return JSON.parse(localStorage.getItem(REAL_EN
 const IRON_ENDINGS_KEY = 'pereval_endings_iron_v1';
 const ironEndings = () => { try { return JSON.parse(localStorage.getItem(IRON_ENDINGS_KEY)) || []; } catch { return []; } };
 let ironPick = false; // перемикач на екрані вибору режиму
+let loadKey = ''; // слот, який чекає підтвердження
 // «Нова гра+»: які вибори гравець уже пробував (у всіх проходженнях). Після першого фіналу нові позначаються.
 const SEEN_KEY = 'pereval_seen_v1';
 const seen = new Set((() => { try { return JSON.parse(localStorage.getItem(SEEN_KEY)) || []; } catch { return []; } })());
@@ -338,6 +339,7 @@ async function show(id, prevStats, intro = false) {
   state.sceneId = id;
   const entering = entered !== id; // перший показ сцени (не перегортання сторінок)
   entered = id;
+  if (scene.date) state.date = scene.date; // до автозбереження й музики: обидва дивляться на дату
   save();
 
   const act = actTitle(id);
@@ -403,7 +405,6 @@ async function show(id, prevStats, intro = false) {
   if (pg?.sfx) queue.push(pg.sfx);
   if (scene.textSfx && !reading && (!entering || !pages.length)) queue.push(scene.textSfx);
   queue.forEach((k, i) => setTimeout(() => sfx(k), (i ? 500 : 700) + i * 1600));
-  if (scene.date) { state.date = scene.date; save(); }
   $('date').textContent = state.date || '';
   document.body.dataset.season = seasonOf(state.date);
   // textAgain — короткий рядок замість основного тексту, коли запитання повернуло гравця в ту саму сцену.
@@ -662,6 +663,7 @@ async function showResult(prevStats) {
 
 function openMenu(view = 'main') {
   const modal = $('modal');
+  const same = !modal.hidden && modal.dataset.view === view; // перемкнули налаштування: без повторної появи
   const endings = endingsMeta();
   const opened = openedEndings().filter((id) => id in endings); // старі збереження могли мати прибраний фінал
   const total = Object.keys(endings).length;
@@ -692,6 +694,7 @@ function openMenu(view = 'main') {
       <button data-a="mode_real" class="mode-opt"><b>Реалістичний</b><small>Іспити-квізи в університеті й школі. Наслідки вибору сховані, шансів не видно. Рішення остаточні: крок назад лише за зірки. Фінали отримують ★.</small></button>
       <button data-a="iron" class="mode-opt iron ${ironPick ? 'on' : ''}"><b>${ironPick ? '🔒 ' : ''}Залізний: ${ironPick ? 'увімкнено' : 'вимкнено'}</b><small>Додається до будь-якого режиму. Одне збереження, кроку назад нема зовсім. Що обрав, те й живеш. Фінали отримують 🔒.</small></button>
       <p class="muted">З реалістичного можна перейти на історію посеред гри. Навпаки — ні.</p>
+      <button data-a="${onTitleNow() ? 'close' : 'main'}">Назад</button>
     </div>`
     : view === 'easywarn'
     ? `<div class="modal-box warn">
@@ -701,13 +704,20 @@ function openMenu(view = 'main') {
       <button data-a="toeasy" class="danger">Так, перейти назавжди</button>
       <button data-a="main" class="pay">Ні, лишаюся в реалістичному</button>
     </div>`
+    : view === 'loadwarn'
+    ? `<div class="modal-box warn">
+      <div class="modal-title">Завантажити збереження?</div>
+      <p>Зараз іде гра в режимі «${state.iron ? 'Залізний' : 'Реалістичний'}». Вона має лише одне збереження, і воно зникне назавжди.</p>
+      <button data-a="get_${loadKey}" class="danger">Так, завантажити</button>
+      <button data-a="saves" class="pay">Ні, лишити</button>
+    </div>`
     : view === 'saves'
     ? `<div class="modal-box">
       <div class="modal-title">Збереження</div>
       <ul class="slot-list">${['auto', '1', '2', '3'].map((k) => {
         const sl = readSlots()[k];
         return `<li><div class="slot-name">${k === 'auto' ? 'Автозбереження' : 'Слот ' + k}</div><div class="slot-info">${slotLabel(sl)}</div>
-          <div class="slot-btns">${k !== 'auto' && !onTitleNow() ? `<button data-a="put_${k}">Зберегти</button>` : ''}${sl ? `<button data-a="get_${k}" class="pay">Завантажити</button>` : ''}</div></li>`;
+          <div class="slot-btns">${k !== 'auto' && !onTitleNow() ? `<button data-a="put_${k}">${sl ? 'Перезаписати' : 'Зберегти'}</button>` : ''}${sl ? `<button data-a="get_${k}" class="pay">Завантажити</button>` : ''}</div></li>`;
       }).join('')}</ul>
       <p class="muted">Автозбереження гра робить сама на початку кожного акту.</p>
       <button data-a="${onTitleNow() ? 'close' : 'main'}">Назад</button>
@@ -737,6 +747,7 @@ function openMenu(view = 'main') {
       <div class="modal-title">Що сталося?</div>
       <textarea id="bugText" rows="5" placeholder="Напиши, що не так: помилка, незрозуміло, нудно, гарно…"></textarea>
       <p class="muted">Ми додамо, де ти зараз у грі, щоб легше знайти це місце.</p>
+      <p id="bugNote" hidden></p>
       <button data-a="bugsend" class="pay">Надіслати</button>
       <button data-a="main">Назад</button>
     </div>`
@@ -762,6 +773,8 @@ function openMenu(view = 'main') {
       <button data-a="confirm">Нова гра</button>
     </div>`;
   modal.hidden = false;
+  modal.dataset.view = view;
+  if (same) modal.firstElementChild.style.animation = 'none'; else modal.scrollTop = 0;
   if (view === 'hero') {
     const srcs = heroPortraits(); const img = $('heroImg');
     img.onerror = () => { srcs.shift(); if (srcs.length) img.src = srcs[0]; else img.hidden = true; };
@@ -796,7 +809,10 @@ function openMenu(view = 'main') {
       const where = [`Сцена: ${state.sceneId}`, state.date, state.title, `режим: ${state.mode}${state.iron ? '+залізний' : ''}`,
         `${CONFIG.VERSION}`, tg?.platform || navigator.platform].filter(Boolean).join(' · ');
       shareText(`«Станція Перевал», відгук:\n${$('bugText').value.trim() || '(без опису)'}\n\n${where}`).then((r) => {
-        if (r === 'copied') { $('bugText').value = 'Скопійовано. Встав це в повідомлення авторові гри.'; }
+        const n = $('bugNote');
+        if (!n || r === 'shared') return;
+        n.hidden = false;
+        n.textContent = r === 'copied' ? 'Скопійовано. Встав це в повідомлення авторові гри.' : 'Не вдалося скопіювати. Виділи текст і скопіюй його вручну.';
       });
       return;
     }
@@ -814,6 +830,8 @@ function openMenu(view = 'main') {
     if (['endings', 'confirm', 'main', 'rel', 'hero', 'easywarn', 'saves', 'log', 'settings', 'bug'].includes(a)) return openMenu(a);
     if (a?.startsWith('put_')) { writeSlot(a.slice(4)); return openMenu('saves'); }
     if (a?.startsWith('get_')) {
+      // «Залізний» і «Реалістичний» слотів не мають: завантаження стерло б їх без попередження.
+      if (view !== 'loadwarn' && (state.iron || isReal()) && state.sceneId !== 'co_01') { loadKey = a.slice(4); return openMenu('loadwarn'); }
       const sl = readSlots()[a.slice(4)];
       modal.hidden = true; modal.onclick = null;
       if (onTitle) leaveTitle();
@@ -842,9 +860,11 @@ function openMenu(view = 'main') {
 
 function renderSoundBtn() {
   const off = isMuted();
-  $('soundBtn').innerHTML = icon(off ? 'mute' : 'sound');
-  $('soundBtn').setAttribute('aria-label', off ? 'Увімкнути звук' : 'Вимкнути звук');
-  $('soundBtn').classList.toggle('off', off);
+  for (const b of [$('soundBtn'), $('titleSoundBtn')]) {
+    b.innerHTML = icon(off ? 'mute' : 'sound');
+    b.setAttribute('aria-label', off ? 'Увімкнути звук' : 'Вимкнути звук');
+    b.classList.toggle('off', off);
+  }
 }
 
 function setCollapsed(on) {
@@ -889,7 +909,7 @@ function applyTheme() {
   initAudio();
   setWarSounds(ui.war !== false);
   renderSoundBtn();
-  $('soundBtn').onclick = () => { toggleMuted(); renderSoundBtn(); sfx('click'); };
+  $('soundBtn').onclick = $('titleSoundBtn').onclick = () => { toggleMuted(); renderSoundBtn(); sfx('click'); };
   $('menuBtn').onclick = () => { sfx('click'); openMenu(); };
   $('toggleBtn').onclick = (e) => { e.stopPropagation(); haptic(); sfx('click'); setCollapsed(!$('app').classList.contains('collapsed')); };
   // У згорнутому режимі тап по картинці повертає діалог.
