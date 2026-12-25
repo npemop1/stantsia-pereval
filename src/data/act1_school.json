@@ -1186,11 +1186,27 @@
       "character": "characters/hannusia_1931.webp",
       "pages": [
         {
-          "text": "Десь за горою, в чеському селі, ходить хлопець у твоїх черевиках. Або без них. Але ходить. Ти нікому про це не кажеш, навіть Ліні.",
+          "text": "Десь за горою, в чеському селі, ходить хлопець у твоїх черевиках. Ти нікому про це не кажеш, навіть Ліні.",
           "bg": "backgrounds/wp_border_dawn_1931.webp",
           "requires": {
             "flags": [
+              "wp_saved",
+              "wp_boots"
+            ]
+          },
+          "character": null,
+          "ambient": "audio/ambient_wind.mp3"
+        },
+        {
+          "text": "Десь за горою, в чеському селі, ходить хлопець, якому ще замало вуса. Тримається за бік, але ходить. Ти нікому про це не кажеш, навіть Ліні.",
+          "bg": "backgrounds/wp_border_dawn_1931.webp",
+          "ambient": "audio/ambient_wind.mp3",
+          "requires": {
+            "flags": [
               "wp_saved"
+            ],
+            "notFlags": [
+              "wp_boots"
             ]
           },
           "character": null

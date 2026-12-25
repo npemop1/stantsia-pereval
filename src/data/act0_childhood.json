@@ -2731,6 +2731,18 @@
           "requires": {
             "flags": [
               "kept_secret"
+            ],
+            "notFlags": [
+              "tn_done"
+            ]
+          },
+          "bg": "backgrounds/home_room_1930.webp"
+        },
+        {
+          "text": "Про ту ніч у горі ви з батьком більше не говорили. Тільки відтоді, коли йшов на нічну, він клав руку тобі на голову. І ти знав чому.",
+          "requires": {
+            "flags": [
+              "tn_done"
             ]
           },
           "bg": "backgrounds/home_room_1930.webp"
@@ -2749,6 +2761,9 @@
           "requires": {
             "flags": [
               "asked_father"
+            ],
+            "notFlags": [
+              "tn_done"
             ]
           },
           "character": null
@@ -2793,6 +2808,31 @@
           "result": [
             {
               "text": "Батько довго мовчить.\n— Розкажу, — каже він нарешті. — Коли будеш такий, що вже не треба буде розказувати.",
+              "character": "characters/father_switchman.webp"
+            }
+          ],
+          "requires": {
+            "notFlags": [
+              "tn_done"
+            ]
+          },
+          "hideLocked": true
+        },
+        {
+          "text": "«А в гору ти мене ще візьмеш?»",
+          "nextSceneId": "a1_s01",
+          "requires": {
+            "flags": [
+              "tn_done"
+            ]
+          },
+          "hideLocked": true,
+          "effects": {
+            "wits": 1
+          },
+          "result": [
+            {
+              "text": "Батько озирається, чи ніхто на пероні не чув.\n— Учися, — каже він нарешті. — Гора почекає. Вона нікуди не їде.",
               "character": "characters/father_switchman.webp"
             }
           ]
