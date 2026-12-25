@@ -11602,7 +11602,7 @@
     {
       "id": "a4_sx_pow2",
       "date": "Лютий 1940",
-      "bg": "backgrounds/pow_camp_1939.webp",
+      "bg": "backgrounds/pow_football_1940.webp",
       "ambient": "audio/ambient_wind.mp3",
       "pages": [
         {
@@ -11615,7 +11615,7 @@
         },
         {
           "text": "А чутки кажуть, що поляків-офіцерів з дальнього бараку повезуть кудись на захід, і що вони риють. Під пральнею, ложками й мисками, вже третій тиждень.",
-          "bg": "backgrounds/pow_camp_1939.webp"
+          "bg": "backgrounds/barracks_inside_1940.webp"
         }
       ],
       "text": "Поручник із того бараку ловить тебе біля пральні.\n— Ти з гір? Знаєш ліс за Сяном? Нам потрібен провідник на першу ніч. Решту ми самі.",
@@ -11697,7 +11697,7 @@
           ]
         }
       ],
-      "fx": "snow",
+      "fx": "none",
       "ambient": "audio/ambient_wind.mp3",
       "music": "tension"
     },
@@ -11760,8 +11760,9 @@
           ]
         }
       ],
-      "fx": "snow",
-      "ambient": "audio/ambient_wind.mp3"
+      "fx": "none",
+      "ambient": "audio/ambient_wind.mp3",
+      "date": "Березень 1940"
     },
     {
       "id": "a4_sx_nkvd1",
@@ -11955,7 +11956,8 @@
               "sx_reload"
             ]
           },
-          "bg": "backgrounds/shooting_range_1934.webp"
+          "bg": "backgrounds/shooting_range_1934.webp",
+          "ambient": "audio/ambient_range.mp3"
         },
         {
           "text": "У неділю в полковому клубі кіно: «Трактористи». Ти сидиш на лавці поруч з бібліотекаркою полку, дівчиною з Полтави, з товстою русявою косою. Вона сміється в найдурніших місцях і щоразу дивиться на тебе: чи смієшся ти.",
@@ -12012,13 +12014,13 @@
             {
               "text": "Оксана стоїть між рядами й дивиться тобі вслід. Ти чуєш, як вона сміється, не зло, а сумно.",
               "character": null,
-              "ambient": "audio/ambient_city.mp3"
+              "ambient": "audio/ambient_cinema.mp3"
             }
           ]
         }
       ],
       "textBg": "backgrounds/cinema_1931.webp",
-      "textAmbient": "audio/ambient_city.mp3"
+      "textAmbient": "audio/ambient_cinema.mp3"
     },
     {
       "id": "a4_sx_ra2",
@@ -12800,7 +12802,9 @@
       "pages": [
         {
           "text": "Святвечір у лісі — це чоловіки, що сидять у землянці пліч-о-пліч, одна свічка і кутя, яку Ярина принесла вночі в горщику, загорнутому в кожух, щоб не застигла. Вона йшла чотири години снігом, двічі ховалася від патруля, а тепер сидить коло пічки й не знімає хустки, бо волосся змерзлося.\nСтефко читає «Отче наш». Співати ніхто не співає: дим із землянки й так видно, а голос у морозному лісі чути далеко.",
-          "character": null
+          "character": null,
+          "bg": "backgrounds/up_xmas_bunker_1944.webp",
+          "ambient": "audio/ambient_fire.mp3"
         }
       ],
       "text": "Після вечері Ярина мусить вертатися, поки не розвиднілося. Стефко каже, що з нею піде хтось один, і дивиться на тебе.",
@@ -12851,7 +12855,8 @@
             ]
           }
         }
-      ]
+      ],
+      "ambient": "audio/ambient_winter_night.mp3"
     },
     {
       "id": "a4_easter_01",
@@ -12890,8 +12895,7 @@
             ]
           },
           "bg": "backgrounds/forest_1939.webp",
-          "sfx": "axe",
-          "ambient": "audio/ambient_village.mp3",
+          "ambient": "audio/ambient_night.mp3",
           "character": null
         }
       ],
@@ -13394,7 +13398,7 @@
       "date": "Вересень 1939",
       "bg": "backgrounds/m40_handover_1939.webp",
       "character": "characters/lenz_1939.webp",
-      "ambient": "audio/ambient_night.mp3",
+      "ambient": "audio/ambient_station_war.mp3",
       "music": "tension",
       "pages": [
         {
@@ -13484,7 +13488,11 @@
             "wits": 1
           },
           "result": [
-            "Уночі гора здригається, глухо, ніби кашлянула. Зранку кажуть, що західний портал завалило, а людей у тунелі, слава Богу, не було: вийшли, бо хтось у сутінках кричав, що буде вибух. Ти не знаєш, хто кричав."
+            {
+              "text": "Уночі гора здригається, глухо, ніби кашлянула. Зранку кажуть, що західний портал завалило, а людей у тунелі, слава Богу, не було: вийшли, бо хтось у сутінках кричав, що буде вибух. Ти не знаєш, хто кричав.",
+              "sfx": "explosion",
+              "hit": "shake"
+            }
           ]
         }
       ]
