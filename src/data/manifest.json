@@ -697,6 +697,9 @@
     "pd:epilogue_1991:c30": "Епілог «1991»: дочитати будь-який фінал до кінця й заглянути на двадцять три роки вперед"
   },
   "portraitRight": [
+    "court_corner_ficus_1938",
+    "timber_ramp_1938",
+    "cow_on_rails_1938",
     "student_stove_1936",
     "lviv_funeral_1936",
     "hospital_corridor_night_1936",
@@ -906,6 +909,7 @@
     "zb_split_town_1933"
   ],
   "portraitHide": [
+    "clinic_porch_queue_1938",
     "trench_waiting_1939",
     "attic_father_1939",
     "locomotive_water_1939",
