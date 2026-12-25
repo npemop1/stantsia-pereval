@@ -1045,7 +1045,8 @@
           ]
         }
       ],
-      "textBg": "backgrounds/attic_winter_1940.webp"
+      "textBg": "backgrounds/attic_winter_1940.webp",
+      "textCharacter": "characters/did_yura.webp"
     },
     {
       "id": "a4_ev_smug1",
@@ -3390,7 +3391,7 @@
       "speaker": "Зенек",
       "ambient": "audio/ambient_home.mp3",
       "pages": [
-        "Зенек тепер у міськкомі. Кашкет, той самий, з «Шкоцької», виявився кашкетом пророцтва. Він ходить у френчі, говорить «товариш» навіть до себе в дзеркалі й колись при всіх у колегії не подав тобі руки.\nА у вересні приходить уночі, сам, без кашкета.",
+        "Зенек тепер у міськкомі. Кашкет, той самий, з «Шкоцької», виявився кашкетом пророцтва. Він ходить у френчі, говорить «товариш» навіть до себе в дзеркалі й колись при всіх у колегії не подав тобі руки.\nА у вересні приходить уночі, сам, і кашкет насунутий на самі очі.",
         {
           "text": "Лист із Казахстану, адреса олівцем. Пані Ґурська пише, що чоловіка взяли вдруге, ще в грудні, і більше вона про нього нічого не чула. Її з дітьми вивезли у квітні. «Але ви, пане адвокате, дали нам ще три місяці. Ми їх добре прожили».",
           "requires": {
@@ -3902,7 +3903,9 @@
                 ]
               },
               "bg": "backgrounds/prison_cell_1940.webp",
-              "character": "characters/mitka.webp"
+              "character": "characters/mitka.webp",
+              "ambient": "audio/ambient_prison.mp3",
+              "music": "tension"
             }
           ]
         }
@@ -4443,7 +4446,7 @@
         },
         {
           "text": "Мама ставить на стіл усе, що є, і дивиться на тебе так, наче ти приїхав із лікарні: шукає, де болить.",
-          "bg": "backgrounds/family_feast_1941.webp",
+          "bg": "backgrounds/home_kitchen_morning_1939.webp",
           "ambient": "audio/ambient_home.mp3"
         },
         {
@@ -4462,11 +4465,11 @@
               "father_jailed"
             ]
           },
-          "bg": "backgrounds/family_feast_1941.webp"
+          "bg": "backgrounds/home_room_1930.webp"
         },
         {
           "text": "Ганнуся просить розповісти про Львів, а потім, як мами нема, тихо: «А правда, що ти людей у Сибір пишеш?»",
-          "bg": "backgrounds/family_feast_1941.webp",
+          "bg": "backgrounds/home_room_1930.webp",
           "character": "characters/hannusia.webp"
         },
         {
@@ -4754,7 +4757,9 @@
               },
               "bg": "backgrounds/rented_room_1936.webp",
               "character": "characters/nina_kravchenko.webp",
-              "sfx": "cough"
+              "sfx": "cough",
+              "ambient": "audio/ambient_home.mp3",
+              "music": "tension"
             }
           ]
         },
@@ -4795,7 +4800,9 @@
               },
               "bg": "backgrounds/rented_room_1936.webp",
               "character": "characters/nina_kravchenko.webp",
-              "sfx": "cough"
+              "sfx": "cough",
+              "ambient": "audio/ambient_home.mp3",
+              "music": "tension"
             }
           ]
         },
@@ -4913,7 +4920,7 @@
       "date": "Квітень 1940",
       "bg": "backgrounds/closed_trial_1941.webp",
       "character": "characters/abrahamowicz_defendant_1940.webp",
-      "speaker": "Абрагамович",
+      "speaker": "Сєдов",
       "ambient": "audio/ambient_prison.mp3",
       "pages": [
         {
@@ -5303,7 +5310,8 @@
         {
           "text": "В опері дають «Запорожця за Дунаєм». Ганнуся тримає програмку, як ікону. В антракті біля буфету її штовхає ліктем високий лейтенант з ямочкою на підборідді, розливає на неї лимонад, страшенно перепрошує й купує їй замість лимонаду тістечко, а потім іще одне.",
           "bg": "backgrounds/lviv_opera_1940.webp",
-          "sfx": "applause"
+          "sfx": "applause",
+          "ambient": "audio/ambient_hall_adults.mp3"
         }
       ],
       "text": "— Іван Соколов, — каже він тобі, козирнувши. — Можна Ваня. Я з Рязані. Я вашій сестрі сукню зіпсував, тепер мушу відпрацювати. Можна я вас до трамвая проведу? Обох, — швидко додає він.\nГаннуся червоніє так, що горошки на сукні зникають.",
@@ -8603,7 +8611,9 @@
             {
               "text": "Ти йдеш у ліс уночі, тією самою стежкою, якою колись носив Стефкові листівки.",
               "bg": "backgrounds/forest_1939.webp",
-              "character": null
+              "character": null,
+              "ambient": "audio/ambient_forest.mp3",
+              "music": "tension"
             }
           ]
         },
@@ -8621,7 +8631,9 @@
             {
               "text": "Мама мовчки ставить драбину. Ти лізеш, і горище зустрічає тебе тим самим запахом тютюну.",
               "bg": "backgrounds/attic_1939.webp",
-              "character": null
+              "character": null,
+              "ambient": "audio/ambient_home.mp3",
+              "music": "tension"
             }
           ]
         }
@@ -8742,7 +8754,6 @@
           "nextSceneId": "END"
         }
       ],
-      "date": "Серпень 1941",
       "fx": "snow",
       "pages": [
         {
@@ -9055,7 +9066,9 @@
             },
             {
               "text": "Дев'ять яблук на дев'ятьох. Дмитрик своє не їсть, носить у кишені, поки не починає пахнути вся землянка.",
-              "character": null
+              "character": null,
+              "bg": "backgrounds/up_dugout_summer_1941.webp",
+              "ambient": "audio/ambient_forest.mp3"
             }
           ]
         },
@@ -9467,7 +9480,7 @@
               "text": "У колгоспі тобі дають вила й норму. Голова колгоспу — колишній корчмар, і він тебе пам'ятає.",
               "character": null,
               "ambient": "audio/ambient_village.mp3",
-              "bg": "backgrounds/cow_yard_1942.webp"
+              "bg": "backgrounds/cb_barn_hay_1916.webp"
             }
           ]
         },
@@ -9639,7 +9652,7 @@
               "character": null,
               "sfx": "clock",
               "ambient": "audio/ambient_wind.mp3",
-              "bg": "backgrounds/vyshnevski_porch_1939.webp",
+              "bg": "backgrounds/vyshnevski_stove_1940.webp",
               "music": "sad"
             }
           ]
@@ -9692,13 +9705,13 @@
             {
               "text": "Папір падає в скриньку майже без звуку. Булка ще тепла. Ти несеш її Ганнусі, і вона їсть по ізюминці, дуже довго.",
               "ambient": "audio/ambient_home.mp3",
-              "bg": "backgrounds/home_kitchen_spring_1934.webp",
+              "bg": "backgrounds/home_room_1930.webp",
               "character": "characters/hannusia.webp"
             },
             {
               "text": "Увечері кажуть, що «за» було дев'яносто дев'ять відсотків. Мама рахує на пальцях, хто б то міг бути той один.",
               "ambient": "audio/ambient_home.mp3",
-              "bg": "backgrounds/home_kitchen_spring_1934.webp",
+              "bg": "backgrounds/home_room_1930.webp",
               "character": "characters/mother.webp"
             }
           ]
@@ -10016,7 +10029,7 @@
             },
             {
               "text": "У листопаді за сто сорок паличок тобі видають мішок жита. Мішок зав'язаний погано, і корчмар сам його перев'язує. Мовчки.",
-              "bg": "backgrounds/cow_yard_1942.webp",
+              "bg": "backgrounds/cb_barn_hay_1916.webp",
               "character": null
             }
           ]
@@ -10068,7 +10081,9 @@
         {
           "text": "За третім кахлем рука натрапляє на щось м'яке. Подушечка, вишита маками, важка, як цеглина. Усередині шість срібних ложок і папірець, писаний рукою пані Вишневської: «Тадекові на весілля».",
           "character": null,
-          "sfx": "clank"
+          "sfx": "clank",
+          "bg": "backgrounds/vyshnevski_stove_1940.webp",
+          "ambient": "audio/ambient_home.mp3"
         }
       ],
       "text": "Катерина Семенівна стоїть у дверях із чайником і дивиться на твої руки.\n— Це їхнє? — питає вона. — Тих, що тут були?\nЗ кімнати чути, як дитина вчиться рахувати до десяти, і шість у неї щоразу випадає.",
@@ -10231,7 +10246,7 @@
               "text": "Знову горище. Цього разу ти береш із собою книжку й годинник.",
               "bg": "backgrounds/attic_1939.webp",
               "character": null,
-              "ambient": "audio/ambient_night.mp3"
+              "ambient": "audio/ambient_home.mp3"
             }
           ]
         },
@@ -10799,15 +10814,19 @@
           },
           "result": [
             {
+              "text": "Уночі ви виходите з табору через дірку в паркані.",
+              "character": null
+            },
+            {
               "text": "На кораблі зі Сплита ти вперше розгортаєш прапор при людях. Хтось хреститься.",
               "requires": {
                 "flags": [
                   "rf_carry"
                 ]
-              }
-            },
-            {
-              "text": "Уночі ви виходите з табору через дірку в паркані.",
+              },
+              "bg": "backgrounds/fm_caspian_deck_1942.webp",
+              "ambient": "audio/ambient_steamer.mp3",
+              "fx": "none",
               "character": null
             }
           ]
