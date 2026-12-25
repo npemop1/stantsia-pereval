@@ -442,7 +442,8 @@
       "flags": {
         "saved_sydoruk": 3,
         "sydoruk_silent": 1,
-        "sydoruk_shot": -3
+        "sydoruk_shot": -3,
+        "sydoruk_covered": 2
       }
     },
     "irena": {
@@ -1009,7 +1010,9 @@
     "wp_hidden_room_1931",
     "zb_kop_post_1933",
     "zb_ruined_hut_1933",
-    "zb_tavern_1933"
+    "zb_tavern_1933",
+    "polling_station_1940",
+    "redarmy_letters_night_1941"
   ],
   "crowdBg": [
     "bread_queue_1939",
@@ -1498,6 +1501,7 @@
     "m40_crates_carry_1939",
     "m40_death_lantern_1938",
     "m40_detonator_dawn_1941",
+    "m40_detonator_june_1941",
     "m40_handover_1939",
     "m40_handover_bridge_1939",
     "m40_moon_path_1927",
@@ -1613,6 +1617,15 @@
     "church_pokrova_1927",
     "train_carriage_night_crowd_1929",
     "hannusia_sick_bed_1928",
-    "myron_rail_evening_1927"
+    "myron_rail_evening_1927",
+    "regauge_night_1940",
+    "roof_stars_wedding_1941",
+    "lviv_queue_winter_1939",
+    "lviv_yolka_market_1940",
+    "polling_station_1940",
+    "kolhosp_potatoes_1940",
+    "krakow_carts_november_1940",
+    "redarmy_letters_night_1941",
+    "depot_clock_gate_1940"
   ]
 }
