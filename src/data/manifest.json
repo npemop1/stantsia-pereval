@@ -901,6 +901,9 @@
     "zb_split_town_1933"
   ],
   "portraitHide": [
+    "trench_waiting_1939",
+    "attic_father_1939",
+    "locomotive_water_1939",
     "gym_latin_1932",
     "gym_chem_flash_1932",
     "gym_hall_1933",
@@ -1000,6 +1003,17 @@
     "zb_tavern_1933"
   ],
   "crowdBg": [
+    "bread_queue_1939",
+    "gym_yard_trucks_1939",
+    "gym_night_lantern_1939",
+    "lviv_tanks_sept_1939",
+    "at_forest_night_1939",
+    "fm_caspian_night_1942",
+    "fm_iraq_night_fire_1942",
+    "ra_berdychiv_market_1940",
+    "ra_mule_camp_night_1941",
+    "ra_barracks_yard_1939",
+    "bridge_night_fire_1939",
     "rally_square_1939",
     "officers_wagons_1939",
     "gym_portrait_1931",
