@@ -2,7 +2,7 @@ import { CONFIG } from './config.js';
 import { loadManifest, getScene, actTitle, actEpigraph, newState, meetsRequires, isHidden, chanceOf, applyChoice, canChoose, redirectOf, fixState, choiceHints, professionLabel, statsMeta, endingsMeta, choiceRelations, relationsOf, endingHints, isCrowdBg, portraitSide } from './engine.js';
 import { initTelegram, haptic, hapticNote, HAPTIC_KEY, buyWithStars, testPayments, shareText, tg, isOwned, markOwned, restorePurchases } from './tg.js';
 import { icon } from './icons.js';
-import { breathGame } from './minigame.js';
+import { breathGame, noteGame } from './minigame.js';
 import { initAudio, playAmbient, playMusic, volumes, setVolume, sfx, cutSfx, preloadSfx, isMuted, toggleMuted, setWarSounds } from './audio.js';
 
 const $ = (id) => document.getElementById(id);
@@ -131,12 +131,12 @@ const MOOD_BY_AMB = { home: 'calm', school: 'calm', station_1928: 'calm', mounta
   prison: 'tension', station_war: 'tension', forest: 'tension', rain: 'calm', wind: 'calm', tunnel: 'tension',
   village: 'calm', fair: 'calm', depot: 'calm', hall_adults: 'calm', cinema: 'calm',
   lecture_hall: 'calm', ballroom: 'calm', range: 'calm', airfield: 'calm', cab: 'calm', barracks: 'calm', deport_night: 'tension', aktion_night: 'tension',
-  winter_night: 'calm', csarda: 'calm', dp_camp: 'calm', churchyard_vigil: 'calm', desert_camp: 'calm', frogs_river: 'calm', quarry: 'tension', steamer: 'calm' };
+  winter_night: 'calm', csarda: 'calm', dp_camp: 'calm', churchyard_vigil: 'calm', desert_camp: 'calm', frogs_river: 'calm', quarry: 'tension', steamer: 'calm', rink: 'calm', gym_hall: 'calm' };
 // Сум і бій — лише коли сцена каже про це (music) або грає фон бою; вітер сам собою не горе.
 // Без джазу: село, гори, ліс, церква, школа, зали (іспити й суди), тунель, потяг, депо, ярмарок, читальня, кіно в містечку.
 const RURAL = new Set(['home', 'mountains', 'forest', 'fire', 'river', 'night', 'wind', 'rain', 'station_1928', 'bells', 'church', 'school', 'hall', 'hospital', 'tunnel',
   'train', 'village', 'fair', 'depot', 'hall_adults', 'cinema', 'lecture_hall', 'range', 'airfield', 'cab', 'barracks', 'deport_night', 'aktion_night', 'winter_night', 'csarda',
-  'dp_camp', 'churchyard_vigil', 'desert_camp', 'frogs_river', 'quarry', 'steamer']);
+  'dp_camp', 'churchyard_vigil', 'desert_camp', 'frogs_river', 'quarry', 'steamer', 'rink', 'gym_hall']);
 const ambKey = (a) => (a || '').replace(/^.*ambient_|\.mp3$/g, '');
 // Місто й установи після вересня 1939 — уже не джазовий Львів.
 const warYears = () => { const y = +((state.date || '').match(/19\d\d/) || [0])[0]; return y > 1939 || (y === 1939 && /вер|жовт|лист|груд|осін/i.test(state.date)); };
@@ -230,15 +230,28 @@ async function curtainIn(title, epigraph = '') {
 }
 
 // Коротка підказка, коли гравець уперше бачить новий стат.
-function toast(k) {
+function toast(k, hold) {
   const m = statsMeta()[k];
   const t = document.createElement('div');
   t.className = 'toast';
   sfx('reveal');
   t.innerHTML = `${icon(k)}<span><b>${m.label}</b>${m.about || ''}</span>`;
   $('app').append(t);
-  setTimeout(() => t.classList.add('out'), 5200);
-  setTimeout(() => t.remove(), 6000);
+  setTimeout(() => t.classList.add('out'), hold - 600);
+  setTimeout(() => t.remove(), hold);
+}
+
+// Кілька нових статів одразу — підказки по черзі: в одному місці екрана вони налазили одна на одну.
+let toastFree = 0;
+function showToasts() {
+  const list = state.revealed || [];
+  const hold = list.length > 1 ? 3600 : 5800;
+  for (const k of list) {
+    const at = Math.max(Date.now() + 900, toastFree);
+    toastFree = at + hold;
+    setTimeout(() => toast(k, hold), at - Date.now());
+  }
+  state.revealed = [];
 }
 
 // Ефекти кадру: тло-частинки (snow | rain | ash | dust | none) і разові удари (shake | flash | boom).
@@ -381,14 +394,18 @@ async function show(id, prevStats, intro = false) {
 
   const act = actTitle(id);
   const newAct = intro || (currentAct !== null && act !== currentAct);
-  const prevAct = currentAct;
+  // Платна гілка — вставка всередині акту: вхід у неї не кінець акту, повернення не початок.
+  const paid = id.startsWith('pd:');
+  const prevAct = state.mainAct || currentAct;
+  const back = !intro && !paid && act === prevAct;
   currentAct = act;
+  if (!paid) state.mainAct = act;
   $('app').classList.add('leaving');
-  if (newAct) {
-    if (!intro && prevAct && prevAct !== actTitle('co_01') && state.page === 0) await actSummary(prevAct); // флешфорвард — не акт
+  if (newAct && !back) {
+    if (!paid && !intro && prevAct && prevAct !== actTitle('co_01') && state.page === 0) await actSummary(prevAct); // флешфорвард — не акт
     if (!state.actStart) state.actStart = { ...state.stats };
     // «Продовжити» й завантажений слот — не початок акту: автозбереження не чіпаємо.
-    if (!isReal() && !state.iron && state.page === 0 && (!intro || !(state.log || []).length)) writeSlot('auto');
+    if (!paid && !isReal() && !state.iron && state.page === 0 && (!intro || !(state.log || []).length)) writeSlot('auto');
     await curtainIn(act, actEpigraph(id));
   }
 
@@ -451,8 +468,7 @@ async function show(id, prevStats, intro = false) {
   $('text').textContent = reading ? pages[state.page] : state.again === id && scene.textAgain || scene.text;
   proseText(reading && !pgNow?.game);
   renderStats(prevStats);
-  (state.revealed || []).forEach((k, i) => setTimeout(() => toast(k), 900 + i * 700));
-  state.revealed = [];
+  showToasts();
 
   setCollapsed(false);
   $('dialog').scrollTop = 0;
@@ -469,6 +485,8 @@ async function show(id, prevStats, intro = false) {
         onDone: () => box.append(next),
         onSkip: () => { setDark(0); next.click(); },
       }));
+    } else if (pgNow?.game === 'note') {
+      box.append(noteGame({ onDone: () => box.append(next), onSkip: () => next.click() }));
     } else box.append(next);
     return reveal(bgChanged, newAct);
   }
@@ -514,7 +532,7 @@ async function reveal(bgChanged, newAct) {
 function actSummary(act) {
   const was = state.actStart || {};
   state.actStart = { ...state.stats };
-  const picks = (state.log || []).filter((e) => e.a === act && e.c && e.c.length > 8); // «Далі» не рахуємо
+  const picks = (state.log || []).filter((e) => (e.m || e.a) === act && e.c && e.c.length > 8); // «Далі» не рахуємо
   const key = picks.filter((e) => e.k);
   const shown = (key.length ? key : picks).slice(-6);
   const meta = statsMeta();
@@ -546,7 +564,7 @@ function note(text, cls = '') {
   const n = document.createElement('div');
   n.className = 'ending-note ' + cls;
   const total = Object.keys(endingsMeta()).length;
-  n.innerHTML = `<b>${text}</b>` + (cls ? '' : `<span>Відкрито фіналів: ${openedEndings().length} / ${total}</span>`);
+  n.innerHTML = `<b>${text}</b>` + (cls ? '' : `<span>Відкрито фіналів: ${openedEndings().filter((id) => id in endingsMeta()).length} / ${total}</span>`);
   return n;
 }
 
@@ -652,7 +670,7 @@ async function choose(choice, btn) {
   const before = JSON.stringify(snap);
   state.history = state.iron ? [] : [...history, before].slice(-30);
   markSeen(state.sceneId, choice);
-  logPush({ s: $('speaker').hidden ? '' : $('speaker').textContent, t: $('text').textContent, c: choice.text, a: currentAct, k: !!(choice.setFlags?.length || choice.setProfession || choice.setTitle) });
+  logPush({ s: $('speaker').hidden ? '' : $('speaker').textContent, t: $('text').textContent, c: choice.text, a: currentAct, m: state.mainAct, k: !!(choice.setFlags?.length || choice.setProfession || choice.setTitle) });
   const lucky = applyChoice(choice, state);
   state.again = state.sceneId === scene0 ? scene0 : null;
   // Наслідок вибору: кілька рядків на тому ж кадрі, перш ніж нова сцена.
@@ -708,8 +726,7 @@ async function showResult(prevStats) {
   $('text').textContent = obj.text || line;
   proseText(true);
   renderStats(prevStats);
-  (state.revealed || []).forEach((k, i) => setTimeout(() => toast(k), 900 + i * 700));
-  state.revealed = [];
+  showToasts();
   setCollapsed(false);
   $('dialog').scrollTop = 0;
   const box = $('choices');
@@ -934,8 +951,8 @@ function setCollapsed(on) {
 
 const VOICES = [
   ['family', /^(Мама|Батько|Тато|Ганнуся|Дід Юра)$/],
-  ['friend', /Стефко|Петрусь|Ліна|Тадек|Ярина|Гольдман|Гофман|Остап|Кузьмич|Казьо|Юрко|Мар'ян|Славко|Ірена|Давид|Зенек|Вітек|Олесь|Вуйко Дмитро|Митро Кишка|Пані Ядзя|Горпина|Ваня|Ніна Кравченко|Іван Гуцуляк|Микола Пташник|Соломія|Катя|Мойше|Оксана|Попадюк/],
-  ['power', /Сєдов|Гриценко|Слідчий|Сабо|Ружицький|Рубцова|Капрал|Фельдфебель|Сержант|Професор|Політрук|Офіцер|Командир|Голова суду|Ад'ютант|Абрагамович|Островський|Писар|Возняк|Доцент|Асистент|Радник|Педель|Суддя|Майор|Капітан|Поручник|Хорунжий|Полковник|Комісар|Капітонов|Ріхтер|Гауптман|Вайгль/],
+  ['friend', /Стефко|Петрусь|Ліна|Зося|Тадек|Ярина|Гольдман|Гофман|Остап|Кузьмич|Казьо|Юрко|Мар'ян|Славко|Ірена|Давид|Зенек|Вітек|Олесь|Вуйко Дмитро|Митро Кишка|Пані Ядзя|Горпина|Ваня|Ніна Кравченко|Іван Гуцуляк|Микола Пташник|Соломія|Катя|Мойше|Оксана|Попадюк/],
+  ['power', /Сєдов|Гриценко|Директор|Лукасевич|Слідчий|Сабо|Ружицький|Рубцова|Капрал|Фельдфебель|Сержант|Професор|Політрук|Офіцер|Командир|Голова суду|Ад'ютант|Абрагамович|Островський|Писар|Возняк|Доцент|Асистент|Радник|Педель|Суддя|Майор|Капітан|Поручник|Хорунжий|Полковник|Комісар|Капітонов|Ріхтер|Гауптман|Вайгль/],
 ];
 const voiceOf = (name) => (name ? (VOICES.find(([, re]) => re.test(name))?.[0] || 'other') : '');
 

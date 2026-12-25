@@ -109,3 +109,106 @@ export function breathGame({ onLight, onDone, onSkip }) {
   root.querySelector('.breath-skip').onclick = onSkip;
   return root;
 }
+
+const DESKS = 5;
+const PASS_MS = 1300;          // скільки тримати, щоб записка дійшла до наступної парти
+const WRITE_MS = [1700, 3200]; // вчитель пише на дошці
+const WARN_MS = 650;           // крейда спинилась: ще можна сховати
+const LOOK_MS = [1200, 1900];  // дивиться на клас
+
+/**
+ * «Передати записку»: тримаєш палець — записка йде по партах; учитель обертається — відпускаєш.
+ * Не встиг — записка вертається на попередню парту. onDone — дійшла; onSkip — «Пропустити».
+ */
+export function noteGame({ onDone, onSkip }) {
+  const root = document.createElement('div');
+  root.className = 'breath note-game';
+  root.innerHTML = `
+    <div class="note-teacher" aria-live="polite">Пише на дошці</div>
+    <div class="note-row">${'<i></i>'.repeat(DESKS)}<b></b></div>
+    <button type="button" class="note-pad" aria-label="Тримай, поки вчитель пише. Відпусти, коли крейда спиниться.">Тримай</button>
+    <p class="breath-tip">Тримай, поки він пише. Крейда спинилася — відпусти.</p>
+    <button type="button" class="breath-skip">Пропустити</button>`;
+  const teacher = root.querySelector('.note-teacher');
+  const slip = root.querySelector('.note-row b');
+  const pad = root.querySelector('.note-pad');
+  const tip = root.querySelector('.breath-tip');
+  const desks = root.querySelectorAll('.note-row i');
+  const between = ([a, b]) => a + Math.random() * (b - a);
+  let state = 'write'; // write | warn | look
+  let until = 0;
+  let last = 0;
+  let pos = 0;         // 0 — перша парта, DESKS - 1 — твоя
+  let held = false;
+  let caught = 0;
+  let over = false;
+
+  const draw = () => {
+    slip.style.left = `${10 + 80 * pos / (DESKS - 1)}%`;
+    desks.forEach((d, i) => d.classList.toggle('on', i <= pos + 0.02));
+  };
+
+  function turn(to, now) {
+    state = to;
+    root.dataset.teacher = to;
+    until = now + (to === 'write' ? between(WRITE_MS) : to === 'warn' ? WARN_MS : between(LOOK_MS));
+    teacher.textContent = { write: 'Пише на дошці', warn: 'Крейда спинилася…', look: 'Дивиться на клас' }[to];
+    if (to === 'write') sfx('chalk', true); else cutSfx();
+  }
+
+  function frame(now) {
+    if (!root.isConnected || over) return; // сторінку перегорнули — гра спиняється сама
+    const dt = Math.min(Math.max(now - last, 0), 100);
+    last = now;
+    if (now >= until) turn({ write: 'warn', warn: 'look', look: 'write' }[state], now);
+    if (held && state === 'look') {
+      held = false;
+      caught++;
+      pos = Math.max(0, Math.ceil(pos) - 1);
+      root.classList.add('caught');
+      setTimeout(() => root.classList.remove('caught'), 500);
+      haptic('medium');
+      tip.textContent = caught === 1 ? 'Помітив рух. Записку сховали під парту.' : 'Знову. Чекай, поки візьметься за крейду.';
+    } else if (held) {
+      pos = Math.min(DESKS - 1, pos + dt / PASS_MS);
+      if (pos === DESKS - 1) return finish();
+    }
+    root.classList.toggle('held', held);
+    draw();
+    requestAnimationFrame(frame);
+  }
+
+  function finish() {
+    over = true;
+    draw();
+    cutSfx();
+    haptic();
+    sfx('page', true);
+    root.classList.add('over');
+    tip.textContent = caught ? 'Дійшла. Трохи пом\'ята, але дійшла.' : 'Дійшла. Ніхто й оком не повів.';
+    teacher.remove();
+    pad.remove();
+    root.querySelector('.breath-skip').remove();
+    onDone();
+  }
+
+  // Час іде з першого дотику: доки гравець роздивляється картинку, вчитель спокійно пише.
+  const press = () => {
+    held = true;
+    if (last) return;
+    last = performance.now();
+    turn('write', last);
+    requestAnimationFrame(frame);
+  };
+  const release = () => { held = false; };
+  pad.addEventListener('pointerdown', (e) => { e.preventDefault(); pad.setPointerCapture?.(e.pointerId); press(); });
+  pad.addEventListener('pointerup', release);
+  pad.addEventListener('pointercancel', release);
+  pad.addEventListener('contextmenu', (e) => e.preventDefault());
+  pad.addEventListener('keydown', (e) => { if (e.code === 'Space' || e.code === 'Enter') { e.preventDefault(); if (!e.repeat) press(); } });
+  pad.addEventListener('keyup', (e) => { if (e.code === 'Space' || e.code === 'Enter') { e.preventDefault(); release(); } });
+  pad.addEventListener('blur', release);
+  root.querySelector('.breath-skip').onclick = () => { cutSfx(); onSkip(); };
+  draw();
+  return root;
+}
