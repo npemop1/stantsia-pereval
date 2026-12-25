@@ -30,7 +30,7 @@ const STATS = new Set(Object.keys(manifest.stats || {}));
 const PROFS = new Set(Object.keys(manifest.professions || {}));
 const REQ_EXTRA = new Set(['profession', 'flags', 'notFlags']);
 const CHOICE_KEYS = new Set(['text', 'nextSceneId', 'effects', 'requires', 'setProfession', 'setTitle', 'setFlags', 'premium', 'chance', 'currency', 'hideLocked', 'correct', 'result', 'failResult', 'failEffects', 'failFlags']);
-const GAMES = new Set(['breath', 'note']);
+const GAMES = new Set(['breath', 'note', 'operation', 'lungs', 'bandage', 'shooting', 'cross', 'handwriting', 'scales', 'lift', 'firebox']);
 const SCENE_KEYS = new Set(['id', 'bg', 'character', 'ambient', 'speaker', 'text', 'choices', 'redirect', 'pages', 'date', 'exam', 'sfx', 'music', 'fx', 'hit', 'textBg', 'textCharacter', 'textSfx', 'textMusic', 'textFx', 'textAmbient', 'textAgain']);
 
 for (const act of manifest.acts || []) {

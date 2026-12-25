@@ -411,4 +411,57 @@ html, body {
 .note-pad { width: min(100%, 260px); min-height: 60px; border: 1px solid var(--gold, #e9c46a); border-radius: 16px; background: rgba(233,196,106,.18); color: var(--ink, #dfeeea); font: 700 16px var(--sans); cursor: pointer; touch-action: none; user-select: none; -webkit-user-select: none; }
 .note-game.held .note-pad { background: rgba(233,196,106,.42); }
 .note-game[data-teacher="look"] .note-pad { border-color: #ff9d86; }
+/* Міні-ігри про роботу (minigame-work.js) */
+.work-game { width: 100%; --g: var(--gold, #e9c46a); --line: rgba(233,196,106,.65); --ink2: rgba(8,22,21,.72); }
+.work-game [hidden] { display: none; }
+.work-game .breath-tip { min-height: 2.7em; max-width: 340px; }
+.work-game.over .breath-tip { min-height: 0; }
+.wg-field { width: min(100%, 340px); height: auto; touch-action: none; user-select: none; -webkit-user-select: none; overflow: visible; }
+.wg-field:focus-visible { outline: 2px solid var(--g); outline-offset: 3px; border-radius: 14px; }
+.wg-field text { font: 700 14px var(--sans); text-anchor: middle; fill: var(--ink, #dfeeea); }
+.wg-act { min-height: 52px; }
+.wg-act:disabled { opacity: .45; }
+.work-game.ripe .wg-act { background: rgba(233,196,106,.5); }
+.work-game.caught .wg-field { animation: note-hide .2s 2; }
+.wg-op .cloth { fill: #2f4a42; stroke: rgba(255,255,255,.18); }
+.wg-op .skin { fill: #d3a98a; }
+.wg-op .wound { fill: none; stroke: #7c2a24; stroke-width: 4; stroke-linecap: round; }
+.wg-op .marks circle { fill: rgba(255,246,223,.35); }
+.wg-op .marks .next { fill: #fff6df; stroke: #7c2a24; }
+.wg-op .drop { cursor: pointer; } .wg-op .hit { fill: transparent; } .wg-op .red { fill: #a3231c; }
+.wg-op .clip { fill: none; stroke: #e8eef0; stroke-width: 3; stroke-linecap: round; }
+.wg-op .stitch { stroke: #1d1a18; stroke-width: 2.6; stroke-linecap: round; }
+.wg-op .needle { pointer-events: none; } .wg-op .needle path { fill: none; stroke: #f4f7f8; stroke-width: 3; stroke-linecap: round; } .wg-op .needle circle { fill: #f4f7f8; }
+.wg-lungs .back { fill: #caa083; stroke: rgba(0,0,0,.35); } .wg-lungs .ribs { fill: none; stroke: rgba(90,50,30,.28); stroke-width: 3; stroke-linecap: round; }
+.wg-lungs .steth { cursor: grab; } .wg-lungs .disc { fill: #cfd6d8; stroke: #4b5557; stroke-width: 2; } .wg-lungs .disc.in { fill: #8f9a9d; } .wg-lungs .wave { fill: none; stroke: #fff1c9; stroke-width: 3; opacity: .15; }
+.wg-lungs .found circle { fill: rgba(163,35,28,.55); stroke: #fff1c9; stroke-width: 2; }
+.wg-bandage .arm { fill: #caa083; } .wg-bandage .spot { fill: #8e2d25; } .wg-bandage .wraps path { fill: #efe8d6; stroke: #b9ae95; }
+.wg-bandage .path { fill: none; stroke: var(--line); stroke-width: 2; stroke-dasharray: 5 7; } .wg-bandage .roll { cursor: grab; } .wg-bandage .roll circle { fill: #f6f0e0; stroke: #a89b7d; stroke-width: 2; }
+.wg-shoot .sand { fill: #6d6243; } .wg-shoot .paper { fill: #efe6cf; } .wg-shoot .ring { fill: none; stroke: #3a3529; stroke-width: 1.5; } .wg-shoot .bull { fill: #26221b; }
+.wg-shoot .wind { fill: #b5452f; stroke: #efe6cf; stroke-width: 1.5; } .wg-shoot .holes circle { fill: #b5452f; stroke: #fff; stroke-width: 1.2; }
+.wg-shoot .aim { pointer-events: none; } .wg-shoot .aim circle, .wg-shoot .aim path { fill: none; stroke: #0d5c4b; stroke-width: 2.5; } .wg-shoot .aim .dot { fill: #c6321f; stroke: none; }
+.wg-paper { width: min(100%, 340px); box-sizing: border-box; padding: 9px 13px; border-radius: 3px; background: #efe6cf; color: #2b2419; font: 500 14px/1.35 var(--sans); box-shadow: 0 3px 10px rgba(0,0,0,.5); transform: rotate(-.6deg); }
+.wg-lines { width: min(100%, 340px); display: grid; gap: 6px; }
+.wg-lines button { min-height: 44px; padding: 7px 13px; border: 1px solid var(--line); border-radius: 12px; background: var(--ink2); color: var(--ink, #dfeeea); font: 500 14px/1.3 var(--sans); text-align: left; cursor: pointer; }
+.wg-lines button:disabled:not(.hit) { opacity: .45; } .wg-lines .hit { background: rgba(233,196,106,.32); border-color: #ffe3a3; }
+.wg-letter, .wg-hands button { background: #efe6cf; border: 0; border-radius: 3px; box-shadow: 0 3px 10px rgba(0,0,0,.45); }
+.wg-letter { width: min(100%, 250px); } .wg-letter svg, .wg-hands svg { display: block; width: 100%; height: auto; overflow: hidden; }
+.wg-hands { width: min(100%, 340px); display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.wg-hands button { min-height: 44px; padding: 0; cursor: pointer; opacity: .94; } .wg-hands button:disabled:not(.hit) { opacity: .4; } .wg-hands .hit { outline: 3px solid #ffe3a3; }
+.wg-hand text { font: 400 25px 'Marck Script', cursive; fill: #1f2a4d; } .wg-hand path { fill: none; stroke: #1f2a4d; stroke-width: 1.6; stroke-linecap: round; }
+.wg-scales .post, .wg-scales .beam path { fill: none; stroke: #c9a55a; stroke-width: 5; stroke-linecap: round; } .wg-scales .beam circle { fill: #ffe3a3; }
+.wg-scales .pan path { fill: none; stroke: rgba(201,165,90,.7); stroke-width: 1.5; } .wg-scales .pan .dish { fill: rgba(201,165,90,.35); }
+.wg-weights { width: min(100%, 340px); display: grid; grid-template-columns: repeat(8, 1fr); gap: 5px; }
+.wg-weights button { min-width: 0; min-height: 44px; padding: 0; border: 1px solid var(--line); border-radius: 9px 9px 4px 4px; background: linear-gradient(#4d5250, #2b302f); color: #f2ead6; font: 700 15px var(--sans); cursor: pointer; }
+.wg-weights [data-side=l] { background: rgba(233,196,106,.55); transform: translateY(-4px); } .wg-weights [data-side=r] { background: rgba(120,180,170,.6); transform: translateY(-4px); }
+.wg-scales.naming .wg-weights button { border-color: #ffe3a3; box-shadow: 0 0 8px rgba(255,227,163,.45); } .wg-weights .miss { opacity: .5; } .wg-weights .hit { background: #b5452f; }
+.wg-point { min-height: 44px; padding: 0 18px; border: 1px solid var(--line); border-radius: 14px; background: none; color: var(--ink, #dfeeea); font: 600 14px var(--sans); cursor: pointer; }
+.wg-lift .ground { stroke: rgba(233,196,106,.4); stroke-width: 3; } .wg-lift .log rect { fill: #7a5836; stroke: #40290f; stroke-width: 2; } .wg-lift .log ellipse { fill: #cda673; stroke: #7a5836; stroke-width: 1.5; } .wg-lift .props rect { fill: #a58350; stroke: #40290f; }
+.wg-lift .goal { fill: rgba(8,22,21,.5); stroke: var(--line); stroke-width: 2; stroke-dasharray: 5 5; } .wg-lift .cue { fill: none; stroke: #ffe3a3; stroke-width: 3; } .wg-lift.over .cue, .wg-lift.over .goal { display: none; }
+.wg-fire .dial { fill: #efe6cf; stroke: #8b6a35; stroke-width: 6; } .wg-fire .scale { fill: none; stroke: #b5452f; stroke-width: 7; opacity: .6; } .wg-fire .ok { fill: none; stroke: #2f8c5b; stroke-width: 9; }
+.wg-fire .hand { stroke: #26221b; stroke-width: 4; stroke-linecap: round; } .wg-fire .pin { fill: #26221b; } .wg-fire .hill { fill: none; stroke: var(--line); stroke-width: 4; } .wg-fire .tun { fill: #0b1110; stroke: var(--line); } .wg-fire .train { fill: #ffe3a3; }
+.wg-fire .wg-act.hot { background: rgba(226,120,50,.65); }
 @media (max-height: 640px) { .breath { gap: 4px; } .breath-pad { width: 112px; height: 112px; } }
+@media (max-height: 720px) { .panel:has(.work-game) { max-height: calc(100% - 96px - var(--safe-top, 0px)); } }
+@media (max-height: 480px) { .panel:has(.work-game) .text { display: none; } .work-game .wg-field { width: auto; max-width: 100%; height: 118px; } .wg-letter { width: 180px; } .work-game .breath-tip { min-height: 0; max-width: 100%; } }
+@media (max-height: 640px) { .wg-field { width: min(100%, 270px); } .wg-act { min-height: 46px; } .work-game .breath-tip { min-height: 1.9em; font-size: 13px; } .wg-paper, .wg-lines button { font-size: 13px; } }
