@@ -91,7 +91,7 @@
     {
       "id": "a2_law_02",
       "bg": "backgrounds/rented_room_1936.webp",
-      "ambient": "audio/ambient_city.mp3",
+      "ambient": "audio/ambient_home.mp3",
       "text": "Зима 1935-го. Ти наймаєш куток у вдови на Личакові: ліжко за шафою, вікно на подвір'я, де до ночі рубають дрова. Батько присилає двадцять злотих на місяць і в кожному листі пише «не голодуй», ніби від того стане ситніше.\nНа дошці в деканаті три папірці про роботу.",
       "choices": [
         {
@@ -647,7 +647,7 @@
           "result": [
             {
               "text": "Ти пишеш до ранку, з параграфами, з посиланнями на конституцію. Батько читає, водячи пальцем, і ставить свій підпис великими літерами, як на заяві про пенсію.\n— Хай знають, — каже він. — Що й ми вміємо по-писаному.",
-              "character": "characters/father_switchman.webp"
+              "character": "characters/father_home_1937.webp"
             }
           ]
         },
@@ -677,7 +677,7 @@
           "result": [
             {
               "text": "Батько довго мовчить.\n— Моє, — погоджується він. — Але ж я тебе питав.\nЛист він складає вчетверо й ховає за ікону. Так і не відповідає.",
-              "character": "characters/father_switchman.webp"
+              "character": "characters/father_home_1937.webp"
             }
           ],
           "setFlags": [
@@ -685,7 +685,7 @@
           ]
         }
       ],
-      "character": "characters/father_switchman.webp",
+      "character": "characters/father_home_1937.webp",
       "date": "Листопад 1937",
       "music": "tension"
     },
@@ -1067,7 +1067,8 @@
               "text": "Ти наздоганяєш його біля воріт. Петрусь обертається, і ти бачиш, що він не злий, а просто старший, ніж був зранку.\n— Не треба, — каже він. — Ти своє зробив. Я своє запам'ятаю.",
               "character": "characters/petro.webp",
               "ambient": "audio/ambient_city.mp3",
-              "music": "sad"
+              "music": "sad",
+              "bg": "backgrounds/ln_court_yard_1936.webp"
             }
           ]
         },
@@ -1083,7 +1084,8 @@
               "text": "Ти лишаєшся на сходах. Петрусь іде, не обертаючись, і його нова кепка зникає в натовпі. Ти ще довго не можеш знайти своєї рукавиці, хоч вона в кишені.",
               "character": null,
               "ambient": "audio/ambient_city.mp3",
-              "music": "sad"
+              "music": "sad",
+              "bg": "backgrounds/ln_court_yard_1936.webp"
             }
           ]
         }
@@ -1106,7 +1108,9 @@
           "result": [
             {
               "text": "Мати Гуменюків цілує тобі руку на сходах суду, і ти не встигаєш її висмикнути. Михась стоїть поруч і дивиться в землю. На нього тепер є папір, і він це знає.",
-              "character": null
+              "character": null,
+              "ambient": "audio/ambient_city.mp3",
+              "bg": "backgrounds/ln_court_yard_1936.webp"
             }
           ]
         }
@@ -1139,7 +1143,7 @@
             {
               "text": "На Високому Замку вітер і видно весь Львів, аж до Личакова. Ліна стоїть на краю кургану й каже, що звідси місто схоже на карту. Ти не дивишся на місто.",
               "bg": "backgrounds/high_castle_summer_1939.webp",
-              "character": "characters/lina.webp",
+              "character": "characters/lina_summer_1937.webp",
               "ambient": "audio/ambient_wind.mp3",
               "music": "calm"
             }
@@ -1179,7 +1183,7 @@
             {
               "text": "Батько кашляє ночами й удає, що то від тютюну. Удень він показує тобі станційну книгу: рівні стовпчики, виведені лівою рукою, ніби йому двадцять і він щойно навчився писати. Мама мовчки ставить на стіл твій улюблений пиріг.",
               "bg": "backgrounds/home_kitchen_1926.webp",
-              "character": "characters/father_switchman.webp",
+              "character": "characters/father_home_1937.webp",
               "sfx": "cough",
               "ambient": "audio/ambient_home.mp3"
             }
@@ -2060,7 +2064,7 @@
           "result": [
             {
               "text": "Ліна стоїть біля вікна, у позиченій сукні, сама. Побачивши тебе, вона випростовується, ніби на фотографії.\n— Я думала, ти не прийдеш, — каже вона. — Я вже йти збиралась.",
-              "character": "characters/lina.webp"
+              "character": "characters/lina_ball_1938.webp"
             }
           ]
         }
@@ -2217,7 +2221,8 @@
             {
               "text": "Островський дає тобі ключ від лабораторії й каже лише одне:\n— Пробірки миють до скрипу. До скрипу, Мельничук. Я перевірятиму.\nВін перевіряє. Скрипить.",
               "bg": "backgrounds/physiology_lab_1935.webp",
-              "character": "characters/prof_ostrowski.webp"
+              "character": "characters/prof_ostrowski.webp",
+              "ambient": "audio/ambient_lecture_hall.mp3"
             }
           ]
         }
@@ -2915,8 +2920,8 @@
     },
     {
       "id": "a2_med_08b",
-      "bg": "backgrounds/hospital_ward_1936.webp",
-      "ambient": "audio/ambient_hospital.mp3",
+      "bg": "backgrounds/professor_office_1937.webp",
+      "ambient": "audio/ambient_office.mp3",
       "speaker": "Островський",
       "text": "Нічний сторож бачить світло в операційній. Уранці професор Островський кличе тебе до себе й довго мовчить.\n— Я нічого не бачив, — каже він нарешті. — Але поліція питала мене про хлопця з простреленою рукою. І я сказав, що мої асистенти вночі сплять. Не змушуйте мене казати це вдруге.",
       "choices": [
@@ -2934,12 +2939,14 @@
             }
           ]
         }
-      ]
+      ],
+      "character": "characters/prof_ostrowski.webp",
+      "music": "tension"
     },
     {
       "id": "a2_med_09",
       "bg": "backgrounds/lviv_cafe_1936.webp",
-      "ambient": "audio/ambient_city.mp3",
+      "ambient": "audio/ambient_tavern.mp3",
       "text": "Ліна знаходить тебе в кав'ярні біля Опери. У руці в неї два квитки на «Галку». Каже, подруга захворіла.",
       "choices": [
         {
@@ -2960,7 +2967,8 @@
             {
               "text": "Після опери ви йдете пішки через весь Львів, і Ліна наспівує арію Галки, фальшиво й щасливо. Біля її дверей вона довго шукає ключ, хоч ключ у неї в руці.",
               "bg": "backgrounds/lviv_night_rain_1937.webp",
-              "character": "characters/lina.webp"
+              "character": "characters/lina_summer_1937.webp",
+              "ambient": "audio/ambient_rain.mp3"
             }
           ]
         },
@@ -2981,7 +2989,7 @@
           "result": [
             {
               "text": "Ти кажеш. Ліна слухає, а тоді сміється й плаче водночас і дає тобі ляпаса, легенького.\n— Дурень. Шість років. Шість років ти мовчав.",
-              "character": "characters/lina.webp"
+              "character": "characters/lina_summer_1937.webp"
             }
           ]
         },
@@ -3003,7 +3011,8 @@
             {
               "text": "Ліна стоїть біля Опери з двома квитками й чекає до третього дзвінка. Тоді віддає один квиток старенькій, що просила біля входу. Ти в цей час уже в потязі на Перевал.",
               "bg": "backgrounds/lviv_night_rain_1937.webp",
-              "character": "characters/lina.webp"
+              "character": "characters/lina_summer_1937.webp",
+              "ambient": "audio/ambient_rain.mp3"
             }
           ],
           "hideLocked": true
@@ -3018,7 +3027,8 @@
             {
               "text": "Ти спиш до обіду, і тобі нічого не сниться. Прокидаєшся від того, що на вулиці кричать хлопчаки з газетами. Щось про Гданськ.",
               "bg": "backgrounds/rented_room_1936.webp",
-              "character": null
+              "character": null,
+              "ambient": "audio/ambient_home.mp3"
             }
           ]
         }
@@ -3042,7 +3052,7 @@
           }
         }
       ],
-      "textCharacter": "characters/lina.webp"
+      "textCharacter": "characters/lina_summer_1937.webp"
     },
     {
       "id": "a2_med_10",
@@ -3080,7 +3090,7 @@
           "result": [
             {
               "text": "— Позаду теж стріляють, — кажеш ти.\nЛіна мовчить. Тоді поправляє тобі комір, як мама.\n— То стій так, щоб у тебе не влучили. Ти ж розумний.",
-              "character": "characters/lina.webp"
+              "character": "characters/lina_summer_1937.webp"
             },
             {
               "text": "У вагоні ти розгортаєш записку. «Стій позаду. Я чекатиму». І нижче, дрібно: «Дурень».",
@@ -3109,7 +3119,7 @@
           "result": [
             {
               "text": "Ти цілуєш її при всіх, при жандармах, матерях, резервістах. Хтось свистить, хтось плескає. Ліна червоніє й не відпускає тебе, доки не свистить паровоз.",
-              "character": "characters/lina.webp",
+              "character": "characters/lina_summer_1937.webp",
               "sfx": "applause"
             },
             {
@@ -3122,7 +3132,7 @@
           ]
         }
       ],
-      "character": "characters/lina.webp",
+      "character": "characters/lina_summer_1937.webp",
       "date": "Серпень 1939",
       "sfx": "whistle",
       "pages": [
@@ -3240,7 +3250,8 @@
           ]
         }
       ],
-      "character": "characters/prof_kornacki.webp"
+      "character": "characters/prof_kornacki.webp",
+      "textCharacter": "characters/marian.webp"
     },
     {
       "id": "a2_mst_01b",
@@ -3574,7 +3585,7 @@
           ]
         }
       ],
-      "textBg": "backgrounds/lviv_cafe_1936.webp"
+      "textBg": "backgrounds/scotch_cafe_1939.webp"
     },
     {
       "id": "a2_mst_05",
@@ -3859,7 +3870,8 @@
             ]
           },
           "bg": "backgrounds/typhus_village_1940.webp",
-          "character": null
+          "character": null,
+          "ambient": "audio/ambient_home.mp3"
         },
         {
           "text": "Приходить лист із того села, де ви позаторік були з експедицією: великі літери, помилки, «пане ксьондзе, я вже здорова». Юрко читає й мовчки підсуває тобі свою порцію.",
@@ -4017,7 +4029,9 @@
           "text": "— Bardzo dobry, — каже голова комісії і вперше за весь іспит знімає окуляри. Відмінно, усі п'ять.",
           "requires": {
             "score": 5
-          }
+          },
+          "bg": "backgrounds/exam_hall_med_1936.webp",
+          "ambient": "audio/ambient_lecture_hall.mp3"
         }
       ],
       "text": "Перший ригорозум складено. Увечері в бурсі Казьо підкидає твою шапку до стелі, а Юрко потискає руку так, ніби ти вернувся з війни.",
@@ -4334,7 +4348,9 @@
           "text": "— Bardzo dobry, — каже голова комісії і вперше за весь іспит знімає окуляри. Відмінно, усі п'ять.",
           "requires": {
             "score": 5
-          }
+          },
+          "bg": "backgrounds/exam_hall_med_1936.webp",
+          "ambient": "audio/ambient_lecture_hall.mp3"
         },
         {
           "text": "Мар'ян теж виходить із заліковою в руці й не знає, що з нею робити.\n— Склав, — каже він здивовано. — Андрію, я ж склав.",
@@ -4642,7 +4658,9 @@
           "text": "— Bardzo dobry, — каже голова комісії і вперше за весь іспит знімає окуляри. Відмінно, усі п'ять.",
           "requires": {
             "score": 5
-          }
+          },
+          "bg": "backgrounds/exam_hall_med_1936.webp",
+          "ambient": "audio/ambient_lecture_hall.mp3"
         }
       ],
       "text": "Третій ригорозум складено. У бурсі Казьо сідає на ліжко й уперше за чотири роки не знає, що заспівати.\n— Пане докторе, — каже тобі Юрко й червоніє.",
@@ -4853,7 +4871,8 @@
               "text": "Юрко ставить валізу у вагон і тисне тобі руку, довго, як селяни на торгу.\n— Ти був би добрим лікарем, — каже він. — Може, ще й будеш.\nПотяг рушає. Львів відпливає за вікном.",
               "bg": "backgrounds/lviv_station_1939.webp",
               "character": "characters/yurko.webp",
-              "sfx": "whistle"
+              "sfx": "whistle",
+              "ambient": "audio/ambient_station_1928.mp3"
             },
             {
               "text": "Літо минає так, як воно минає в Перевалі для тих, кого не взяли ні в пани, ні в солдати: сіно, дрова, мішки на станції. Мама перестає питати про Львів. Ти теж.",
@@ -4886,7 +4905,8 @@
               "text": "Юрко ставить валізу у вагон і тисне тобі руку, довго, як селяни на торгу.\n— Ти був би добрим лікарем, — каже він. — Може, ще й будеш.\nПотяг рушає. Львів відпливає за вікном.",
               "bg": "backgrounds/lviv_station_1939.webp",
               "character": "characters/yurko.webp",
-              "sfx": "whistle"
+              "sfx": "whistle",
+              "ambient": "audio/ambient_station_1928.mp3"
             }
           ]
         },
@@ -4909,7 +4929,8 @@
               "text": "Юрко ставить валізу у вагон і тисне тобі руку, довго, як селяни на торгу.\n— Ти був би добрим лікарем, — каже він. — Може, ще й будеш.\nПотяг рушає. Львів відпливає за вікном.",
               "bg": "backgrounds/lviv_station_1939.webp",
               "character": "characters/yurko.webp",
-              "sfx": "whistle"
+              "sfx": "whistle",
+              "ambient": "audio/ambient_station_1928.mp3"
             },
             {
               "text": "Літо й осінь минають так, як вони минають у Перевалі для тих, кого не взяли ні в пани, ні в солдати: сіно, чужа картопля, тартак. Мама перестає питати про Львів. Ти теж.",
@@ -5013,7 +5034,7 @@
     {
       "id": "a2_mil_02",
       "bg": "backgrounds/winter_forest_march_1935.webp",
-      "ambient": "audio/ambient_forest.mp3",
+      "ambient": "audio/ambient_winter_night.mp3",
       "text": "Лютий 1935-го. Нічний марш, тридцять кілометрів, мороз такий, що гвинтівка липне до рукавиці. Віткові Зарембі, який далі за краківські бульвари пішки зроду не ходив, на двадцятому кілометрі підкошуються ноги. Він сідає в сніг і сміється, а це найгірше.\nХто відстав, того відраховують.",
       "choices": [
         {
@@ -5099,7 +5120,7 @@
     },
     {
       "id": "a2_mil_03",
-      "bg": "backgrounds/military_school_1934.webp",
+      "bg": "backgrounds/school_office_1935.webp",
       "ambient": "audio/ambient_office.mp3",
       "speaker": "Ад'ютант",
       "text": "Осінь 1935-го. Тебе кличе ад'ютант коменданта. Привітний, пропонує цигарку.\n— Ви добрий курсант, Мельничук. Але в анкеті пишете «українець» і «греко-католик». Це вам заважатиме. Напишіть «поляк русинського походження». Римо-католицький обряд, нове прізвище, Мельницький. Дрібниця, а двері відчиняються.",
@@ -5146,7 +5167,7 @@
           "result": [
             {
               "text": "Офіцер усміхається поблажливо.\n— Батьки завжди переживають. Пишіть додому, порадьтеся. Я нікуди не поспішаю.\nТи пишеш. Батько відповідає одним рядком: «Мельничуки ми».",
-              "character": "characters/father_switchman.webp"
+              "character": null
             }
           ]
         }
@@ -5184,7 +5205,6 @@
           "ret": true
         }
       ],
-      "fx": "leaves",
       "music": "tension"
     },
     {
@@ -5375,7 +5395,7 @@
             {
               "text": "Ти пишеш при лампі, тричі починаєш і тричі рвеш. Наприкінці виходить коротко: «Мене випустили. Я підпоручник. Ти як?» Ліна відповідає через тиждень, на чотирьох сторінках.",
               "bg": "backgrounds/home_room_1930.webp",
-              "character": "characters/lina.webp",
+              "character": "characters/lina_summer_1937.webp",
               "ambient": "audio/ambient_home.mp3"
             }
           ]
@@ -5389,7 +5409,7 @@
           "result": [
             {
               "text": "Батько курить, ти мовчиш. Повз проходить товарний, і батько машинально рахує вагони.\n— Двадцять сім, — каже він. — А ти в мене один.",
-              "character": "characters/father_switchman.webp"
+              "character": "characters/father_home_1937.webp"
             }
           ]
         },
@@ -5403,7 +5423,7 @@
             {
               "text": "Корчма замовкає, коли ти заходиш. Петрусь присвистує, хтось підносить чарку. Через годину ти розумієш, що п'єш сам, а всі дивляться на тебе, як на постерункового.",
               "bg": "backgrounds/tavern_1935.webp",
-              "character": "characters/petro.webp",
+              "character": "characters/petro_summer_1937.webp",
               "ambient": "audio/ambient_tavern.mp3"
             }
           ]
@@ -5479,7 +5499,7 @@
     },
     {
       "id": "a2_mil_06",
-      "bg": "backgrounds/military_school_1934.webp",
+      "bg": "backgrounds/school_office_1935.webp",
       "ambient": "audio/ambient_office.mp3",
       "text": "Жовтень 1937-го. Молодому підпоручникові в полку пропонують три дороги. Командир полку бачить у тобі штабного офіцера: «Голова у вас для карт, а не для багнета». Капітан Сокіл з першої роти хоче тебе командиром штурмового взводу: «Мені потрібні такі, що йдуть першими».\nІ ще є третій, у цивільному, який заходить без стуку. Він із «Двійки», військової контррозвідки. «Ви знаєте мову й людей. Нам треба знати, про що говорять русини в полку. Вам — кар'єра».",
       "choices": [
@@ -5583,7 +5603,7 @@
           "result": [
             {
               "text": "Бжоза зустрічає тебе біля гаража, витираючи руки клоччям.\n— Я казав, що ти повернешся. Танкетки не люблять дурнів і поспіху. Ти не дурень?",
-              "bg": "backgrounds/tankette_winter_1936.webp",
+              "bg": "backgrounds/tankette_garage_1936.webp",
               "character": "characters/tank_brzoza.webp",
               "ambient": "audio/ambient_depot.mp3",
               "music": "calm"
@@ -5627,7 +5647,6 @@
         }
       ],
       "date": "Жовтень 1937",
-      "fx": "leaves",
       "music": "tension",
       "pages": [
         {
@@ -5645,7 +5664,7 @@
     },
     {
       "id": "a2_mil_07",
-      "bg": "backgrounds/pereval_winter_night.webp",
+      "bg": "backgrounds/wp_border_post_1931.webp",
       "ambient": "audio/ambient_winter_night.mp3",
       "text": "Березень 1939-го. Угорці взяли Карпатську Україну за три дні. Через перевал на польський бік ідуть хлопці з Карпатської Січі: голодні, без набоїв, у постолах. Ваш батальйон стоїть на кордоні.\nНаказ прийшов уночі: затриманих передати угорській стороні. Що угорці з ними роблять, знають усі. Сорок хлопців сидять у сараї біля застави й чекають. Перше, що ти робиш, — шукаєш серед них Стефка. Його нема.",
       "choices": [
@@ -5674,7 +5693,7 @@
           "result": [
             {
               "text": "Ніч безмісячна, і ти ведеш їх гуськом, тримаючи кожного за плече попереднього. На хребті показуєш стежку вниз. Останній, хлопчина з перев'язаною головою, цілує тобі руку й зникає.",
-              "bg": "backgrounds/retreat_pass_1939.webp",
+              "bg": "backgrounds/ra_night_forest_1940.webp",
               "character": null
             }
           ],
@@ -6162,7 +6181,7 @@
           "result": [
             {
               "text": "Батько стоїть на пероні з прапорцем, як на параді. Коли твій вагон проходить повз, він піднімає прапорець вище, ніж велить інструкція. Ти махаєш, доки станція не зникне за поворотом.",
-              "character": "characters/father_switchman.webp",
+              "character": "characters/father_home_1937.webp",
               "sfx": "whistle"
             }
           ]
@@ -6187,7 +6206,7 @@
       "pages": [
         {
           "text": "Кінець серпня 1939-го. Полк вантажать в ешелони на станції Перевал, твоїй станції. Батько виходить з контори з прапорцем, хоч це давно не його робота, і сам дає відправлення вашому потягові.",
-          "character": "characters/father_switchman.webp"
+          "character": "characters/father_home_1937.webp"
         },
         {
           "text": "На пероні незнайома жінка суне тобі в руку вузлик із сухарями.\n— Від одного з тих, з сараю, — каже вона. — Він дійшов.",
@@ -6635,12 +6654,14 @@
         {
           "text": "— Азимут — кут від напрямку на північ до напрямку на ціль, рахуємо за годинниковою стрілкою. Компас, мапа, азимут — і ви вийдете вночі куди треба. Без них ви вийдете до ворога на сніданок.\nПотім про марш: піхота йде чотири кілометри на годину, і щогодини десять хвилин привалу. Не більше, бо застигнуть ноги. Не менше, бо не дійдете. Вітек записує «на годину — 4 км» і малює поруч черевик.",
           "bg": "backgrounds/winter_forest_march_1935.webp",
-          "character": null
+          "character": null,
+          "ambient": "audio/ambient_winter_night.mp3"
         },
         {
           "text": "— І останнє, — майор кладе крейду. — Бойовий наказ завжди починається з противника: що ми про нього знаємо. Потім свої сусіди, потім завдання. Хто починає наказ зі слова «я», той не офіцер, а поет.",
           "bg": "backgrounds/tactics_classroom_1935.webp",
-          "character": "characters/major_strzelecki.webp"
+          "character": "characters/major_strzelecki.webp",
+          "ambient": "audio/ambient_lecture_hall.mp3"
         }
       ],
       "text": "Наприкінці майор кладе на кожен стіл мапу й компас.\n— Завдання на ніч. Вийти з казарми, знайти в лісі за три кілометри старий дуб із червоною позначкою і повернутися до четвертої ранку. Парами. Хто заблукає, того шукатимемо з собаками і сміятимемося до випуску.",
@@ -6696,7 +6717,7 @@
     {
       "id": "a2_cad_04b",
       "bg": "backgrounds/winter_forest_march_1935.webp",
-      "ambient": "audio/ambient_forest.mp3",
+      "ambient": "audio/ambient_winter_night.mp3",
       "character": "characters/oles.webp",
       "text": "Дуб із червоною позначкою знаходиться о другій ночі, точно там, де мав бути. Олесь, що йшов із тобою в парі, сідає під ним на сніг і тихо сміється:\n— Знаєш, я думав, що ніколи не знайду жодного дуба в лісі, де всі дерева польські.\nДо казарми ви вертаєтеся першими. Стшелецький нічого не каже, тільки ставить у журналі крапку біля ваших прізвищ.",
       "choices": [
@@ -6714,7 +6735,7 @@
     {
       "id": "a2_cad_04c",
       "bg": "backgrounds/winter_forest_march_1935.webp",
-      "ambient": "audio/ambient_forest.mp3",
+      "ambient": "audio/ambient_winter_night.mp3",
       "text": "О четвертій ранку ти виходиш не до дуба, а до чужого хутора, де на тебе гавкає пес і виходить дід із сокирою. Дід, на щастя, теж колись служив, у цісарському війську, і показує дорогу. На плацу тебе вже чекає вся рота і майор з годинником у руці.\n— Мельничук. Компас у вас, бачу, політичний: тягне не туди, — каже він. Рота регоче.",
       "choices": [
         {
@@ -6730,7 +6751,9 @@
           "result": [
             {
               "text": "Ти сидиш над мапою до півночі, водиш пальцем по горизонталях, поки потоки й стежки не починають снитися. Наступної ночі ти знаходиш дуб за сорок хвилин.",
-              "character": null
+              "character": null,
+              "bg": "backgrounds/cadet_barracks_1934.webp",
+              "ambient": "audio/ambient_barracks.mp3"
             }
           ]
         },
@@ -6747,7 +6770,9 @@
             {
               "text": "— Пане майоре, компас у мене польський, тільки я з гір. Ми з ним ще домовляємося.\nРота регоче ще гучніше, і майор навіть усміхається.",
               "character": "characters/major_strzelecki.webp",
-              "sfx": "laugh"
+              "sfx": "laugh",
+              "bg": "backgrounds/military_school_1934.webp",
+              "ambient": "audio/ambient_barracks.mp3"
             }
           ]
         }
@@ -6818,7 +6843,7 @@
           "result": [
             {
               "text": "Стефко зиркає на тебе, тоді випрямляється й мовчить до кінця церемонії. Увечері він сідає їсти на інший кінець столу.",
-              "character": "characters/stefko.webp"
+              "character": "characters/stefko_cadet_1935.webp"
             }
           ],
           "requires": {
@@ -6841,7 +6866,7 @@
           "result": [
             {
               "text": "Стефко киває, і ви стоїте поруч, як стояли б двоє чужих. Траурний марш пливе над плацом.",
-              "character": "characters/stefko.webp"
+              "character": "characters/stefko_cadet_1935.webp"
             }
           ],
           "requires": {
@@ -6930,7 +6955,7 @@
       "pages": [
         {
           "text": "Другий рік починається з того, що майор Стшелецький вішає на дошку велику таблицю з ромбами, квадратами й маленькими гарматками. Роди зброї.",
-          "bg": "backgrounds/exam_map_table_1935.webp"
+          "bg": "backgrounds/tactics_classroom_1935.webp"
         },
         {
           "text": "— Піхота — королева поля, панове, і тому її б'ють першою, — майор стукає по квадратах. — Але війна тепер інша, ніж у двадцятому. Гармати б'ють за десять кілометрів. Танки йдуть, де піхота лягає. Літаки бачать усе. Цього року кожен із вас спробує все: гармату, танкетку, штурмову смугу. А найкращих повеземо до Дембліна, до орлят. Подивитися, хто з вас народився з крилами, а хто тільки з вухами.",
@@ -6990,8 +7015,7 @@
           "character": "characters/captain_wierzbicki.webp"
         },
         {
-          "text": "Ти рахуєш поправки на вітер, на вологість, на температуру пороху. Пальці мерзнуть, олівець ламається, а Вєжбицький стоїть над душею з секундоміром.",
-          "bg": "backgrounds/exam_map_table_1935.webp"
+          "text": "Ти рахуєш поправки на вітер, на вологість, на температуру пороху. Пальці мерзнуть, олівець ламається, а Вєжбицький стоїть над душею з секундоміром."
         }
       ],
       "text": "— Курсант Мельничук, навідник. Ціль — старий віз на краю поля, дальність дві тисячі чотириста. Три постріли. Вогонь!",
@@ -7090,7 +7114,7 @@
       "id": "a2_cad_08",
       "date": "Лютий 1936",
       "bg": "backgrounds/tankette_winter_1936.webp",
-      "ambient": "audio/ambient_forest.mp3",
+      "ambient": "audio/ambient_winter_night.mp3",
       "character": "characters/tank_brzoza.webp",
       "pages": [
         {
@@ -7616,7 +7640,7 @@
               },
               "bg": "backgrounds/forest_dark_1940.webp",
               "character": null,
-              "ambient": "audio/ambient_forest.mp3"
+              "ambient": "audio/ambient_night.mp3"
             }
           ]
         },
@@ -7646,7 +7670,7 @@
               },
               "bg": "backgrounds/forest_dark_1940.webp",
               "character": null,
-              "ambient": "audio/ambient_forest.mp3"
+              "ambient": "audio/ambient_night.mp3"
             },
             {
               "text": "Тебе відряджають до Модліна на два місяці. Бжоза зустрічає тебе, як сина: танкетка, яку ти колись вивів із просіки, тепер твоя. Ви ганяєте колоною по розмоклих дорогах, вчитеся тримати зв'язок прапорцями, бо радіо в танкетці нема, і ночуєте в ангарах на брезенті.",
@@ -7655,7 +7679,7 @@
                   "spec_tank"
                 ]
               },
-              "bg": "backgrounds/tankette_winter_1936.webp",
+              "bg": "backgrounds/tankette_garage_1936.webp",
               "character": "characters/tank_brzoza.webp",
               "ambient": "audio/ambient_depot.mp3"
             }
@@ -7693,7 +7717,8 @@
       "textCharacter": "characters/major_strzelecki.webp",
       "fx": "leaves",
       "textAmbient": "audio/ambient_office.mp3",
-      "textMusic": "calm"
+      "textMusic": "calm",
+      "textBg": "backgrounds/school_office_1935.webp"
     },
     {
       "id": "a2_cad_12",
@@ -7838,7 +7863,7 @@
     {
       "id": "a2_cad_13b",
       "bg": "backgrounds/manoeuvres_1937.webp",
-      "ambient": null,
+      "ambient": "audio/ambient_fire.mp3",
       "character": "characters/major_strzelecki.webp",
       "speaker": "Майор Стшелецький",
       "text": "Увечері майор Стшелецький знаходить тебе біля польової кухні.\n— Є дві війни, Мельничук: на папері й справжня. На папері ви вже знаєте, що робити. А в справжній ніхто не знає. Там ви будете один. Як сьогодні. — Він дивиться, як ти тримаєш кружку обома руками, бо вони трусяться. — Добре, що трусяться. Значить, ви ще не пам'ятник.",
@@ -7946,7 +7971,9 @@
           "requires": {
             "score": 5
           },
-          "character": null
+          "character": null,
+          "bg": "backgrounds/exam_hall_mil_1935.webp",
+          "ambient": "audio/ambient_lecture_hall.mp3"
         }
       ],
       "text": "Іспит за перший рік складено. Увечері в казармі Вітек обіймає тебе так, що тріщать ґудзики, а Олесь просто тисне руку й довго не відпускає.",
@@ -8235,7 +8262,9 @@
           "requires": {
             "score": 5
           },
-          "character": null
+          "character": null,
+          "bg": "backgrounds/exam_hall_mil_1935.webp",
+          "ambient": "audio/ambient_lecture_hall.mp3"
         }
       ],
       "text": "Іспит за другий рік складено. Вітек дістає з-під матраца пляшку, яку беріг від Ґуркевича з самого Великодня. Олесь п'є ковток, кривиться й каже: «Ще рік».",
@@ -8509,7 +8538,9 @@
           "requires": {
             "score": 5
           },
-          "character": null
+          "character": null,
+          "bg": "backgrounds/exam_hall_mil_1935.webp",
+          "ambient": "audio/ambient_lecture_hall.mp3"
         }
       ],
       "text": "Випускний іспит складено. Вітек мовчки простягає тобі ремінь, новий, офіцерський: купив ще в травні. «Я б його викинув, якби ти не склав, — каже він. — У річку». Олесь сміється вголос, уперше за три роки.",
@@ -8813,7 +8844,8 @@
           ]
         }
       ],
-      "music": "sad"
+      "music": "sad",
+      "fx": "rain"
     },
     {
       "id": "a2_home_01",
@@ -9136,7 +9168,7 @@
           "result": [
             {
               "text": "— А, — каже Ліна. — Ну, добре.\nВона усміхається так ввічливо, ніби ви щойно познайомилися. На розі вона прощається й іде додому сама, і ти дивишся, як віддаляється її коротка стрижка.",
-              "character": "characters/lina.webp"
+              "character": "characters/lina_summer_1937.webp"
             }
           ]
         },
@@ -9153,7 +9185,7 @@
             {
               "text": "Ліна довго дивиться на тебе, і в неї дрібно тремтить куточок рота.\n— Я тобі скажу, — каже вона. — Тільки не сьогодні. Сьогодні проводи мене. По шпалах, як ходили малими.",
               "bg": "backgrounds/rail_walk_1926.webp",
-              "character": "characters/lina.webp"
+              "character": "characters/lina_summer_1937.webp"
             }
           ]
         },
@@ -9166,13 +9198,13 @@
           "result": [
             {
               "text": "Ти розповідаєш, як старий Гольдман сварився з поштарем за журнал. Ліна сміється, але раз у раз дивиться на тебе так, ніби чекає, коли ти скажеш щось справжнє. Не дочікується.",
-              "character": "characters/lina.webp"
+              "character": "characters/lina_summer_1937.webp"
             }
           ]
         }
       ],
       "ambient": "audio/ambient_station_1928.mp3",
-      "character": "characters/lina.webp",
+      "character": "characters/lina_summer_1937.webp",
       "date": "Літо 1936"
     },
     {
@@ -9359,9 +9391,9 @@
           "result": [
             {
               "text": "У перший день тобі відмовляють у шести хатах. У сьомій дають рубати дрова за обід. Господиня ставить миску на сходах, як ставлять наймитам. Ти їси й дивишся на гори.",
-              "bg": "backgrounds/station_pereval_1928.webp",
+              "bg": "backgrounds/home_hut_wood_yard_1937.webp",
               "character": null,
-              "ambient": "audio/ambient_station_1928.mp3"
+              "ambient": "audio/ambient_village.mp3"
             }
           ]
         }
@@ -9500,8 +9532,8 @@
     },
     {
       "id": "a2_home_08c",
-      "bg": "backgrounds/station_pereval_1928.webp",
-      "ambient": "audio/ambient_station_1928.mp3",
+      "bg": "backgrounds/home_hut_wood_yard_1937.webp",
+      "ambient": "audio/ambient_village.mp3",
       "text": "Ти рубаєш дрова за обід, розвантажуєш вугілля, пасеш чужих корів. Платять по кілька грошів. Хлопці, з якими сидів у корчмі, тепер переходять на другий бік вулиці — їм самим соромно.\nГроші невеликі, зате ніхто не питає, звідки вони.",
       "choices": [
         {
@@ -9648,7 +9680,6 @@
           "ret": true
         }
       ],
-      "fx": "snow",
       "pages": [
         {
           "text": "Роками Стефко обходив вашу хату. А тепер сам стукає в двері, ніби нічого не було. Мабуть, тому, що більше нема до кого.",
@@ -10085,7 +10116,7 @@
       "bg": "backgrounds/logging_winter_1936.webp",
       "character": "characters/dmytro.webp",
       "speaker": "Вуйко Дмитро",
-      "ambient": "audio/ambient_forest.mp3",
+      "ambient": "audio/ambient_winter_night.mp3",
       "pages": [
         {
           "text": "Зимівля: колиба на двадцять чоловік під самим хребтом, ватра посередині, дим іде в діру в даху, а хто спить далі від ватри, вранці не відчуває ніг. Сніг по пояс. Смереки валять до обіду, а після обіду волочать униз по ризі, крижаному жолобі з колод, політому водою, щоб ковзало.",
@@ -10177,7 +10208,8 @@
             ]
           },
           "bg": "backgrounds/logging_winter_1936.webp",
-          "character": "characters/yaryna.webp"
+          "character": "characters/yaryna.webp",
+          "ambient": "audio/ambient_winter_night.mp3"
         }
       ],
       "text": "Потім колядують, по-гуцульськи, протяжно, з викриками, аж сніг з даху сиплеться. Вуйко Дмитро виходить надвір, довго дивиться на зорі.\n— Як рушить вода, поженемо ліс дарабами до Черемошу, — каже він, не обертаючись. — Хто не боїться, за місяць зробить, що інший за рік. Хто боїться, нехай іде додому до мами. Сорому в тім нема.",
@@ -10217,7 +10249,8 @@
         }
       ],
       "textBg": "backgrounds/koliba_christmas_1937.webp",
-      "textSfx": "carol"
+      "textSfx": "carol",
+      "textAmbient": "audio/ambient_fire.mp3"
     },
     {
       "id": "a2_hraft_01",
@@ -10879,8 +10912,9 @@
               "agent_checked"
             ]
           },
-          "bg": "backgrounds/station_dawn_1926.webp",
-          "ambient": "audio/ambient_station_1928.mp3"
+          "bg": "backgrounds/fp_station_dawn_1939.webp",
+          "ambient": "audio/ambient_station_1928.mp3",
+          "fx": "snow"
         }
       ],
       "text": "Петрусь сидить на колоді біля станції, без шапки, хоч мороз такий, що тріщать телеграфні дроти.\n— Пшениця до неба, — каже він і сміється. — От дурень. От який же я дурень, Андрію.",
@@ -10907,7 +10941,8 @@
               "text": "Гудзь віддає гроші сам, тремтячими руками, коли бачить, що на пероні стоїте вже вчотирьох. Ти несеш їх по хатах. Одна баба не вірить і перераховує тричі, а тоді цілує тобі руку, і ти не встигаєш її висмикнути.",
               "character": "characters/agent_hudz.webp",
               "ambient": "audio/ambient_station_1928.mp3",
-              "bg": "backgrounds/station_dawn_1926.webp"
+              "bg": "backgrounds/fp_station_dawn_1939.webp",
+              "fx": "snow"
             }
           ]
         },
@@ -11059,7 +11094,7 @@
                   "mail_father"
                 ]
               },
-              "character": "characters/father_switchman.webp"
+              "character": "characters/father_home_1937.webp"
             }
           ]
         },
@@ -11236,7 +11271,7 @@
           "result": [
             {
               "text": "— Дякую, тату.\nБатько, здається, не розчув. Тоді обертається, кладе тобі на плече свою покалічену руку й тримає так довго, що тобі стає ніяково. І тобі, і йому.",
-              "character": "characters/father_switchman.webp",
+              "character": "characters/father_home_1937.webp",
               "bg": "backgrounds/home_kitchen_winter.webp"
             }
           ]
@@ -11259,13 +11294,12 @@
               "text": "Весна приходить, як щороку. Сніг на серпантині сходить, і вздовж колії ростуть кульбаби. Ти ходиш повз них щодня.",
               "character": null,
               "ambient": "audio/ambient_mountains.mp3",
-              "bg": "backgrounds/rail_walk_1926.webp",
+              "bg": "backgrounds/fr_rail_dawn_1916.webp",
               "music": "calm"
             }
           ]
         }
       ],
-      "fx": "snow",
       "music": "tension",
       "pages": [
         {
@@ -11485,7 +11519,7 @@
           "result": [
             {
               "text": "Ти підводиш чарку. Батько дивиться на тебе, тоді на вікно, тоді піднімає свою.\n— За них, — каже він. — Хай їм там тепло.\nМама хреститься. Ніхто не питає, за кого саме.",
-              "character": "characters/father_switchman.webp"
+              "character": "characters/father_home_1937.webp"
             }
           ]
         }
@@ -11513,7 +11547,7 @@
       "id": "a2_xmas_02b",
       "bg": "backgrounds/christmas_supper_1938.webp",
       "speaker": "Батько",
-      "character": "characters/father_switchman.webp",
+      "character": "characters/father_home_1937.webp",
       "text": "Батько довго жує, аж поки мама не кладе йому руку на плече.\n— Для тих, кого гора не відпустила, — каже він нарешті. — Вони теж колись вечеряли. Італійці, наші, був там один мадяр, що грав на скрипці. Їм ніхто не ставить. То хай хоч я.\nБільше він не каже нічого, а ти не питаєш. Ганнуся дивиться на вікно так, ніби зараз хтось постукає.",
       "choices": [
         {
@@ -11527,7 +11561,9 @@
             }
           ]
         }
-      ]
+      ],
+      "ambient": "audio/ambient_home.mp3",
+      "music": "calm"
     },
     {
       "id": "a2_xmas_03",
@@ -11769,7 +11805,8 @@
             ]
           }
         }
-      ]
+      ],
+      "ambient": "audio/ambient_winter_night.mp3"
     },
     {
       "id": "a2_xmas_05",
@@ -11786,7 +11823,8 @@
             }
           ]
         }
-      ]
+      ],
+      "ambient": "audio/ambient_winter_night.mp3"
     },
     {
       "id": "a2_drv_01",
@@ -11823,7 +11861,9 @@
               "nb_hero"
             ]
           },
-          "character": "characters/hoffman.webp"
+          "character": "characters/hoffman.webp",
+          "ambient": "audio/ambient_depot.mp3",
+          "bg": "backgrounds/depot_inside_1936.webp"
         }
       ],
       "text": "— Спершу кочегар, — каже Гофман. — Два роки. Потім помічник. Потім, як Бог дасть і як я дам, машиніст. Машиніст не той, хто крутить регулятор. Машиніст той, хто чує, що паровоз захворів, раніше за паровоз.\nВін дає тобі лопату. Держак витертий до блиску чужими руками.\n— Ця лопата пережила трьох кочегарів. Подивимось на тебе.",
@@ -11890,7 +11930,7 @@
       "pages": [
         {
           "text": "Зима 1936-го. Ти вже не кидаєш вугілля, ти його годуєш: Гофман навчив, що топка, як мала дитина, любить потроху й часто. Руки в тебе чорні до ліктів, і відмити їх уже не виходить навіть на неділю. Мама перестала просити.",
-          "bg": "backgrounds/pereval_winter_fog.webp"
+          "bg": "backgrounds/loco_cab_1929.webp"
         }
       ],
       "text": "Ніч, хуртовина, вантажний на перевал. На підйомі «Ока» починає буксувати: колеса крутяться, а потяг стоїть. Гофман сипле пісок, лається по-німецьки, а тоді раптом сідає на лавку, сірий на лиці, і тримається за груди.\n— Нічого, — каже. — Пройде. Веди сам.\nТи ще ніколи не вів сам.",
@@ -11949,9 +11989,10 @@
           "result": [
             {
               "text": "Ти здаєш назад, повільно, як учили. Потяг сповзає до станції, і Гофман лежить на лавці з заплющеними очима. Коли ви зупиняєтеся, він каже:\n— Розумно. Але наступного разу — вгору.",
-              "bg": "backgrounds/station_pereval_1928.webp",
+              "bg": "backgrounds/fp_station_dawn_1939.webp",
               "character": "characters/hoffman.webp",
-              "ambient": "audio/ambient_station_1928.mp3"
+              "ambient": "audio/ambient_station_1928.mp3",
+              "fx": "snow"
             }
           ]
         }
@@ -12135,7 +12176,9 @@
                   "drv_stop"
                 ]
               },
-              "sfx": "brakes"
+              "sfx": "brakes",
+              "ambient": "audio/ambient_station_war.mp3",
+              "bg": "backgrounds/viaduct_train_1939.webp"
             }
           ]
         },
@@ -12156,7 +12199,8 @@
                   "drv_decoy"
                 ]
               },
-              "sfx": "whistle2"
+              "sfx": "whistle2",
+              "bg": "backgrounds/loco_cab_1929.webp"
             }
           ]
         }
@@ -12164,7 +12208,8 @@
       "fx": "leaves",
       "textSfx": "plane",
       "textAmbient": "audio/ambient_cab.mp3",
-      "textMusic": "tension"
+      "textMusic": "tension",
+      "textBg": "backgrounds/viaduct_train_1939.webp"
     },
     {
       "id": "a2_drv_end",
@@ -12340,7 +12385,7 @@
       "date": "Червень 1937",
       "bg": "backgrounds/letter_haifa_1937.webp",
       "ambient": "audio/ambient_home.mp3",
-      "character": "characters/lina.webp",
+      "character": "characters/lina_summer_1937.webp",
       "speaker": "Ліна",
       "pages": [
         {
@@ -12362,13 +12407,16 @@
             "profession": [
               "none"
             ]
-          }
+          },
+          "bg": "backgrounds/station_pereval_1928.webp",
+          "ambient": "audio/ambient_station_1928.mp3",
+          "character": null
         },
         {
           "text": "Ліна кличе тебе до себе, коли лікаря нема вдома. Піаніно стоїть, де стояло. На ньому конверт з марками, яких ти ще не бачив: пальми й верблюд.",
           "bg": "backgrounds/letter_haifa_1937.webp",
           "ambient": "audio/ambient_home.mp3",
-          "character": "characters/lina.webp"
+          "character": "characters/lina_summer_1937.webp"
         }
       ],
       "text": "— Дядько з Хайфи, — каже вона. — Мамин брат. Пише, що візьме нас усіх: тата, маму, мене. Каже, тут скоро буде погано, він читає німецькі газети. Тато сказав, що нікуди не поїде: «У мене тут пацієнти, а там своїх лікарів досить». Мама плаче. А я…\nВона не дивиться на тебе. Дивиться на конверт.\n— Скажи, щоб я лишилася, Андрію. Або скажи, щоб їхала. Мені треба, щоб хтось сказав.",
@@ -12504,7 +12552,7 @@
                   "heart_lina"
                 ]
               },
-              "character": "characters/lina.webp"
+              "character": "characters/lina_summer_1937.webp"
             }
           ]
         },
@@ -12548,7 +12596,7 @@
                   "heart_none"
                 ]
               },
-              "character": "characters/lina.webp"
+              "character": "characters/lina_summer_1937.webp"
             }
           ]
         }
@@ -12651,7 +12699,7 @@
             {
               "text": "Двері контори рипають. Батько здригається й перегортає лист чистим боком догори.",
               "bg": "backgrounds/station_office_night_1937.webp",
-              "character": "characters/father_switchman.webp",
+              "character": "characters/father_home_1937.webp",
               "ambient": "audio/ambient_station_1928.mp3",
               "sfx": "door"
             }
@@ -12690,7 +12738,7 @@
       "id": "a2_dad_01",
       "bg": "backgrounds/station_office_night_1937.webp",
       "ambient": "audio/ambient_station_1928.mp3",
-      "character": "characters/father_switchman.webp",
+      "character": "characters/father_home_1937.webp",
       "speaker": "Батько",
       "text": "Батькові прийшов лист із дирекції залізниці: «панові Міхалові Мельничукові» радять перейти на римо-католицький обряд або, «з огляду на скорочення», шукати іншу службу.\nБатько читає вдруге, втретє. Потім кладе лист на стіл і накриває долонею, як муху.\n— Мене з тієї колії й так не виженуть. Хто ще знає тунель, як я?\nВін дивиться на тебе, як на дорослого. Уперше. І це страшніше за лист.",
       "choices": [
@@ -12824,7 +12872,7 @@
           "result": [
             {
               "text": "Ти рубаєш до темряви, поки поліно не перестає розколюватися з першого удару. Батько виходить, дивиться на стос, торкається його здоровою рукою.\n— На дві зими, — каже він. — Ну, хай буде.",
-              "character": "characters/father_switchman.webp",
+              "character": "characters/father_home_1937.webp",
               "bg": "backgrounds/home_hut_wood_yard_1937.webp",
               "ambient": "audio/ambient_village.mp3"
             }
@@ -12854,7 +12902,7 @@
           "result": [
             {
               "text": "Ви сидите на ґанку, доки не потемніє. Батько курить, ти слухаєш цвіркунів. Перед сном він каже:\n— Добре, що ти приїхав.\nБільше нічого, і нічого більше не треба.",
-              "character": "characters/father_switchman.webp",
+              "character": "characters/father_home_1937.webp",
               "bg": "backgrounds/home_hut_wood_yard_1937.webp",
               "ambient": "audio/ambient_night.mp3",
               "requires": {
@@ -12867,7 +12915,7 @@
             },
             {
               "text": "Ви сидите на ґанку, доки не потемніє. Батько курить, ти слухаєш цвіркунів. Перед сном він каже:\n— Добре, що ти тут.\nБільше нічого, і нічого більше не треба.",
-              "character": "characters/father_switchman.webp",
+              "character": "characters/father_home_1937.webp",
               "bg": "backgrounds/home_hut_wood_yard_1937.webp",
               "ambient": "audio/ambient_night.mp3",
               "requires": {
@@ -13515,7 +13563,7 @@
           "result": [
             {
               "text": "Ти розповідаєш, і мама затуляє рота рукою. Батько слухає, не перебиваючи. Коли ти доходиш до Красного Поля, він встає й виходить надвір.",
-              "character": "characters/father_switchman.webp"
+              "character": "characters/father_home_1937.webp"
             }
           ]
         },
@@ -13709,7 +13757,9 @@
           "text": "— Bardzo dobry, — каже голова комісії й уперше дивиться на тебе з цікавістю. Відмінно, усі п'ять.",
           "requires": {
             "score": 5
-          }
+          },
+          "bg": "backgrounds/exam_hall_law_1936.webp",
+          "ambient": "audio/ambient_lecture_hall.mp3"
         }
       ],
       "text": "Історико-правовий іспит складено. Ти виходиш на сходи, і Львів унизу шумить так само, як учора, ніби нічого не сталося. Для нього й не сталося.",
@@ -14022,7 +14072,9 @@
           "text": "— Bardzo dobry, — каже голова комісії й уперше дивиться на тебе з цікавістю. Відмінно, усі п'ять.",
           "requires": {
             "score": 5
-          }
+          },
+          "bg": "backgrounds/exam_hall_law_1936.webp",
+          "ambient": "audio/ambient_lecture_hall.mp3"
         }
       ],
       "text": "Судовий іспит складено. Ти виходиш на сходи, і Львів унизу шумить так само, як учора, ніби нічого не сталося. Для нього й не сталося.",
@@ -14452,7 +14504,7 @@
     {
       "id": "a2_ex3_q4",
       "bg": "backgrounds/exam_desk_law_1936.webp",
-      "ambient": "audio/ambient_hall_adults.mp3",
+      "ambient": "audio/ambient_lecture_hall.mp3",
       "speaker": "Асистент",
       "text": "Професор Вольський виходить на перерву. Асистент, молодий, у дорогому костюмі, нахиляється до тебе, ніби поправити папери:\n— Двадцять злотих, пане кандидате, і в протоколі буде «bardzo dobry». Ніхто не дізнається. Усі так роблять.",
       "choices": [
@@ -14542,7 +14594,8 @@
             {
               "text": "Потяг тягнеться до Перевалу вісім годин. Ти дивишся у вікно й складаєш у голові, що скажеш мамі. На станції вона просто бере твою валізу, і нічого говорити не доводиться.",
               "bg": "backgrounds/station_pereval_1928.webp",
-              "character": "characters/mother.webp"
+              "character": "characters/mother.webp",
+              "ambient": "audio/ambient_station_1928.mp3"
             },
             {
               "text": "Літо минає так, як воно минає в Перевалі для тих, кого не взяли ні в пани, ні в солдати: сіно, дрова, мішки на станції. Мама перестає питати про Львів. Ти теж.",
@@ -14571,7 +14624,8 @@
             {
               "text": "Потяг тягнеться до Перевалу вісім годин. Ти дивишся у вікно й складаєш у голові, що скажеш мамі. На станції вона просто бере твою валізу, і нічого говорити не доводиться.",
               "bg": "backgrounds/station_pereval_1928.webp",
-              "character": "characters/mother.webp"
+              "character": "characters/mother.webp",
+              "ambient": "audio/ambient_station_1928.mp3"
             },
             {
               "text": "Літо й осінь минають так, як вони минають у Перевалі для тих, кого не взяли ні в пани, ні в солдати: сіно, чужа картопля, тартак. Мама перестає питати про Львів. Ти теж.",
@@ -14603,7 +14657,8 @@
             {
               "text": "Потяг тягнеться до Перевалу вісім годин. Ти дивишся у вікно й складаєш у голові, що скажеш мамі. На станції вона просто бере твою валізу, і нічого говорити не доводиться.",
               "bg": "backgrounds/station_pereval_1928.webp",
-              "character": "characters/mother.webp"
+              "character": "characters/mother.webp",
+              "ambient": "audio/ambient_station_1928.mp3"
             },
             {
               "text": "Літо й осінь минають так, як вони минають у Перевалі для тих, кого не взяли ні в пани, ні в солдати: сіно, чужа картопля, тартак. Мама перестає питати про Львів. Ти теж.",
@@ -14712,8 +14767,8 @@
     },
     {
       "id": "a2_jex_pass",
-      "bg": "backgrounds/exam_steps_lviv_1936.webp",
-      "ambient": "audio/ambient_city.mp3",
+      "bg": "backgrounds/exam_corridor_law_1936.webp",
+      "ambient": "audio/ambient_lecture_hall.mp3",
       "text": "Іспит складено. Тепер ти асесор суду, найнижча суддівська посада, але вже не аплікант. Наступна сходинка — суддя. Абрагамович тисне тобі руку в коридорі, сухо, по-військовому.\n— Вітаю, пане асесоре. Тепер вас можна і звільнити, і посадити. Раніше не було за що.",
       "choices": [
         {
