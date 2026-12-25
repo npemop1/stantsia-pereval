@@ -3,6 +3,7 @@ import { loadManifest, getScene, actTitle, actEpigraph, newState, meetsRequires,
 import { initTelegram, haptic, hapticNote, HAPTIC_KEY, buyWithStars, testPayments, shareText, tg, isOwned, markOwned, restorePurchases } from './tg.js';
 import { icon } from './icons.js';
 import { breathGame, noteGame } from './minigame.js';
+import { workGame } from './minigame-work.js';
 import { initAudio, playAmbient, playMusic, volumes, setVolume, sfx, cutSfx, preloadSfx, isMuted, toggleMuted, setWarSounds } from './audio.js';
 
 const $ = (id) => document.getElementById(id);
@@ -490,7 +491,17 @@ async function show(id, prevStats, intro = false) {
       }));
     } else if (pgNow?.game === 'note') {
       box.append(noteGame({ onDone: () => box.append(next), onSkip: () => next.click() }));
-    } else box.append(next);
+    } else {
+      // Гра про роботу: за вправність сторінка ставить прапорець `good`, від нього залежать репліки далі.
+      const game = pgNow?.game && workGame(pgNow.game, {
+        onDone: (good) => {
+          if (good && pgNow.good && !state.flags.includes(pgNow.good)) { state.flags.push(pgNow.good); save(); }
+          box.append(next);
+        },
+        onSkip: () => next.click(),
+      }, pgNow.data);
+      box.append(game || next);
+    }
     return reveal(bgChanged, newAct);
   }
   const endings = endingsMeta();
