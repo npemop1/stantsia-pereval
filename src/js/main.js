@@ -413,6 +413,9 @@ async function show(id, prevStats, intro = false) {
   // Сторінка може бути умовною {text, requires}: «відлуння» давніх виборів.
   const pageList = (scene.pages || []).filter((pg) => typeof pg === 'string' || meetsRequires(pg.requires, state));
   const pages = pageList.map((pg) => pg.text || pg);
+  // Повернення в ту саму розмову (є textAgain): вступні сторінки вдруге не гортаємо.
+  const again = state.again === id && !!scene.textAgain;
+  if (again) state.page = pages.length;
   const reading = state.page < pages.length;
   // Сторінка може змінити фон, портрет (null — сховати) і ефект; зміна тримається до кінця сцени.
   const upto = pageList.slice(0, reading ? state.page + 1 : pageList.length).filter((p) => typeof p === 'object');
@@ -460,12 +463,12 @@ async function show(id, prevStats, intro = false) {
   const queue = [];
   if (entering && state.page === 0 && scene.sfx) queue.push(scene.sfx);
   if (pg?.sfx) queue.push(pg.sfx);
-  if (scene.textSfx && !reading && (!entering || !pages.length)) queue.push(scene.textSfx);
+  if (scene.textSfx && !reading && !again && (!entering || !pages.length)) queue.push(scene.textSfx);
   queue.forEach((k, i) => setTimeout(() => sfx(k), (i ? 500 : 700) + i * 1600));
   $('date').textContent = state.date || '';
   document.body.dataset.season = seasonOf(state.date);
   // textAgain — короткий рядок замість основного тексту, коли запитання повернуло гравця в ту саму сцену.
-  $('text').textContent = reading ? pages[state.page] : state.again === id && scene.textAgain || scene.text;
+  $('text').textContent = reading ? pages[state.page] : again ? scene.textAgain : scene.text;
   proseText(reading && !pgNow?.game);
   renderStats(prevStats);
   showToasts();
