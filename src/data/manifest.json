@@ -212,7 +212,10 @@
         "told_lina_stay": 1,
         "heart_lina": 2,
         "lina_benches": -1,
-        "kp_lina": 2
+        "kp_lina": 2,
+        "lina_truth42": 1,
+        "lina_book42": 2,
+        "lina_ridge43": 2
       }
     },
     "yaryna": {
@@ -235,7 +238,8 @@
         "kp_yaryna": 2,
         "jb_yaryna": 2,
         "yaryna_stefko": -1,
-        "engaged_yaryna": 2
+        "engaged_yaryna": 2,
+        "basket43": 1
       }
     },
     "zosia": {
@@ -392,7 +396,12 @@
         "depot_boy": 2,
         "hid_ostap": 1,
         "armored_fixed": 1,
-        "hoffman_jailed40": -2
+        "hoffman_jailed40": -2,
+        "vapno_break": 1,
+        "stal_water": 1,
+        "coal_book": 1,
+        "letter_nuts": 1,
+        "letter_truth": 1
       },
       "dead": "hoffman_dead"
     },
@@ -545,7 +554,9 @@
         "hr_sabotage": -2,
         "pros_salute": 1,
         "pros_paid_list": -1,
-        "pros_defied": -2
+        "pros_defied": -2,
+        "dift_saved": 1,
+        "quiet_sat": 1
       }
     },
     "mitka": {
@@ -907,7 +918,22 @@
     "yard_bench_1991",
     "zaolzie_1938",
     "zb_attic_night_1933",
-    "zb_split_town_1933"
+    "zb_split_town_1933",
+    "empty_wagons_lime_1942",
+    "night_millstones_1942",
+    "night_dough_1942",
+    "hospital_train_winter_1943",
+    "italian_wagons_1943",
+    "trench_digging_1944",
+    "barn_fire_night_1944",
+    "switch_booth_summer_dawn",
+    "dv_field_edge_night_1944",
+    "crooked_cross_night_1943",
+    "refugee_carts_summer_1944",
+    "summer_room_night_1942",
+    "church_winter_day_1944",
+    "water_tower_night_1943",
+    "polonyna_fire_night_1943"
   ],
   "portraitHide": [
     "clinic_porch_queue_1938",
@@ -1012,7 +1038,11 @@
     "zb_ruined_hut_1933",
     "zb_tavern_1933",
     "polling_station_1940",
-    "redarmy_letters_night_1941"
+    "redarmy_letters_night_1941",
+    "switch_lantern_summer_night",
+    "ot_handcar_night_1943",
+    "forest_court_fire_1943",
+    "mf_dugout_dark_1943"
   ],
   "crowdBg": [
     "bread_queue_1939",
@@ -1626,6 +1656,10 @@
     "kolhosp_potatoes_1940",
     "krakow_carts_november_1940",
     "redarmy_letters_night_1941",
-    "depot_clock_gate_1940"
+    "depot_clock_gate_1940",
+    "italian_wagons_1943",
+    "trench_digging_1944",
+    "barn_fire_night_1944",
+    "refugee_carts_summer_1944"
   ]
 }
