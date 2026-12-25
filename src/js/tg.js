@@ -4,6 +4,9 @@ export const tg = window.Telegram?.WebApp;
 export const inTelegram = Boolean(tg?.initData);
 export const testPayments = CONFIG.TEST_PAYMENTS ?? (CONFIG.BETA || !CONFIG.API_BASE || !inTelegram || new URLSearchParams(location.search).has('test'));
 
+// Тестовий код із групи розробника (/tester у боті): платні гілки з сервера без покупки. Живе лише в адресі.
+const tester = new URLSearchParams(location.search).get('tester');
+
 // Куплені гілки належать гравцеві, а не збереженню: тримаємо окремо й звіряємо з сервером.
 const OWNED_KEY = 'pereval_owned_v1';
 const ownedSet = new Set(JSON.parse(localStorage.getItem(OWNED_KEY) || '[]'));
@@ -17,7 +20,7 @@ async function api(path, body = {}) {
   const res = await fetch(CONFIG.API_BASE + path, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ ...body, initData: tg.initData }),
+    body: JSON.stringify({ ...body, initData: tg?.initData }),
   });
   if (!res.ok) throw Object.assign(new Error(`HTTP ${res.status}`), { status: res.status });
   return res.json();
@@ -36,8 +39,8 @@ export async function restorePurchases() {
 
 /** Сцени платної гілки з сервера: {scenes:[...]} або null, якщо ще не написана / не куплена. */
 export async function paidContent(product) {
-  if (testPayments) return null;
-  try { return await api('/api/content', { product }); } catch { return null; }
+  if (testPayments && !tester) return null;
+  try { return await api('/api/content', tester ? { product, tester } : { product }); } catch { return null; }
 }
 
 export function initTelegram() {
