@@ -700,7 +700,7 @@ function pickOffer({ text, premium: { product, stars } }) {
     ...[hero, sets.all].filter((s) => s?.items.includes(product) && s.items.filter((p) => !isOwned(p)).length * 100 > s.stars)];
   if (offers.length === 1) return offers[0];
   const modal = $('modal');
-  const about = (s) => (s === sets.all ? `Усі ${s.items.length} платних гілок, за всіх героїв` : `${s.items.length} гілок, які можуть трапитися твоєму героєві`);
+  const about = (s) => (s === sets.all ? `Усі ${s.items.length} платних гілок, за всіх героїв` : `Гілок: ${s.items.length}. Усе, що може трапитися твоєму героєві`);
   modal.innerHTML = `<div class="modal-box offers">
     <div class="modal-title">Платна гілка</div>
     ${offers.map((o, i) => `<button data-i="${i}" class="mode-opt"><b>${i ? o.title : 'Лише ця гілка'}<span class="chip gold">${icon('star')}${o.stars}</span></b>${i ? `<small>${about(o)}</small>` : ''}</button>`).join('')}
