@@ -1,5 +1,5 @@
 import { CONFIG } from './config.js';
-import { loadManifest, getScene, actTitle, actEpigraph, newState, meetsRequires, isHidden, chanceOf, applyChoice, enterAct, isTrait, traitProgress, traitsByStrength, canChoose, redirectOf, applyTitle, fixState, choiceHints, professionLabel, statsMeta, endingsMeta, choiceRelations, relationsOf, endingHints, isCrowdBg, portraitSide } from './engine.js';
+import { loadManifest, getScene, actTitle, actEpigraph, newState, meetsRequires, isHidden, chanceOf, applyChoice, enterAct, isTrait, traitProgress, traitsByStrength, canChoose, redirectOf, applyTitle, fixState, choiceHints, professionLabel, statsMeta, endingsMeta, choiceRelations, choiceWeight, relationsOf, endingHints, isCrowdBg, portraitSide } from './engine.js';
 import { initTelegram, haptic, hapticNote, HAPTIC_KEY, buyWithStars, testPayments, shareText, tg, isOwned, markOwned, restorePurchases } from './tg.js';
 import { icon } from './icons.js';
 import { breathGame, noteGame } from './minigame.js';
@@ -205,6 +205,7 @@ function preloadNext(scene) {
 function setBackground(src) {
   if (src === currentBg) return Promise.resolve(false);
   currentBg = src;
+  $('dialog').classList.add('scenery'); // спершу сама картинка: ні тексту, ні кнопок, щоб дотик не проскочив рядок (знімає reveal)
   const layers = [$('bg'), $('bg2')];
   if (!src) { layers.forEach((l) => l.classList.remove('show')); return Promise.resolve(true); }
   const url = CONFIG.ASSET_PATH + src;
@@ -547,17 +548,33 @@ async function reveal(bgChanged, newAct) {
   else if ((await bgChanged) && sceneryMs()) await waitOrTap(sceneryMs());
   showCharacter();
   const dialog = $('dialog');
+  dialog.classList.replace('scenery', 'fresh'); // дотик, що показав текст, не має заодно натиснути кнопку
+  setTimeout(() => dialog.classList.remove('fresh'), 450);
   dialog.classList.remove('enter'); void dialog.offsetWidth; dialog.classList.add('enter');
   $('app').classList.remove('leaving');
+  moreBelow();
+}
+
+// Скільки варіантів сховано під нижнім краєм: напис «Ще 3 варіанти» лишається, поки гравець не догортає.
+const MORE = { 1: 'Ще один варіант', 2: 'Ще два варіанти', 3: 'Ще три варіанти', 4: 'Ще чотири варіанти' };
+function moreBelow() {
+  const edge = $('dialog').getBoundingClientRect().bottom;
+  const all = [...document.querySelectorAll('#choices .choice')];
+  const cut = all.filter((b) => { const r = b.getBoundingClientRect(); return edge - r.top < r.height * 0.6; }).length;
+  const el = $('more');
+  el.classList.toggle('on', cut > 0);
+  $('dialog').classList.toggle('cut', cut > 0);
+  if (cut) el.firstElementChild.textContent = all.length === 1 ? 'Читати далі' : cut === all.length ? 'Варіанти нижче' : MORE[cut] || `Ще ${cut} варіантів`;
 }
 
 // Підсумок акту: що вирішив, з ким ти тепер, як змінився. Стати порівнюємо зі знімком на початку акту.
 function actSummary(act) {
   const was = state.actStart || {};
   state.actStart = { ...state.stats };
-  const picks = (state.log || []).filter((e) => (e.m || e.a) === act && e.c && e.c.length > 8); // «Далі» не рахуємо
-  const key = picks.filter((e) => e.k);
-  const shown = (key.length ? key : picks).slice(-6);
+  const picks = (state.picks || []).filter((e) => e.w);
+  state.picks = [];
+  // Найвагоміші рішення акту в тому порядку, як їх приймали.
+  const shown = [...picks].sort((a, b) => b.w - a.w).slice(0, 7).sort((a, b) => picks.indexOf(a) - picks.indexOf(b));
   const meta = statsMeta();
   const diffs = Object.entries(state.stats)
     .filter(([k, v]) => was[k] !== undefined && v !== was[k] && meta[k] && meta[k].hud !== false && meta[k].hud !== 'eye' && meta[k].hud !== 'money' && (state.known || []).includes(k))
@@ -566,7 +583,7 @@ function actSummary(act) {
   const [kicker, ...rest] = act.split('. ');
   const modal = $('modal');
   modal.innerHTML = `<div class="modal-box summary">
-    <div class="modal-title">${/^Акт/.test(kicker) ? 'Кінець акту ' + kicker.replace(/^Акт\s*/, '') : 'Кінець: ' + kicker.toLowerCase()}</div>
+    <div class="modal-title">Кінець акту</div>
     <div class="sum-act">${rest.join('. ') || act}</div>
     ${shown.length ? `<div class="sum-h">Твої рішення</div><ul class="sum-list">${shown.map((e) => `<li>${esc(e.c)}</li>`).join('')}</ul>` : ''}
     ${diffs.length ? `<div class="sum-h">Ти змінився</div><div class="chips">${diffs.join('')}</div>` : ''}
@@ -574,6 +591,7 @@ function actSummary(act) {
     <button data-a="go" class="pay">Далі</button>
   </div>`;
   modal.hidden = false;
+  modal.scrollTop = 0; modal.firstElementChild.scrollTop = 0;
   sfx('chapter'); hapticNote('success');
   return new Promise((done) => {
     modal.onclick = (e) => {
@@ -623,7 +641,7 @@ function card(choice, enabled, i) {
   });
   const reqText = req.map((r) => (r.profession ? r.profession.join(' / ') : r.stat === 'maxSuspicion' ? 'Доки не під підозрою' : `${meta[r.stat].label} ≥ ${r.value}`)).join(' · ');
   if (reqText) chips.unshift(`<span class="chip req ${enabled ? 'ok' : ''}">${icon(enabled ? 'check' : 'lock')}${reqText}</span>`);
-  choiceRelations(choice).forEach(({ name, delta }) => chips.push(
+  choiceRelations(choice, state).forEach(({ name, delta }) => chips.push(
     `<span class="chip rel ${delta > 0 ? 'pos' : 'neg'}">${icon('bond')}<span>${name} ${delta > 0 ? 'запам\'ятає' : 'не забуде'}</span></span>`));
   if (choice.chance && !hintsOff && !isReal()) chips.push(`<span class="chip chance">Шанс ${Math.round(chanceOf(choice, state) * 100)}%</span>`);
   if (choice.premium && !owned) chips.push(`<span class="chip gold">${icon('star')}${choice.premium.stars}</span>`);
@@ -708,7 +726,8 @@ async function choose(choice, btn) {
   const before = JSON.stringify(snap);
   state.history = state.iron ? [] : [...history, before].slice(-30);
   markSeen(state.sceneId, choice);
-  logPush({ s: $('speaker').hidden ? '' : $('speaker').textContent, t: $('text').textContent, c: choice.text, a: currentAct, m: state.mainAct, k: !!(choice.setFlags?.length || choice.setProfession || choice.setTitle) });
+  logPush({ s: $('speaker').hidden ? '' : $('speaker').textContent, t: $('text').textContent, c: choice.text, a: currentAct, m: state.mainAct });
+  state.picks = [...(state.picks || []), { c: choice.text, w: choiceWeight(choice) }]; // для підсумку акту: журнал короткий, початок акту з нього випадає
   const lucky = applyChoice(choice, state);
   state.again = state.sceneId === scene0 ? scene0 : null;
   // Наслідок вибору: кілька рядків на тому ж кадрі, перш ніж нова сцена.
@@ -1022,7 +1041,10 @@ function applyTheme() {
 (async function start() {
   applyTheme();
   applyUi();
-  $('dialog').addEventListener('scroll', (e) => e.target.classList.toggle('scrolled', e.target.scrollTop > 4), { passive: true });
+  $('dialog').addEventListener('scroll', (e) => { e.target.classList.toggle('scrolled', e.target.scrollTop > 4); moreBelow(); }, { passive: true });
+  new ResizeObserver(moreBelow).observe($('dialog'));
+  new ResizeObserver(moreBelow).observe($('choices')); // «Далі» після міні-гри, більший шрифт
+  $('more').onclick = (e) => { e.stopPropagation(); haptic(); $('dialog').scrollTo({ top: $('dialog').scrollHeight, behavior: 'smooth' }); };
   initAudio();
   setWarSounds(ui.war !== false);
   renderSoundBtn();

@@ -233,12 +233,21 @@ export const isCrowdBg = (bg) => (manifest.crowdBg || []).includes(bgName(bg));
 export const portraitSide = (bg) => (manifest.portraitHide || []).includes(bgName(bg)) ? null : (manifest.portraitRight || []).includes(bgName(bg)) ? 'right' : 'left';
 const relationsMeta = () => manifest.relations || {};
 
+const isDead = (r, st) => [r.dead || []].flat().some((f) => st.flags.includes(f));
+
 /** Хто з людей помітить цей вибір: [{name, delta}] за прапорцями з manifest.relations. */
-export function choiceRelations(choice) {
-  return Object.values(relationsMeta()).map((r) => ({
+export function choiceRelations(choice, st) {
+  return Object.values(relationsMeta()).filter((r) => !isDead(r, st)).map((r) => ({
     name: r.name,
     delta: (choice.setFlags || []).reduce((s, f) => s + (r.flags[f] || 0), 0),
   })).filter((r) => r.delta);
+}
+
+/** Вага вибору для підсумку акту: поворот сюжету (`key` у сцені) > фах > люди, ризик, посада. */
+export function choiceWeight(c) {
+  const people = Object.values(relationsMeta()).reduce((s, r) => s + (c.setFlags || []).reduce((a, f) => a + Math.abs(r.flags[f] || 0), 0), 0);
+  return (c.key ? 20 : 0) + (c.setProfession ? 20 : 0) + (c.setTitle ? 4 : 0) + (c.chance ? 3 : 0) + (c.setFlags?.length ? 2 : 0) + Math.min(people, 4)
+    + Object.values(c.effects || {}).filter((v) => Math.abs(v) > 1).length;
 }
 
 /** Стосунки для меню: лише люди, з якими вже щось сталося. */
@@ -246,9 +255,9 @@ export function relationsOf(st) {
   const flags = st.flags || [];
   return Object.values(relationsMeta()).filter((r) => flags.some((f) => f in r.flags)).map((r) => {
     const score = flags.reduce((s, f) => s + (r.flags[f] || 0), 0);
-    let word = score <= -3 ? 'Ворожнеча' : score < 0 ? 'Холодно' : score <= 2 ? 'Знайомі' : score <= 4 ? 'Близькі' : 'Найрідніші';
+    let word = score <= -3 ? 'Ворожнеча' : score < 0 ? 'Холодно' : score <= 2 ? (r.kin ? 'Рідні' : 'Знайомі') : score <= 4 ? 'Близькі' : r.kin ? 'Найрідніші' : 'Нерозлучні';
     if (r.love && flags.includes(r.love) && score > 0) word = 'Кохання';
-    if (r.dead && flags.includes(r.dead)) word = 'Загинув';
+    if (isDead(r, st)) word = 'Загинув';
     return { name: r.name, score, word };
   });
 }

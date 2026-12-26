@@ -354,6 +354,7 @@
     },
     "hannusia": {
       "name": "Ганнуся",
+      "kin": true,
       "flags": {
         "hannusia_risk": -1,
         "hannusia_close": 2,
@@ -380,6 +381,7 @@
     },
     "mother": {
       "name": "Мама",
+      "kin": true,
       "flags": {
         "mother_quarrel": -2,
         "mother_xmas": 2,
@@ -388,8 +390,33 @@
         "easter42_egg": 1
       }
     },
+    "father": {
+      "name": "Батько",
+      "kin": true,
+      "dead": [
+        "father_dead",
+        "father_died44"
+      ],
+      "flags": {
+        "asked_father": 1,
+        "father_myron": 1,
+        "father_parade": 1,
+        "dug_with_father": 1,
+        "mail_father": 1,
+        "thanked_father": 2,
+        "dt_father": 1,
+        "dad_night": 2,
+        "father_freed": 2,
+        "father_found": 1,
+        "father_lviv_saved": 2,
+        "father_switch42": 1,
+        "father_flag": 1,
+        "father_stars": 1
+      }
+    },
     "yura": {
       "name": "Дід Юра",
+      "kin": true,
       "flags": {
         "godfather_yura": 2,
         "yura_trust": 2,
