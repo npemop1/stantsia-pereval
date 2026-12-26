@@ -339,7 +339,7 @@
     },
     {
       "id": "a1_tale_mom",
-      "bg": "backgrounds/home_kitchen_1926.webp",
+      "bg": "backgrounds/home_kitchen_autumn_1939.webp",
       "ambient": "audio/ambient_home.mp3",
       "music": "sad",
       "fx": "none",
@@ -880,7 +880,7 @@
       "pages": [
         {
           "text": "Двадцять першого вересня тобі п'ятнадцять. Мама пече пляцок з яблуками, Ганнуся дарує вишиту закладку, де в слові «Андрій» дві «й», а Стефко приносить вовчий хвіст і каже, що то на щастя, тільки мамі не показувати.",
-          "bg": "backgrounds/home_kitchen_1926.webp",
+          "bg": "backgrounds/home_kitchen_autumn_1939.webp",
           "character": "characters/stefko_1931.webp",
           "speaker": "",
           "ambient": "audio/ambient_home.mp3"
@@ -2518,7 +2518,7 @@
           "result": [
             {
               "text": "Петрусь дає без питань, ще й більше, ніж просив.\n— Віддаси, як станеш паном. З процентами.\nМама питає, звідки гроші, і ти брешеш, що з репетиторства. Вона вдає, що вірить.",
-              "bg": "backgrounds/home_kitchen_1926.webp",
+              "bg": "backgrounds/home_kitchen_autumn_1939.webp",
               "character": "characters/mother.webp",
               "ambient": "audio/ambient_home.mp3"
             }
@@ -2538,7 +2538,7 @@
               "zb_olenka"
             ]
           },
-          "bg": "backgrounds/home_kitchen_1926.webp",
+          "bg": "backgrounds/home_kitchen_autumn_1939.webp",
           "character": "characters/mother.webp",
           "ambient": "audio/ambient_home.mp3",
           "music": "sad"
@@ -2552,7 +2552,7 @@
           },
           "character": "characters/olenka_1933.webp",
           "music": "sad",
-          "bg": "backgrounds/home_kitchen_1926.webp",
+          "bg": "backgrounds/home_kitchen_autumn_1939.webp",
           "ambient": "audio/ambient_home.mp3"
         }
       ],

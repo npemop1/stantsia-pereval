@@ -8,7 +8,7 @@ const SHELL = ['./', 'index.html', 'src/css/style.css', 'src/css/themes/glass.cs
 self.addEventListener('install', (e) => {
   e.waitUntil((async () => {
     const c = await caches.open(CACHE);
-    await c.addAll(SHELL);
+    await c.addAll(SHELL.map((u) => new Request(u, { cache: 'reload' })));
     // Увесь сюжет (~1.6 МБ) кладемо одразу, щоб гра йшла без зв'язку з будь-якого місця.
     const m = await (await fetch('src/data/manifest.json')).json();
     await c.addAll(m.acts.map((a) => 'src/data/' + a.file)).catch(() => {});
@@ -41,7 +41,9 @@ async function cacheFirst(req) {
 
 async function networkFirst(req) {
   try {
-    const res = await fetch(req);
+    // no-cache: щоразу питати сервер, чи файл новий. Інакше після оновлення новий код може взяти старі стилі з кешу браузера.
+    // Для самої сторінки (navigate) браузер не дає міняти параметри запиту, тому беремо лише адресу.
+    const res = await fetch(req.mode === 'navigate' ? req.url : req, { cache: 'no-cache' });
     if (res.ok) (await caches.open(CACHE)).put(req, res.clone());
     return res;
   } catch {

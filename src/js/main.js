@@ -1,5 +1,5 @@
 import { CONFIG } from './config.js';
-import { loadManifest, getScene, actTitle, actEpigraph, newState, meetsRequires, isHidden, chanceOf, applyChoice, enterAct, isTrait, traitProgress, traitsByStrength, canChoose, redirectOf, applyTitle, fixState, choiceHints, professionLabel, statsMeta, endingsMeta, choiceRelations, choiceWeight, relationsOf, endingHints, isCrowdBg, portraitSide } from './engine.js';
+import { loadManifest, getScene, actTitle, actEpigraph, newState, meetsRequires, isHidden, chanceOf, applyChoice, enterAct, isTrait, traitProgress, traitsByStrength, canChoose, redirectOf, applyTitle, fixState, choiceHints, professionLabel, statsMeta, isDeadEnding, endingsMeta, choiceRelations, choiceWeight, relationsOf, endingHints, isCrowdBg, portraitSide } from './engine.js';
 import { initTelegram, haptic, hapticNote, HAPTIC_KEY, buyWithStars, testPayments, shareText, tg, isOwned, markOwned, restorePurchases } from './tg.js';
 import { icon } from './icons.js';
 import { breathGame, noteGame } from './minigame.js';
@@ -7,7 +7,7 @@ import { workGame } from './minigame-work.js';
 import { initAudio, playAmbient, playMusic, volumes, setVolume, sfx, cutSfx, preloadSfx, isMuted, toggleMuted, setWarSounds } from './audio.js';
 
 const $ = (id) => document.getElementById(id);
-const ROMAN = ['I', 'II', 'III', 'IV', 'V', 'VI'];
+const ROMAN = ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX', 'X'];
 let state;
 let currentAct = null;
 let currentBg;
@@ -529,7 +529,7 @@ async function show(id, prevStats, intro = false) {
     $('text').textContent = scene.text.replace(/\n*Продовження[^\n]*у роботі\.?/, '').trim();
     box.append(note('Далі буде. Ця гілка ще пишеться: спробуй інший вибір або інший шлях.', 'beta'));
   }
-  if (endings[id]) { markEnding(id); hapticNote('warning'); setTimeout(() => sfx('ending'), 700); box.append(note(`Фінал «${endings[id]}»`)); if (scene.hud !== false) box.append(heroEnd()); }
+  if (endings[id]) { markEnding(id); hapticNote('warning'); setTimeout(() => sfx('ending'), 700); box.append(note(`Фінал «${endings[id]}»`)); if (scene.hud !== false) box.append(heroEnd(isDeadEnding(id))); }
   const list = scene.choices.filter((c) => !isHidden(c, state));
   // Позначаємо невипробуване лише там, де гравець уже бував (бачив хоч один вибір цієї сцени).
   newHere = ngPlus() && list.length > 1 && list.some((c) => seen.has(seenId(id, c)));
@@ -616,16 +616,22 @@ function note(text, cls = '') {
   return n;
 }
 
-// Ким став герой: за найсильнішою рисою, найслабшою (якщо вона справді слабка) і найближчою людиною.
-function heroEnd() {
+// Ким став герой: за рисою, якою він найбільше відрізняється від інших героїв (norm у manifest), за найслабшою
+// (якщо вона справді слабка) і найближчою людиною. Загиблому — свої рядки (strongDead, weakDead).
+function heroEnd(dead) {
   const meta = statsMeta();
   const order = traitsByStrength(state);
   const last = order[order.length - 1];
+  const over = (k) => state.stats[k] - meta[k].norm;
+  const best = order.filter((k) => state.stats[k] >= 6).sort((a, b) => over(b) - over(a));
+  if (!best.length) best.push(order[0]);
+  const line = (k, w) => `<p>${(dead && meta[k][w + 'Dead']) || meta[k][w]}</p>`;
   const near = relationsOf(state).filter((r) => r.score > 0).sort((a, b) => b.score - a.score)[0];
   const n = document.createElement('div');
   n.className = 'hero-end';
-  n.innerHTML = `<b>Яким ти став</b><p>${meta[order[0]].strong}</p>`
-    + (state.stats[last] <= 4 && !(last === 'influence' && state.stats.rank >= 3) ? `<p>${meta[last].weak}</p>` : '') // про забуте прізвище — не начальникові
+  n.innerHTML = `<b>Яким ти став</b>${line(best[0], 'strong')}`
+    + (best[1] && over(best[1]) >= 1 ? line(best[1], 'strong') : '')
+    + (state.stats[last] <= 4 && !(last === 'influence' && state.stats.rank >= 3) ? line(last, 'weak') : '') // про забуте прізвище — не начальникові
     + (near ? `<p>Найближча людина: ${near.name}.</p>` : '')
     + `<div class="hero-end-traits">${order.map((k) => `<span>${icon(k)}${meta[k].label} ${state.stats[k]}</span>`).join('')}</div>`;
   return n;
@@ -735,7 +741,8 @@ async function choose(choice, btn) {
   state.history = state.iron ? [] : [...history, before].slice(-30);
   markSeen(state.sceneId, choice);
   logPush({ s: $('speaker').hidden ? '' : $('speaker').textContent, t: $('text').textContent, c: choice.text, a: currentAct, m: state.mainAct });
-  state.picks = [...(state.picks || []), { c: choice.text, w: choiceWeight(choice) }]; // для підсумку акту: журнал короткий, початок акту з нього випадає
+  const talk = choice.nextSceneId === state.sceneId && !choice.key; // запитання в розмові, після якого вертаєшся туди ж
+  state.picks = [...(state.picks || []), { c: choice.text, w: talk ? 0 : choiceWeight(choice) }]; // для підсумку акту: журнал короткий, початок акту з нього випадає
   const lucky = applyChoice(choice, state);
   state.again = state.sceneId === scene0 ? scene0 : null;
   // Наслідок вибору: кілька рядків на тому ж кадрі, перш ніж нова сцена.

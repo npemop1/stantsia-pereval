@@ -11,7 +11,7 @@
       "pages": [
         {
           "text": "Осінь 1926-го. Тобі десять, і батько вперше бере тебе на зміну.\nМама будить о пів на п'яту, ще затемна, загортає в полотнину хліб із салом і довго зав'язує тобі шалик, ніби ти їдеш до Америки, а не на станцію за двісті кроків.\nНадворі пахне мокрим листям, мазутом і димом з депо. Цей запах ти потім упізнаватимеш усе життя, навіть у Львові, навіть у таборі, навіть уві сні.",
-          "bg": "backgrounds/home_kitchen_1926.webp",
+          "bg": "backgrounds/home_kitchen_autumn_1939.webp",
           "character": "characters/mother_1926.webp",
           "ambient": "audio/ambient_home.mp3"
         }
@@ -792,7 +792,7 @@
     {
       "id": "a0_f01",
       "date": "Квітень 1927",
-      "bg": "backgrounds/home_kitchen_1926.webp",
+      "bg": "backgrounds/home_kitchen_autumn_1939.webp",
       "ambient": null,
       "character": "characters/hrytsenko_1927.webp",
       "pages": [
@@ -855,12 +855,12 @@
           "key": true
         }
       ],
-      "textBg": "backgrounds/home_kitchen_1926.webp",
+      "textBg": "backgrounds/home_kitchen_autumn_1939.webp",
       "music": "tension"
     },
     {
       "id": "a0_f02",
-      "bg": "backgrounds/home_kitchen_1926.webp",
+      "bg": "backgrounds/home_kitchen_autumn_1939.webp",
       "character": "characters/hrytsenko_1927.webp",
       "speaker": "Гриценко",
       "text": "Гриценко присідає перед тобою навпочіпки, так що ваші очі на одному рівні. Від нього пахне ваксою і м'ятними цукерками.\n— А ти, малий, бачив, куди тато ходить уночі? — питає він лагідно, майже по-дружньому. — Діти ж не брешуть, правда?\nМама за його спиною перестає дихати.",
@@ -906,7 +906,7 @@
     },
     {
       "id": "a0_f03",
-      "bg": "backgrounds/home_kitchen_1926.webp",
+      "bg": "backgrounds/home_kitchen_autumn_1939.webp",
       "ambient": "audio/ambient_home.mp3",
       "pages": [
         {
@@ -988,7 +988,7 @@
           ]
         }
       ],
-      "textBg": "backgrounds/home_kitchen_1926.webp",
+      "textBg": "backgrounds/home_kitchen_autumn_1939.webp",
       "music": "tension",
       "textMusic": "calm"
     },
@@ -1357,7 +1357,7 @@
             {
               "text": "Ти мовчиш за вечерею, і мовчиш уночі, коли батько кашляє на ґанку. Мовчати, виявляється, найважче вночі.",
               "sfx": "cough",
-              "bg": "backgrounds/home_kitchen_1926.webp",
+              "bg": "backgrounds/home_kitchen_autumn_1939.webp",
               "ambient": "audio/ambient_home.mp3",
               "music": "tension"
             }
@@ -1424,7 +1424,9 @@
               "told_police"
             ]
           },
-          "character": null
+          "character": null,
+          "date": "Серпень 1927",
+          "fx": "none"
         },
         {
           "text": "Юра сидить у Стрию майже два місяці. Випускають, бо нічого не довели. Додому він вертається сивий, як молоко, і першим ділом приходить до вас. Довго дивиться на тебе.\n— Правильно мовчав, — каже. — Я б теж мовчав.",
@@ -1434,9 +1436,10 @@
             ]
           },
           "character": "characters/did_yura.webp",
-          "bg": "backgrounds/home_kitchen_1926.webp",
+          "bg": "backgrounds/home_kitchen_autumn_1939.webp",
           "ambient": "audio/ambient_home.mp3",
-          "music": "tension"
+          "music": "tension",
+          "date": "Жовтень 1927"
         },
         {
           "text": "Пан Вишневський вислуховує тебе в кабінеті, де пахне сургучем і тютюном. Нічого не питає, тільки раз перепитує: «Біля тупика, кажеш?» Наступного дня Юру відпускають. Що й кому сказав начальник станції, ніхто так і не дізнався. Але відтоді він вітається з батьком першим.",
@@ -1448,7 +1451,9 @@
           "bg": "backgrounds/stationmaster_office_summer_1927.webp",
           "character": "characters/vyshnevsky.webp",
           "ambient": "audio/ambient_office.mp3",
-          "music": "tension_rural"
+          "music": "tension_rural",
+          "date": "Серпень 1927",
+          "fx": "none"
         },
         {
           "text": "Возняк реготить так, що трясеться черево.\n— Пан писар? У валізі? А може, сам пан воєвода?\nАле Юру за тиждень відпускають: сумнів є сумнів. Гриценко зустрічає тебе біля пошти й нічого не каже. Тільки дивиться довго, з цікавістю, як дивляться на вовченя, яке колись виросте.",
@@ -1457,7 +1462,9 @@
               "accused_hrytsenko"
             ]
           },
-          "character": "characters/hrytsenko_1927.webp"
+          "character": "characters/hrytsenko_1927.webp",
+          "date": "Серпень 1927",
+          "fx": "none"
         }
       ],
       "text": "Справу інженера закривають до Покрови: нещасний випадок. Хто він був насправді, так ніхто й не дізнався. Одні кажуть, шпигун. Інші кажуть, шукач скарбів.\nА на Покрову Василь Гриценко стоїть у церкві в новій жилетці, і через неї в нього тягнеться срібний ланцюжок до кишені.",
@@ -1504,7 +1511,8 @@
       "textBg": "backgrounds/church_pokrova_1927.webp",
       "music": "tension",
       "textCharacter": "characters/hrytsenko_1927.webp",
-      "textAmbient": "audio/ambient_church.mp3"
+      "textAmbient": "audio/ambient_church.mp3",
+      "textDate": "Жовтень 1927"
     },
     {
       "id": "a0_d01",
@@ -2739,7 +2747,7 @@
     },
     {
       "id": "a0_s08",
-      "bg": "backgrounds/home_kitchen_1926.webp",
+      "bg": "backgrounds/home_kitchen_summer_1934.webp",
       "ambient": "audio/ambient_home.mp3",
       "speaker": "Батько",
       "pages": [
