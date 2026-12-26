@@ -77,6 +77,8 @@ html, body {
 .stat i { font-style: normal; min-width: 1ch; }
 .stat.up { animation: pulseUp 1.2s ease-out; }
 .stat.down { animation: pulseDown 1.2s ease-out; }
+.stat u { position: absolute; left: 7px; right: 7px; bottom: 2px; height: 2px; border-radius: 2px; background: currentColor; opacity: .7;
+  transform: scaleX(var(--p)); transform-origin: left; transition: transform .6s; }
 .stat .delta {
   position: absolute; left: 50%; top: 100%; transform: translateX(-50%);
   font: 600 12px var(--sans); animation: floatOut 1.6s ease-out forwards; pointer-events: none;
@@ -225,6 +227,12 @@ html, body {
 .ending-note b { font-weight: 700; letter-spacing: .02em; }
 .ending-note span { font-size: 11px; opacity: .8; letter-spacing: .06em; text-transform: uppercase; }
 .ending-note.beta { background: rgba(150,200,195,.1); border-color: rgba(150,200,195,.35); color: var(--ink, #dfeeea); }
+.hero-end { display: grid; gap: 6px; padding: 12px 14px; margin-bottom: 4px; border-radius: 14px; background: rgba(0,0,0,.28); font: 400 14px/1.45 var(--sans); }
+.hero-end b { font-weight: 700; }
+.hero-end p { margin: 0; }
+.hero-end-traits { display: flex; flex-wrap: wrap; gap: 4px 12px; font-size: 12px; opacity: .85; }
+.hero-end-traits span { display: inline-flex; align-items: center; gap: 4px; }
+.hero-end-traits svg { width: 13px; height: 13px; }
 .endings-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; max-height: 50vh; overflow: auto; text-align: left; }
 .endings-list li { padding: 7px 10px; border-radius: 10px; font: 500 13px var(--sans); opacity: .45; border: 1px dashed currentColor; }
 .endings-list li.on { opacity: 1; border-style: solid; color: var(--gold, #e9c46a); }
@@ -304,6 +312,12 @@ html, body {
 }
 
 /* Картка героя в меню */
+.traits { list-style: none; margin: 10px 0 4px; padding: 0; text-align: left; display: grid; gap: 8px; }
+.traits li { display: flex; gap: 10px; font: 400 13px/1.4 var(--sans); opacity: .6; }
+.traits li.on { opacity: 1; }
+.traits .ic { flex: none; width: 18px; height: 18px; margin-top: 1px; }
+.traits b { display: block; font-weight: 700; }
+.traits i { font-style: normal; opacity: .8; }
 .hero-card { display: flex; gap: 14px; align-items: flex-end; text-align: left; margin-bottom: 6px; }
 .hero-card img { width: 120px; height: 180px; object-fit: cover; object-position: top; border-radius: 12px;
   background: rgba(0,0,0,.25); border: 1px solid var(--line, rgba(233,196,106,.35)); }

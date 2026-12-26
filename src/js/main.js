@@ -1,5 +1,5 @@
 import { CONFIG } from './config.js';
-import { loadManifest, getScene, actTitle, actEpigraph, newState, meetsRequires, isHidden, chanceOf, applyChoice, canChoose, redirectOf, applyTitle, fixState, choiceHints, professionLabel, statsMeta, endingsMeta, choiceRelations, relationsOf, endingHints, isCrowdBg, portraitSide } from './engine.js';
+import { loadManifest, getScene, actTitle, actEpigraph, newState, meetsRequires, isHidden, chanceOf, applyChoice, enterAct, isTrait, traitProgress, traitsByStrength, canChoose, redirectOf, applyTitle, fixState, choiceHints, professionLabel, statsMeta, endingsMeta, choiceRelations, relationsOf, endingHints, isCrowdBg, portraitSide } from './engine.js';
 import { initTelegram, haptic, hapticNote, HAPTIC_KEY, buyWithStars, testPayments, shareText, tg, isOwned, markOwned, restorePurchases } from './tg.js';
 import { icon } from './icons.js';
 import { breathGame, noteGame } from './minigame.js';
@@ -114,10 +114,13 @@ function renderStats(prev) {
     const cls = d > 0 ? 'up' : d < 0 ? 'down' : '';
     // Підозру не показуємо числом: лише око, що червоніє (рівні 0–3).
     const eye = m.hud === 'eye';
-    const delta = d ? `<b class="delta">${d > 0 ? '+' : '−'}${eye ? '' : Math.abs(d)}</b>` : '';
+    // Риса підросла, але до нового рівня ще не дійшла: плюс без числа й довша риска під цифрою.
+    const grew = !d && prev?.xp && isTrait(k) && state.xp[k] !== prev.xp[k] ? (state.xp[k] > prev.xp[k] ? 'up' : 'down') : '';
+    const delta = grew ? `<b class="delta">${grew === 'up' ? '+' : '−'}</b>` : d ? `<b class="delta">${d > 0 ? '+' : '−'}${eye ? '' : Math.abs(d)}</b>` : '';
     const val = eye ? '' : `<i>${v}${m.hud === 'money' ? ` <small>${state.currency}</small>` : ''}</i>`;
+    const bar = isTrait(k) ? `<u style="--p:${traitProgress(state, k)}"></u>` : '';
     const lv = eye ? ` lv${v >= 8 ? 3 : v >= 5 ? 2 : v >= 2 ? 1 : 0}` : '';
-    return `<span class="stat ${k} ${cls}${lv}" title="${m.label}">${icon(k)}${val}${delta}</span>`;
+    return `<span class="stat ${k} ${cls || grew}${lv}" title="${m.label}">${icon(k)}${val}${bar}${delta}</span>`;
   }).join('');
   const role = state.title || (state.profession === 'none' ? '' : professionLabel(state.profession));
   const prof = role ? `<span class="prof">${icon('briefcase')}<span class="role">${role}</span></span>` : '';
@@ -231,12 +234,12 @@ async function curtainIn(title, epigraph = '') {
 }
 
 // Коротка підказка, коли гравець уперше бачить новий стат.
-function toast(k, hold) {
+function toast(k, hold, text) {
   const m = statsMeta()[k];
   const t = document.createElement('div');
   t.className = 'toast';
   sfx('reveal');
-  t.innerHTML = `${icon(k)}<span><b>${m.label}</b>${m.about || ''}</span>`;
+  t.innerHTML = `${icon(k)}<span><b>${m.label}</b>${text || m.about || ''}</span>`;
   $('app').append(t);
   setTimeout(() => t.classList.add('out'), hold - 600);
   setTimeout(() => t.remove(), hold);
@@ -245,14 +248,15 @@ function toast(k, hold) {
 // Кілька нових статів одразу — підказки по черзі: в одному місці екрана вони налазили одна на одну.
 let toastFree = 0;
 function showToasts() {
-  const list = state.revealed || [];
+  const list = [...(state.revealed || []).map((k) => ({ stat: k })), ...(state.notices || [])];
   const hold = list.length > 1 ? 3600 : 5800;
-  for (const k of list) {
+  for (const { stat, text } of list) {
     const at = Math.max(Date.now() + 900, toastFree);
     toastFree = at + hold;
-    setTimeout(() => toast(k, hold), at - Date.now());
+    setTimeout(() => toast(stat, hold, text), at - Date.now());
   }
   state.revealed = [];
+  state.notices = [];
 }
 
 // Ефекти кадру: тло-частинки (snow | rain | ash | dust | none) і разові удари (shake | flash | boom).
@@ -382,6 +386,7 @@ async function show(id, prevStats, intro = false) {
     state.ret = null;
   }
   const scene = await getScene(id);
+  enterAct(state, id);
   const jump = redirectOf(scene, state);
   if (jump) {
     if (jump.ret) state.ret = id;
@@ -516,7 +521,7 @@ async function show(id, prevStats, intro = false) {
     $('text').textContent = scene.text.replace(/\n*Продовження[^\n]*у роботі\.?/, '').trim();
     box.append(note('Далі буде. Ця гілка ще пишеться: спробуй інший вибір або інший шлях.', 'beta'));
   }
-  if (endings[id]) { markEnding(id); hapticNote('warning'); setTimeout(() => sfx('ending'), 700); box.append(note(`Фінал «${endings[id]}»`)); }
+  if (endings[id]) { markEnding(id); hapticNote('warning'); setTimeout(() => sfx('ending'), 700); box.append(note(`Фінал «${endings[id]}»`)); if (scene.hud !== false) box.append(heroEnd()); }
   const list = scene.choices.filter((c) => !isHidden(c, state));
   // Позначаємо невипробуване лише там, де гравець уже бував (бачив хоч один вибір цієї сцени).
   newHere = ngPlus() && list.length > 1 && list.some((c) => seen.has(seenId(id, c)));
@@ -586,6 +591,21 @@ function note(text, cls = '') {
   return n;
 }
 
+// Ким став герой: за найсильнішою рисою, найслабшою (якщо вона справді слабка) і найближчою людиною.
+function heroEnd() {
+  const meta = statsMeta();
+  const order = traitsByStrength(state);
+  const last = order[order.length - 1];
+  const near = relationsOf(state).filter((r) => r.score > 0).sort((a, b) => b.score - a.score)[0];
+  const n = document.createElement('div');
+  n.className = 'hero-end';
+  n.innerHTML = `<b>Яким ти став</b><p>${meta[order[0]].strong}</p>`
+    + (state.stats[last] <= 4 ? `<p>${meta[last].weak}</p>` : '')
+    + (near ? `<p>Найближча людина: ${near.name}.</p>` : '')
+    + `<div class="hero-end-traits">${order.map((k) => `<span>${icon(k)}${meta[k].label} ${state.stats[k]}</span>`).join('')}</div>`;
+  return n;
+}
+
 function card(choice, enabled, i) {
   const meta = statsMeta();
   const b = document.createElement('button');
@@ -598,10 +618,10 @@ function card(choice, enabled, i) {
     const m = meta[stat];
     // Для підозри «погано» — це ріст; число не показуємо.
     const good = m.hud === 'eye' ? delta < 0 : delta > 0;
-    const num = m.hud === 'eye' ? '' : Math.abs(delta) + (m.hud === 'money' ? ' ' + state.currency : '');
-    return `<span class="chip ${good ? 'pos' : 'neg'}">${icon(stat)}<span>${delta > 0 ? '+' : '−'}${num}</span><em>${m.label}</em></span>`;
+    const num = m.hud === 'eye' ? '' : (isTrait(stat) ? '' : Math.abs(delta)) + (m.hud === 'money' ? ' ' + state.currency : '');
+    return `<span class="chip ${good ? 'pos' : 'neg'}">${icon(stat)}<span>${(delta > 0 ? '+' : '−').repeat(isTrait(stat) && Math.abs(delta) > 1 ? 2 : 1)}${num}</span><em>${m.label}</em></span>`;
   });
-  const reqText = req.map((r) => (r.profession ? r.profession.join(' / ') : `${meta[r.stat].label} ≥ ${r.value}`)).join(' · ');
+  const reqText = req.map((r) => (r.profession ? r.profession.join(' / ') : r.stat === 'maxSuspicion' ? 'Доки не під підозрою' : `${meta[r.stat].label} ≥ ${r.value}`)).join(' · ');
   if (reqText) chips.unshift(`<span class="chip req ${enabled ? 'ok' : ''}">${icon(enabled ? 'check' : 'lock')}${reqText}</span>`);
   choiceRelations(choice).forEach(({ name, delta }) => chips.push(
     `<span class="chip rel ${delta > 0 ? 'pos' : 'neg'}">${icon('bond')}<span>${name} ${delta > 0 ? 'запам\'ятає' : 'не забуде'}</span></span>`));
@@ -683,7 +703,7 @@ async function choose(choice, btn) {
   btn.classList.add('picked');
   $('app').classList.add('leaving');
   const scene0 = state.sceneId;
-  const prev = { ...state.stats };
+  const prev = { ...state.stats, xp: { ...state.xp } };
   const { history = [], log = [], ...snap } = state;
   const before = JSON.stringify(snap);
   state.history = state.iron ? [] : [...history, before].slice(-30);
@@ -777,6 +797,8 @@ function openMenu(view = 'main') {
     ? `<div class="modal-box">
       <div class="hero-card"><img id="heroImg" alt="">
         <div><b>Андрій Мельничук</b><span>${state.title || (state.profession && state.profession !== 'none' ? professionLabel(state.profession) : 'Син стрілочника')}</span><span>${state.date || ''}</span><span>Народився у вересні 1916-го, у льоху, під гарматами.</span></div></div>
+      <ul class="traits">${traitsByStrength(state).filter((k) => state.known.includes(k)).map((k) => { const m = statsMeta()[k], v = state.stats[k];
+        return `<li class="${v >= m.helpAt ? 'on' : ''}">${icon(k)}<span><b>${m.label} ${v}</b>${m.does}${v >= m.helpAt ? '' : ` <i>Від ${m.helpAt}.</i>`}</span></li>`; }).join('')}</ul>
       <button data-a="main">Назад</button>
     </div>`
     : view === 'mode'
