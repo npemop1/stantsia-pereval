@@ -618,7 +618,7 @@ function heroEnd() {
   const n = document.createElement('div');
   n.className = 'hero-end';
   n.innerHTML = `<b>Яким ти став</b><p>${meta[order[0]].strong}</p>`
-    + (state.stats[last] <= 4 ? `<p>${meta[last].weak}</p>` : '')
+    + (state.stats[last] <= 4 && !(last === 'influence' && state.stats.rank >= 3) ? `<p>${meta[last].weak}</p>` : '') // про забуте прізвище — не начальникові
     + (near ? `<p>Найближча людина: ${near.name}.</p>` : '')
     + `<div class="hero-end-traits">${order.map((k) => `<span>${icon(k)}${meta[k].label} ${state.stats[k]}</span>`).join('')}</div>`;
   return n;
