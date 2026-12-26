@@ -3352,7 +3352,8 @@
         }
       ],
       "fx": "leaves",
-      "sfx": "engine"
+      "sfx": "engine",
+      "textDate": "1939–1957"
     },
     {
       "id": "a3_law_judge",
@@ -5892,7 +5893,7 @@
         },
         {
           "text": "Зняти погони, переодягнутися й піти додому",
-          "nextSceneId": "a4_mil_01",
+          "nextSceneId": "a4_mil_00",
           "effects": {
             "wits": 1,
             "suspicion": 3
@@ -6060,7 +6061,8 @@
         }
       ],
       "fx": "leaves",
-      "sfx": "train"
+      "sfx": "train",
+      "textDate": "1939–1940"
     },
     {
       "id": "a3_mil_lina",

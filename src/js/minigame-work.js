@@ -403,7 +403,7 @@ function lift(ctx) {
   g.loop((dt) => {
     t += dt;
     const beat = Math.floor(t / BEAT);
-    if (t >= 0 && beat !== word && beat < 3) { word = beat; g.say(['І раз…', 'І два…', 'Взяли!'][beat]); if (beat < 2) { sfx('steps', true); haptic('light'); } }
+    if (t >= 0 && beat !== word && beat < 3) { word = beat; g.say(['І раз…', 'І два…', 'Взяли!'][beat]); if (beat < 2) { sfx('boots', true); haptic('light'); } }
     const d = clamp((2 * BEAT - t) / (2 * BEAT), 0, 1);
     cue.setAttribute('r', 24 + d * 44);
     g.root.classList.toggle('ripe', Math.abs(t - 2 * BEAT) < 240);

@@ -101,6 +101,13 @@ export function meetsRequires(req, st) {
   });
 }
 
+/** Посада на вході в сцену: рядок або [{requires?, text}] — перше правило, що підходить. */
+export function applyTitle(scene, st) {
+  if (!scene.title) return;
+  const rule = [].concat(scene.title).find((r) => typeof r === 'string' || meetsRequires(r.requires, st));
+  if (rule) st.title = rule.text || rule;
+}
+
 /** Вибори з умовою на прапорці — таємні: якщо умова не виконана, їх не видно взагалі. */
 export function isHidden(choice, st) {
   const r = choice.requires;

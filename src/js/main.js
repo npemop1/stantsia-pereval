@@ -1,5 +1,5 @@
 import { CONFIG } from './config.js';
-import { loadManifest, getScene, actTitle, actEpigraph, newState, meetsRequires, isHidden, chanceOf, applyChoice, canChoose, redirectOf, fixState, choiceHints, professionLabel, statsMeta, endingsMeta, choiceRelations, relationsOf, endingHints, isCrowdBg, portraitSide } from './engine.js';
+import { loadManifest, getScene, actTitle, actEpigraph, newState, meetsRequires, isHidden, chanceOf, applyChoice, canChoose, redirectOf, applyTitle, fixState, choiceHints, professionLabel, statsMeta, endingsMeta, choiceRelations, relationsOf, endingHints, isCrowdBg, portraitSide } from './engine.js';
 import { initTelegram, haptic, hapticNote, HAPTIC_KEY, buyWithStars, testPayments, shareText, tg, isOwned, markOwned, restorePurchases } from './tg.js';
 import { icon } from './icons.js';
 import { breathGame, noteGame } from './minigame.js';
@@ -390,6 +390,8 @@ async function show(id, prevStats, intro = false) {
   state.sceneId = id;
   const entering = entered !== id; // перший показ сцени (не перегортання сторінок)
   entered = id;
+  applyTitle(scene, state);
+  $('stats').style.visibility = scene.hud === false ? 'hidden' : ''; // історію веде вже не Андрій (епілог)
   if (scene.date) state.date = scene.date; // до автозбереження й музики: обидва дивляться на дату
   save();
 
@@ -422,7 +424,7 @@ async function show(id, prevStats, intro = false) {
   const upto = pageList.slice(0, reading ? state.page + 1 : pageList.length).filter((p) => typeof p === 'object');
   const lastOf = (k, dflt) => { const p = upto.filter((x) => k in x).pop(); return p ? p[k] : dflt; };
   const lastAt = (k) => upto.map((x) => k in x).lastIndexOf(true); // -1 — задано на рівні сцени
-  const pgDate = lastOf('date'); // сторінка може посунути дату; основний текст лишається на останній
+  const pgDate = !reading && scene.textDate || lastOf('date'); // сторінка може посунути дату; основний текст — textDate або дата останньої сторінки
   if (pgDate) state.date = pgDate;
   // Основний текст після сторінок прози вертається до кадру сцени (або свого: textBg/textCharacter),
   // а не тягне фон і портрет з останньої сторінки.
@@ -1099,7 +1101,7 @@ function heroPortraits() {
     [/трибунал/, 'andriy_tribunal'], [/Червоноармієць|РСЧА/, 'andriy_redarmy'], [/^Лейтенант/, 'andriy_lieutenant44'],
     [/Стрілець-доброволець|^Доброволець|Мобілізований/, 'andriy_volunteer'], [/штабу|Двійки|Командир взводу|Курсант/, 'andriy_staff'],
     [/Підпоручник-лікар|шпиталю/, 'andriy_army_doctor'], [/Полонений|Інтернований/, 'andriy_pow'],
-    [/Перекладач|Секретар/, 'andriy_interpreter'], [/Залізничник|Майстер станції|Кочегар|Машиніст/, 'andriy_railway'], [/Сотенний|Хорунжий|Підпільник/, 'andriy_forest'],
+    [/Перекладач|Секретар/, 'andriy_interpreter'], [/Залізничник|Робітник депо|станції|Кочегар|Машиніст/, 'andriy_railway'], [/Сотенний|Хорунжий|Підпільник/, 'andriy_forest'],
   ];
   const look = LOOKS.find(([re]) => re.test(state.title || ''));
   let list;
