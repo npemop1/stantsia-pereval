@@ -2,9 +2,7 @@
 
 Файл | Назва на Pixabay | Тривалість | Сторінка
 ---|---|---|---
-sfx_explosion.mp3 | Distant Explosion | PT5S | https://pixabay.com/sound-effects/film-special-effects-distant-explosion-90743/
 sfx_mg.mp3 | Clean Machine Gun Burst | PT1S | https://pixabay.com/sound-effects/film-special-effects-clean-machine-gun-burst-98224/
-sfx_cannon.mp3 | SFX - Distant War Zone Bombardment Sound Effect | PT34S | https://pixabay.com/sound-effects/film-special-effects-sfx-distant-war-zone-bombardment-sound-effect-242655/
 sfx_tank.mp3 | Tank Track Ratteling | PT4S | https://pixabay.com/sound-effects/film-special-effects-tank-track-ratteling-197409/
 sfx_plane.mp3 | Small Propeller Plane FlyBy | PT15S | https://pixabay.com/sound-effects/film-special-effects-small-propeller-plane-flyby-341994/
 sfx_thunder.mp3 | Thunder clap | PT7S | https://pixabay.com/sound-effects/film-special-effects-thunder-clap-521194/
@@ -12,18 +10,11 @@ sfx_train.mp3 | Steam Train at Crossing | PT22S | https://pixabay.com/sound-effe
 sfx_door_cell.mp3 | JailDoorClose | PT6S | https://pixabay.com/sound-effects/film-special-effects-jaildoorclose-6173/
 sfx_dogs.mp3 | Distant Dog Barking | PT2S | https://pixabay.com/sound-effects/nature-distant-dog-barking-472373/
 sfx_applause.mp3 | Small applause | PT4S | https://pixabay.com/sound-effects/people-small-applause-6695/
-sfx_whisper.mp3 | Murmullos | PT18S | https://pixabay.com/sound-effects/people-murmullos-7133/
-sfx_laugh.mp3 | Group of Friends Joking and Laughing | PT8S | https://pixabay.com/sound-effects/people-group-of-friends-joking-and-laughing-300997/
 sfx_crowd.mp3 | Crowd Murmuring | PT22S | https://pixabay.com/sound-effects/people-crowd-murmuring-60721/
 sfx_cough.mp3 | Man Coughing Cough | PT4S | https://pixabay.com/sound-effects/people-man-coughing-cough-101979/
 sfx_steps.mp3 | Footsteps in thin snow | PT9S | https://pixabay.com/sound-effects/film-special-effects-footsteps-in-thin-snow-46199/
 sfx_knock.mp3 | Wooden Door Knock | PT4S | https://pixabay.com/sound-effects/household-wooden-door-knock-102902/
 sfx_horse.mp3 | clatter of hooves | PT7S | https://pixabay.com/sound-effects/film-special-effects-clatter-of-hooves-36140/
-sfx_sleigh.mp3 | Christmas Sleigh Bells Jingling | PT2S | https://pixabay.com/sound-effects/musical-christmas-sleigh-bells-jingling-451852/
-sfx_trembita.mp3 | swissbalcony | PT1M4S | https://pixabay.com/sound-effects/musical-swissbalcony-78923/
-sfx_accordion.mp3 | 053953_French accordion | PT10S | https://pixabay.com/sound-effects/musical-053953-french-accordion-40815/
-sfx_violin.mp3 | French Folk Dance | PT39S | https://pixabay.com/sound-effects/film-special-effects-french-folk-dance-73682/
-sfx_orchestra.mp3 | Hearts and Flowers | PT8S | https://pixabay.com/sound-effects/musical-hearts-and-flowers-104891/
 sfx_gramophone.mp3 | Gramophone starts, plays and stops | PT27S | https://pixabay.com/sound-effects/film-special-effects-gramophone-starts-plays-and-stops-27493/
 sfx_radio.mp3 | old radio noise | PT9S | https://pixabay.com/sound-effects/film-special-effects-old-radio-noise-46734/
 sfx_telegraph.mp3 | Morse Code | PT2S | https://pixabay.com/sound-effects/film-special-effects-morse-code-131798/
@@ -41,7 +32,6 @@ sfx_whistle_mil.mp3 | Police Whistle FX 2 | PT1S | https://pixabay.com/sound-eff
 ambient_hall.mp3 | 030264_Classroom Ambience | PT37S | https://pixabay.com/sound-effects/people-030264-classroom-ambience-69656/
 ambient_tavern.mp3 | Tavern ambience with openfire effect ( no loops) | PT4M39S | https://pixabay.com/sound-effects/tavern-ambience-with-openfire-effect-no-loops-86151/
 ambient_church.mp3 | Church atmosphere with choir | PT1M13S | https://pixabay.com/sound-effects/film-special-effects-church-atmosphere-with-choir-54511/
-ambient_hospital.mp3 | 012174_kwun tong hospital ambience9.wav | PT2M2S | https://pixabay.com/sound-effects/city-012174-kwun-tong-hospital-ambience9wav-58596/
 ambient_night.mp3 | Night atmosphere with crickets | PT2M | https://pixabay.com/sound-effects/nature-night-atmosphere-with-crickets-374652/
 ambient_river.mp3 | River Ambience | PT1M41S | https://pixabay.com/sound-effects/nature-river-ambience-23452/
 ambient_fire.mp3 | Crackling Fire | PT1M8S | https://pixabay.com/sound-effects/nature-crackling-fire-229156/
@@ -51,7 +41,6 @@ music_title.mp3 | melancholic piano~Bordeaux Waltz~ | PT2M24S | https://pixabay.
 sfx_engine.mp3 | Old car pulling up | PT11S | https://pixabay.com/sound-effects/city-old-car-pulling-up-411495/
 sfx_axe.mp3 | Cutting and chopping wood with axe | PT26S | https://pixabay.com/sound-effects/film-special-effects-cutting-and-chopping-wood-with-axe-401199/
 music_calm.mp3 | Leave It To Me | PT2M47S | https://pixabay.com/music/traditional-jazz-leave-it-to-me-416824/
-music_holiday.mp3 | Carol Of The Bells - Christmas Piano Music | PT2M7S | https://pixabay.com/music/christmas-carol-of-the-bells-christmas-piano-music-233788/
 music_tension.mp3 | Saxophone Dark Jazz | PT4M | https://pixabay.com/music/traditional-jazz-saxophone-dark-jazz-412385/
 sfx_shot.mp3 | обрав користувач | | 
 sfx_typewriter.mp3 | обрав користувач | | 
@@ -60,12 +49,10 @@ sfx_typewriter.mp3 | обрав користувач | |
 - music_calm_rural — Pixabay «Quiet Piano» AlexGrohl (https://pixabay.com/music/solo-piano-quiet-piano-629172/); 13.12 замінено «Melancholic Piano & Violin» — користувач хотів спокійнішу, задумливу
 - music_tension_rural — Pixabay «Slow Rise – Cinematic Tense Cello Masterpiece» (https://pixabay.com/music/dramatic-classical-slow-rise-cinematic-tense-cello-masterpiece-345244/)
 
-## 19.12.2026 — згенеровано користувачем (ElevenLabs Sound Effects, Gemini)
-Замінено: ambient_battle, ambient_bells, ambient_city, ambient_home, ambient_hospital, ambient_station_1928, sfx_bell, sfx_cannon, sfx_explosion, sfx_whistle, sfx_sleigh, sfx_laugh, sfx_whisper, sfx_carol («Бог предвічний», Gemini, перший куплет).
-Нові: ambient_tunnel, sfx_boots, sfx_bullets, sfx_crowd_cheer, sfx_door, sfx_lash, sfx_piano2, sfx_pour, sfx_tram_bell.
-Саморобні: sfx_whistle2 (вирізано з sfx_whistle), sfx_tinnitus, sfx_steam, sfx_breath_in, sfx_breath_out (синтез).
-Обробка: sfx −18 LUFS, фони −22 LUFS, піки −1 dBTP, фони — петля з кросфейдом 2 с.
-Музика 20.12.2026 (користувач): music_holiday (Suno/Eleven, петля з кросфейдом 4 с, −18 LUFS); sfx_orchestra, sfx_violin, sfx_accordion — 9-секундні уривки з довгих треків (−18 LUFS).
+## 19.12.2026
+sfx_carol («Бог предвічний», перший куплет) — згенеровано користувачем у Gemini.
+Саморобні (синтез): sfx_tinnitus, sfx_steam, sfx_breath_in, sfx_breath_out.
+Обробка всіх звуків: ефекти −18 LUFS, фони −22 LUFS, піки не вище −1 dBTP, фони — петля з кросфейдом.
 
 ## 24.12.2026 — 33 звуки, зведені з записів Pixabay
 Спосіб зведення: файл проєкту tools/mix-sounds.py (синтез: ambient_winter_night, сирена stuka, цимбали csarda, дзвін victory_whistles). Записи, що пішли в роботу:
@@ -134,4 +121,77 @@ sfx_typewriter.mp3 | обрав користувач | |
 - Loud Pop Sound — https://pixabay.com/sound-effects/film-special-effects-loud-pop-sound-195609/
 - Punch 2 — https://pixabay.com/sound-effects/film-special-effects-punch-2-37333/
 
-ElevenLabs, безкоштовний план (без комерційної ліцензії, перед продажем замінити або перегенерувати на платному плані): ambient_airfield, ambient_ballroom, ambient_cab, ambient_lecture_hall, ambient_range, sfx_carol2, sfx_trembita, sfx_wires_frost.
+## 27.12.2026 — замінено всі звуки ElevenLabs і Suno (безкоштовний план не дозволяє продажу)
+З 19.12 до 27.12 у грі стояв 41 файл із цих сервісів. Усі зведено заново: файл проєкту tools/mix-sounds-cc0.py. Нові звуки з безкоштовних планів ElevenLabs чи Suno в гру не ставити.
+Замінено: ambient_airfield, ambient_ballroom, ambient_battle, ambient_bells, ambient_cab, ambient_churchyard_vigil, ambient_cinema, ambient_city, ambient_depot, ambient_fair, ambient_hall_adults, ambient_home, ambient_hospital, ambient_lecture_hall, ambient_range, ambient_station_1928, ambient_tunnel, ambient_village, music_holiday, sfx_accordion, sfx_bell, sfx_boots, sfx_bullets, sfx_cannon, sfx_carol2, sfx_crowd_cheer, sfx_door, sfx_explosion, sfx_lash, sfx_laugh, sfx_orchestra, sfx_piano2, sfx_pour, sfx_sleigh, sfx_tram_bell, sfx_trembita, sfx_violin, sfx_whisper, sfx_whistle, sfx_whistle2, sfx_wires_frost.
+
+Без чужих записів: sfx_trembita, sfx_tram_bell, sfx_wires_frost (синтез, домішано записи CC0 зі списку), sfx_piano2, sfx_orchestra й вальс в ambient_ballroom (Й. Штраус, «На прекрасному голубому Дунаї», 1866, суспільне надбання; звучання — FluidR3 GM, ліцензія MIT).
+sfx_carol2 — гурт, зведений із sfx_carol.
+
+Записи Pixabay (ліцензія Pixabay): music_holiday — Carol Of The Bells - Christmas Piano Music https://pixabay.com/music/christmas-carol-of-the-bells-christmas-piano-music-233788/ ; sfx_violin — French Folk Dance https://pixabay.com/sound-effects/film-special-effects-french-folk-dance-73682/ ; домішки: Distant Explosion https://pixabay.com/sound-effects/film-special-effects-distant-explosion-90743/ , Distant War Zone Bombardment https://pixabay.com/sound-effects/film-special-effects-sfx-distant-war-zone-bombardment-sound-effect-242655/ , Murmullos https://pixabay.com/sound-effects/people-murmullos-7133/ , Group of Friends Joking and Laughing https://pixabay.com/sound-effects/people-group-of-friends-joking-and-laughing-300997/ , Christmas Sleigh Bells Jingling https://pixabay.com/sound-effects/musical-christmas-sleigh-bells-jingling-451852/ , а також sfx_crowd, sfx_dogs, sfx_axe, sfx_applause, ambient_fire з таблиці вгорі.
+
+Записи Freesound, ліцензія CC0 (суспільне надбання, можна продавати, підпис не обов'язковий), взято з набору FSD50K:
+- Paardengetrappel.001(13).wav — kupper — https://freesound.org/s/23500/
+- Mensen op de achtergrond.001.wav — kupper — https://freesound.org/s/23640/
+- maastricht vrijthof noisy 2.wav — RutgerMuller — https://freesound.org/s/50915/
+- horse_arches.wav — giddykipper — https://freesound.org/s/53488/
+- howitzer_gun_shots_2.flac — qubodup — https://freesound.org/s/67517/
+- Steam Whistle.mp3 — Bidone — https://freesound.org/s/71778/
+- Antwerp 060323 19.aif — NickPeeters — https://freesound.org/s/84972/
+- Distant Explosion.wav — ecfike — https://freesound.org/s/132861/
+- Cough 1.wav — ecfike — https://freesound.org/s/154434/
+- CHAIR,_WOODEN_SQUEAKS2.wav — rightpurdy — https://freesound.org/s/159645/
+- Howitzer Artillery Gun Shot Sound Effect 02 — qubodup — https://freesound.org/s/161342/
+- M16 Single Shot 2.flac — qubodup — https://freesound.org/s/162397/
+- Creak_floorboard 01.wav — Adam_N — https://freesound.org/s/164494/
+- Four_Voices_Whispering_6.wav — geoneo0 — https://freesound.org/s/193812/
+- Jacobite Steam Train.wav — BenNevis — https://freesound.org/s/203175/
+- Church Clock Strikes 7.wav — JarredGibb — https://freesound.org/s/219052/
+- Sleigh_Bells_fast.wav — jcdecha — https://freesound.org/s/235465/
+- step rever.mp3 — mariiao2 — https://freesound.org/s/240688/
+- skylark.wav — squashy555 — https://freesound.org/s/244357/
+- People  02.wav — VKProduktion — https://freesound.org/s/244947/
+- Cockerel.aif — TicAshfield — https://freesound.org/s/245668/
+- accordion theme — fchemotti — https://freesound.org/s/255223/
+- Audience_Laughing51.wav — Alcappuccino — https://freesound.org/s/262982/
+- Chicken Alarm Call full with Occasional bird sound — Rudmer_Rotteveel — https://freesound.org/s/316921/
+- Ding 2 — Adam_N — https://freesound.org/s/325254/
+- Large_crowd_far_away_stereo.wav — eguobyte — https://freesound.org/s/360702/
+- chuze_rozvrzana_podlaha.wav — 13FPanska_Kamm_Oliver — https://freesound.org/s/379288/
+- Bathroom water leak 01.wav — Daphne_in_Wonderland — https://freesound.org/s/382902/
+- Anvil - Lokomo 125 kg - Hammer on 3mm steel 1 time short v2 — ldezem — https://freesound.org/s/386114/
+- Anvil - Lokomo A 100 kg - Forging hot steel 1 time — ldezem — https://freesound.org/s/386116/
+- Horse and Carriage.mp3 — maadmacs — https://freesound.org/s/388391/
+- Footsteps.wav — singingmonk02 — https://freesound.org/s/388504/
+- DrippingWater.wav — singingmonk02 — https://freesound.org/s/388506/
+- Door Open Mid.wav — suspensiondigital — https://freesound.org/s/389699/
+- Spring Birds Forest 04 Amp.wav — ANARKYA — https://freesound.org/s/391277/
+- CHURCH BELLS AT NOON — _CAZAPROD_ — https://freesound.org/s/393782/
+- Whip Crack Swish — deleted_user_6479820 — https://freesound.org/s/394099/
+- Fireplace.wav — jovanovich — https://freesound.org/s/394754/
+- Crowd Cheer — FoolBoyMedia — https://freesound.org/s/397434/
+- roosters.wav — Anthousai — https://freesound.org/s/398733/
+- Crowd Waiting Menin Gate 2016.wav — Stitlown — https://freesound.org/s/399070/
+- 3 people laughing together.mp3 — rwan0731 — https://freesound.org/s/399089/
+- Door Open Close Heavy Wooden Medium Creak Seal Theatre — LampEight — https://freesound.org/s/402464/
+- hooray.wav — Vesperia94 — https://freesound.org/s/403057/
+- laughs — wrc4all — https://freesound.org/s/403058/
+- A small propeller plane.wav — straget — https://freesound.org/s/403316/
+- Firefight — TheBuilder15 — https://freesound.org/s/404334/
+- small town early morning city haze distant rooster nearby bird chirp nice echo short Saravena, Colombia 2016.flac — kyles — https://freesound.org/s/405054/
+- WoodType_1_Footstep_LeatherBoot.wav — monte32 — https://freesound.org/s/405112/
+- Steam Whistle.wav — mike_stranks — https://freesound.org/s/407394/
+- Hammer sound4.wav — OldSchool_ — https://freesound.org/s/408763/
+- Fire.000924_0418.wav — AlexanderChe — https://freesound.org/s/410404/
+- group talking.wav — myak12 — https://freesound.org/s/411542/
+- Pencil Scribbles.m4a — chancelombardo — https://freesound.org/s/412155/
+- 04_hammering_into_the_anvil.wav — 14F_Panska_Dittrichova_Diana — https://freesound.org/s/420102/
+- 7_Cough.wav — 14GPanskaZackovaM — https://freesound.org/s/422136/
+- WindWhistle1.wav — ciaranm758 — https://freesound.org/s/422866/
+- Pessoas A Falar Antes Do Teatro 14-03-18.m4a — pedrovb — https://freesound.org/s/424866/
+- Airplane/Tank Engine Sound — 77Pacer — https://freesound.org/s/425268/
+- cough_female.m4a — Clurky — https://freesound.org/s/426271/
+- 54-murmullos.wav — Tomycatts — https://freesound.org/s/429331/
+- Very distant shot2.wav — moosegravy — https://freesound.org/s/431827/
+- Very distant shot.wav — moosegravy — https://freesound.org/s/431828/
+- Liquid Pouring No Ice.wav — ericlichtenberg — https://freesound.org/s/432350/
