@@ -936,6 +936,7 @@
     "polonyna_fire_night_1943"
   ],
   "portraitHide": [
+    "medsanbat_dawn_1945",
     "clinic_porch_queue_1938",
     "trench_waiting_1939",
     "attic_father_1939",
@@ -1045,6 +1046,12 @@
     "mf_dugout_dark_1943"
   ],
   "crowdBg": [
+    "alps_road_1945",
+    "us_jeep_bread_1945",
+    "evacuation_platform_1945",
+    "spring_plough_1945",
+    "june_knock_1945",
+    "schron_inside_1944",
     "bread_queue_1939",
     "gym_yard_trucks_1939",
     "gym_night_lantern_1939",
@@ -1128,6 +1135,7 @@
     "dv_square_girl_1943",
     "up_ridge_border_1942",
     "ip_operating_noon_1944",
+    "ip_operating_clean_1944",
     "rf_two_haystack_1939",
     "ec_jeep_road_1945",
     "ec_letter_night_1945",

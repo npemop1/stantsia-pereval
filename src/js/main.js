@@ -422,6 +422,8 @@ async function show(id, prevStats, intro = false) {
   const upto = pageList.slice(0, reading ? state.page + 1 : pageList.length).filter((p) => typeof p === 'object');
   const lastOf = (k, dflt) => { const p = upto.filter((x) => k in x).pop(); return p ? p[k] : dflt; };
   const lastAt = (k) => upto.map((x) => k in x).lastIndexOf(true); // -1 — задано на рівні сцени
+  const pgDate = lastOf('date'); // сторінка може посунути дату; основний текст лишається на останній
+  if (pgDate) state.date = pgDate;
   // Основний текст після сторінок прози вертається до кадру сцени (або свого: textBg/textCharacter),
   // а не тягне фон і портрет з останньої сторінки.
   const bgNow = reading ? lastOf('bg', scene.bg) : scene.textBg || scene.bg || lastOf('bg'); // без bg сцени — фон останньої сторінки
