@@ -1,5 +1,5 @@
 import { CONFIG } from './config.js';
-import { loadManifest, getScene, actTitle, actEpigraph, newState, meetsRequires, isHidden, chanceOf, applyChoice, enterAct, isTrait, traitProgress, traitsByStrength, canChoose, redirectOf, applyTitle, fixState, choiceHints, professionLabel, statsMeta, isDeadEnding, endingsMeta, choiceRelations, choiceWeight, relationsOf, endingHints, isCrowdBg, portraitSide } from './engine.js';
+import { loadManifest, getScene, actTitle, actEpigraph, newState, meetsRequires, isHidden, chanceOf, applyChoice, enterAct, isTrait, traitProgress, traitsByStrength, canChoose, redirectOf, applyTitle, fixState, choiceHints, professionLabel, statsMeta, isDeadEnding, paidSets, endingsMeta, choiceRelations, choiceWeight, relationsOf, endingHints, isCrowdBg, portraitSide } from './engine.js';
 import { initTelegram, haptic, hapticNote, HAPTIC_KEY, buyWithStars, testPayments, shareText, tg, isOwned, markOwned, restorePurchases } from './tg.js';
 import { icon } from './icons.js';
 import { breathGame, noteGame } from './minigame.js';
@@ -691,6 +691,35 @@ function stepBack() {
   return show(state.sceneId, null);
 }
 
+// Що купити: саму гілку, усі гілки свого героя (коли шлях уже вибрано) чи всю гру.
+function pickOffer({ text, premium: { product, stars } }) {
+  const sets = paidSets();
+  const hero = /^(pr_|a0_|a1_)/.test(state.sceneId) ? null : sets[state.profession];
+  const offers = [{ product, stars, title: text, items: [] },
+    // Набір, у якому лишилося докупити менше, ніж він коштує (гілка зазвичай 100), не пропонуємо.
+    ...[hero, sets.all].filter((s) => s?.items.includes(product) && s.items.filter((p) => !isOwned(p)).length * 100 > s.stars)];
+  if (offers.length === 1) return offers[0];
+  const modal = $('modal');
+  const about = (s) => (s === sets.all ? `Усі ${s.items.length} платних гілок, за всіх героїв` : `${s.items.length} гілок, які можуть трапитися твоєму героєві`);
+  modal.innerHTML = `<div class="modal-box offers">
+    <div class="modal-title">Платна гілка</div>
+    ${offers.map((o, i) => `<button data-i="${i}" class="mode-opt"><b>${i ? o.title : 'Лише ця гілка'}<span class="chip gold">${icon('star')}${o.stars}</span></b>${i ? `<small>${about(o)}</small>` : ''}</button>`).join('')}
+    <p class="muted">Куплене лишається назавжди, і в новій грі теж.</p>
+    <button data-i="no" class="ghost">Не зараз</button>
+  </div>`;
+  modal.dataset.view = 'offers';
+  modal.hidden = false;
+  return new Promise((resolve) => {
+    modal.onclick = (e) => {
+      const b = e.target.closest('button');
+      if (!b && e.target !== modal) return;
+      modal.hidden = true;
+      modal.onclick = null;
+      resolve(offers[b?.dataset.i]);
+    };
+  });
+}
+
 async function choose(choice, btn) {
   if (busy) return;
   haptic();
@@ -723,11 +752,13 @@ async function choose(choice, btn) {
   }
   if (choice.premium && !state.purchases.includes(choice.premium.product)) {
     if (!isOwned(choice.premium.product)) {
+      const offer = await pickOffer(choice);
+      if (!offer) return;
       btn.disabled = true;
-      const status = await buyWithStars(choice.premium.product, choice.premium.stars, choice.text);
+      const status = await buyWithStars(offer.product, offer.stars, offer.title);
       btn.disabled = false;
       if (status !== 'paid') return;
-      markOwned(choice.premium.product);
+      [offer.product, ...offer.items].forEach(markOwned);
     }
     state.purchases.push(choice.premium.product);
   }

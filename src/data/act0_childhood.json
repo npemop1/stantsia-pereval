@@ -718,7 +718,7 @@
           "nextSceneId": "pd:tunnel_night:01",
           "premium": {
             "product": "tunnel_night",
-            "stars": 50
+            "stars": 75
           },
           "setFlags": [
             "saw_tunnel"
@@ -1203,7 +1203,7 @@
           "nextSceneId": "pd:map40_1:01",
           "premium": {
             "product": "map40_1",
-            "stars": 75
+            "stars": 100
           }
         }
       ],
@@ -2738,7 +2738,7 @@
           "nextSceneId": "pd:no_brakes:01",
           "premium": {
             "product": "no_brakes",
-            "stars": 50
+            "stars": 75
           }
         }
       ],

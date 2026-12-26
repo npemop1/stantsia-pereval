@@ -372,7 +372,7 @@
           "nextSceneId": "pd:cellar_boy:01",
           "premium": {
             "product": "cellar_boy",
-            "stars": 50
+            "stars": 75
           }
         }
       ]
@@ -915,7 +915,7 @@
           "nextSceneId": "pd:father_road:01",
           "premium": {
             "product": "father_road",
-            "stars": 50
+            "stars": 75
           }
         }
       ]
@@ -1126,7 +1126,7 @@
           "nextSceneId": "pd:wounded_path:01",
           "premium": {
             "product": "wounded_path",
-            "stars": 75
+            "stars": 100
           }
         }
       ],
@@ -1808,7 +1808,7 @@
           "nextSceneId": "pd:wolf_night:01",
           "premium": {
             "product": "wolf_night",
-            "stars": 50
+            "stars": 75
           },
           "setFlags": [
             "yaryna_met"
@@ -2012,7 +2012,7 @@
           "nextSceneId": "pd:map40_2:01",
           "premium": {
             "product": "map40_2",
-            "stars": 75
+            "stars": 100
           },
           "requires": {
             "flags": [
@@ -2226,7 +2226,7 @@
           "nextSceneId": "pd:zbruch:01",
           "premium": {
             "product": "zbruch",
-            "stars": 75
+            "stars": 100
           },
           "requires": {
             "flags": [

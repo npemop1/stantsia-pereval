@@ -5735,7 +5735,7 @@
           "nextSceneId": "pd:ost_wagon:01",
           "premium": {
             "product": "ost_wagon",
-            "stars": 75
+            "stars": 100
           },
           "requires": {
             "notFlags": [
@@ -5799,7 +5799,7 @@
           "nextSceneId": "pd:div_galizien:01",
           "premium": {
             "product": "div_galizien",
-            "stars": 75
+            "stars": 200
           },
           "effects": {
             "resilience": 1
@@ -5819,7 +5819,7 @@
           "hideLocked": true,
           "premium": {
             "product": "mil_upa",
-            "stars": 75
+            "stars": 250
           },
           "setFlags": [
             "in_upa43",
@@ -5882,7 +5882,7 @@
           "nextSceneId": "pd:double_agent:01",
           "premium": {
             "product": "double_agent",
-            "stars": 75
+            "stars": 100
           },
           "setFlags": [
             "double43"
@@ -8718,7 +8718,7 @@
           "nextSceneId": "pd:adv_budapest:01",
           "premium": {
             "product": "adv_budapest",
-            "stars": 75
+            "stars": 100
           },
           "setFlags": [
             "david_budapest"
@@ -9987,7 +9987,7 @@
           "nextSceneId": "pd:judge_double:01",
           "premium": {
             "product": "judge_double",
-            "stars": 75
+            "stars": 100
           },
           "setFlags": [
             "judge_double"
@@ -11698,7 +11698,7 @@
           "nextSceneId": "pd:med_forest:01",
           "premium": {
             "product": "med_forest",
-            "stars": 75
+            "stars": 100
           },
           "setFlags": [
             "med_forest"
@@ -12138,7 +12138,7 @@
           "nextSceneId": "pd:hostages:01",
           "premium": {
             "product": "hostages",
-            "stars": 75
+            "stars": 100
           }
         },
         {
@@ -12247,7 +12247,7 @@
           "nextSceneId": "pd:map40_6:01",
           "premium": {
             "product": "map40_6",
-            "stars": 75
+            "stars": 100
           }
         },
         {

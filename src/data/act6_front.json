@@ -4070,7 +4070,7 @@
           "nextSceneId": "pd:epilogue_1991:01",
           "premium": {
             "product": "epilogue_1991",
-            "stars": 50
+            "stars": 150
           },
           "setFlags": [
             "ep91_judge"
@@ -4305,7 +4305,7 @@
           "nextSceneId": "pd:petrenko:01",
           "premium": {
             "product": "petrenko",
-            "stars": 75
+            "stars": 100
           }
         }
       ],
@@ -4516,7 +4516,7 @@
           "nextSceneId": "pd:forest_break:01",
           "premium": {
             "product": "forest_break",
-            "stars": 75
+            "stars": 100
           }
         }
       ],
@@ -4701,7 +4701,7 @@
           "nextSceneId": "pd:epilogue_1991:01",
           "premium": {
             "product": "epilogue_1991",
-            "stars": 50
+            "stars": 150
           },
           "setFlags": [
             "ep91_siberia"
@@ -5569,7 +5569,7 @@
           "nextSceneId": "pd:dp_train:01",
           "premium": {
             "product": "dp_train",
-            "stars": 75
+            "stars": 100
           }
         },
         {
@@ -5868,7 +5868,7 @@
           "nextSceneId": "pd:epilogue_1991:01",
           "premium": {
             "product": "epilogue_1991",
-            "stars": 50
+            "stars": 150
           },
           "setFlags": [
             "ep91_dp"
@@ -8801,7 +8801,7 @@
           "nextSceneId": "pd:epilogue_1991:01",
           "premium": {
             "product": "epilogue_1991",
-            "stars": 50
+            "stars": 150
           },
           "setFlags": [
             "ep91_guide"
@@ -8939,7 +8939,7 @@
           "nextSceneId": "pd:epilogue_1991:01",
           "premium": {
             "product": "epilogue_1991",
-            "stars": 50
+            "stars": 150
           },
           "setFlags": [
             "ep91_ash"
@@ -8986,7 +8986,7 @@
           "nextSceneId": "pd:epilogue_1991:01",
           "premium": {
             "product": "epilogue_1991",
-            "stars": 50
+            "stars": 150
           },
           "setFlags": [
             "ep91_list"
@@ -9105,7 +9105,7 @@
           "nextSceneId": "pd:epilogue_1991:01",
           "premium": {
             "product": "epilogue_1991",
-            "stars": 50
+            "stars": 150
           },
           "setFlags": [
             "ep91_tree"
@@ -9188,7 +9188,7 @@
           "nextSceneId": "pd:epilogue_1991:01",
           "premium": {
             "product": "epilogue_1991",
-            "stars": 50
+            "stars": 150
           },
           "setFlags": [
             "ep91_wedding"
@@ -9424,7 +9424,7 @@
           "nextSceneId": "pd:epilogue_1991:01",
           "premium": {
             "product": "epilogue_1991",
-            "stars": 50
+            "stars": 150
           },
           "setFlags": [
             "ep91_kolhosp"
@@ -10132,7 +10132,7 @@
           "nextSceneId": "pd:pros_nuremberg:01",
           "premium": {
             "product": "pros_nuremberg",
-            "stars": 75
+            "stars": 100
           }
         }
       ],
@@ -10572,7 +10572,7 @@
           "nextSceneId": "pd:mil_sky:01",
           "premium": {
             "product": "mil_sky",
-            "stars": 75
+            "stars": 100
           },
           "requires": {
             "flags": [
@@ -11633,7 +11633,7 @@
           "nextSceneId": "pd:map40_7:01",
           "premium": {
             "product": "map40_7",
-            "stars": 75
+            "stars": 100
           }
         },
         {

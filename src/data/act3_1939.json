@@ -172,7 +172,7 @@
           "nextSceneId": "pd:armored_train:01",
           "premium": {
             "product": "armored_train",
-            "stars": 75
+            "stars": 100
           },
           "setFlags": [
             "at_vol"
@@ -1109,7 +1109,7 @@
           "nextSceneId": "pd:armored_train:01",
           "premium": {
             "product": "armored_train",
-            "stars": 75
+            "stars": 100
           },
           "setFlags": [
             "at_mob"
@@ -2309,7 +2309,7 @@
           "nextSceneId": "pd:handcar:01",
           "premium": {
             "product": "handcar",
-            "stars": 75
+            "stars": 100
           }
         }
       ],
@@ -2820,7 +2820,7 @@
           "nextSceneId": "pd:law_books:01",
           "premium": {
             "product": "law_books",
-            "stars": 75
+            "stars": 100
           },
           "requires": {
             "notFlags": [
@@ -4933,7 +4933,7 @@
           "nextSceneId": "pd:med_tunnel:01",
           "premium": {
             "product": "med_tunnel",
-            "stars": 75
+            "stars": 100
           }
         }
       ],
@@ -6323,7 +6323,7 @@
           "nextSceneId": "pd:regiment_flag:01",
           "premium": {
             "product": "regiment_flag",
-            "stars": 75
+            "stars": 100
           }
         },
         {
@@ -6331,7 +6331,7 @@
           "nextSceneId": "pd:mil_redarmy:01",
           "premium": {
             "product": "mil_redarmy",
-            "stars": 75
+            "stars": 250
           },
           "setFlags": [
             "ra39"
@@ -6342,7 +6342,7 @@
           "nextSceneId": "pd:mil_chain:01",
           "premium": {
             "product": "mil_chain",
-            "stars": 75
+            "stars": 250
           },
           "setFlags": [
             "paid_chain"

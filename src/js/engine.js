@@ -228,6 +228,8 @@ export function choiceHints(choice) {
 export const professionLabel = (p) => manifest.professions[p] ?? p;
 export const statsMeta = () => manifest.stats;
 export const endingsMeta = () => manifest.endings || {};
+/** Набори платних гілок: за фахом героя і all — уся гра. */
+export const paidSets = () => manifest.sets;
 export const isDeadEnding = (id) => (manifest.deadEndings || []).includes(id);
 export const endingHints = () => manifest.endingHints || {};
 // Фони, де вже намальовані люди: портрет поверх них дублює обличчя — не показуємо.

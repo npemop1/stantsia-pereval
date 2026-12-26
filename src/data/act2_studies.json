@@ -634,7 +634,7 @@
           "nextSceneId": "pd:law_note:01",
           "premium": {
             "product": "law_note",
-            "stars": 75
+            "stars": 100
           }
         }
       ],
@@ -6865,7 +6865,7 @@
           "nextSceneId": "pd:typhus:01",
           "premium": {
             "product": "typhus",
-            "stars": 75
+            "stars": 100
           }
         }
       ],
@@ -9825,7 +9825,7 @@
           "nextSceneId": "pd:forty_path:01m",
           "premium": {
             "product": "forty_path",
-            "stars": 75
+            "stars": 100
           }
         }
       ],
@@ -14349,7 +14349,7 @@
           "nextSceneId": "pd:forty_path:01h",
           "premium": {
             "product": "forty_path",
-            "stars": 75
+            "stars": 100
           }
         }
       ],
@@ -16755,7 +16755,7 @@
           "nextSceneId": "pd:map40_3:01",
           "premium": {
             "product": "map40_3",
-            "stars": 75
+            "stars": 100
           },
           "requires": {
             "flags": [
@@ -18344,7 +18344,7 @@
           "nextSceneId": "pd:kupala:l01",
           "premium": {
             "product": "kupala",
-            "stars": 50
+            "stars": 75
           },
           "requires": {
             "flags": [
@@ -18361,7 +18361,7 @@
           "nextSceneId": "pd:kupala:y01",
           "premium": {
             "product": "kupala",
-            "stars": 50
+            "stars": 75
           },
           "requires": {
             "flags": [

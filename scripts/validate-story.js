@@ -104,6 +104,7 @@ for (const [id, { scene, file }] of scenes) {
     if (c.premium) {
       if (!c.premium.product) err(`${where}: premium без product`);
       if (!Number.isInteger(c.premium.stars) || c.premium.stars < 1) err(`${where}: premium.stars має бути цілим ≥ 1`);
+      if (!manifest.sets.all.items.includes(c.premium.product)) err(`${where}: гілки "${c.premium.product}" нема в manifest.sets.all`);
     }
     if (c.currency && (typeof c.currency.name !== 'string' || typeof c.currency.rate !== 'number')) err(`${where}: currency має бути {name, rate}`);
     if (!c.requires && !c.premium) free++;
