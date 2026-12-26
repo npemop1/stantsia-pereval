@@ -260,6 +260,14 @@ function showToasts() {
   state.notices = [];
 }
 
+/** Підпис мовця. Ховаємо, коли говорить оповідач: текст сам починається з імені («Батько дає…») або в ньому нема прямої мови. */
+function showSpeaker(who, text) {
+  const named = who && who.split(' ').some((w) => w.length > 3 && text?.startsWith(w.slice(0, -1)));
+  const speech = /(^|\n)\s*—|«|^(Він|Вона) /.test(text || '');
+  $('speaker').hidden = !who || named || !speech;
+  $('speaker').textContent = who || '';
+}
+
 // Ефекти кадру: тло-частинки (snow | rain | ash | dust | none) і разові удари (shake | flash | boom).
 // Без поля fx сніг/дощ підбираються за назвою фону.
 let fxStop = null;
@@ -267,7 +275,7 @@ let fxKind = null;
 function setFx(fx, bg = '') {
   let kind = Array.isArray(fx) ? fx[0] : fx;
   // Приміщення з «winter» у назві (кухня, кімната, вагон) — без снігу на екрані.
-  if (kind === undefined && /attic|kitchen|room|carriage/.test(bg || '')) kind = null;
+  if (kind === undefined && /attic|kitchen|room|carriage|goldman_home/.test(bg || '')) kind = null;
   if (kind === undefined) kind = /blizzard|snowdrift/.test(bg || '') ? 'blizzard' : /winter|snow|zamet|frost/.test(bg || '') ? 'snow' : /storm/.test(bg || '') ? 'storm' : /(^|[/_])rain/.test(bg || '') ? 'rain' : /autumn/.test(bg || '') ? 'leaves' : null;
   if (kind === 'none') kind = null;
   if (kind === fxKind) return;
@@ -445,8 +453,7 @@ async function show(id, prevStats, intro = false) {
   setFx(fxNow, bgNow);
   const pgNow = reading ? pageList[state.page] : null;
   const who = reading ? (pgNow?.speaker || '') : scene.speaker;
-  $('speaker').hidden = !who;
-  $('speaker').textContent = who || '';
+  showSpeaker(who, reading ? pgNow?.text : scene.text);
   // «Голос» мовця: родина, друзі, влада — свій шрифт імені й свій колір рамки.
   document.querySelector('.narration').dataset.voice = voiceOf(who);
   if (pgNow?.hit) hit(pgNow.hit);
@@ -632,7 +639,8 @@ function card(choice, enabled, i) {
   const { fx, req } = choiceHints(choice);
   const owned = choice.premium && (state.purchases.includes(choice.premium.product) || isOwned(choice.premium.product));
 
-  const chips = (hintsOff || isReal() ? [] : fx).map(({ stat, delta }) => {
+  // Посада й хабарі в HUD не показані, тож і на кнопці без пояснення лише збивають.
+  const chips = (hintsOff || isReal() ? [] : fx).filter(({ stat }) => meta[stat].hud !== false).map(({ stat, delta }) => {
     const m = meta[stat];
     // Для підозри «погано» — це ріст; число не показуємо.
     const good = m.hud === 'eye' ? delta < 0 : delta > 0;
@@ -710,7 +718,7 @@ async function choose(choice, btn) {
   if (choice.premium && !state.purchases.includes(choice.premium.product)) {
     if (!isOwned(choice.premium.product)) {
       btn.disabled = true;
-      const status = await buyWithStars(choice.premium.product, choice.premium.stars);
+      const status = await buyWithStars(choice.premium.product, choice.premium.stars, choice.text);
       btn.disabled = false;
       if (status !== 'paid') return;
       markOwned(choice.premium.product);
@@ -777,8 +785,7 @@ async function showResult(prevStats) {
   }
   save();
   if (obj.date) { state.date = obj.date; $('date').textContent = obj.date; document.body.dataset.season = seasonOf(obj.date); }
-  $('speaker').hidden = !obj.speaker;
-  $('speaker').textContent = obj.speaker || '';
+  showSpeaker(obj.speaker, obj.text || line);
   document.querySelector('.narration').dataset.voice = voiceOf(obj.speaker);
   $('text').textContent = obj.text || line;
   proseText(true);
@@ -1146,6 +1153,7 @@ function heroPortraits() {
     [/Стрілець-доброволець|^Доброволець|Мобілізований/, 'andriy_volunteer'], [/штабу|Двійки|Командир взводу|Курсант/, 'andriy_staff'],
     [/Підпоручник-лікар|шпиталю/, 'andriy_army_doctor'], [/Полонений|Інтернований/, 'andriy_pow'],
     [/Перекладач|Секретар/, 'andriy_interpreter'], [/Залізничник|Робітник депо|станції|Кочегар|Машиніст/, 'andriy_railway'], [/Сотенний|Хорунжий|Підпільник/, 'andriy_forest'],
+    [/^Провідник/, 'andriy_evader'],
   ];
   const look = LOOKS.find(([re]) => re.test(state.title || ''));
   let list;

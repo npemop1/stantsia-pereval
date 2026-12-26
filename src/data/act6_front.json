@@ -466,7 +466,8 @@
               "text": "Сєдов задоволено киває.\n— Трибунал. Ти ж юрист. Тепер побачиш, як судять по-справжньому.",
               "character": "characters/sedov_1944.webp"
             }
-          ]
+          ],
+          "key": true
         },
         {
           "text": "«Я був прокурором. Поверніть мене до роботи»",
@@ -496,7 +497,8 @@
           "currency": {
             "name": "руб.",
             "rate": 0.5
-          }
+          },
+          "key": true
         },
         {
           "text": "«Я адвокат. У вашому трибуналі потрібен захист, хоча б для протоколу»",
@@ -526,7 +528,8 @@
           "currency": {
             "name": "руб.",
             "rate": 0.5
-          }
+          },
+          "key": true
         },
         {
           "text": "Очолити евакошпиталь у гімназії",
@@ -585,7 +588,8 @@
               "text": "— На три дні роту чорносвитників, і до Дуклі. Доведеш хоч половину, поговоримо про другу зірочку. — Він шукає печатку під паперами. — Прізвищ їхніх не вчи. Не встигнеш.",
               "character": "characters/sedov_1944.webp"
             }
-          ]
+          ],
+          "key": true
         },
         {
           "text": "«Жив, як усі. Працював на станції»",
@@ -723,7 +727,7 @@
             ]
           },
           "ambient": "audio/ambient_home.mp3",
-          "character": "characters/father_switchman.webp",
+          "character": "characters/father_home_1937.webp",
           "music": "calm",
           "bg": "backgrounds/home_kitchen_autumn_1939.webp"
         },
@@ -941,7 +945,8 @@
               "sfx": "cannon",
               "music": "tension"
             }
-          ]
+          ],
+          "key": true
         },
         {
           "text": "Вести роту чорносвитників, раз тобі її дали",
@@ -975,7 +980,8 @@
               "sfx": "cannon",
               "music": "tension"
             }
-          ]
+          ],
+          "key": true
         },
         {
           "text": "Сховатися в схроні під горою, як у тридцять дев'ятому",
@@ -1000,7 +1006,8 @@
               "ambient": "audio/ambient_night.mp3",
               "music": "tension"
             }
-          ]
+          ],
+          "key": true
         },
         {
           "text": "Утекти в ліс до Стефка",
@@ -1019,7 +1026,8 @@
               "ambient": "audio/ambient_night.mp3",
               "music": "tension"
             }
-          ]
+          ],
+          "key": true
         },
         {
           "text": "Попросити в Лаптєва ще один день і ще одну гвинтівку на двох",
@@ -1050,7 +1058,8 @@
               "text": "— Лофісь, — каже Лаптєв увечері майже ніжно. Лягають усі сорок, разом.",
               "sfx": "laugh"
             }
-          ]
+          ],
+          "key": true
         }
       ]
     },
@@ -3390,7 +3399,8 @@
               "character": null,
               "music": "sad"
             }
-          ]
+          ],
+          "key": true
         },
         {
           "text": "Двадцять п'ять років таборів. Ні вашим ні нашим",
@@ -3415,7 +3425,8 @@
               "character": "characters/sedov_1944.webp",
               "music": "tension"
             }
-          ]
+          ],
+          "key": true
         },
         {
           "text": "Вища міра. І привести вирок у виконання цієї ж ночі, поки Сєдов не встиг",
@@ -3435,7 +3446,8 @@
               "bg": "backgrounds/tribunal_hall_1944.webp",
               "music": "tension"
             }
-          ]
+          ],
+          "key": true
         }
       ],
       "music": "sad",
@@ -4726,7 +4738,7 @@
             ]
           },
           "bg": "backgrounds/ot_wagon_dark_1943.webp",
-          "character": "characters/father_switchman.webp",
+          "character": "characters/father_home_1937.webp",
           "ambient": "audio/ambient_train.mp3"
         },
         {
@@ -6044,6 +6056,20 @@
         },
         {
           "requires": {
+            "suspicion": 6,
+            "notFlags": [
+              "night45",
+              "forest44",
+              "ms45_army",
+              "med45a",
+              "ev45_front"
+            ]
+          },
+          "to": "a6_night45",
+          "ret": true
+        },
+        {
+          "requires": {
             "flags": [
               "forest44"
             ]
@@ -6085,7 +6111,7 @@
           },
           "ambient": "audio/ambient_home.mp3",
           "bg": "backgrounds/attic_winter_1940.webp",
-          "character": "characters/father_switchman.webp",
+          "character": "characters/father_home_1937.webp",
           "music": "calm"
         },
         {
@@ -6179,6 +6205,15 @@
           "bg": "backgrounds/pereval_winter_fog.webp",
           "character": null,
           "music": "sad"
+        },
+        {
+          "text": "Комір на тобі тепер, як на патику. Дзюбиха, спитавши про здоров'я, сама ж і відповідає, а тоді виносить пів глечика сироватки, «бо однаково свині нема».",
+          "requires": {
+            "maxHealth": 2
+          },
+          "ambient": "audio/ambient_village.mp3",
+          "bg": "backgrounds/street_sun_1944.webp",
+          "character": null
         },
         {
           "text": "З тих, що пішли у вересні, вернулося семеро. Старий Дячук ходить від одного до другого й показує карточку Івася. Івась на ній із гускою.\n— Не бачили, — кажуть йому.\n— А гуску? — питає він.",
@@ -6476,6 +6511,108 @@
       ]
     },
     {
+      "id": "a6_night45",
+      "bg": "backgrounds/military_prosecutor_1944.webp",
+      "character": "characters/sedov_1944.webp",
+      "speaker": "Сєдов",
+      "ambient": "audio/ambient_office.mp3",
+      "music": "tension",
+      "pages": [
+        {
+          "text": "Цього разу Сєдов присилає по тебе не вдень, а о другій ночі. Боєць світить під ноги й усю дорогу мовчить. Біля комендатури каже: «Вы, если что, шапку с собой берите». І дивиться на твою шапку, ніби прощається з нею.",
+          "ambient": "audio/ambient_winter_night.mp3",
+          "bg": "backgrounds/pereval_winter_night.webp",
+          "character": null,
+          "sfx": "steps"
+        }
+      ],
+      "text": "На столі три аркуші з учнівського зошита. Сєдов розкладає їх віялом, чорнилом угору.\n— Пишуть на тебе, Мельничук. Де ходиш, кого годуєш, що під нігтями маєш. — Він тре очі. — Один я б загубив. Три не можу. Порадь.",
+      "choices": [
+        {
+          "text": "Придивитися до почерку: два з трьох писала одна рука",
+          "nextSceneId": "RETURN",
+          "requires": {
+            "wits": 6
+          },
+          "effects": {
+            "wits": 1,
+            "suspicion": -4
+          },
+          "setFlags": [
+            "night45"
+          ],
+          "result": [
+            {
+              "text": "— «Зьорна», — читаєш ти. — І тут «зьорна». А межа в нас із Пилипчуками справді спірна. Півтора метра, з картоплею.\nСєдов довго дивиться на «зьорна». Тоді складає два аркуші докупи й рве.\n— Одного я загублю, — каже він. — Іди спати. І межу віддай.",
+              "character": "characters/sedov_1944.webp",
+              "sfx": "page"
+            }
+          ]
+        },
+        {
+          "text": "«Спитайте про мене в людей. Не на папері»",
+          "nextSceneId": "RETURN",
+          "requires": {
+            "influence": 5
+          },
+          "effects": {
+            "influence": 1,
+            "suspicion": -4
+          },
+          "setFlags": [
+            "night45"
+          ],
+          "result": [
+            {
+              "text": "Уранці Сєдов справді йде до колонки, сам, без бійця. Баби дивляться на нього, а він на бабів.\n— Мельничук? — каже Федорачка. — Та він мені дрова рубав. — Дрова їй ти не рубав ніколи. За нею те саме кажуть ще шестеро.\nУвечері боєць приносить тобі твою розписку, порвану навпіл.",
+              "ambient": "audio/ambient_village.mp3",
+              "bg": "backgrounds/pereval_street_may_1945.webp",
+              "character": null
+            }
+          ]
+        },
+        {
+          "text": "Підписати, що з Перевалу не виїдеш і щочетверга приходитимеш відмічатися",
+          "nextSceneId": "RETURN",
+          "effects": {
+            "resilience": 1,
+            "suspicion": -3
+          },
+          "setFlags": [
+            "night45"
+          ],
+          "result": [
+            {
+              "text": "Відтоді щочетверга ти сидиш під його дверима годину, інколи дві. Сєдов виглядає, киває й зачиняє. Одного разу він виносить тобі чаю. Це лякає більше, ніж папір.",
+              "character": null,
+              "sfx": "pen"
+            }
+          ]
+        },
+        {
+          "text": "Мовчати й дивитися на аркуші",
+          "nextSceneId": "RETURN",
+          "effects": {
+            "resilience": 1,
+            "health": -1,
+            "suspicion": -3
+          },
+          "setFlags": [
+            "night45"
+          ],
+          "result": [
+            {
+              "text": "— Ну, — каже Сєдов. — Я теж так умію.\nВи мовчите до четвертої. О четвертій він кличе бійця, і наступні чотири доби ти мовчиш уже внизу, на соломі, з дядьком, якого взяли за чужого коня. Дядько каже, що кінь був непоганий.",
+              "ambient": "audio/ambient_prison.mp3",
+              "bg": "backgrounds/prison_cell_1940.webp",
+              "character": null,
+              "sfx": "door_cell"
+            }
+          ]
+        }
+      ]
+    },
+    {
       "id": "a6_easter45",
       "date": "Травень 1945",
       "bg": "backgrounds/easter_1945_dawn.webp",
@@ -6561,6 +6698,20 @@
         }
       ],
       "redirect": [
+        {
+          "requires": {
+            "suspicion": 6,
+            "notFlags": [
+              "night45",
+              "forest44",
+              "ms45_army",
+              "med45a",
+              "ev45_front"
+            ]
+          },
+          "to": "a6_night45",
+          "ret": true
+        },
         {
           "requires": {
             "flags": [
@@ -6889,7 +7040,7 @@
           },
           "bg": "backgrounds/pereval_street_may_1945.webp",
           "ambient": "audio/ambient_village.mp3",
-          "character": "characters/father_switchman.webp",
+          "character": "characters/father_home_1937.webp",
           "music": "calm"
         },
         {
@@ -7049,7 +7200,7 @@
             },
             {
               "text": "Батько дістає з-під дровітні полковий прапор, той, що ти приніс у тридцять дев'ятому, і розгортає на столі. «Ну от, — каже він. — Пережили. І він, і ми».",
-              "character": "characters/father_switchman.webp",
+              "character": "characters/father_home_1937.webp",
               "requires": {
                 "flags": [
                   "rf_father"
@@ -7142,7 +7293,7 @@
           },
           "ambient": "audio/ambient_night.mp3",
           "bg": "backgrounds/home_kitchen_1926.webp",
-          "character": "characters/father_switchman.webp",
+          "character": "characters/father_home_1937.webp",
           "music": "tension"
         },
         {
@@ -7186,7 +7337,8 @@
               "character": null,
               "music": "calm"
             }
-          ]
+          ],
+          "key": true
         },
         {
           "text": "Нагодувати, а стежку намалювати на серветці",
@@ -7205,7 +7357,8 @@
               "character": "characters/mother.webp",
               "music": "calm"
             }
-          ]
+          ],
+          "key": true
         },
         {
           "text": "«Стрілочника вже нема. Ідіть звідси»",
@@ -7223,7 +7376,8 @@
               "character": null,
               "music": "sad"
             }
-          ]
+          ],
+          "key": true
         }
       ]
     },
@@ -7281,7 +7435,8 @@
               "sfx": "clank",
               "hit": "shake"
             }
-          ]
+          ],
+          "key": true
         },
         {
           "text": "Відвести капітана вбік і покласти йому в планшет гроші",
@@ -7301,7 +7456,8 @@
               "text": "Капітан рахує пальцем, не виймаючи. Тоді пише на клапті: «Мельничук Г. М. знято з ешелону за хворобою».\n— Чим хвора? — питаєш ти.\n— Придумаєш, — хрипить він. — У мене таких тисяча двісті. Одною менше, тихіше буде.",
               "character": null
             }
-          ]
+          ],
+          "key": true
         },
         {
           "text": "Передати хліб у щілину. Хай пройде перевірку, як усі, з чистим папером",
@@ -7389,7 +7545,7 @@
               "father_dead"
             ]
           },
-          "character": "characters/father_switchman.webp",
+          "character": "characters/father_home_1937.webp",
           "bg": "backgrounds/home_kitchen_summer_1934.webp",
           "ambient": "audio/ambient_home.mp3"
         },
@@ -7483,7 +7639,8 @@
                 ]
               }
             }
-          ]
+          ],
+          "key": true
         },
         {
           "text": "Дістати з-за сволока її писанку, ту, з ліхтарем",
@@ -7500,7 +7657,8 @@
               "text": "Вона крутить писанку проти вікна. Тунель, хрест, маленький вогник.\n— Криво намалювала, — каже вона. І аж тепер плаче, сердито, витираючи очі зап'ястком, щоб не забруднити яйця.",
               "character": "characters/hannusia.webp"
             }
-          ]
+          ],
+          "key": true
         },
         {
           "text": "Не питати. Нагріти води й принести чисту сорочку",
@@ -7517,7 +7675,8 @@
               "text": "Ти носиш воду, мама гріє. Ганнуся сидить і слухає, як гуде піч.\n— Оце добре, — каже вона нарешті. — Оце мені й снилося. Як ніхто нічого не питає.",
               "character": "characters/hannusia.webp"
             }
-          ]
+          ],
+          "key": true
         }
       ]
     },
@@ -8947,7 +9106,7 @@
     },
     {
       "id": "a6_rail_01",
-      "bg": "backgrounds/rail_night_1945.webp",
+      "bg": "backgrounds/station_night_1991.webp",
       "ambient": null,
       "pages": [
         {
@@ -8982,10 +9141,11 @@
           "result": [
             {
               "text": "Ти встаєш і сходиш з колії. Рейки під ногами холодні.",
-              "bg": "backgrounds/rail_night_1945.webp",
+              "bg": "backgrounds/station_night_1991.webp",
               "character": null
             }
-          ]
+          ],
+          "key": true
         },
         {
           "text": "«Ти мертвий, Мироне. А я ні»",
@@ -9005,10 +9165,11 @@
           "result": [
             {
               "text": "— Ти мертвий, Мироне, — кажеш ти. — А я ні.\nТиша. Тільки вітер у дротах.",
-              "bg": "backgrounds/rail_night_1945.webp",
+              "bg": "backgrounds/station_night_1991.webp",
               "character": null
             }
-          ]
+          ],
+          "key": true
         },
         {
           "text": "Лишитися й дослухати",
@@ -9022,7 +9183,8 @@
               "bg": "backgrounds/rail_night_1945.webp",
               "character": null
             }
-          ]
+          ],
+          "key": true
         },
         {
           "text": "Подивитися не на паровоз, а на рейки",
@@ -9037,13 +9199,14 @@
           "result": [
             {
               "text": "На рейках роса. Рівна, сіра, ціла, від твоїх чобіт і до самого повороту. По такій росі ніхто не їхав ні цієї ночі, ні вчора.",
-              "bg": "backgrounds/rail_night_1945.webp",
+              "bg": "backgrounds/station_night_1991.webp",
               "character": null
             },
             {
               "text": "Ти проводиш пальцем. На металі лишається темна смужка, одна.\n— Роса, Мироне, — кажеш ти вголос. Голос не відповідає. Ти встаєш і йдеш шпалами до станції, і тільки там помічаєш, що палець досі мокрий."
             }
-          ]
+          ],
+          "key": true
         }
       ],
       "textBg": "backgrounds/dark_engine_1945.webp",
@@ -10701,7 +10864,8 @@
               "bg": "backgrounds/school_lamp_night_1945.webp"
             }
           ],
-          "failFlags": []
+          "failFlags": [],
+          "key": true
         },
         {
           "text": "Посадити її на сани й гнати до майора з батьковим годинником у кишені",
@@ -10723,7 +10887,8 @@
               "ambient": "audio/ambient_wind.mp3",
               "music": "tension"
             }
-          ]
+          ],
+          "key": true
         }
       ],
       "textBg": "backgrounds/diphtheria_school_1945.webp",
@@ -10788,7 +10953,7 @@
           },
           "bg": "backgrounds/station_war_1939.webp",
           "ambient": "audio/ambient_station_war.mp3",
-          "character": "characters/goldman.webp",
+          "character": null,
           "music": "calm"
         },
         {
@@ -10803,7 +10968,7 @@
           },
           "ambient": "audio/ambient_station_war.mp3",
           "bg": "backgrounds/station_war_1939.webp",
-          "character": "characters/goldman.webp"
+          "character": null
         },
         {
           "text": "— Ліна писала в жовтні, польовою поштою, — каже він, хоч ти ще не спитав. — Капітан. Моя дочка капітан, колего. А я все життя просив її не командувати.",
@@ -10815,7 +10980,7 @@
           },
           "ambient": "audio/ambient_station_war.mp3",
           "bg": "backgrounds/station_war_1939.webp",
-          "character": "characters/goldman.webp"
+          "character": null
         },
         {
           "text": "Через тиждень, на барахолці біля станції, ти бачиш на розкладці лікарську сумку, підв'язану мотузкою. Усередині все ще лежить старий фонендоскоп із вигравіюваним «Dr. J. Goldman, Wien 1911». Торговка каже, що забрала її «з єврейської хати» ще в сорок другому. Ти віддаєш за неї останні гроші й не торгуєшся.",
@@ -10852,14 +11017,14 @@
           "result": [
             {
               "text": "— На тиждень, — каже Гольдман.\nСідає за твій стіл, пересуває чорнильницю на два пальці ліворуч, де вона стояла в нього, і викликає першого. Перша Федорачка. Вона хреститься, а тоді одразу скаржиться на поперек.",
-              "character": "characters/goldman.webp",
+              "character": null,
               "bg": "backgrounds/hospital_ward_1936.webp"
             },
             {
               "text": "Через тиждень ти саджаєш його на потяг. У сумці, між щипцями й бинтом, їде твій лист, чотири сторінки.\n— Товстий, — каже Гольдман і зважує сумку на руці. — Вона відпише коротко. То в неї від матері.",
               "ambient": "audio/ambient_station_war.mp3",
               "bg": "backgrounds/station_war_1939.webp",
-              "character": "characters/goldman.webp",
+              "character": null,
               "sfx": "train"
             }
           ]

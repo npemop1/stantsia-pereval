@@ -443,7 +443,7 @@
           "result": [
             {
               "text": "Ліна вислуховує тебе, не піднімаючи очей від журналу. Тоді виписує бланк і ставить печатку так сильно, що стіл здригається.\n— Серце, — каже вона. — Хапайся за груди, як учили, і ходи повільно.",
-              "character": "characters/lina.webp",
+              "character": "characters/lina_white_1939.webp",
               "sfx": "cough",
               "ambient": "audio/ambient_hospital.mp3",
               "bg": "backgrounds/hospital_ward_1936.webp"
@@ -592,7 +592,7 @@
           "result": [
             {
               "text": "Ліна розгортає хустку й довго дивиться на вишиті маки.\n— Твоя мама — майстриня, — каже вона. — Скажи їй, що я носитиму. І що нічого не боюся.",
-              "character": "characters/lina.webp",
+              "character": "characters/lina_white_1939.webp",
               "ambient": "audio/ambient_hospital.mp3",
               "bg": "backgrounds/hospital_ward_1936.webp"
             }
@@ -661,7 +661,7 @@
               "character": null,
               "fx": "snow",
               "ambient": "audio/ambient_winter_night.mp3",
-              "date": "Січень 1941"
+              "date": "Грудень 1940"
             }
           ]
         }
@@ -862,7 +862,8 @@
           ],
           "failFlags": [
             "taken41"
-          ]
+          ],
+          "key": true
         },
         {
           "text": "Через город і в ліс, до гір",
@@ -888,7 +889,8 @@
               "sfx": "boots"
             }
           ],
-          "failFlags": []
+          "failFlags": [],
+          "key": true
         },
         {
           "text": "Вийти до них самому, щоб не тягли при мамі",
@@ -907,7 +909,8 @@
           ],
           "setFlags": [
             "taken41"
-          ]
+          ],
+          "key": true
         }
       ],
       "date": "Червень 1941",
@@ -2345,7 +2348,8 @@
               "text": "Сєдов вислуховує тебе й кладе слухавку. Через годину батька відпускають. Через тиждень тобі нагадують про поруку.",
               "character": "characters/sedov.webp"
             }
-          ]
+          ],
+          "key": true
         },
         {
           "text": "Віднести гроші слідчому",
@@ -2363,7 +2367,8 @@
               "sfx": "coins",
               "bg": "backgrounds/nkvd_office_night_1940.webp"
             }
-          ]
+          ],
+          "key": true
         },
         {
           "text": "Умовити батька показати тунель",
@@ -2380,11 +2385,12 @@
           "result": [
             {
               "text": "Батько дивиться на тебе так, ніби ти вдарив його.\n— Тунель, — каже він. — Ну, покажу. Ти ж законник.",
-              "character": "characters/father_switchman.webp",
+              "character": "characters/father_home_1937.webp",
               "ambient": "audio/ambient_prison.mp3",
               "bg": "backgrounds/prison_corridor_1939.webp"
             }
-          ]
+          ],
+          "key": true
         },
         {
           "text": "Мовчати й чекати",
@@ -2411,7 +2417,8 @@
               "sfx": "clock"
             }
           ],
-          "failFlags": []
+          "failFlags": [],
+          "key": true
         }
       ],
       "character": "characters/sedov.webp",
@@ -2526,7 +2533,8 @@
               "text": "Твій підпис виходить рівним. Сєдов дмухає на чорнило й тисне тобі руку.\n— Вітаю, товаришу голово.",
               "character": "characters/sedov.webp"
             }
-          ]
+          ],
+          "key": true
         },
         {
           "text": "Підписати й стати прокурором району",
@@ -2555,7 +2563,8 @@
               "character": "characters/sedov.webp",
               "sfx": "pen"
             }
-          ]
+          ],
+          "key": true
         },
         {
           "text": "Погодитися переказувати, що кажуть клієнти",
@@ -2579,7 +2588,8 @@
               "text": "Сєдов задоволено киває.\n— Не треба нікого здавати, — каже він. — Просто розповідайте. Ми самі розберемося.",
               "character": "characters/sedov.webp"
             }
-          ]
+          ],
+          "key": true
         },
         {
           "text": "Тихо викреслити кількох і підписати решту",
@@ -2601,7 +2611,8 @@
               "text": "Ти викреслюєш три прізвища тонко, ледь помітно. Сєдов дивиться на список, тоді на тебе, і нічого не каже.",
               "character": "characters/sedov.webp"
             }
-          ]
+          ],
+          "key": true
         },
         {
           "text": "Ввічливо відмовитися: «Я ще не доріс»",
@@ -2618,7 +2629,8 @@
               "text": "— Не доріс, — повторює Сєдов. — Ну що ж. Доростете. Ми почекаємо.",
               "character": "characters/sedov.webp"
             }
-          ]
+          ],
+          "key": true
         },
         {
           "text": "Відмовитися й сказати, що думаєш",
@@ -2636,7 +2648,8 @@
               "text": "Ти говориш, і Сєдов слухає, не перебиваючи. Коли ти закінчуєш, він закурює.\n— Чесно, — каже він. — Чесних ми теж записуємо. Окремо.",
               "character": "characters/sedov.webp"
             }
-          ]
+          ],
+          "key": true
         },
         {
           "text": "Попросити список на ніч: звірити з метриками",
@@ -2669,7 +2682,8 @@
               "bg": "backgrounds/soviet_office_1940.webp",
               "character": "characters/sedov.webp"
             }
-          ]
+          ],
+          "key": true
         }
       ],
       "character": "characters/sedov.webp",
@@ -7257,7 +7271,8 @@
               "text": "Ти пишеш. Рубцова читає, кивнувши, і ставить печатку.\n— Вітаю, товаришу головлікарю.",
               "character": "characters/rubtsova.webp"
             }
-          ]
+          ],
+          "key": true
         },
         {
           "text": "Відмовитися й лишитися дільничним лікарем",
@@ -7302,7 +7317,8 @@
               "character": "characters/rubtsova.webp"
             }
           ],
-          "failFlags": []
+          "failFlags": [],
+          "key": true
         }
       ],
       "pages": [
@@ -8190,7 +8206,7 @@
           "result": [
             {
               "text": "Ліна гасить цигарку й довго мовчить. Тоді каже: «Так». І плаче, і сміється, і знову курить.",
-              "character": "characters/lina.webp"
+              "character": "characters/lina_summer_1937.webp"
             }
           ]
         },
@@ -8206,7 +8222,7 @@
           "result": [
             {
               "text": "Ліна обіймає тебе.\n— Перевал, — каже вона. — Тато сміятиметься. А тоді погодиться.",
-              "character": "characters/lina.webp"
+              "character": "characters/lina_summer_1937.webp"
             }
           ]
         },
@@ -8219,12 +8235,12 @@
           "result": [
             {
               "text": "— Чутки, — повторює Ліна. — Ну так. Ти завжди казав, що все буде добре.",
-              "character": "characters/lina.webp"
+              "character": "characters/lina_summer_1937.webp"
             }
           ]
         }
       ],
-      "character": "characters/lina.webp",
+      "character": "characters/lina_summer_1937.webp",
       "date": "Травень 1941"
     },
     {
@@ -9611,7 +9627,7 @@
           "result": [
             {
               "text": "Квиток горить швидко, з печаткою й орлом. Батько дивиться на вогонь і мовчить.",
-              "character": "characters/father_switchman.webp"
+              "character": "characters/father_home_1937.webp"
             }
           ],
           "requires": {
@@ -9638,7 +9654,7 @@
           "result": [
             {
               "text": "Посвідчення горить повільно, бо картон добрий, довоєнний. Батько дивиться на вогонь і мовчить.",
-              "character": "characters/father_switchman.webp"
+              "character": "characters/father_home_1937.webp"
             }
           ],
           "requires": {
@@ -9661,7 +9677,7 @@
           "result": [
             {
               "text": "Батько розповідає мало й коротко. Про станцію, про Гриценка, про те, хто зник. Більше мовчить. Мовчання розповідає решту.",
-              "character": "characters/father_switchman.webp"
+              "character": "characters/father_home_1937.webp"
             }
           ]
         }
@@ -10158,7 +10174,8 @@
               "text": "Пан Вишневський бере через віконце чиюсь кучму й надягає рівно, двома руками, як надягав кашкет.\n— Мельничук, — каже він батькові, — перевірте другу стрілку. Вона примерзає.\n— Знаю, пане начальнику, — каже батько.",
               "character": "characters/father_switchman.webp"
             }
-          ]
+          ],
+          "key": true
         },
         {
           "text": "Уночі з віконця третього вагона тебе кличе пан Вишневський",
@@ -10185,7 +10202,8 @@
               "bg": "backgrounds/station_winter_1940.webp",
               "character": null
             }
-          ]
+          ],
+          "key": true
         },
         {
           "text": "Відвести батька додому, щоб не бачив",
@@ -10233,7 +10251,8 @@
               "bg": "backgrounds/vyshnevski_stove_1940.webp",
               "music": "sad"
             }
-          ]
+          ],
+          "key": true
         }
       ],
       "date": "Лютий 1940"
@@ -10871,7 +10890,8 @@
               "text": "— Ближче всі, — каже Ліна й бере тебе під руку, ту, що далі від лавки.",
               "character": "characters/lina_summer_1937.webp"
             }
-          ]
+          ],
+          "key": true
         },
         {
           "text": "Спитати, чи вона ще згодна",
@@ -10893,7 +10913,8 @@
               "text": "— Згодна. Але розписує тепер Гриценко, під портретом, і в той самий зошит, куди свиней. — Вона взуває черевик, стоячи на одній нозі, і тримається за твоє плече довше, ніж треба. — Почекаймо когось пристойнішого.",
               "character": "characters/lina_summer_1937.webp"
             }
-          ]
+          ],
+          "key": true
         },
         {
           "text": "Сказати: «Їдь звідси. Куди завгодно»",
@@ -10909,7 +10930,8 @@
               "text": "— Куди? — питає вона. — Назви станцію. Ти стрілочників син, ти їх усі знаєш.\nТи починаєш називати. На сьомій вона затуляє тобі рота долонею. Долоня пахне карболкою.",
               "character": "characters/lina_summer_1937.webp"
             }
-          ]
+          ],
+          "key": true
         },
         {
           "text": "Не відповідати. Стати на другу рейку й іти поруч",
@@ -10925,7 +10947,8 @@
               "text": "До стрілки ви йдете кожне по своїй рейці, взявшись за руки. Батько з будки бачить вас і береться чистити важіль, хоч потяга нема до вечора.",
               "character": null
             }
-          ]
+          ],
+          "key": true
         }
       ]
     },
@@ -11042,7 +11065,8 @@
               "character": null,
               "ambient": "audio/ambient_home.mp3"
             }
-          ]
+          ],
+          "key": true
         },
         {
           "text": "Піти в ліс до Стефка",
@@ -11066,7 +11090,8 @@
               "character": null,
               "ambient": "audio/ambient_forest.mp3"
             }
-          ]
+          ],
+          "key": true
         },
         {
           "text": "Дати лікареві комісії грошей на «грижу»",
@@ -11100,7 +11125,8 @@
               "none"
             ]
           },
-          "hideLocked": true
+          "hideLocked": true,
+          "key": true
         },
         {
           "text": "Попросити голову комісії: він учився на рік вище й любить гроші",
@@ -11132,7 +11158,8 @@
               "medic"
             ]
           },
-          "hideLocked": true
+          "hideLocked": true,
+          "key": true
         }
       ],
       "date": "Весна 1941",
@@ -12264,7 +12291,8 @@
               "sfx": "shot"
             }
           ],
-          "failFlags": []
+          "failFlags": [],
+          "key": true
         },
         {
           "text": "Зняти гімнастерку й іти додому лісами",
@@ -12293,7 +12321,8 @@
               "music": "tension"
             }
           ],
-          "failFlags": []
+          "failFlags": [],
+          "key": true
         },
         {
           "text": "Вийти до німців із піднятими руками",
@@ -12363,7 +12392,8 @@
               "sfx": "shot"
             }
           ],
-          "failFlags": []
+          "failFlags": [],
+          "key": true
         },
         {
           "text": "Зняти гімнастерку й іти додому лісами",
@@ -12391,7 +12421,8 @@
               "ambient": "audio/ambient_forest.mp3"
             }
           ],
-          "failFlags": []
+          "failFlags": [],
+          "key": true
         },
         {
           "text": "Вийти до німців із піднятими руками",
@@ -13341,7 +13372,7 @@
                   "ny_home"
                 ]
               },
-              "character": "characters/father_switchman.webp",
+              "character": "characters/father_home_1937.webp",
               "sfx": "steps",
               "bg": "backgrounds/night_kitchen_1942.webp",
               "ambient": "audio/ambient_home.mp3"
@@ -13374,7 +13405,7 @@
                   "ny_home"
                 ]
               },
-              "character": "characters/father_switchman.webp",
+              "character": "characters/father_home_1937.webp",
               "sfx": "steps",
               "bg": "backgrounds/night_kitchen_1942.webp",
               "ambient": "audio/ambient_home.mp3"
@@ -14120,7 +14151,7 @@
           "result": [
             {
               "text": "Батько довго мовчить.\n— Сусіди, — каже він. — Колись розкажу. Коли можна буде.",
-              "character": "characters/father_switchman.webp"
+              "character": "characters/father_home_1937.webp"
             }
           ],
           "requires": {

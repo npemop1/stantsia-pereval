@@ -28,8 +28,8 @@ if (!manifest) finish();
 
 const STATS = new Set(Object.keys(manifest.stats || {}));
 const PROFS = new Set(Object.keys(manifest.professions || {}));
-const REQ_EXTRA = new Set(['profession', 'flags', 'notFlags', 'top', 'maxSuspicion']);
-const CHOICE_KEYS = new Set(['text', 'nextSceneId', 'effects', 'requires', 'setProfession', 'setTitle', 'setFlags', 'premium', 'chance', 'currency', 'hideLocked', 'correct', 'result', 'failResult', 'failEffects', 'failFlags']);
+const REQ_EXTRA = new Set(['profession', 'flags', 'notFlags', 'top', 'maxSuspicion', 'maxHealth']);
+const CHOICE_KEYS = new Set(['text', 'nextSceneId', 'effects', 'requires', 'setProfession', 'setTitle', 'setFlags', 'premium', 'chance', 'currency', 'hideLocked', 'key', 'correct', 'result', 'failResult', 'failEffects', 'failFlags']);
 const GAMES = new Set(['breath', 'note', 'operation', 'lungs', 'bandage', 'shooting', 'cross', 'handwriting', 'scales', 'lift', 'firebox']);
 const SCENE_KEYS = new Set(['id', 'bg', 'character', 'ambient', 'speaker', 'text', 'choices', 'redirect', 'pages', 'date', 'title', 'hud', 'exam', 'sfx', 'music', 'fx', 'hit', 'textBg', 'textCharacter', 'textSfx', 'textMusic', 'textFx', 'textAmbient', 'textDate', 'textAgain']);
 
@@ -70,7 +70,7 @@ function checkStats(obj, where, label) {
     if (STATS.has(k)) {
       if (typeof obj[k] !== 'number') err(`${where}: ${label}.${k} має бути числом`);
     } else if (!(label === 'requires' && REQ_EXTRA.has(k))) {
-      err(`${where}: невідомий стат "${k}" у ${label} (дозволені: ${[...STATS].join(', ')}${label === 'requires' ? ', profession, flags, notFlags, top, maxSuspicion' : ''})`);
+      err(`${where}: невідомий стат "${k}" у ${label} (дозволені: ${[...STATS].join(', ')}${label === 'requires' ? ', profession, flags, notFlags, top, maxSuspicion, maxHealth' : ''})`);
     }
     if (k === 'top' && !['resilience', 'influence', 'humanity', 'wits'].includes(obj[k])) err(`${where}: requires.top — одна з чотирьох рис`);
   }
