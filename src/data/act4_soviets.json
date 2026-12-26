@@ -4803,7 +4803,8 @@
               "character": "characters/nina_kravchenko.webp",
               "sfx": "cough",
               "ambient": "audio/ambient_home.mp3",
-              "music": "tension"
+              "music": "tension",
+              "date": "Січень 1940"
             }
           ]
         },
@@ -4846,7 +4847,8 @@
               "character": "characters/nina_kravchenko.webp",
               "sfx": "cough",
               "ambient": "audio/ambient_home.mp3",
-              "music": "tension"
+              "music": "tension",
+              "date": "Січень 1940"
             }
           ]
         },
@@ -8311,7 +8313,8 @@
               "text": "Ліна не питає, де ти був. Вона приносить суп у бляшанці й сидить, поки ти доїси. Минає зима. У травні вона каже, дивлячись у вікно: якщо прийдуть німці, нам кінець.",
               "ambient": "audio/ambient_home.mp3",
               "bg": "backgrounds/rented_room_1936.webp",
-              "character": "characters/lina.webp"
+              "character": "characters/lina.webp",
+              "date": "Травень 1941"
             }
           ]
         }
@@ -11349,7 +11352,8 @@
             {
               "text": "У лютому приходить відповідь: «Дід Юра питає, чи вже різали». Значить, зрозуміли.",
               "character": null,
-              "sfx": "page"
+              "sfx": "page",
+              "date": "Лютий 1941"
             }
           ]
         },
