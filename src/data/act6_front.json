@@ -53,7 +53,7 @@
           },
           "bg": "backgrounds/home_hut_wood_yard_1937.webp",
           "ambient": "audio/ambient_village.mp3",
-          "character": "characters/father_switchman.webp"
+          "character": "characters/father_1944.webp"
         },
         {
           "text": "За іконою порожньо. Батько бачить, що ти шукаєш, і далі тре скло.\n— Під третьою, — каже він. — Від хреста. Там сухіше.\nВін ніколи не казав «зошит», навіть у хаті.",
@@ -727,7 +727,7 @@
             ]
           },
           "ambient": "audio/ambient_home.mp3",
-          "character": "characters/father_home_1937.webp",
+          "character": "characters/father_1944.webp",
           "music": "calm",
           "bg": "backgrounds/home_kitchen_autumn_1939.webp"
         },
@@ -5677,7 +5677,7 @@
           },
           "ambient": "audio/ambient_village.mp3",
           "bg": "backgrounds/home_hut_wood_yard_1937.webp",
-          "character": "characters/father_switchman.webp",
+          "character": "characters/father_1944.webp",
           "music": "calm"
         },
         {
@@ -10954,7 +10954,7 @@
           },
           "bg": "backgrounds/station_war_1939.webp",
           "ambient": "audio/ambient_station_war.mp3",
-          "character": null,
+          "character": "characters/goldman_1945.webp",
           "music": "calm"
         },
         {
@@ -10969,7 +10969,7 @@
           },
           "ambient": "audio/ambient_station_war.mp3",
           "bg": "backgrounds/station_war_1939.webp",
-          "character": null
+          "character": "characters/goldman_1945.webp"
         },
         {
           "text": "— Ліна писала в жовтні, польовою поштою, — каже він, хоч ти ще не спитав. — Капітан. Моя дочка капітан, колего. А я все життя просив її не командувати.",
@@ -10981,7 +10981,7 @@
           },
           "ambient": "audio/ambient_station_war.mp3",
           "bg": "backgrounds/station_war_1939.webp",
-          "character": null
+          "character": "characters/goldman_1945.webp"
         },
         {
           "text": "Через тиждень, на барахолці біля станції, ти бачиш на розкладці лікарську сумку, підв'язану мотузкою. Усередині все ще лежить старий фонендоскоп із вигравіюваним «Dr. J. Goldman, Wien 1911». Торговка каже, що забрала її «з єврейської хати» ще в сорок другому. Ти віддаєш за неї останні гроші й не торгуєшся.",
@@ -11018,14 +11018,14 @@
           "result": [
             {
               "text": "— На тиждень, — каже Гольдман.\nСідає за твій стіл, пересуває чорнильницю на два пальці ліворуч, де вона стояла в нього, і викликає першого. Перша Федорачка. Вона хреститься, а тоді одразу скаржиться на поперек.",
-              "character": null,
+              "character": "characters/goldman_1945.webp",
               "bg": "backgrounds/hospital_ward_1936.webp"
             },
             {
               "text": "Через тиждень ти саджаєш його на потяг. У сумці, між щипцями й бинтом, їде твій лист, чотири сторінки.\n— Товстий, — каже Гольдман і зважує сумку на руці. — Вона відпише коротко. То в неї від матері.",
               "ambient": "audio/ambient_station_war.mp3",
               "bg": "backgrounds/station_war_1939.webp",
-              "character": null,
+              "character": "characters/goldman_1945.webp",
               "sfx": "train"
             }
           ]

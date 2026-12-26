@@ -6934,7 +6934,7 @@
       "ambient": "audio/ambient_home.mp3",
       "date": "Листопад 1943",
       "speaker": "Гриценко",
-      "character": null,
+      "character": "characters/hrytsenko_night_1943.webp",
       "music": "tension",
       "pages": [
         {
@@ -6947,7 +6947,7 @@
         {
           "text": "Місяць тому він стояв у ряду тих, хто зачитував список. Гофмана він прочитав останнім і двічі, бо збився на німецькому прізвищі.",
           "bg": "backgrounds/night_kitchen_1942.webp",
-          "character": null,
+          "character": "characters/hrytsenko_night_1943.webp",
           "music": "tension"
         }
       ],
@@ -6994,7 +6994,7 @@
           "result": [
             {
               "text": "Він не питає, звідки ти знаєш про список. Дістає папір, олівець, кладе на одвірок і креслить. Три риски. Рука труситься, і третя чіпляє четверте прізвище.\n— То й четверте, — кажеш ти.\n— То й четверте.",
-              "character": null,
+              "character": "characters/hrytsenko_night_1943.webp",
               "sfx": "pen",
               "music": "tension"
             },
@@ -7060,7 +7060,7 @@
               "father_dead"
             ]
           },
-          "character": "characters/father_switchman.webp"
+          "character": "characters/father_1944.webp"
         },
         {
           "text": "На третій день кайло витягає з землі ложку, чорну, погнуту, ще з тієї війни. Батько колись таку приніс додому, ти нею їв. Цю ти кладеш у кишеню.",
@@ -7080,7 +7080,7 @@
             ]
           },
           "bg": "backgrounds/pereval_winter_fog.webp",
-          "character": "characters/father_switchman.webp",
+          "character": "characters/father_1944.webp",
           "sfx": "steps"
         }
       ],
