@@ -126,7 +126,7 @@
     },
     "military": {
       "product": "set_military",
-      "stars": 700,
+      "stars": 900,
       "title": "Усі гілки військового",
       "items": ["tunnel_night", "map40_1", "no_brakes", "cellar_boy", "father_road", "wounded_path", "wolf_night", "map40_2", "zbruch", "forty_path", "map40_3", "kupala", "regiment_flag", "mil_redarmy", "mil_chain", "night_shift", "mil_german", "mil_upa", "deport_wagon", "map40_4", "map40_5", "ost_wagon", "div_galizien", "double_agent", "hostages", "map40_6", "epilogue_1991", "forest_break", "dp_train", "mil_sky", "map40_7"]
     },
