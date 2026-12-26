@@ -63,8 +63,8 @@ export const haptic = (type = 'light') => hapticOn() && tg?.HapticFeedback?.impa
 export const hapticNote = (type) => hapticOn() && tg?.HapticFeedback?.notificationOccurred(type);
 
 /** Купівля за Stars. Повертає 'paid' | 'cancelled' | 'failed' | 'pending'. */
-export async function buyWithStars(product, stars) {
-  if (testPayments) return fakeInvoice(product, stars);
+export async function buyWithStars(product, stars, title) {
+  if (testPayments) return fakeInvoice(title || { undo: 'Крок назад', hint: 'Підказка' }[product] || product, stars);
   try {
     const { link, owned } = await api('/api/invoice', { product });
     if (owned) return 'paid'; // уже куплено раніше (інший пристрій)
@@ -76,12 +76,12 @@ export async function buyWithStars(product, stars) {
 }
 
 // Локальна імітація інвойсу (без бекенду і без справжніх Stars).
-function fakeInvoice(product, stars) {
+function fakeInvoice(title, stars) {
   const modal = document.getElementById('modal');
   modal.innerHTML = `
     <div class="modal-box">
       <div class="modal-title">Тестова оплата</div>
-      <p>Товар: <b>${product}</b><br>Ціна: <b>⭐ ${stars}</b></p>
+      <p>Товар: <b>${title}</b><br>Ціна: <b>⭐ ${stars}</b></p>
       <p class="muted">Справжні Stars не списуються.</p>
       <button data-r="paid" class="pay">Оплатити (тест)</button>
       <button data-r="failed" class="ghost">Імітувати помилку</button>

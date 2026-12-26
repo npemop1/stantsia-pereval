@@ -181,7 +181,6 @@ body { background: #071413; font-family: var(--sans); }
 .stats .stat i { white-space: nowrap; }
 @media (max-width: 380px) { .stats .stat { padding: 0 5px; gap: 3px; } }
 @media (max-width: 340px) { .stats { padding: 3px 2px; } .stats .stat { padding: 0 3px; } .stats .stat i { font-size: 12px; } }
-.toast { top: calc(150px + var(--safe-top)); }
 
 /* Три шрифти, у кожного своя роль: розповідь — книжковий (--read), вибір — рубаний (Manrope),
    ім'я мовця — за «голосом»: родина пише від руки, влада — штамп, друзі — курсив. */

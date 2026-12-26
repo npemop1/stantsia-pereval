@@ -79,25 +79,27 @@ export function fixState(st) {
 // manifest.growth[i] — скільки очок треба для рівня i + 1.
 const TRAITS = ['resilience', 'influence', 'humanity', 'wits'];
 export const isTrait = (k) => TRAITS.includes(k);
-const levelOf = (xp) => manifest.growth.filter((need) => xp >= need).length;
-const stepOf = (level) => (manifest.growth[level] ?? manifest.growth[level - 1]) - manifest.growth[level - 1] || 10;
+// Своя шкала риси — stats.<риса>.growth (Вплив росте швидше: нагод для нього в сюжеті менше).
+const growthOf = (k) => manifest.stats[k]?.growth || manifest.growth;
+const levelOf = (k, xp) => growthOf(k).filter((need) => xp >= need).length;
+const stepOf = (k, level) => (growthOf(k)[level] ?? growthOf(k)[level - 1]) - growthOf(k)[level - 1] || 10;
 function xpFrom(stats) {
-  return Object.fromEntries(TRAITS.map((k) => [k, manifest.growth[Math.max(0, Math.min(10, stats[k]) - 1)]]));
+  return Object.fromEntries(TRAITS.map((k) => [k, growthOf(k)[Math.max(0, Math.min(10, stats[k]) - 1)]]));
 }
 function addTrait(st, k, d) {
-  const top = manifest.growth[manifest.growth.length - 1];
+  const top = growthOf(k).at(-1);
   if (d > 0) st.xp[k] = Math.min(top, st.xp[k] + d);
   // Втратити легше, ніж набути: кожен мінус забирає третину рівня.
-  for (; d < 0; d++) st.xp[k] = Math.max(0, st.xp[k] - Math.max(1, stepOf(levelOf(st.xp[k])) / 3));
-  st.stats[k] = levelOf(st.xp[k]);
+  for (; d < 0; d++) st.xp[k] = Math.max(0, st.xp[k] - Math.max(1, stepOf(k, levelOf(k, st.xp[k])) / 3));
+  st.stats[k] = levelOf(k, st.xp[k]);
 }
 /** Скільки пройдено до наступного рівня, 0..1. */
 export function traitProgress(st, k) {
-  const lv = levelOf(st.xp[k]);
-  return lv >= 10 ? 1 : (st.xp[k] - manifest.growth[lv - 1]) / stepOf(lv);
+  const lv = levelOf(k, st.xp[k]);
+  return lv >= 10 ? 1 : (st.xp[k] - growthOf(k)[lv - 1]) / stepOf(k, lv);
 }
 /** Риси від найсильнішої до найслабшої. */
-export const traitsByStrength = (st) => [...TRAITS].sort((a, b) => st.xp[b] - st.xp[a]);
+export const traitsByStrength = (st) => [...TRAITS].sort((a, b) => st.stats[b] - st.stats[a] || traitProgress(st, b) - traitProgress(st, a));
 
 /** Новий акт: риси знов можуть виручити, а герой за проміжок між актами трохи оклигав. */
 export function enterAct(st, id) {
@@ -141,6 +143,7 @@ export function meetsRequires(req, st) {
     if (k === 'notFlags') return !v.some((f) => st.flags.includes(f));
     if (k === 'top') return traitsByStrength(st)[0] === v;
     if (k === 'maxSuspicion') return st.stats.suspicion <= v;
+    if (k === 'maxHealth') return st.stats.health <= v; // сторінки про виснаженого героя
     return (st.stats[k] ?? 0) >= v;
   });
 }
@@ -233,12 +236,21 @@ export const isCrowdBg = (bg) => (manifest.crowdBg || []).includes(bgName(bg));
 export const portraitSide = (bg) => (manifest.portraitHide || []).includes(bgName(bg)) ? null : (manifest.portraitRight || []).includes(bgName(bg)) ? 'right' : 'left';
 const relationsMeta = () => manifest.relations || {};
 
+const isDead = (r, st) => [r.dead || []].flat().some((f) => st.flags.includes(f));
+
 /** Хто з людей помітить цей вибір: [{name, delta}] за прапорцями з manifest.relations. */
-export function choiceRelations(choice) {
-  return Object.values(relationsMeta()).map((r) => ({
+export function choiceRelations(choice, st) {
+  return Object.values(relationsMeta()).filter((r) => !isDead(r, st)).map((r) => ({
     name: r.name,
     delta: (choice.setFlags || []).reduce((s, f) => s + (r.flags[f] || 0), 0),
   })).filter((r) => r.delta);
+}
+
+/** Вага вибору для підсумку акту: поворот сюжету (`key` у сцені) > фах > люди, ризик, посада. */
+export function choiceWeight(c) {
+  const people = Object.values(relationsMeta()).reduce((s, r) => s + (c.setFlags || []).reduce((a, f) => a + Math.abs(r.flags[f] || 0), 0), 0);
+  return (c.key ? 20 : 0) + (c.setProfession ? 20 : 0) + (c.setTitle ? 4 : 0) + (c.chance ? 3 : 0) + (c.setFlags?.length ? 2 : 0) + Math.min(people, 4)
+    + Object.values(c.effects || {}).filter((v) => Math.abs(v) > 1).length;
 }
 
 /** Стосунки для меню: лише люди, з якими вже щось сталося. */
@@ -246,9 +258,9 @@ export function relationsOf(st) {
   const flags = st.flags || [];
   return Object.values(relationsMeta()).filter((r) => flags.some((f) => f in r.flags)).map((r) => {
     const score = flags.reduce((s, f) => s + (r.flags[f] || 0), 0);
-    let word = score <= -3 ? 'Ворожнеча' : score < 0 ? 'Холодно' : score <= 2 ? 'Знайомі' : score <= 4 ? 'Близькі' : 'Найрідніші';
+    let word = score <= -3 ? 'Ворожнеча' : score < 0 ? 'Холодно' : score <= 2 ? (r.kin ? 'Рідні' : 'Знайомі') : score <= 4 ? 'Близькі' : r.kin ? 'Найрідніші' : 'Нерозлучні';
     if (r.love && flags.includes(r.love) && score > 0) word = 'Кохання';
-    if (r.dead && flags.includes(r.dead)) word = 'Загинув';
+    if (isDead(r, st)) word = 'Загинув';
     return { name: r.name, score, word };
   });
 }

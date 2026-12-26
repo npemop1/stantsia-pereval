@@ -1,5 +1,5 @@
 import { CONFIG } from './config.js';
-import { loadManifest, getScene, actTitle, actEpigraph, newState, meetsRequires, isHidden, chanceOf, applyChoice, enterAct, isTrait, traitProgress, traitsByStrength, canChoose, redirectOf, applyTitle, fixState, choiceHints, professionLabel, statsMeta, endingsMeta, choiceRelations, relationsOf, endingHints, isCrowdBg, portraitSide } from './engine.js';
+import { loadManifest, getScene, actTitle, actEpigraph, newState, meetsRequires, isHidden, chanceOf, applyChoice, enterAct, isTrait, traitProgress, traitsByStrength, canChoose, redirectOf, applyTitle, fixState, choiceHints, professionLabel, statsMeta, endingsMeta, choiceRelations, choiceWeight, relationsOf, endingHints, isCrowdBg, portraitSide } from './engine.js';
 import { initTelegram, haptic, hapticNote, HAPTIC_KEY, buyWithStars, testPayments, shareText, tg, isOwned, markOwned, restorePurchases } from './tg.js';
 import { icon } from './icons.js';
 import { breathGame, noteGame } from './minigame.js';
@@ -205,6 +205,7 @@ function preloadNext(scene) {
 function setBackground(src) {
   if (src === currentBg) return Promise.resolve(false);
   currentBg = src;
+  $('dialog').classList.add('scenery'); // спершу сама картинка: ні тексту, ні кнопок, щоб дотик не проскочив рядок (знімає reveal)
   const layers = [$('bg'), $('bg2')];
   if (!src) { layers.forEach((l) => l.classList.remove('show')); return Promise.resolve(true); }
   const url = CONFIG.ASSET_PATH + src;
@@ -259,6 +260,14 @@ function showToasts() {
   state.notices = [];
 }
 
+/** Підпис мовця. Ховаємо, коли говорить оповідач: текст сам починається з імені («Батько дає…») або в ньому нема прямої мови. */
+function showSpeaker(who, text) {
+  const named = who && who.split(' ').some((w) => w.length > 3 && text?.startsWith(w.slice(0, -1)));
+  const speech = /(^|\n)\s*—|«|^(Він|Вона) /.test(text || '');
+  $('speaker').hidden = !who || named || !speech;
+  $('speaker').textContent = who || '';
+}
+
 // Ефекти кадру: тло-частинки (snow | rain | ash | dust | none) і разові удари (shake | flash | boom).
 // Без поля fx сніг/дощ підбираються за назвою фону.
 let fxStop = null;
@@ -266,7 +275,7 @@ let fxKind = null;
 function setFx(fx, bg = '') {
   let kind = Array.isArray(fx) ? fx[0] : fx;
   // Приміщення з «winter» у назві (кухня, кімната, вагон) — без снігу на екрані.
-  if (kind === undefined && /attic|kitchen|room|carriage/.test(bg || '')) kind = null;
+  if (kind === undefined && /attic|kitchen|room|carriage|goldman_home/.test(bg || '')) kind = null;
   if (kind === undefined) kind = /blizzard|snowdrift/.test(bg || '') ? 'blizzard' : /winter|snow|zamet|frost/.test(bg || '') ? 'snow' : /storm/.test(bg || '') ? 'storm' : /(^|[/_])rain/.test(bg || '') ? 'rain' : /autumn/.test(bg || '') ? 'leaves' : null;
   if (kind === 'none') kind = null;
   if (kind === fxKind) return;
@@ -444,8 +453,7 @@ async function show(id, prevStats, intro = false) {
   setFx(fxNow, bgNow);
   const pgNow = reading ? pageList[state.page] : null;
   const who = reading ? (pgNow?.speaker || '') : scene.speaker;
-  $('speaker').hidden = !who;
-  $('speaker').textContent = who || '';
+  showSpeaker(who, reading ? pgNow?.text : scene.text);
   // «Голос» мовця: родина, друзі, влада — свій шрифт імені й свій колір рамки.
   document.querySelector('.narration').dataset.voice = voiceOf(who);
   if (pgNow?.hit) hit(pgNow.hit);
@@ -547,17 +555,33 @@ async function reveal(bgChanged, newAct) {
   else if ((await bgChanged) && sceneryMs()) await waitOrTap(sceneryMs());
   showCharacter();
   const dialog = $('dialog');
+  dialog.classList.replace('scenery', 'fresh'); // дотик, що показав текст, не має заодно натиснути кнопку
+  setTimeout(() => dialog.classList.remove('fresh'), 450);
   dialog.classList.remove('enter'); void dialog.offsetWidth; dialog.classList.add('enter');
   $('app').classList.remove('leaving');
+  moreBelow();
+}
+
+// Скільки варіантів сховано під нижнім краєм: напис «Ще 3 варіанти» лишається, поки гравець не догортає.
+const MORE = { 1: 'Ще один варіант', 2: 'Ще два варіанти', 3: 'Ще три варіанти', 4: 'Ще чотири варіанти' };
+function moreBelow() {
+  const edge = $('dialog').getBoundingClientRect().bottom;
+  const all = [...document.querySelectorAll('#choices .choice')];
+  const cut = all.filter((b) => { const r = b.getBoundingClientRect(); return edge - r.top < r.height * 0.6; }).length;
+  const el = $('more');
+  el.classList.toggle('on', cut > 0);
+  $('dialog').classList.toggle('cut', cut > 0);
+  if (cut) el.firstElementChild.textContent = all.length === 1 ? 'Читати далі' : cut === all.length ? 'Варіанти нижче' : MORE[cut] || `Ще ${cut} варіантів`;
 }
 
 // Підсумок акту: що вирішив, з ким ти тепер, як змінився. Стати порівнюємо зі знімком на початку акту.
 function actSummary(act) {
   const was = state.actStart || {};
   state.actStart = { ...state.stats };
-  const picks = (state.log || []).filter((e) => (e.m || e.a) === act && e.c && e.c.length > 8); // «Далі» не рахуємо
-  const key = picks.filter((e) => e.k);
-  const shown = (key.length ? key : picks).slice(-6);
+  const picks = (state.picks || []).filter((e) => e.w);
+  state.picks = [];
+  // Найвагоміші рішення акту в тому порядку, як їх приймали.
+  const shown = [...picks].sort((a, b) => b.w - a.w).slice(0, 7).sort((a, b) => picks.indexOf(a) - picks.indexOf(b));
   const meta = statsMeta();
   const diffs = Object.entries(state.stats)
     .filter(([k, v]) => was[k] !== undefined && v !== was[k] && meta[k] && meta[k].hud !== false && meta[k].hud !== 'eye' && meta[k].hud !== 'money' && (state.known || []).includes(k))
@@ -566,7 +590,7 @@ function actSummary(act) {
   const [kicker, ...rest] = act.split('. ');
   const modal = $('modal');
   modal.innerHTML = `<div class="modal-box summary">
-    <div class="modal-title">${/^Акт/.test(kicker) ? 'Кінець акту ' + kicker.replace(/^Акт\s*/, '') : 'Кінець: ' + kicker.toLowerCase()}</div>
+    <div class="modal-title">Кінець акту</div>
     <div class="sum-act">${rest.join('. ') || act}</div>
     ${shown.length ? `<div class="sum-h">Твої рішення</div><ul class="sum-list">${shown.map((e) => `<li>${esc(e.c)}</li>`).join('')}</ul>` : ''}
     ${diffs.length ? `<div class="sum-h">Ти змінився</div><div class="chips">${diffs.join('')}</div>` : ''}
@@ -574,6 +598,7 @@ function actSummary(act) {
     <button data-a="go" class="pay">Далі</button>
   </div>`;
   modal.hidden = false;
+  modal.scrollTop = 0; modal.firstElementChild.scrollTop = 0;
   sfx('chapter'); hapticNote('success');
   return new Promise((done) => {
     modal.onclick = (e) => {
@@ -600,7 +625,7 @@ function heroEnd() {
   const n = document.createElement('div');
   n.className = 'hero-end';
   n.innerHTML = `<b>Яким ти став</b><p>${meta[order[0]].strong}</p>`
-    + (state.stats[last] <= 4 ? `<p>${meta[last].weak}</p>` : '')
+    + (state.stats[last] <= 4 && !(last === 'influence' && state.stats.rank >= 3) ? `<p>${meta[last].weak}</p>` : '') // про забуте прізвище — не начальникові
     + (near ? `<p>Найближча людина: ${near.name}.</p>` : '')
     + `<div class="hero-end-traits">${order.map((k) => `<span>${icon(k)}${meta[k].label} ${state.stats[k]}</span>`).join('')}</div>`;
   return n;
@@ -614,7 +639,8 @@ function card(choice, enabled, i) {
   const { fx, req } = choiceHints(choice);
   const owned = choice.premium && (state.purchases.includes(choice.premium.product) || isOwned(choice.premium.product));
 
-  const chips = (hintsOff || isReal() ? [] : fx).map(({ stat, delta }) => {
+  // Посада й хабарі в HUD не показані, тож і на кнопці без пояснення лише збивають.
+  const chips = (hintsOff || isReal() ? [] : fx).filter(({ stat }) => meta[stat].hud !== false).map(({ stat, delta }) => {
     const m = meta[stat];
     // Для підозри «погано» — це ріст; число не показуємо.
     const good = m.hud === 'eye' ? delta < 0 : delta > 0;
@@ -623,7 +649,7 @@ function card(choice, enabled, i) {
   });
   const reqText = req.map((r) => (r.profession ? r.profession.join(' / ') : r.stat === 'maxSuspicion' ? 'Доки не під підозрою' : `${meta[r.stat].label} ≥ ${r.value}`)).join(' · ');
   if (reqText) chips.unshift(`<span class="chip req ${enabled ? 'ok' : ''}">${icon(enabled ? 'check' : 'lock')}${reqText}</span>`);
-  choiceRelations(choice).forEach(({ name, delta }) => chips.push(
+  choiceRelations(choice, state).forEach(({ name, delta }) => chips.push(
     `<span class="chip rel ${delta > 0 ? 'pos' : 'neg'}">${icon('bond')}<span>${name} ${delta > 0 ? 'запам\'ятає' : 'не забуде'}</span></span>`));
   if (choice.chance && !hintsOff && !isReal()) chips.push(`<span class="chip chance">Шанс ${Math.round(chanceOf(choice, state) * 100)}%</span>`);
   if (choice.premium && !owned) chips.push(`<span class="chip gold">${icon('star')}${choice.premium.stars}</span>`);
@@ -692,7 +718,7 @@ async function choose(choice, btn) {
   if (choice.premium && !state.purchases.includes(choice.premium.product)) {
     if (!isOwned(choice.premium.product)) {
       btn.disabled = true;
-      const status = await buyWithStars(choice.premium.product, choice.premium.stars);
+      const status = await buyWithStars(choice.premium.product, choice.premium.stars, choice.text);
       btn.disabled = false;
       if (status !== 'paid') return;
       markOwned(choice.premium.product);
@@ -708,7 +734,8 @@ async function choose(choice, btn) {
   const before = JSON.stringify(snap);
   state.history = state.iron ? [] : [...history, before].slice(-30);
   markSeen(state.sceneId, choice);
-  logPush({ s: $('speaker').hidden ? '' : $('speaker').textContent, t: $('text').textContent, c: choice.text, a: currentAct, m: state.mainAct, k: !!(choice.setFlags?.length || choice.setProfession || choice.setTitle) });
+  logPush({ s: $('speaker').hidden ? '' : $('speaker').textContent, t: $('text').textContent, c: choice.text, a: currentAct, m: state.mainAct });
+  state.picks = [...(state.picks || []), { c: choice.text, w: choiceWeight(choice) }]; // для підсумку акту: журнал короткий, початок акту з нього випадає
   const lucky = applyChoice(choice, state);
   state.again = state.sceneId === scene0 ? scene0 : null;
   // Наслідок вибору: кілька рядків на тому ж кадрі, перш ніж нова сцена.
@@ -758,8 +785,7 @@ async function showResult(prevStats) {
   }
   save();
   if (obj.date) { state.date = obj.date; $('date').textContent = obj.date; document.body.dataset.season = seasonOf(obj.date); }
-  $('speaker').hidden = !obj.speaker;
-  $('speaker').textContent = obj.speaker || '';
+  showSpeaker(obj.speaker, obj.text || line);
   document.querySelector('.narration').dataset.voice = voiceOf(obj.speaker);
   $('text').textContent = obj.text || line;
   proseText(true);
@@ -1022,7 +1048,10 @@ function applyTheme() {
 (async function start() {
   applyTheme();
   applyUi();
-  $('dialog').addEventListener('scroll', (e) => e.target.classList.toggle('scrolled', e.target.scrollTop > 4), { passive: true });
+  $('dialog').addEventListener('scroll', (e) => { e.target.classList.toggle('scrolled', e.target.scrollTop > 4); moreBelow(); }, { passive: true });
+  new ResizeObserver(moreBelow).observe($('dialog'));
+  new ResizeObserver(moreBelow).observe($('choices')); // «Далі» після міні-гри, більший шрифт
+  $('more').onclick = (e) => { e.stopPropagation(); haptic(); $('dialog').scrollTo({ top: $('dialog').scrollHeight, behavior: 'smooth' }); };
   initAudio();
   setWarSounds(ui.war !== false);
   renderSoundBtn();
@@ -1124,6 +1153,7 @@ function heroPortraits() {
     [/Стрілець-доброволець|^Доброволець|Мобілізований/, 'andriy_volunteer'], [/штабу|Двійки|Командир взводу|Курсант/, 'andriy_staff'],
     [/Підпоручник-лікар|шпиталю/, 'andriy_army_doctor'], [/Полонений|Інтернований/, 'andriy_pow'],
     [/Перекладач|Секретар/, 'andriy_interpreter'], [/Залізничник|Робітник депо|станції|Кочегар|Машиніст/, 'andriy_railway'], [/Сотенний|Хорунжий|Підпільник/, 'andriy_forest'],
+    [/^Провідник/, 'andriy_evader'],
   ];
   const look = LOOKS.find(([re]) => re.test(state.title || ''));
   let list;
