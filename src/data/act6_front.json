@@ -10078,7 +10078,7 @@
               "goldmans_saved"
             ]
           },
-          "bg": "backgrounds/station_lists_1944.webp",
+          "bg": "backgrounds/station_war_1939.webp",
           "ambient": "audio/ambient_station_war.mp3",
           "character": "characters/goldman.webp",
           "music": "calm"
