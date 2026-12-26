@@ -9888,7 +9888,7 @@
     },
     {
       "id": "a4_home_back",
-      "bg": "backgrounds/home_kitchen_winter.webp",
+      "bg": "backgrounds/home_kitchen_1926.webp",
       "character": "characters/father_home_1937.webp",
       "speaker": "Батько",
       "ambient": "audio/ambient_home.mp3",
@@ -9933,7 +9933,7 @@
         {
           "text": "Мама відчиняє з кочергою в руці. Кочерги вона так і не кладе, обіймає тебе разом із нею.\nГаннуся зіскакує з печі боса. За ці місяці вона виросла з усіх сорочок.\n— Я ж казала, — повторює вона. — Я ж казала.\nКому казала, вже не розбереш.",
           "ambient": "audio/ambient_home.mp3",
-          "bg": "backgrounds/home_kitchen_winter.webp",
+          "bg": "backgrounds/home_kitchen_1926.webp",
           "character": "characters/mother.webp",
           "sfx": "door"
         },
@@ -10021,8 +10021,8 @@
             },
             {
               "text": "На двері так і пишуть: «Санітар». До кінця тижня хворі кажуть тобі «пане докторе», а в журналі за двох розписується Гольдман.\n— Почерк у мене зіпсувався, — пояснює він інспекторові. — Вік.",
-              "ambient": "audio/ambient_village.mp3",
-              "bg": "backgrounds/clinic_porch_queue_1938.webp",
+              "ambient": "audio/ambient_home.mp3",
+              "bg": "backgrounds/goldman_surgery_1935.webp",
               "character": "characters/goldman.webp"
             }
           ]

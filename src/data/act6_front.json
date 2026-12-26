@@ -6243,7 +6243,7 @@
             ]
           },
           "ambient": "audio/ambient_home.mp3",
-          "bg": "backgrounds/letter_spring_1945.webp",
+          "bg": "backgrounds/home_kitchen_winter.webp",
           "character": null,
           "sfx": "pen"
         },
@@ -6566,7 +6566,7 @@
             {
               "text": "Уранці Сєдов справді йде до колонки, сам, без бійця. Баби дивляться на нього, а він на бабів.\n— Мельничук? — каже Федорачка. — Та він мені дрова рубав. — Дрова їй ти не рубав ніколи. За нею те саме кажуть ще шестеро.\nУвечері боєць приносить тобі твою розписку, порвану навпіл.",
               "ambient": "audio/ambient_village.mp3",
-              "bg": "backgrounds/pereval_street_may_1945.webp",
+              "bg": "backgrounds/street_sun_1944.webp",
               "character": null
             }
           ]
@@ -6706,7 +6706,8 @@
               "forest44",
               "ms45_army",
               "med45a",
-              "ev45_front"
+              "ev45_front",
+              "spring45"
             ]
           },
           "to": "a6_night45",

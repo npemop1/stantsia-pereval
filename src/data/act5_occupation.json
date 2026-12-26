@@ -4124,7 +4124,7 @@
           ],
           "result": [
             {
-              "text": "Ти живеш далі. Зранку встаєш, умиваєшся, йдеш. Зошит лежить за іконою.",
+              "text": "Мама стоїть на порозі. Вона дивиться не на тебе, а за тебе, на порожню вулицю, і нічого не питає.\nЗранку ти встаєш, умиваєшся, йдеш. Зошит лежить за іконою.",
               "bg": "backgrounds/home_kitchen_1926.webp",
               "character": null
             }
@@ -6525,7 +6525,7 @@
       "pages": [
         {
           "text": "О четвертій ранку по стелі повзе світло. Не лампа, фари. Мама сідає на ліжку й перше, що робить, застеляє його за собою.",
-          "bg": "backgrounds/night_kitchen_1942.webp",
+          "bg": "backgrounds/home_kitchen_1926.webp",
           "character": "characters/mother.webp",
           "sfx": "engine"
         },
@@ -7060,7 +7060,7 @@
               "father_dead"
             ]
           },
-          "character": "characters/father_home_1937.webp"
+          "character": "characters/father_switchman.webp"
         },
         {
           "text": "На третій день кайло витягає з землі ложку, чорну, погнуту, ще з тієї війни. Батько колись таку приніс додому, ти нею їв. Цю ти кладеш у кишеню.",
@@ -7080,7 +7080,7 @@
             ]
           },
           "bg": "backgrounds/pereval_winter_fog.webp",
-          "character": "characters/father_home_1937.webp",
+          "character": "characters/father_switchman.webp",
           "sfx": "steps"
         }
       ],
