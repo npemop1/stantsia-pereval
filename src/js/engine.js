@@ -60,17 +60,59 @@ async function paidScene(id) {
 export function newState() {
   const stats = {};
   for (const [k, v] of Object.entries(manifest.stats)) stats[k] = v.start ?? 0;
-  return { sceneId: manifest.start, stats, profession: 'none', title: '', flags: [], purchases: [], currency: manifest.currency, known: [], page: 0 };
+  return { sceneId: manifest.start, stats, xp: xpFrom(stats), used: {}, profession: 'none', title: '', flags: [], purchases: [], currency: manifest.currency, known: [], page: 0 };
 }
 
 /** Старі збереження: дописати стати й валюту, яких тоді ще не було. */
 export function fixState(st) {
   const fresh = newState();
   st.stats = { ...fresh.stats, ...st.stats };
+  st.xp = st.xp || xpFrom(st.stats); // риси тоді росли по одному очку: рівень лишаємо, далі росте за новими правилами
+  st.used = st.used || {};
   st.currency = st.currency || fresh.currency;
   st.known = st.known || Object.keys(fresh.stats); // старі збереження бачать усе одразу
   st.page = st.page || 0;
   return st;
+}
+
+// Чотири риси ростуть дедалі повільніше: st.xp збирає сирі очки з effects, а st.stats тримає рівень 1–10.
+// manifest.growth[i] — скільки очок треба для рівня i + 1.
+const TRAITS = ['resilience', 'influence', 'humanity', 'wits'];
+export const isTrait = (k) => TRAITS.includes(k);
+const levelOf = (xp) => manifest.growth.filter((need) => xp >= need).length;
+const stepOf = (level) => (manifest.growth[level] ?? manifest.growth[level - 1]) - manifest.growth[level - 1] || 10;
+function xpFrom(stats) {
+  return Object.fromEntries(TRAITS.map((k) => [k, manifest.growth[Math.max(0, Math.min(10, stats[k]) - 1)]]));
+}
+function addTrait(st, k, d) {
+  const top = manifest.growth[manifest.growth.length - 1];
+  if (d > 0) st.xp[k] = Math.min(top, st.xp[k] + d);
+  // Втратити легше, ніж набути: кожен мінус забирає третину рівня.
+  for (; d < 0; d++) st.xp[k] = Math.max(0, st.xp[k] - Math.max(1, stepOf(levelOf(st.xp[k])) / 3));
+  st.stats[k] = levelOf(st.xp[k]);
+}
+/** Скільки пройдено до наступного рівня, 0..1. */
+export function traitProgress(st, k) {
+  const lv = levelOf(st.xp[k]);
+  return lv >= 10 ? 1 : (st.xp[k] - manifest.growth[lv - 1]) / stepOf(lv);
+}
+/** Риси від найсильнішої до найслабшої. */
+export const traitsByStrength = (st) => [...TRAITS].sort((a, b) => st.xp[b] - st.xp[a]);
+
+/** Новий акт: риси знов можуть виручити, а герой за проміжок між актами трохи оклигав. */
+export function enterAct(st, id) {
+  if (id.startsWith('pd:')) return;
+  const n = manifest.acts.indexOf(actFor(id));
+  if (n <= (st.actNo ?? -1)) return;
+  st.actNo = n;
+  st.used = {};
+  st.stats.health = Math.max(4, st.stats.health);
+}
+
+/** Риса спрацювала сама: рахуємо, скільки разів за акт, і кажемо про це гравцеві. */
+function helped(st, k, note = 'help') {
+  st.used[k] = (st.used[k] || 0) + 1;
+  st.notices.push({ stat: k, text: manifest.stats[k][note] });
 }
 
 /** Межі стату: свої min/max з manifest або загальний statRange. */
@@ -97,6 +139,8 @@ export function meetsRequires(req, st) {
     if (k === 'profession') return [].concat(v).includes(st.profession);
     if (k === 'flags') return v.every((f) => st.flags.includes(f));
     if (k === 'notFlags') return !v.some((f) => st.flags.includes(f));
+    if (k === 'top') return traitsByStrength(st)[0] === v;
+    if (k === 'maxSuspicion') return st.stats.suspicion <= v;
     return (st.stats[k] ?? 0) >= v;
   });
 }
@@ -126,15 +170,24 @@ export function chanceOf(choice, st) {
   for (const [f, add] of Object.entries(c.bonusFlags || {})) if (st.flags.includes(f)) p += add;
   const h = st.stats.health ?? 5;
   p += h < 5 ? (h - 5) * 0.03 : (h - 5) * 0.02; // виснажений: −3% за очко нижче 5, міцний: +2% за очко вище
-  return Math.min(0.95, Math.max(0.03, p));
+  return Math.min(0.95, Math.max(0.3, p));
 }
 
 export function applyChoice(choice, st) {
-  const lucky = Math.random() < chanceOf(choice, st); // рахуємо до зміни статів
+  st.notices = [];
+  const p = chanceOf(choice, st); // рахуємо до зміни статів
+  let lucky = Math.random() < p;
+  // Людяність: раз на акт невдачу перекидаємо, бо поруч той, кому герой колись допоміг.
+  if (!lucky && st.stats.humanity >= 6 && !st.used.humanity && Math.random() < p) { lucky = true; helped(st, 'humanity'); }
   // Провал кидка може мати свої наслідки: failEffects / failFlags замість effects / setFlags.
   const effects = (!lucky && choice.failEffects) || choice.effects || {};
   const flags = (!lucky && choice.failFlags) || choice.setFlags || [];
-  for (const [k, d] of Object.entries(effects)) {
+  const { resilience, wits } = st.stats;
+  for (let [k, d] of Object.entries(effects)) {
+    if (isTrait(k)) { addTrait(st, k, d); continue; }
+    // Стійкість бере на себе втрату здоров'я: від 5 раз на акт, від 8 двічі.
+    if (k === 'health' && d < 0 && (st.used.resilience || 0) < (resilience >= 8 ? 2 : resilience >= 5 ? 1 : 0)) { helped(st, 'resilience'); continue; }
+    if (k === 'suspicion' && d >= 2 && wits >= 6) { d--; if (!st.used.wits) helped(st, 'wits'); }
     const [min, max] = limits(k);
     st.stats[k] = Math.min(max, Math.max(min, (st.stats[k] ?? 0) + d));
   }
@@ -143,7 +196,10 @@ export function applyChoice(choice, st) {
   if (choice.currency && st.currency !== choice.currency.name) { // нова влада — нові гроші за поганим курсом (лише раз)
     st.stats.money = Math.floor(st.stats.money * choice.currency.rate);
     st.currency = choice.currency.name;
+    if (st.stats.suspicion > 1) { st.stats.suspicion = Math.floor(st.stats.suspicion / 2); st.notices.push({ stat: 'suspicion', text: manifest.stats.suspicion.reset }); }
   }
+  // Вплив: раз на акт, перш ніж прийдуть з арештом, хтось замовляє за героя слово.
+  if (st.stats.suspicion >= 8 && st.stats.influence >= 6 && !st.used.influence) { st.stats.suspicion = 6; helped(st, 'influence'); }
   if (choice.setProfession) st.profession = choice.setProfession;
   if (choice.setTitle !== undefined) st.title = choice.setTitle; // посада: «Суддя», «Поручник»…
   for (const f of flags) if (!st.flags.includes(f)) st.flags.push(f);
@@ -159,7 +215,7 @@ export function applyChoice(choice, st) {
 export function choiceHints(choice) {
   const fx = Object.entries(choice.effects || {}).map(([stat, delta]) => ({ stat, delta }));
   const req = Object.entries(choice.requires || {})
-    .filter(([k]) => k !== 'flags' && k !== 'notFlags')
+    .filter(([k]) => k !== 'flags' && k !== 'notFlags' && k !== 'top')
     .map(([k, v]) => (k === 'profession'
       ? { profession: [].concat(v).map((p) => manifest.professions[p]) }
       : { stat: k, value: v }));
