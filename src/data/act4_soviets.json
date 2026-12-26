@@ -607,7 +607,8 @@
           "character": null,
           "music": "tension"
         }
-      ]
+      ],
+      "date": "Осінь 1940"
     },
     {
       "id": "a4_hide_05b",
@@ -659,11 +660,13 @@
               "bg": "backgrounds/pereval_winter_night.webp",
               "character": null,
               "fx": "snow",
-              "ambient": "audio/ambient_winter_night.mp3"
+              "ambient": "audio/ambient_winter_night.mp3",
+              "date": "Січень 1941"
             }
           ]
         }
-      ]
+      ],
+      "date": "Листопад 1940"
     },
     {
       "id": "a4_hide_06",
@@ -6634,7 +6637,8 @@
       ],
       "fx": "snow",
       "music": "sad",
-      "ambient": "audio/ambient_wind.mp3"
+      "ambient": "audio/ambient_wind.mp3",
+      "textDate": "Лютий 1940"
     },
     {
       "id": "a4_mc_jordan",
@@ -7050,7 +7054,8 @@
               "ambient": "audio/ambient_city.mp3",
               "bg": "backgrounds/lviv_tram_1935.webp",
               "character": null,
-              "fx": "none"
+              "fx": "none",
+              "date": "Травень 1941"
             }
           ]
         }
@@ -8776,10 +8781,10 @@
           "setTitle": "Підпільник",
           "result": [
             {
-              "text": "Ти йдеш у ліс уночі, тією самою стежкою, якою колись носив Стефкові листівки.",
-              "bg": "backgrounds/forest_1939.webp",
+              "text": "Ти йдеш, коли мама спить, і лишаєш на столі тільки годинник, щоб не думала, що вкрали. Ганнуся проводжає до хвіртки босоніж і нічого не питає.",
+              "bg": "backgrounds/home_kitchen_autumn_1939.webp",
               "character": null,
-              "ambient": "audio/ambient_forest.mp3",
+              "ambient": "audio/ambient_home.mp3",
               "music": "tension"
             }
           ]
@@ -8926,8 +8931,9 @@
         {
           "text": "Спершу Стрий, потім Дрогобич, потім вагон. Дні в ньому рахують за ранками, коли відсувають двері й лічать вас дерев'яним молотком по спинах.",
           "ambient": "audio/ambient_train.mp3",
-          "bg": "backgrounds/td_echelon_snow_1940.webp",
-          "music": "sad"
+          "bg": "backgrounds/td_wagon_inside_1940.webp",
+          "music": "sad",
+          "fx": "none"
         },
         {
           "text": "Ліс, пилка на двох, норма, якої ніхто не виконує. Сусід по нарах, професор зі Львова, щовечора вчить тебе по одному сонету напам'ять, щоб не думати про пайку. На двадцятому сонеті він не прокидається.",
@@ -9023,10 +9029,11 @@
       "ambient": "audio/ambient_forest.mp3",
       "pages": [
         {
-          "text": "Ти йдеш уночі, коли мама спить, і лишаєш на столі тільки годинник, щоб не думала, що вкрали. Ганнуся проводжає до хвіртки босоніж і нічого не питає.",
+          "text": "Стежка до лісу та сама, якою ти колись носив Стефкові листівки. Ноги пам'ятають її краще за тебе: де камінь, де корінь, де треба пригнутися.",
           "character": null,
-          "ambient": "audio/ambient_night.mp3",
-          "bg": "backgrounds/home_room_night_1927.webp"
+          "ambient": "audio/ambient_wind.mp3",
+          "bg": "backgrounds/forest_1939.webp",
+          "music": "tension"
         },
         {
           "text": "Землянка в лісі над Перевалом обжита, як хата: нари на три накати, грубка з бляшанки, на цвяху чиясь гармошка. Хлопці тут сидять уже півтора року. Вони дивляться на тебе, як дивляться на того, хто прийшов, коли вже зручно.",
@@ -10569,8 +10576,9 @@
         {
           "text": "Етап лічать двічі на добу: молотком по дошках вагона, потім по вас. Ти вчишся спати так, щоб молоток потрапляв у дошку.",
           "ambient": "audio/ambient_train.mp3",
-          "bg": "backgrounds/td_echelon_snow_1940.webp",
-          "music": "sad"
+          "bg": "backgrounds/td_wagon_inside_1940.webp",
+          "music": "sad",
+          "fx": "none"
         }
       ],
       "title": "В'язень",

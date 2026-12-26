@@ -2996,7 +2996,8 @@
               "bg": "backgrounds/station_pereval_1928.webp",
               "character": "characters/stefko_1931.webp",
               "ambient": "audio/ambient_station_1928.mp3",
-              "music": "calm"
+              "music": "calm",
+              "date": "Липень 1934"
             }
           ]
         }
