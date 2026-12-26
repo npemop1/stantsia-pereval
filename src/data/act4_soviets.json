@@ -1654,6 +1654,20 @@
               "hnat_hidden"
             ],
             "notFlags": [
+              "hnat39",
+              "went_home"
+            ]
+          },
+          "to": "a4_hnat_00",
+          "ret": true
+        },
+        {
+          "requires": {
+            "flags": [
+              "hnat_hidden",
+              "went_home"
+            ],
+            "notFlags": [
               "hnat39"
             ]
           },
@@ -1666,6 +1680,20 @@
               "hnat_prosvita"
             ],
             "notFlags": [
+              "hnat39",
+              "went_home"
+            ]
+          },
+          "to": "a4_hnat_00",
+          "ret": true
+        },
+        {
+          "requires": {
+            "flags": [
+              "hnat_prosvita",
+              "went_home"
+            ],
+            "notFlags": [
               "hnat39"
             ]
           },
@@ -1676,6 +1704,20 @@
           "requires": {
             "flags": [
               "hnat_returned"
+            ],
+            "notFlags": [
+              "hnat39",
+              "went_home"
+            ]
+          },
+          "to": "a4_hnat_00",
+          "ret": true
+        },
+        {
+          "requires": {
+            "flags": [
+              "hnat_returned",
+              "went_home"
             ],
             "notFlags": [
               "hnat39"
@@ -5964,6 +6006,12 @@
       "ambient": "audio/ambient_hospital.mp3",
       "pages": [
         {
+          "text": "У лікарні на Личаківській лишилося троє хірургів на двісті ліжок. Рубцова позичає тебе Львову на місяць, під розписку, як позичають коня. Їхати доводиться на підніжці, з двома сорочками й чужим халатом.",
+          "bg": "backgrounds/lviv_queue_winter_1939.webp",
+          "character": null,
+          "ambient": "audio/ambient_city.mp3"
+        },
+        {
           "text": "Друга ночі, приймальний покій. Привозять двох одразу. Хлопчика, Михася, дев'ять років, син двірника: біль у животі з вечора, гарячка, блює. І комісара Болотова з обласного управління НКВС, якого привезли на «емці» з шофером і ад'ютантом: біль у животі з вечора, гарячка, блює.",
           "bg": "backgrounds/lviv_hospital_1939.webp"
         },
@@ -7202,7 +7250,8 @@
               "hnat_hidden"
             ],
             "notFlags": [
-              "hnat39"
+              "hnat39",
+              "med_stayed"
             ]
           },
           "to": "a4_hnat_01",
@@ -7214,7 +7263,8 @@
               "hnat_prosvita"
             ],
             "notFlags": [
-              "hnat39"
+              "hnat39",
+              "med_stayed"
             ]
           },
           "to": "a4_hnat_01",
@@ -7226,7 +7276,8 @@
               "hnat_returned"
             ],
             "notFlags": [
-              "hnat39"
+              "hnat39",
+              "med_stayed"
             ]
           },
           "to": "a4_hnat_01",
@@ -7238,7 +7289,8 @@
               "cb_saved"
             ],
             "notFlags": [
-              "pb39"
+              "pb39",
+              "med_stayed"
             ]
           },
           "to": "a4_pb_01",
@@ -7342,6 +7394,13 @@
               "text": "Ти лізеш у вагон з сумкою. Двері зачиняються за тобою.",
               "bg": "backgrounds/kleparow_wagons_1940.webp",
               "character": null
+            },
+            {
+              "text": "На першій великій станції конвой висаджує тебе з вагона: лікар ешелону в них свій, а ти тут ніхто. Назад ти їдеш три доби, на тендерах і в тамбурах, і ще місяць не можеш їсти досхочу, бо згадуєш, хто лишився у вагоні.",
+              "character": null,
+              "ambient": "audio/ambient_train.mp3",
+              "bg": "backgrounds/station_winter_1940.webp",
+              "date": "Лютий 1940"
             }
           ],
           "setFlags": [
@@ -7364,6 +7423,54 @@
       ],
       "date": "Лютий 1940",
       "redirect": [
+        {
+          "requires": {
+            "flags": [
+              "hnat_hidden"
+            ],
+            "notFlags": [
+              "hnat39"
+            ]
+          },
+          "to": "a4_hnat_01",
+          "ret": true
+        },
+        {
+          "requires": {
+            "flags": [
+              "hnat_prosvita"
+            ],
+            "notFlags": [
+              "hnat39"
+            ]
+          },
+          "to": "a4_hnat_01",
+          "ret": true
+        },
+        {
+          "requires": {
+            "flags": [
+              "hnat_returned"
+            ],
+            "notFlags": [
+              "hnat39"
+            ]
+          },
+          "to": "a4_hnat_01",
+          "ret": true
+        },
+        {
+          "requires": {
+            "flags": [
+              "cb_saved"
+            ],
+            "notFlags": [
+              "pb39"
+            ]
+          },
+          "to": "a4_pb_01",
+          "ret": true
+        },
         {
           "requires": {
             "flags": [
@@ -7619,17 +7726,6 @@
       "character": "characters/petro.webp",
       "date": "Квітень 1940",
       "pages": [
-        {
-          "text": "На першій великій станції конвой висаджує тебе з вагона: лікар ешелону в них свій, а ти тут ніхто. Назад ти їдеш три доби, на тендерах і в тамбурах, і ще місяць не можеш їсти досхочу, бо згадуєш, хто лишився у вагоні.",
-          "requires": {
-            "flags": [
-              "rode_echelon"
-            ]
-          },
-          "character": null,
-          "ambient": "audio/ambient_train.mp3",
-          "bg": "backgrounds/station_winter_1940.webp"
-        },
         {
           "text": "Уночі тобі досі сниться степ і верблюд, що обертає голову. А вдень, на прийомі, ти раптом ловиш себе на тому, що рахуєш пацієнтів у черзі, як рахували людей біля вагонів.",
           "requires": {
@@ -8245,6 +8341,70 @@
       "textDate": "До 1949-го"
     },
     {
+      "id": "a4_mil_00",
+      "date": "Вересень 1939",
+      "bg": "backgrounds/pear_tree_night_1940.webp",
+      "ambient": "audio/ambient_night.mp3",
+      "character": null,
+      "music": "sad",
+      "pages": [
+        {
+          "text": "Мундир ти закопав у городі під грушею, загорнувши в клейонку, як ховають щось дороге, а не небезпечне. Мама стояла поруч і хрестилася, ніби над могилою.",
+          "bg": "backgrounds/pear_tree_night_1940.webp",
+          "character": "characters/mother.webp"
+        }
+      ],
+      "text": "У першу ніч удома ти прокидаєшся тричі. Двічі від тиші. Раз від того, що мама стоїть над тобою з лампою й дивиться, чи дихаєш.",
+      "textBg": "backgrounds/home_kitchen_autumn_1939.webp",
+      "textAmbient": "audio/ambient_home.mp3",
+      "textCharacter": "characters/mother.webp",
+      "choices": [
+        {
+          "text": "«Спіть, мамо. Я живий»",
+          "nextSceneId": "a4_mil_01",
+          "effects": {
+            "humanity": 1
+          },
+          "result": [
+            {
+              "text": "— Бачу, — каже мама й не йде. Сідає на край постелі, лампу ставить на підлогу. Коли ти прокидаєшся вчетверте, лампа вже не горить, а вона сидить.",
+              "character": "characters/mother.webp"
+            }
+          ]
+        },
+        {
+          "text": "Лежати тихо й удавати, що спиш",
+          "nextSceneId": "a4_mil_01",
+          "effects": {
+            "resilience": 1
+          },
+          "result": [
+            {
+              "text": "Вона стоїть довго. Тоді нахиляється й нюхає твоє волосся, як нюхають хліб.\n— Порохом, — каже сама до себе. І прикручує лампу.",
+              "character": "characters/mother.webp"
+            }
+          ]
+        },
+        {
+          "text": "Вийти й перевірити, чи не видно свіжої землі під грушею",
+          "nextSceneId": "a4_mil_01",
+          "effects": {
+            "wits": 1
+          },
+          "result": [
+            {
+              "text": "Свіжу землю видно з вулиці, навіть уночі. Ти згрібаєш торішнє листя з-під тину й притрушуєш. За тином хтось кашляє й іде далі.",
+              "bg": "backgrounds/pear_tree_night_1940.webp",
+              "character": null,
+              "ambient": "audio/ambient_night.mp3",
+              "sfx": "cough",
+              "music": "tension"
+            }
+          ]
+        }
+      ]
+    },
+    {
       "id": "a4_mil_01",
       "bg": "backgrounds/home_kitchen_1926.webp",
       "ambient": "audio/ambient_home.mp3",
@@ -8327,12 +8487,6 @@
         }
       ],
       "pages": [
-        {
-          "text": "Мундир ти закопав у городі під грушею, загорнувши в клейонку, як ховають щось дороге, а не небезпечне. Мама стояла поруч і хрестилася, ніби над могилою.\nУ першу ніч удома ти прокидаєшся тричі. Двічі від тиші. Раз від того, що мама стоїть над тобою з лампою й дивиться, чи дихаєш.",
-          "character": null,
-          "bg": "backgrounds/pear_tree_night_1940.webp",
-          "ambient": "audio/ambient_winter_night.mp3"
-        },
         {
           "text": "Теки «Двійки» ти закопав у бляшанці з-під монпансьє за старою кузнею. Там прізвища, адреси, клички. Для одних це смертний вирок, для інших ціна, за яку можна купити собі життя. Ти ще не знаєш, хто прийде по них першим.",
           "requires": {
@@ -9363,7 +9517,8 @@
               "law_quit"
             ]
           },
-          "ambient": "audio/ambient_wind.mp3"
+          "ambient": "audio/ambient_wind.mp3",
+          "date": "Вересень 1939"
         },
         {
           "text": "Зі Львова ти їдеш у тамбурі, на чужому квитку, з валізкою, де лежать дві сорочки й диплом, загорнутий у газету. Диплом ти так і не наважуєшся викинути у вікно, хоч двічі відчиняєш його.\nКоли ти бачиш станцію Перевал, то довго стоїш на сходинці вагона, поки кондуктор не штовхає тебе в спину.",
@@ -9374,7 +9529,8 @@
           },
           "bg": "backgrounds/lviv_station_1939.webp",
           "character": null,
-          "ambient": "audio/ambient_train.mp3"
+          "ambient": "audio/ambient_train.mp3",
+          "date": "Жовтень 1939"
         },
         {
           "text": "У сінях на цвяху висить зелена залізна табличка з білими літерами «KRAKOWIAK». Мама витирає з неї пил щосуботи, хоч і не знає, що на ній написано.",
@@ -9386,70 +9542,8 @@
         }
       ],
       "character": "characters/mother.webp",
-      "redirect": [
-        {
-          "requires": {
-            "flags": [
-              "m40_3_done"
-            ],
-            "notFlags": [
-              "m40_4_seen"
-            ]
-          },
-          "to": "a4_m40_01",
-          "ret": true
-        },
-        {
-          "requires": {
-            "flags": [
-              "hnat_hidden"
-            ],
-            "notFlags": [
-              "hnat39"
-            ]
-          },
-          "to": "a4_hnat_01",
-          "ret": true
-        },
-        {
-          "requires": {
-            "flags": [
-              "hnat_prosvita"
-            ],
-            "notFlags": [
-              "hnat39"
-            ]
-          },
-          "to": "a4_hnat_01",
-          "ret": true
-        },
-        {
-          "requires": {
-            "flags": [
-              "hnat_returned"
-            ],
-            "notFlags": [
-              "hnat39"
-            ]
-          },
-          "to": "a4_hnat_01",
-          "ret": true
-        },
-        {
-          "requires": {
-            "flags": [
-              "cb_saved"
-            ],
-            "notFlags": [
-              "pb39"
-            ]
-          },
-          "to": "a4_pb_01",
-          "ret": true
-        }
-      ],
       "textBg": "backgrounds/home_kitchen_1926.webp",
-      "date": "Жовтень 1939"
+      "date": "Вересень 1939"
     },
     {
       "id": "a4_home_02",
@@ -9552,6 +9646,68 @@
               "law_quit"
             ]
           }
+        }
+      ],
+      "redirect": [
+        {
+          "requires": {
+            "flags": [
+              "m40_3_done"
+            ],
+            "notFlags": [
+              "m40_4_seen"
+            ]
+          },
+          "to": "a4_m40_01",
+          "ret": true
+        },
+        {
+          "requires": {
+            "flags": [
+              "hnat_hidden"
+            ],
+            "notFlags": [
+              "hnat39"
+            ]
+          },
+          "to": "a4_hnat_01",
+          "ret": true
+        },
+        {
+          "requires": {
+            "flags": [
+              "hnat_prosvita"
+            ],
+            "notFlags": [
+              "hnat39"
+            ]
+          },
+          "to": "a4_hnat_01",
+          "ret": true
+        },
+        {
+          "requires": {
+            "flags": [
+              "hnat_returned"
+            ],
+            "notFlags": [
+              "hnat39"
+            ]
+          },
+          "to": "a4_hnat_01",
+          "ret": true
+        },
+        {
+          "requires": {
+            "flags": [
+              "cb_saved"
+            ],
+            "notFlags": [
+              "pb39"
+            ]
+          },
+          "to": "a4_pb_01",
+          "ret": true
         }
       ]
     },
@@ -13183,6 +13339,35 @@
       "textBg": "backgrounds/haivky_spring_1941.webp"
     },
     {
+      "id": "a4_hnat_00",
+      "date": "Жовтень 1939",
+      "bg": "backgrounds/rented_room_1936.webp",
+      "ambient": "audio/ambient_home.mp3",
+      "character": null,
+      "music": "calm",
+      "pages": [
+        {
+          "text": "Кондуктор зі стрийського потяга заносить тобі торбу яблук від мами. На дні, під яблуками, лист: такого тепер поштою не пишуть."
+        }
+      ],
+      "text": "«Пам'ятаєш Гната, що ночував у нас у тридцять третьому? — пише мама. — Вижив. Приїхав з новою владою переписувати, хто скільки землі має. Плечі вдвічі ширші, а лице те саме, як паперове. При боці кобура, під рукою тека з прізвищами. І наше там є».",
+      "choices": [
+        {
+          "text": "Читати далі",
+          "nextSceneId": "a4_hnat_02",
+          "setFlags": [
+            "hnat39",
+            "hnat_letter"
+          ],
+          "result": [
+            {
+              "text": "Другий аркуш списаний з обох боків, дрібно. Мама так пише, коли боїться, що не вистачить паперу, а не часу."
+            }
+          ]
+        }
+      ]
+    },
+    {
       "id": "a4_hnat_01",
       "date": "Жовтень 1939",
       "bg": "backgrounds/village_council_1940.webp",
@@ -13214,24 +13399,10 @@
       "ambient": "audio/ambient_office.mp3",
       "pages": [
         {
-          "text": "Тебе тоді вдома не було. Про цей вечір тобі потім розповість мама, слово в слово, бо такі вечори не забуваються.",
-          "requires": {
-            "profession": [
-              "lawyer"
-            ],
-            "notFlags": [
-              "went_home",
-              "law_quit"
-            ]
-          },
-          "bg": "backgrounds/home_room_1930.webp",
-          "ambient": "audio/ambient_home.mp3"
-        },
-        {
-          "text": "Тебе тоді вдома не було. Про цей вечір тобі потім розповість мама, слово в слово, бо такі вечори не забуваються.",
+          "text": "Тебе тоді вдома не було, і мама описує той вечір слово в слово, бо такі вечори не забуваються.",
           "requires": {
             "flags": [
-              "med_stayed"
+              "hnat_letter"
             ]
           },
           "bg": "backgrounds/home_room_1930.webp",
@@ -13250,20 +13421,50 @@
           "music": "tension"
         },
         {
-          "text": "Він питає про Остапа Дмитровича. Ти кажеш, що не знаєш, де той. Гнат киває:\n— Добре. Хай і далі ніхто не знає. І хай сюди не їде.\nЦе все, що він може для нього зробити. Або все, що хоче.",
+          "text": "Він питає про Остапа Дмитровича. Мама каже, що не знає, де той. Гнат киває:\n— Добре. Хай і далі ніхто не знає. І хай сюди не їде.\nЦе все, що він може для нього зробити. Або все, що хоче.",
           "requires": {
             "flags": [
-              "hnat_prosvita"
+              "hnat_prosvita",
+              "hnat_letter"
             ]
           },
           "bg": "backgrounds/home_room_1930.webp",
           "ambient": "audio/ambient_home.mp3"
         },
         {
+          "text": "Він питає про Остапа Дмитровича. Ти кажеш, що не знаєш, де той. Гнат киває:\n— Добре. Хай і далі ніхто не знає. І хай сюди не їде.\nЦе все, що він може для нього зробити. Або все, що хоче.",
+          "requires": {
+            "flags": [
+              "hnat_prosvita"
+            ],
+            "notFlags": [
+              "hnat_letter"
+            ]
+          },
+          "bg": "backgrounds/home_room_1930.webp",
+          "ambient": "audio/ambient_home.mp3"
+        },
+        {
+          "text": "Він знаходить маму очима одразу, у натовпі на площі, й усміхається.\n— Таких повертають, — каже голосно, щоб чули всі. — Такий закон. Син ваш знає.\nУ папці біля вашого прізвища з'являється знак питання. «Олівцем, — пише мама. — Але олівець у них не стирається».",
+          "requires": {
+            "flags": [
+              "hnat_returned",
+              "hnat_letter"
+            ]
+          },
+          "bg": "backgrounds/station_pereval_soviet_1941.webp",
+          "sfx": "crowd",
+          "character": "characters/hnat_nkvd_1939.webp",
+          "ambient": "audio/ambient_village.mp3"
+        },
+        {
           "text": "Він знаходить тебе очима одразу, у натовпі на площі, й усміхається.\n— Таких повертають, — каже голосно, щоб чули всі. — Такий закон. Пам'ятаєш?\nУ папці біля вашого прізвища з'являється знак питання. Олівцем, але ти знаєш, що олівець у них не стирається.",
           "requires": {
             "flags": [
               "hnat_returned"
+            ],
+            "notFlags": [
+              "hnat_letter"
             ]
           },
           "bg": "backgrounds/station_pereval_soviet_1941.webp",
@@ -13347,6 +13548,20 @@
       "ambient": "audio/ambient_home.mp3",
       "music": "sad",
       "pages": [
+        {
+          "text": "У жовтні ти вириваєшся додому на одну ніч: їдеш на даху вагона, бо всередині нема де стати. Мама не питає, чи ти голодний. Садить і причиняє двері до сіней.",
+          "requires": {
+            "profession": [
+              "lawyer"
+            ],
+            "notFlags": [
+              "went_home",
+              "law_quit"
+            ]
+          },
+          "bg": "backgrounds/home_kitchen_autumn_1939.webp",
+          "character": "characters/mother.webp"
+        },
         {
           "text": "Про це ти дізнаєшся від мами. Вона розповідає тихо, на кухні, при прикрученій лампі, й весь час дивиться на полицю, де стоїть дерев'яний коник із гривою з ниток.",
           "character": "characters/mother.webp"

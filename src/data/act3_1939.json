@@ -5893,7 +5893,7 @@
         },
         {
           "text": "Зняти погони, переодягнутися й піти додому",
-          "nextSceneId": "a4_mil_01",
+          "nextSceneId": "a4_mil_00",
           "effects": {
             "wits": 1,
             "suspicion": 3
