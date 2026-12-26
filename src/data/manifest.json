@@ -5,6 +5,8 @@
     "resilience": {
       "strong": "Тебе запам'ятають тим, хто витримав. Скільки це коштувало, мало хто спитає.",
       "weak": "Терпіти мовчки ти так і не навчився. Може, це й на краще.",
+      "strongDead": "Ти не відступив, коли ще було куди. Хто це бачив, той розказуватиме коротко й дивитиметься вбік.",
+      "norm": 8,
       "label": "Стійкість",
       "icon": "🛡",
       "start": 1,
@@ -16,6 +18,8 @@
     "influence": {
       "strong": "Тебе слухали. Одні завдяки цьому вижили, другі послухали даремно, і ти знав їх усіх поіменно.",
       "weak": "Начальство забувало твоє прізвище, щойно за тобою зачинялися двері. Бувало, що це рятувало.",
+      "weakDead": "Начальство забувало твоє прізвище, щойно за тобою зачинялися двері. Аж цього разу записало.",
+      "norm": 5.5,
       "label": "Вплив",
       "growth": [0, 1, 3, 6, 10, 14, 19, 26, 35, 46],
       "icon": "🎩",
@@ -28,6 +32,8 @@
     "humanity": {
       "strong": "Там, де інші зачиняли двері, ти відчиняв. Не завжди встигав, але відчиняв.",
       "weak": "Дехто й через роки переходив на другий бік вулиці, щоб із тобою не вітатися.",
+      "weakDead": "До чужої біди ти підходив рідко. Мабуть, думав, що ще встигнеш.",
+      "norm": 6,
       "label": "Людяність",
       "icon": "🤝",
       "start": 1,
@@ -39,6 +45,7 @@
     "wits": {
       "strong": "Ти бачив вихід там, де інші бачили стіну. Іноді місця вистачало лише одному, і вирішував теж ти.",
       "weak": "Хитрувати ти не вмів. Це знали і свої, і чужі.",
+      "norm": 7,
       "label": "Кмітливість",
       "icon": "🧠",
       "start": 1,
@@ -104,6 +111,38 @@
     "medic": "Медик",
     "military": "Військовий"
   },
+  "sets": {
+    "lawyer": {
+      "product": "set_lawyer",
+      "stars": 700,
+      "title": "Усі гілки юриста",
+      "items": ["tunnel_night", "map40_1", "no_brakes", "cellar_boy", "father_road", "wounded_path", "wolf_night", "map40_2", "zbruch", "law_note", "map40_3", "kupala", "law_books", "night_archive", "deport_wagon", "map40_4", "map40_5", "ost_wagon", "div_galizien", "double_agent", "adv_budapest", "judge_double", "hostages", "map40_6", "epilogue_1991", "forest_break", "dp_train", "pros_nuremberg", "map40_7"]
+    },
+    "medic": {
+      "product": "set_medic",
+      "stars": 700,
+      "title": "Усі гілки медика",
+      "items": ["tunnel_night", "map40_1", "no_brakes", "cellar_boy", "father_road", "wounded_path", "wolf_night", "map40_2", "zbruch", "typhus", "map40_3", "kupala", "med_tunnel", "twelve_days", "deport_wagon", "map40_4", "map40_5", "ost_wagon", "div_galizien", "double_agent", "med_forest", "hostages", "map40_6", "epilogue_1991", "petrenko", "forest_break", "dp_train", "map40_7"]
+    },
+    "military": {
+      "product": "set_military",
+      "stars": 900,
+      "title": "Усі гілки військового",
+      "items": ["tunnel_night", "map40_1", "no_brakes", "cellar_boy", "father_road", "wounded_path", "wolf_night", "map40_2", "zbruch", "forty_path", "map40_3", "kupala", "regiment_flag", "mil_redarmy", "mil_chain", "night_shift", "mil_german", "mil_upa", "deport_wagon", "map40_4", "map40_5", "ost_wagon", "div_galizien", "double_agent", "hostages", "map40_6", "epilogue_1991", "forest_break", "dp_train", "mil_sky", "map40_7"]
+    },
+    "none": {
+      "product": "set_none",
+      "stars": 700,
+      "title": "Усі гілки: лишився вдома",
+      "items": ["tunnel_night", "map40_1", "no_brakes", "cellar_boy", "father_road", "wounded_path", "wolf_night", "map40_2", "zbruch", "forty_path", "map40_3", "kupala", "armored_train", "handcar", "ev_smuggler", "deport_wagon", "map40_4", "map40_5", "ost_wagon", "div_galizien", "double_agent", "hostages", "map40_6", "epilogue_1991", "forest_break", "dp_train", "map40_7"]
+    },
+    "all": {
+      "product": "set_all",
+      "stars": 2000,
+      "title": "Уся гра",
+      "items": ["tunnel_night", "map40_1", "no_brakes", "cellar_boy", "father_road", "wounded_path", "wolf_night", "map40_2", "zbruch", "law_note", "typhus", "forty_path", "map40_3", "kupala", "armored_train", "handcar", "law_books", "med_tunnel", "regiment_flag", "mil_redarmy", "mil_chain", "ev_smuggler", "night_archive", "twelve_days", "night_shift", "mil_german", "mil_upa", "deport_wagon", "map40_4", "map40_5", "ost_wagon", "div_galizien", "double_agent", "adv_budapest", "judge_double", "med_forest", "hostages", "map40_6", "epilogue_1991", "petrenko", "forest_break", "dp_train", "pros_nuremberg", "mil_sky", "map40_7"]
+    }
+  },
   "acts": [
     {
       "file": "act_coldopen.json",
@@ -143,6 +182,12 @@
     }
   ],
   "currency": "зл.",
+  "deadEndings": [
+    "a2_drv_end", "a2_cu_dead", "a3_vol_dead", "a3_mob_dead2", "a3_mob_dead3", "a3_mil_dead", "a3_mil_katyn",
+    "a4_hide_dead1", "a4_hide_dead2", "a4_mil_u_dead", "a4_redarmy_dead",
+    "a5_pow_dead", "a5_dead_tunnel", "a5_dead_cross", "a5_dead_kovpak", "a5_dead_station",
+    "a6_dead_dukla", "a6_dead_germany", "a6_end_bunker", "a6_end_rail", "a6_end_sun", "a6_end_cellar", "a6_end_penal"
+  ],
   "endings": {
     "a3_vol_dead": "Доброволець біля кулемета",
     "a3_mob_dead2": "Недописаний лист",
@@ -306,6 +351,8 @@
         "blamed_stefko": -1,
         "stefko_reported": -4,
         "stefko_betrayed": -4,
+        "covered_stefko": 2,
+        "stefko_peace": 3,
         "friends_xmas": 1,
         "stefko_vertep": 2,
         "in_upa43": 1,

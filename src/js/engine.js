@@ -228,6 +228,9 @@ export function choiceHints(choice) {
 export const professionLabel = (p) => manifest.professions[p] ?? p;
 export const statsMeta = () => manifest.stats;
 export const endingsMeta = () => manifest.endings || {};
+/** Набори платних гілок: за фахом героя і all — уся гра. */
+export const paidSets = () => manifest.sets;
+export const isDeadEnding = (id) => (manifest.deadEndings || []).includes(id);
 export const endingHints = () => manifest.endingHints || {};
 // Фони, де вже намальовані люди: портрет поверх них дублює обличчя — не показуємо.
 const bgName = (bg) => (bg || '').split('/').pop().replace(/\.\w+$/, '');
@@ -248,6 +251,7 @@ export function choiceRelations(choice, st) {
 
 /** Вага вибору для підсумку акту: поворот сюжету (`key` у сцені) > фах > люди, ризик, посада. */
 export function choiceWeight(c) {
+  if (c.text === 'Далі') return 0; // перехід, а не рішення
   const people = Object.values(relationsMeta()).reduce((s, r) => s + (c.setFlags || []).reduce((a, f) => a + Math.abs(r.flags[f] || 0), 0), 0);
   return (c.key ? 20 : 0) + (c.setProfession ? 20 : 0) + (c.setTitle ? 4 : 0) + (c.chance ? 3 : 0) + (c.setFlags?.length ? 2 : 0) + Math.min(people, 4)
     + Object.values(c.effects || {}).filter((v) => Math.abs(v) > 1).length;

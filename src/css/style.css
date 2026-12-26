@@ -342,6 +342,7 @@ html, body {
 /* Режими гри */
 .modal-box button.mode-opt { display: flex; flex-direction: column; gap: 4px; text-align: left; padding: 12px 14px; }
 .modal-box button.mode-opt b { font-size: 16px; }
+.offers .mode-opt b { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
 .modal-box button.mode-opt small { font-size: 12.5px; line-height: 1.35; opacity: .8; font-weight: 400; }
 .modal-box.warn { border: 2px solid #e0604c; }
 .modal-box.warn .modal-title { color: #f08a6c; font-size: 19px; }

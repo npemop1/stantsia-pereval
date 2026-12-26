@@ -2909,7 +2909,7 @@
           "music": "calm"
         },
         {
-          "text": "Це не Ліна. Ти три роки дивишся в кожне жіноче обличчя, сподіваючись, і три роки помиляєшся. Лікарка втомлена, з Рязані, і каже тобі «потерпи, миленький», як казала вже сотні разів.",
+          "text": "Це не Ліна. Ти в кожному жіночому обличчі шукаєш те саме, роками, і щоразу помиляєшся. Лікарка втомлена, з Рязані, і каже тобі «потерпи, миленький», як казала вже сотні разів.",
           "requires": {
             "notFlags": [
               "lina_evacuated"
@@ -4070,7 +4070,7 @@
           "nextSceneId": "pd:epilogue_1991:01",
           "premium": {
             "product": "epilogue_1991",
-            "stars": 50
+            "stars": 150
           },
           "setFlags": [
             "ep91_judge"
@@ -4305,7 +4305,7 @@
           "nextSceneId": "pd:petrenko:01",
           "premium": {
             "product": "petrenko",
-            "stars": 75
+            "stars": 100
           }
         }
       ],
@@ -4516,7 +4516,7 @@
           "nextSceneId": "pd:forest_break:01",
           "premium": {
             "product": "forest_break",
-            "stars": 75
+            "stars": 100
           }
         }
       ],
@@ -4701,7 +4701,7 @@
           "nextSceneId": "pd:epilogue_1991:01",
           "premium": {
             "product": "epilogue_1991",
-            "stars": 50
+            "stars": 150
           },
           "setFlags": [
             "ep91_siberia"
@@ -5022,7 +5022,66 @@
               },
               "character": null
             }
-          ]
+          ],
+          "requires": {
+            "flags": [
+              "lina_taken"
+            ]
+          },
+          "hideLocked": true
+        },
+        {
+          "text": "Піти на голос, хоч би що",
+          "nextSceneId": "a6_germany_02b",
+          "effects": {
+            "humanity": 1,
+            "suspicion": 1
+          },
+          "setFlags": [
+            "found_oksana"
+          ],
+          "result": [
+            {
+              "text": "Ти йдеш на голос між бараками. Пісня обривається, коли ти завертаєш за ріг.",
+              "character": null
+            },
+            {
+              "text": "Співає Ліна.\nТа сама Ліна, яку в серпні сорок другого вивели з гетто на станцію. Вона вистрибнула з вагона під Стриєм, через віконце, яке ви колись із Петрусем учили її відкривати дротом. Три місяці ховалася по селах, а тоді, з чужим аусвайсом на ім'я Ганна Паливода, сама записалася на роботу до Німеччини. Бо де єврейку шукатимуть найменше? Серед українських остарбайтерок.",
+              "requires": {
+                "flags": [
+                  "lina_taken"
+                ]
+              },
+              "character": "characters/lina_hiding_1942.webp",
+              "music": "calm",
+              "bg": "backgrounds/ost_wire_song_1944.webp"
+            },
+            {
+              "text": "— Я Ярининої тітки прізвище взяла, — каже вона крізь дріт. — Думала, вона б не образилася.\nРуку крізь дріт не просунути. Ви стоїте й дихаєте одне на одного, як на шибку.",
+              "requires": {
+                "flags": [
+                  "lina_taken"
+                ]
+              },
+              "character": "characters/lina_hiding_1942.webp",
+              "music": "sad"
+            },
+            {
+              "text": "Співає дівчина з Ворохти, Оксана, онука дідового брата.\n— Мельничуків? — перепитує вона крізь дріт. — Того, що в книжках ходив і в стовп ударився?\nТи пам'ятаєш її маленькою, з козою на мотузку. Ви говорите крізь дріт про Перевал, і вперше за рік ти чуєш, як хтось вимовляє назву твого дому правильно.",
+              "requires": {
+                "notFlags": [
+                  "lina_taken"
+                ]
+              },
+              "character": null
+            }
+          ],
+          "requires": {
+            "notFlags": [
+              "lina_taken"
+            ]
+          },
+          "hideLocked": true
         },
         {
           "text": "Не ризикувати. Завтра спитати Карла",
@@ -5111,7 +5170,7 @@
           "text": "По вівторках ти возиш вугілля до жіночого бараку. Оксана з Ворохти виходить по відро останньою.\n— Розкажи, як там коло мосту, — просить вона.\nТи розказуєш. Кладка, верба, баба Федорачка з гускою. Вона слухає, заплющивши очі, а тоді виправляє: верба ліворуч.",
           "requires": {
             "flags": [
-              "found_voice"
+              "found_oksana"
             ],
             "notFlags": [
               "lina_taken"
@@ -5446,7 +5505,7 @@
           "music": "calm"
         }
       ],
-      "text": "Приїжджає радянський офіцер репатріації, усміхнений, у новій формі. Говорить у таборовому клубі:\n— Батьківщина вас пробачила. Вдома чекають матері. Ешелон у четвер.\nУвечері дід Онуфрій, тернопільський, каже тихо: «Пробачила. Я вже раз чув, як вона пробачає. У тридцять третьому».",
+      "text": "Приїжджає радянський офіцер репатріації, усміхнений, у новій формі. Говорить у таборовому клубі:\n— Батьківщина вас пробачила. Вдома чекають матері. Ешелон у четвер.\nУвечері дід Онуфрій каже тихо: «Пробачила. У мене під Тернополем двоє через Збруч перейшли, з того боку. У тридцять третьому. То вони мені розказували, як вона пробачає».",
       "choices": [
         {
           "text": "Їхати додому. Там мама й Ганнуся",
@@ -5510,7 +5569,7 @@
           "nextSceneId": "pd:dp_train:01",
           "premium": {
             "product": "dp_train",
-            "stars": 75
+            "stars": 100
           }
         },
         {
@@ -5809,7 +5868,7 @@
           "nextSceneId": "pd:epilogue_1991:01",
           "premium": {
             "product": "epilogue_1991",
-            "stars": 50
+            "stars": 150
           },
           "setFlags": [
             "ep91_dp"
@@ -7055,7 +7114,7 @@
               "dv_home44"
             ]
           },
-          "bg": "backgrounds/home_kitchen_1926.webp",
+          "bg": "backgrounds/home_kitchen_summer_1934.webp",
           "ambient": "audio/ambient_home.mp3",
           "character": null,
           "music": "calm"
@@ -7070,7 +7129,7 @@
               "ra_val_kib"
             ]
           },
-          "bg": "backgrounds/home_kitchen_1926.webp",
+          "bg": "backgrounds/home_kitchen_summer_1934.webp",
           "ambient": "audio/ambient_home.mp3",
           "character": null,
           "music": "calm"
@@ -7085,7 +7144,7 @@
               "ra_kib_lost"
             ]
           },
-          "bg": "backgrounds/home_kitchen_1926.webp",
+          "bg": "backgrounds/home_kitchen_summer_1934.webp",
           "ambient": "audio/ambient_home.mp3",
           "character": null,
           "music": "calm"
@@ -7100,7 +7159,7 @@
               "ra_val_kib"
             ]
           },
-          "bg": "backgrounds/home_kitchen_1926.webp",
+          "bg": "backgrounds/home_kitchen_summer_1934.webp",
           "ambient": "audio/ambient_home.mp3",
           "character": null,
           "music": "calm"
@@ -7211,7 +7270,7 @@
                 ]
               },
               "ambient": "audio/ambient_home.mp3",
-              "bg": "backgrounds/home_kitchen_1926.webp",
+              "bg": "backgrounds/home_kitchen_summer_1934.webp",
               "music": "sad"
             },
             {
@@ -7221,7 +7280,7 @@
                   "dv_les_lost"
                 ]
               },
-              "bg": "backgrounds/home_kitchen_1926.webp",
+              "bg": "backgrounds/home_kitchen_autumn_1939.webp",
               "ambient": "audio/ambient_home.mp3",
               "character": null,
               "music": "calm"
@@ -7293,7 +7352,7 @@
             ]
           },
           "ambient": "audio/ambient_night.mp3",
-          "bg": "backgrounds/home_kitchen_1926.webp",
+          "bg": "backgrounds/home_kitchen_autumn_1939.webp",
           "character": "characters/father_home_1937.webp",
           "music": "tension"
         },
@@ -7305,7 +7364,7 @@
             ]
           },
           "ambient": "audio/ambient_night.mp3",
-          "bg": "backgrounds/home_kitchen_1926.webp",
+          "bg": "backgrounds/home_kitchen_autumn_1939.webp",
           "character": "characters/mother.webp",
           "music": "tension"
         }
@@ -7991,7 +8050,67 @@
               "gb_contract",
               "fm_home45",
               "june45_led"
+            ],
+            "flags": [
+              "action_tunnel"
             ]
+          },
+          "bg": "backgrounds/da_crooked_cross_1943.webp",
+          "ambient": "audio/ambient_mountains.mp3",
+          "music": "tension"
+        },
+        {
+          "character": null,
+          "text": "Зошит лежить там, де його поклав батько: у бляшанці з-під монпансьє, під третьою шпалою тупика, ліворуч від похиленого хреста. Ти відкриваєш його вперше за рік. Тридцять років імен. Почерк батька, діда Юри, мамин. А на останній сторінці, батьковою рукою: «Серпень 1942. 32 людини».",
+          "requires": {
+            "notFlags": [
+              "book_to_hr",
+              "gb_contract",
+              "fm_home45",
+              "june45_led"
+            ],
+            "flags": [
+              "father_led"
+            ]
+          },
+          "bg": "backgrounds/da_crooked_cross_1943.webp",
+          "ambient": "audio/ambient_mountains.mp3",
+          "music": "tension"
+        },
+        {
+          "character": null,
+          "text": "Зошит лежить там, де його поклав батько: у бляшанці з-під монпансьє, під третьою шпалою тупика, ліворуч від похиленого хреста. Ти відкриваєш його вперше за рік. Тридцять років імен. Почерк батька, діда Юри, мамин. А останню сторінку писала Ліна, рівно, як діагноз: «Серпень 1942. Йосип Гольдман, лікар. Берта. Сара. Мотя, сім років. Не перейшли».",
+          "requires": {
+            "notFlags": [
+              "book_to_hr",
+              "gb_contract",
+              "fm_home45",
+              "june45_led",
+              "action_tunnel",
+              "father_led"
+            ],
+            "flags": [
+              "lina_book42"
+            ]
+          },
+          "bg": "backgrounds/da_crooked_cross_1943.webp",
+          "ambient": "audio/ambient_mountains.mp3",
+          "music": "tension"
+        },
+        {
+          "character": null,
+          "text": "Зошит лежить там, де його поклав батько: у бляшанці з-під монпансьє, під третьою шпалою тупика, ліворуч від похиленого хреста. Ти відкриваєш його вперше за рік. Тридцять років імен. Почерк батька, діда Юри, мамин. А на останній сторінці, маминою рукою: «Серпень 1942». І більше нічого.",
+          "requires": {
+            "notFlags": [
+              "book_to_hr",
+              "gb_contract",
+              "fm_home45",
+              "june45_led",
+              "action_tunnel",
+              "father_led",
+              "lina_book42"
+            ],
+            "flags": []
           },
           "bg": "backgrounds/da_crooked_cross_1943.webp",
           "ambient": "audio/ambient_mountains.mp3",
@@ -8005,6 +8124,65 @@
               "book_to_hr",
               "gb_contract",
               "fm_home45"
+            ],
+            "flags": [
+              "june45_led",
+              "action_tunnel"
+            ]
+          },
+          "bg": "backgrounds/da_crooked_cross_1943.webp",
+          "ambient": "audio/ambient_mountains.mp3",
+          "music": "tension"
+        },
+        {
+          "character": null,
+          "text": "Зошит лежить там, де його поклав батько: у бляшанці з-під монпансьє, під третьою шпалою тупика, ліворуч від похиленого хреста. Після червневої ночі ти відкриваєш його вдруге, і цього разу з першої сторінки. Тридцять років імен. Почерк батька, діда Юри, мамин. А на останній сторінці, батьковою рукою: «Серпень 1942. 32 людини». І нижче: «Червень 1945. Двоє. Одне мале».",
+          "requires": {
+            "notFlags": [
+              "book_to_hr",
+              "gb_contract",
+              "fm_home45"
+            ],
+            "flags": [
+              "june45_led",
+              "father_led"
+            ]
+          },
+          "bg": "backgrounds/da_crooked_cross_1943.webp",
+          "ambient": "audio/ambient_mountains.mp3",
+          "music": "tension"
+        },
+        {
+          "character": null,
+          "text": "Зошит лежить там, де його поклав батько: у бляшанці з-під монпансьє, під третьою шпалою тупика, ліворуч від похиленого хреста. Після червневої ночі ти відкриваєш його вдруге, і цього разу з першої сторінки. Тридцять років імен. Почерк батька, діда Юри, мамин. А останню сторінку писала Ліна, рівно, як діагноз: «Серпень 1942. Йосип Гольдман, лікар. Берта. Сара. Мотя, сім років. Не перейшли». І нижче: «Червень 1945. Двоє. Одне мале».",
+          "requires": {
+            "notFlags": [
+              "book_to_hr",
+              "gb_contract",
+              "fm_home45",
+              "action_tunnel",
+              "father_led"
+            ],
+            "flags": [
+              "june45_led",
+              "lina_book42"
+            ]
+          },
+          "bg": "backgrounds/da_crooked_cross_1943.webp",
+          "ambient": "audio/ambient_mountains.mp3",
+          "music": "tension"
+        },
+        {
+          "character": null,
+          "text": "Зошит лежить там, де його поклав батько: у бляшанці з-під монпансьє, під третьою шпалою тупика, ліворуч від похиленого хреста. Після червневої ночі ти відкриваєш його вдруге, і цього разу з першої сторінки. Тридцять років імен. Почерк батька, діда Юри, мамин. А на останній сторінці, маминою рукою: «Серпень 1942». І більше нічого. І нижче: «Червень 1945. Двоє. Одне мале».",
+          "requires": {
+            "notFlags": [
+              "book_to_hr",
+              "gb_contract",
+              "fm_home45",
+              "action_tunnel",
+              "father_led",
+              "lina_book42"
             ],
             "flags": [
               "june45_led"
@@ -8576,6 +8754,22 @@
           "sfx": "page"
         },
         {
+          "text": "На самому дні, під газетою, червона нитка, зав'язана колечком. Ти міряєш. Досі якраз.",
+          "requires": {
+            "flags": [
+              "goldmans_saved",
+              "lina_engaged"
+            ],
+            "notFlags": [
+              "lina_evacuated",
+              "yaryna_love"
+            ]
+          },
+          "ambient": "audio/ambient_home.mp3",
+          "bg": "backgrounds/letter_1956.webp",
+          "character": null
+        },
+        {
           "text": "За рік після повернення на твоє ім'я приходить пакунок із Хайфи, розкритий на пошті й заклеєний наново. Усередині скоринка, загорнута в марлю, тверда, як камінь. І папірець: «Не з'їла. Вона вже перетнула три кордони, жоден митник не зрозумів, що то. Л.»",
           "requires": {
             "flags": [
@@ -8607,7 +8801,7 @@
           "nextSceneId": "pd:epilogue_1991:01",
           "premium": {
             "product": "epilogue_1991",
-            "stars": 50
+            "stars": 150
           },
           "setFlags": [
             "ep91_guide"
@@ -8647,6 +8841,24 @@
             ],
             "notFlags": [
               "promise_lina",
+              "lina_evacuated",
+              "father_led"
+            ]
+          },
+          "ambient": "audio/ambient_home.mp3",
+          "bg": "backgrounds/letter_1956.webp",
+          "character": null,
+          "sfx": "page"
+        },
+        {
+          "text": "Через двадцять років тобі прийде лист із Хайфи, без зворотної адреси, з однією фотографією: шестеро за столом, і старий у центрі тримає ніж, як скальпель. На звороті: «Усі, кого вів твій тато. І один новий. Л.»",
+          "requires": {
+            "flags": [
+              "goldmans_saved",
+              "father_led"
+            ],
+            "notFlags": [
+              "promise_lina",
               "lina_evacuated"
             ]
           },
@@ -8659,12 +8871,43 @@
           "text": "Через двадцять років тобі прийде лист із Хайфи, без зворотної адреси, з однією фотографією: жінка в білому халаті біля апельсинового дерева. На звороті: «Ти обіцяв. Ти виконав. Л.».",
           "requires": {
             "flags": [
-              "promise_lina"
+              "promise_lina",
+              "goldmans_saved"
+            ],
+            "notFlags": [
+              "lina_evacuated"
             ]
           },
           "bg": "backgrounds/letter_haifa_1937.webp",
           "character": null,
           "ambient": null
+        },
+        {
+          "text": "Через двадцять років тобі прийде лист із Хайфи, без зворотної адреси, з однією фотографією: жінка в білому халаті біля апельсинового дерева. На звороті: «Ти обіцяв. Ти виконав. Л.».",
+          "requires": {
+            "flags": [
+              "promise_lina",
+              "lina_gone43"
+            ]
+          },
+          "bg": "backgrounds/letter_haifa_1937.webp",
+          "character": null,
+          "ambient": null
+        },
+        {
+          "text": "Через одинадцять років на твоє ім'я приходить пакунок із Хайфи, розкритий на пошті й заклеєний наново. Усередині скоринка, загорнута в марлю, тверда, як камінь. І папірець: «Не з'їла. Вона вже перетнула три кордони, жоден митник не зрозумів, що то. Л.»",
+          "requires": {
+            "flags": [
+              "lina_gone43"
+            ],
+            "notFlags": [
+              "promise_lina"
+            ]
+          },
+          "ambient": "audio/ambient_home.mp3",
+          "bg": "backgrounds/letter_1956.webp",
+          "character": null,
+          "sfx": "page"
         }
       ],
       "text": "Ніхто з тих, хто був у зошиті, так ніколи й не постраждав через нього. Ніхто з них ніколи й не дізнався, що був у зошиті. Це, мабуть, і є найкращий кінець для такої книжки.\n\nКінець.",
@@ -8696,7 +8939,7 @@
           "nextSceneId": "pd:epilogue_1991:01",
           "premium": {
             "product": "epilogue_1991",
-            "stars": 50
+            "stars": 150
           },
           "setFlags": [
             "ep91_ash"
@@ -8743,7 +8986,7 @@
           "nextSceneId": "pd:epilogue_1991:01",
           "premium": {
             "product": "epilogue_1991",
-            "stars": 50
+            "stars": 150
           },
           "setFlags": [
             "ep91_list"
@@ -8774,6 +9017,18 @@
             ],
             "notFlags": [
               "lina_evacuated"
+            ]
+          },
+          "ambient": "audio/ambient_office.mp3",
+          "bg": "backgrounds/letter_1956.webp",
+          "character": null,
+          "sfx": "clock"
+        },
+        {
+          "text": "У п'ятдесят восьмому на станцію приходить пакунок із Хайфи. Твердий, як камінь, загорнутий у марлю. Почерк ти впізнаєш ще з рук листоноші. Ти кладеш його в шухляду, не розгорнувши, і щороку, як міняєш календар, перекладаєш під новий.",
+          "requires": {
+            "flags": [
+              "lina_gone43"
             ]
           },
           "ambient": "audio/ambient_office.mp3",
@@ -8850,7 +9105,7 @@
           "nextSceneId": "pd:epilogue_1991:01",
           "premium": {
             "product": "epilogue_1991",
-            "stars": 50
+            "stars": 150
           },
           "setFlags": [
             "ep91_tree"
@@ -8933,7 +9188,7 @@
           "nextSceneId": "pd:epilogue_1991:01",
           "premium": {
             "product": "epilogue_1991",
-            "stars": 50
+            "stars": 150
           },
           "setFlags": [
             "ep91_wedding"
@@ -8964,9 +9219,39 @@
           "character": "characters/yaryna.webp",
           "sfx": "violin",
           "music": "calm"
+        },
+        {
+          "text": "У п'ятдесят шостому приходить пакунок із Хайфи, розкритий на пошті й заклеєний наново. Усередині скоринка, загорнута в марлю, тверда, як камінь. І папірець: «Не з'їла. Вона вже перетнула три кордони, жоден митник не зрозумів, що то. Л.» Ярина кладе скоринку до скрині, поверх зошита. «Хай буде, — каже. — Вона тоді з нашого столу».",
+          "requires": {
+            "flags": [
+              "lina_gone43"
+            ]
+          },
+          "ambient": "audio/ambient_home.mp3",
+          "bg": "backgrounds/letter_1956.webp",
+          "character": "characters/yaryna.webp",
+          "sfx": "page",
+          "date": "1956"
+        },
+        {
+          "text": "У п'ятдесят шостому приходить картонна коробка з Хайфи, розкрита на пошті й заклеєна наново. Помаранчів доїхало чотири, на двох дорослих і двох малих. «Два поверхи, одна лікарка, як у Стрию. Рейок тут мало, і всі прямі. Л.» Ярина довго нюхає шкуринку й сушить її на печі.",
+          "requires": {
+            "flags": [
+              "goldmans_saved"
+            ],
+            "notFlags": [
+              "lina_evacuated"
+            ]
+          },
+          "ambient": "audio/ambient_home.mp3",
+          "bg": "backgrounds/letter_1956.webp",
+          "character": "characters/yaryna.webp",
+          "sfx": "page",
+          "date": "1956"
         }
       ],
-      "textCharacter": null
+      "textCharacter": null,
+      "textDate": "1945–1989"
     },
     {
       "id": "a6_end_kolhosp",
@@ -8991,6 +9276,38 @@
         {
           "text": "Ти виконуєш план. Ти не виступаєш на зборах. Ти здаєш лісовиків, яких уже не можна врятувати, і рятуєш тих, кого ще можна, і ніхто ніколи не бачить різниці.",
           "bg": "backgrounds/pereval_winter_fog.webp",
+          "character": null
+        },
+        {
+          "text": "Диплом магістра прав лежить на дні скрині, під рушниками. В анкеті, у графі «освіта», ти пишеш «незакінчена середня». Але люди знають. Приходять, як стемніє, з-за городів, із папером з району, і ти надягаєш окуляри й показуєш нігтем, де переставити кому, щоб не забрали корову.",
+          "requires": {
+            "profession": [
+              "lawyer"
+            ]
+          },
+          "ambient": "audio/ambient_village.mp3",
+          "bg": "backgrounds/kolhosp_yard_1950.webp",
+          "character": null,
+          "sfx": "pen"
+        },
+        {
+          "text": "Одного літа на лавці під сільрадою сидить сивий чоловік у чужому піджаку. Встає, коли ти підходиш, і руку подає ліву: на правій пальці не згинаються.\n— Славко Гнатів, — каже він. — З-під Бібрки. Зайшов сказати дякую, пане меценасе. Тоді не було коли.\nВи сидите до вечора. Про право ніхто не говорить.",
+          "requires": {
+            "flags": [
+              "role_adv",
+              "adv41"
+            ],
+            "notFlags": [
+              "slavko_dead",
+              "slavko_death",
+              "slavko_camp",
+              "slavko_escaped",
+              "slavko_betrayed",
+              "slavko_formal"
+            ]
+          },
+          "ambient": "audio/ambient_village.mp3",
+          "bg": "backgrounds/kolhosp_yard_1950.webp",
           "character": null
         },
         {
@@ -9036,6 +9353,22 @@
           "bg": "backgrounds/letter_1956.webp",
           "character": null,
           "sfx": "page"
+        },
+        {
+          "text": "На самому дні, під газетою, червона нитка, зав'язана колечком. Ти міряєш. Досі якраз.",
+          "requires": {
+            "flags": [
+              "goldmans_saved",
+              "lina_engaged"
+            ],
+            "notFlags": [
+              "lina_evacuated",
+              "yaryna_love"
+            ]
+          },
+          "ambient": "audio/ambient_home.mp3",
+          "bg": "backgrounds/letter_1956.webp",
+          "character": null
         },
         {
           "text": "Після двадцятого з'їзду на твоє ім'я приходить пакунок із Хайфи, розкритий на пошті й заклеєний наново. Усередині скоринка, загорнута в марлю, тверда, як камінь. І папірець: «Не з'їла. Вона вже перетнула три кордони, жоден митник не зрозумів, що то. Л.»",
@@ -9091,7 +9424,7 @@
           "nextSceneId": "pd:epilogue_1991:01",
           "premium": {
             "product": "epilogue_1991",
-            "stars": 50
+            "stars": 150
           },
           "setFlags": [
             "ep91_kolhosp"
@@ -9799,7 +10132,7 @@
           "nextSceneId": "pd:pros_nuremberg:01",
           "premium": {
             "product": "pros_nuremberg",
-            "stars": 75
+            "stars": 100
           }
         }
       ],
@@ -10239,7 +10572,7 @@
           "nextSceneId": "pd:mil_sky:01",
           "premium": {
             "product": "mil_sky",
-            "stars": 75
+            "stars": 100
           },
           "requires": {
             "flags": [
@@ -10435,7 +10768,7 @@
                   "gb_film_book"
                 ]
               },
-              "bg": "backgrounds/home_kitchen_1926.webp",
+              "bg": "backgrounds/home_kitchen_autumn_1939.webp",
               "character": null
             },
             {
@@ -10448,7 +10781,7 @@
                   "gb_film_book"
                 ]
               },
-              "bg": "backgrounds/home_kitchen_1926.webp",
+              "bg": "backgrounds/home_kitchen_autumn_1939.webp",
               "character": null
             },
             {
@@ -11300,7 +11633,7 @@
           "nextSceneId": "pd:map40_7:01",
           "premium": {
             "product": "map40_7",
-            "stars": 75
+            "stars": 100
           }
         },
         {
