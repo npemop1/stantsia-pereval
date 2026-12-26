@@ -9230,7 +9230,8 @@
           "ambient": "audio/ambient_home.mp3",
           "bg": "backgrounds/letter_1956.webp",
           "character": "characters/yaryna.webp",
-          "sfx": "page"
+          "sfx": "page",
+          "date": "1956"
         },
         {
           "text": "У п'ятдесят шостому приходить картонна коробка з Хайфи, розкрита на пошті й заклеєна наново. Помаранчів доїхало чотири, на двох дорослих і двох малих. «Два поверхи, одна лікарка, як у Стрию. Рейок тут мало, і всі прямі. Л.» Ярина довго нюхає шкуринку й сушить її на печі.",
@@ -9245,10 +9246,12 @@
           "ambient": "audio/ambient_home.mp3",
           "bg": "backgrounds/letter_1956.webp",
           "character": "characters/yaryna.webp",
-          "sfx": "page"
+          "sfx": "page",
+          "date": "1956"
         }
       ],
-      "textCharacter": null
+      "textCharacter": null,
+      "textDate": "1945–1989"
     },
     {
       "id": "a6_end_kolhosp",
