@@ -2204,13 +2204,15 @@
           "ambient": "audio/ambient_home.mp3",
           "bg": "backgrounds/study_night_1940.webp",
           "character": null,
-          "sfx": "typewriter"
+          "sfx": "typewriter",
+          "date": "Березень 1940"
         },
         {
           "text": "У травні тебе вперше за пів року відпускають на неділю додому. На станції червоне полотнище й новий начальник. Батько знову на стрілці: писарів нова влада привезла своїх, а стрілочників не вистачає. Важіль він тягне однією рукою й коліном.\n— Нічого, — каже. — Вона мене пам'ятає.",
           "ambient": "audio/ambient_station_1928.mp3",
           "bg": "backgrounds/station_pereval_soviet_1941.webp",
-          "character": "characters/father_switchman.webp"
+          "character": "characters/father_switchman.webp",
+          "date": "Травень 1940"
         }
       ],
       "textSfx": "knock"
@@ -3488,7 +3490,7 @@
         }
       ],
       "music": "tension",
-      "textSfx": "steps"
+      "textSfx": "boots"
     },
     {
       "id": "a4_adv_06b",
@@ -6836,7 +6838,8 @@
           "bg": "backgrounds/gb_retreat_road_1941.webp"
         }
       ],
-      "textSfx": "cannon"
+      "textSfx": "cannon",
+      "textDate": "1941–1944"
     },
     {
       "id": "a4_law_arrest",
@@ -7023,7 +7026,9 @@
           "bg": "backgrounds/prison_corridor_1939.webp",
           "fx": "none"
         }
-      ]
+      ],
+      "title": "В'язень",
+      "textDate": "До 1955-го"
     },
     {
       "id": "a4_med_hungary",
@@ -7728,7 +7733,8 @@
             {
               "text": "Восени по нього приїжджає тітка з Коломиї. На столі лишається папірець: сорок один слоїк, два порожні.",
               "character": null,
-              "music": "sad"
+              "music": "sad",
+              "date": "Осінь 1940"
             }
           ]
         },
@@ -8081,7 +8087,8 @@
           "nextSceneId": "END"
         }
       ],
-      "sfx": "train"
+      "sfx": "train",
+      "textDate": "1941–1945"
     },
     {
       "id": "a4_med_arrest",
@@ -8184,7 +8191,8 @@
               "text": "Літо ти відробляєш, як борг: по дві зміни, без вихідних. Рубцова вітається першою, і це найгірше.",
               "ambient": "audio/ambient_hospital.mp3",
               "bg": "backgrounds/hospital_ward_1936.webp",
-              "character": "characters/rubtsova.webp"
+              "character": "characters/rubtsova.webp",
+              "date": "Літо 1940"
             }
           ]
         },
@@ -8232,7 +8240,9 @@
           "bg": "backgrounds/prison_cell_1940.webp",
           "fx": "none"
         }
-      ]
+      ],
+      "title": "В'язень",
+      "textDate": "До 1949-го"
     },
     {
       "id": "a4_mil_01",
@@ -8768,7 +8778,9 @@
           "bg": "backgrounds/gulag_camp_taiga_1940.webp",
           "music": "sad"
         }
-      ]
+      ],
+      "title": "В'язень",
+      "textDate": "1940–1944"
     },
     {
       "id": "a4_mil_underground",
@@ -9046,7 +9058,8 @@
             },
             {
               "text": "У вересні зв'язкова розповідає: на Спаса в тому селі перевернули кожну стодолу.",
-              "character": null
+              "character": null,
+              "date": "Вересень 1940"
             }
           ]
         },
@@ -9893,7 +9906,7 @@
         {
           "text": "Гудок. Ворота зачиняють. Вулицею, спираючись на палицю, біжить дід Сидорук, як біжать у шістдесят сім. Рукави закочені, руки по лікоть у соломі й крові.\n— Корова телилася, — каже він. — Теля ногами вперед. Я ж не міг…",
           "character": null,
-          "sfx": "steps"
+          "sfx": "steps_street"
         }
       ],
       "text": "Табельник дивиться на годинник, тоді на діда, тоді в зошит.\n— Двадцять одна хвилина. Прокурор у четвер.\nСлухають усі: Гофман, кочегари, ти. Стрілка на двадцять першій щойно здригнулась.",
@@ -10009,7 +10022,8 @@
               "text": "У листопаді за сто сорок паличок тобі видають мішок жита й пів мішка полови. Мама довго дивиться, котрий з них котрий.",
               "ambient": "audio/ambient_home.mp3",
               "bg": "backgrounds/home_kitchen_autumn_1939.webp",
-              "character": "characters/mother.webp"
+              "character": "characters/mother.webp",
+              "date": "Листопад 1940"
             }
           ]
         },
@@ -10030,7 +10044,8 @@
             {
               "text": "У листопаді за сто сорок паличок тобі видають мішок жита. Мішок зав'язаний погано, і корчмар сам його перев'язує. Мовчки.",
               "bg": "backgrounds/cb_barn_hay_1916.webp",
-              "character": null
+              "character": null,
+              "date": "Листопад 1940"
             }
           ]
         },
@@ -10398,7 +10413,9 @@
           "bg": "backgrounds/td_echelon_snow_1940.webp",
           "music": "sad"
         }
-      ]
+      ],
+      "title": "В'язень",
+      "textDate": "До 1953-го"
     },
     {
       "id": "a4_pow_01",
@@ -10683,7 +10700,8 @@
           "ambient": "audio/ambient_city.mp3",
           "bg": "backgrounds/krakow_spring_1940.webp",
           "character": null,
-          "sfx": "tram_bell"
+          "sfx": "tram_bell",
+          "date": "Літо 1940"
         },
         {
           "text": "Літо минає на курсах: топографія, шифр, статут напам'ять. Уранці співаєте, увечері сперечаєтеся, котрий провідник справжній. Краків за вікном живе так, ніби вас тут нема.",
@@ -10695,7 +10713,8 @@
           "ambient": "audio/ambient_city.mp3",
           "bg": "backgrounds/krakow_spring_1940.webp",
           "character": null,
-          "sfx": "march_song"
+          "sfx": "march_song",
+          "date": "Літо 1940"
         },
         {
           "text": "У листопаді вулицями їдуть підводи. Цілі села з-під Живця: перини, діти, клітка з куркою. Їм дали двадцять хвилин. У їхніх хатах уже розпаковують чужі валізи.",
@@ -10703,7 +10722,8 @@
           "bg": "backgrounds/krakow_carts_november_1940.webp",
           "character": null,
           "sfx": "horse",
-          "music": "sad"
+          "music": "sad",
+          "date": "Листопад 1940"
         }
       ],
       "text": "Знайомий зі Стрия, курсант, кличе тебе на чай. За шафою в нього стіна обклеєна мапою, і на ній усе вже пофарбовано: де ми, де не ми, де ще подивимось.\n— Навесні підемо, — каже він. — Потрібні люди, що знають станції. — І дивиться на твої руки. — То ти з нами чи ти стрілочник?",
@@ -11054,7 +11074,8 @@
           "text": "Почати спочатку",
           "nextSceneId": "END"
         }
-      ]
+      ],
+      "textDate": "1940–1945"
     },
     {
       "id": "a4_redarmy_01",
@@ -11397,7 +11418,6 @@
               "bg": "backgrounds/forest_1939.webp",
               "character": null,
               "ambient": "audio/ambient_forest.mp3",
-              "sfx": "steps",
               "music": "tension"
             }
           ],

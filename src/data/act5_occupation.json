@@ -997,7 +997,9 @@
           "text": "Почати спочатку",
           "nextSceneId": "END"
         }
-      ]
+      ],
+      "title": "Старший сержант",
+      "textDate": "1941–1945"
     },
     {
       "id": "a5_pow41_01",
@@ -1060,7 +1062,8 @@
           "text": "Почати спочатку",
           "nextSceneId": "END"
         }
-      ]
+      ],
+      "textDate": "Листопад 1941"
     },
     {
       "id": "a5_pow41_02",
@@ -2043,7 +2046,65 @@
       ],
       "textBg": "backgrounds/ghetto_fence_1941.webp",
       "fx": "leaves",
-      "music": "tension"
+      "music": "tension",
+      "title": [
+        {
+          "requires": {
+            "flags": [
+              "role_judge"
+            ]
+          },
+          "text": "Мировий суддя"
+        },
+        {
+          "requires": {
+            "flags": [
+              "role_adv"
+            ]
+          },
+          "text": "Адвокат"
+        },
+        {
+          "requires": {
+            "flags": [
+              "role_pros"
+            ]
+          },
+          "text": "Колишній прокурор"
+        },
+        {
+          "requires": {
+            "profession": [
+              "lawyer"
+            ]
+          },
+          "text": "Урядник комітету"
+        },
+        {
+          "requires": {
+            "profession": [
+              "medic"
+            ]
+          },
+          "text": "Лікар шпиталю"
+        },
+        {
+          "requires": {
+            "profession": [
+              "military"
+            ]
+          },
+          "text": "Робітник депо"
+        },
+        {
+          "requires": {
+            "profession": [
+              "none"
+            ]
+          },
+          "text": "Залізничник"
+        }
+      ]
     },
     {
       "id": "a5_caught_41",
@@ -3421,7 +3482,8 @@
           "text": "Почати спочатку",
           "nextSceneId": "END"
         }
-      ]
+      ],
+      "textDate": "1942–1945"
     },
     {
       "id": "a5_action_switch",
@@ -4057,8 +4119,7 @@
         },
         {
           "text": "Ніч уже холодна. Листя падає на дах землянки з таким звуком, ніби хтось ходить. До того, що це справді листя, звикаєш на десяту добу.",
-          "character": null,
-          "sfx": "wind"
+          "character": null
         },
         {
           "text": "А на двадцяту хтось таки ходить. Сопе, лається по-віденськи, зачіпається за кожен корінь. Гофман. Шукав тебе з обіду, штани подер.\n— Ти сидиш, як у тирольській оперетці, — каже він. — Тільки без музики.",
@@ -5383,7 +5444,8 @@
           "ret": true
         }
       ],
-      "textCharacter": null
+      "textCharacter": null,
+      "title": "Підпільник"
     },
     {
       "id": "a5_sydoruk_shot",
@@ -5561,14 +5623,16 @@
           "ambient": "audio/ambient_mountains.mp3",
           "bg": "backgrounds/haymaking_1938.webp",
           "character": null,
-          "music": "calm"
+          "music": "calm",
+          "date": "Червень 1943"
         },
         {
           "text": "У липні в горах починає гриміти, хоч небо чисте. Кажуть, прийшли совіти, з-за Збруча, своїми ногами: пів тисячі верст лісом. Кажуть, їх п'ять тисяч. Кажуть, горить нафта під Битковом. Баба Бойчиха на це хреститься й каже, що нафта горіла й за Франца-Йосифа.",
           "ambient": "audio/ambient_village.mp3",
           "bg": "backgrounds/street_summer_1941.webp",
           "character": null,
-          "music": "tension"
+          "music": "tension",
+          "date": "Липень 1943"
         },
         {
           "text": "На початку серпня німці ставлять кулемет на водокачку, а літаки ходять над полонинами по двоє. Уночі гримить ближче. Мама складає в торбу хліб і сіль, про всяк випадок, і щоранку викладає хліб назад, бо черствіє.",
@@ -5576,7 +5640,8 @@
           "bg": "backgrounds/home_kitchen_summer_1934.webp",
           "character": null,
           "sfx": "plane",
-          "music": "tension"
+          "music": "tension",
+          "date": "Серпень 1943"
         },
         {
           "text": "А тоді, надвечір, прибігає найменший Федорак і кладе тобі в долоню камінець. Один.\n— Дядько коло хреста передав, — каже він. — Чужий.\nСвої передають два.",
@@ -5742,7 +5807,8 @@
               "ambient": "audio/ambient_office.mp3",
               "bg": "backgrounds/gb_post_office_1941.webp",
               "character": null,
-              "music": "calm"
+              "music": "calm",
+              "date": "Жовтень 1943"
             }
           ]
         },
@@ -6108,7 +6174,8 @@
               "ambient": "audio/ambient_home.mp3",
               "bg": "backgrounds/letter_spring_1945.webp",
               "character": null,
-              "music": "sad"
+              "music": "sad",
+              "date": "Березень 1944"
             }
           ]
         },
@@ -6133,7 +6200,8 @@
               "ambient": "audio/ambient_home.mp3",
               "bg": "backgrounds/home_kitchen_winter.webp",
               "character": "characters/mother.webp",
-              "music": "sad"
+              "music": "sad",
+              "date": "Різдво 1943"
             }
           ]
         },
@@ -7286,7 +7354,8 @@
           ]
         }
       ],
-      "textCharacter": null
+      "textCharacter": null,
+      "title": "Адвокат"
     },
     {
       "id": "a5_adv_01b",
@@ -7896,7 +7965,8 @@
         }
       ],
       "textCharacter": "characters/hrytsenko_police_1942.webp",
-      "music": "tension"
+      "music": "tension",
+      "title": "Колишній прокурор"
     },
     {
       "id": "a5_pros_01b",
@@ -8526,7 +8596,8 @@
         }
       ],
       "fx": "none",
-      "music": "tension_rural"
+      "music": "tension_rural",
+      "title": "Мировий суддя"
     },
     {
       "id": "a5_jud_c3b",

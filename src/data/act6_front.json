@@ -1225,7 +1225,7 @@
         {
           "text": "Ти відчиняєш двері.\nСвітло б'є в очі так, що ти стоїш на порозі хвилину з закритими очима, і сльози течуть самі. Повітря холодне й солодке, як вода з криниці. Сніг рипить під ногами. Ти й забув, як голосно рипить сніг.",
           "bg": "backgrounds/street_sun_1944.webp",
-          "sfx": "steps",
+          "sfx": "steps_street",
           "music": "calm",
           "ambient": "audio/ambient_village.mp3"
         },
@@ -3938,7 +3938,8 @@
       ],
       "textBg": "backgrounds/letter_1956.webp",
       "textCharacter": null,
-      "textMusic": "sad"
+      "textMusic": "sad",
+      "title": "Суддя"
     },
     {
       "id": "a6_med_01",
@@ -4543,7 +4544,8 @@
         }
       ],
       "textBg": "backgrounds/home_hut_wood_yard_1937.webp",
-      "textCharacter": null
+      "textCharacter": null,
+      "title": "Засланець"
     },
     {
       "id": "a6_germany_01",
@@ -4618,7 +4620,8 @@
       ],
       "textBg": "backgrounds/munich_yard_1943.webp",
       "textSfx": "steam",
-      "textCharacter": "characters/karl_hofmann_1944.webp"
+      "textCharacter": "characters/karl_hofmann_1944.webp",
+      "title": "Остарбайтер"
     },
     {
       "id": "a6_germany_01b",
@@ -5235,7 +5238,8 @@
           ]
         }
       ],
-      "textMusic": "tension"
+      "textMusic": "tension",
+      "title": "Переміщена особа"
     },
     {
       "id": "a6_ret45",
@@ -5447,7 +5451,8 @@
             }
           ]
         }
-      ]
+      ],
+      "title": "Репатріант"
     },
     {
       "id": "a6_end_dp",
@@ -5517,7 +5522,8 @@
           "nextSceneId": "END"
         }
       ],
-      "textBg": "backgrounds/fm_england_letterbox_1957.webp"
+      "textBg": "backgrounds/fm_england_letterbox_1957.webp",
+      "title": "Переміщена особа"
     },
     {
       "id": "a6_xmas44",
@@ -7754,7 +7760,25 @@
       "textBg": "backgrounds/june_knock_1945.webp",
       "music": "tension",
       "textAmbient": "audio/ambient_night.mp3",
-      "textCharacter": null
+      "textCharacter": null,
+      "title": [
+        {
+          "requires": {
+            "flags": [
+              "forest44"
+            ]
+          },
+          "text": "Підпільник"
+        },
+        {
+          "requires": {
+            "flags": [
+              "front44"
+            ]
+          },
+          "text": "Демобілізований"
+        }
+      ]
     },
     {
       "id": "a6_book_nkvd",
@@ -7903,7 +7927,8 @@
           "nextSceneId": "END"
         }
       ],
-      "textBg": "backgrounds/da_crooked_cross_1943.webp"
+      "textBg": "backgrounds/da_crooked_cross_1943.webp",
+      "title": "Провідник"
     },
     {
       "id": "a6_end_ash",
@@ -7921,7 +7946,7 @@
           "text": "На світанку в печі тільки попіл. Ти виносиш його на гору й розсипаєш над тунелем.",
           "bg": "backgrounds/ash_hill_dawn_1945.webp",
           "character": null,
-          "sfx": "wind"
+          "ambient": "audio/ambient_wind.mp3"
         },
         {
           "text": "Через двадцять років тобі прийде лист із Хайфи, без зворотної адреси, з однією фотографією: жінка в білому халаті біля апельсинового дерева. На звороті: «Ти обіцяв. Ти виконав. Л.».",
@@ -7931,7 +7956,8 @@
             ]
           },
           "bg": "backgrounds/letter_haifa_1937.webp",
-          "character": null
+          "character": null,
+          "ambient": null
         }
       ],
       "text": "Ніхто з тих, хто був у зошиті, так ніколи й не постраждав через нього. Ніхто з них ніколи й не дізнався, що був у зошиті. Це, мабуть, і є найкращий кінець для такої книжки.\n\nКінець.",
@@ -8034,7 +8060,8 @@
           "sfx": "train"
         }
       ],
-      "textBg": "backgrounds/diploma_wall_1979.webp"
+      "textBg": "backgrounds/diploma_wall_1979.webp",
+      "title": "Начальник станції"
     },
     {
       "id": "a6_end_tree",
@@ -8145,7 +8172,8 @@
           "sfx": "dogs"
         }
       ],
-      "textBg": "backgrounds/ot_forest_dawn_1943.webp"
+      "textBg": "backgrounds/ot_forest_dawn_1943.webp",
+      "title": "Підпільник"
     },
     {
       "id": "a6_end_wedding",
@@ -8283,7 +8311,8 @@
           "nextSceneId": "END"
         }
       ],
-      "textBg": "backgrounds/attic_1939.webp"
+      "textBg": "backgrounds/attic_1939.webp",
+      "title": "Голова колгоспу"
     },
     {
       "id": "a6_rail_01",

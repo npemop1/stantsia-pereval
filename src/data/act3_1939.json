@@ -3352,7 +3352,8 @@
         }
       ],
       "fx": "leaves",
-      "sfx": "engine"
+      "sfx": "engine",
+      "textDate": "1939–1957"
     },
     {
       "id": "a3_law_judge",
@@ -6060,7 +6061,8 @@
         }
       ],
       "fx": "leaves",
-      "sfx": "train"
+      "sfx": "train",
+      "textDate": "Весна 1940"
     },
     {
       "id": "a3_mil_lina",
