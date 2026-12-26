@@ -1923,7 +1923,8 @@
           "text": "Зайти до Сєдова перед засіданням: цей писар потрібен вам тут",
           "nextSceneId": "a4_law_tadek_saved",
           "requires": {
-            "influence": 7
+            "influence": 7,
+            "maxSuspicion": 7
           },
           "effects": {
             "suspicion": 2,
@@ -2641,7 +2642,8 @@
           "text": "Попросити список на ніч: звірити з метриками",
           "nextSceneId": "a4_law_07",
           "requires": {
-            "wits": 7
+            "wits": 7,
+            "maxSuspicion": 7
           },
           "effects": {
             "suspicion": 1,
@@ -11294,7 +11296,8 @@
           "text": "Піти до Югославії пішки, самому, через сніг",
           "nextSceneId": "a4_hungary_france",
           "requires": {
-            "resilience": 7
+            "resilience": 7,
+            "health": 3
           },
           "effects": {
             "health": -1,

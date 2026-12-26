@@ -1817,7 +1817,8 @@
           "text": "Погодитися носити новини й носити майорові самих метеликів",
           "nextSceneId": "a5_szabo_02",
           "requires": {
-            "wits": 7
+            "wits": 7,
+            "maxSuspicion": 7
           },
           "setTitle": "Довірений комендатури",
           "effects": {
@@ -5239,7 +5240,8 @@
           "text": "Назвати панові зі Стрия свою ціну: бронь для хлопців із депо",
           "nextSceneId": "a5_quiet_43",
           "requires": {
-            "influence": 7
+            "influence": 7,
+            "maxSuspicion": 7
           },
           "effects": {
             "suspicion": 1
@@ -7105,7 +7107,8 @@
           "text": "Бігти на стрілку й лягти на важіль усім тілом",
           "nextSceneId": "a5_44_end",
           "requires": {
-            "resilience": 8
+            "resilience": 8,
+            "health": 3
           },
           "effects": {
             "health": -1
@@ -7479,7 +7482,8 @@
           "text": "Повиснути на важелі й тримати стрілку посередині",
           "nextSceneId": "a5_cart_02",
           "requires": {
-            "resilience": 8
+            "resilience": 8,
+            "health": 3
           },
           "setFlags": [
             "cart43",

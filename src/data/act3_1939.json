@@ -5567,7 +5567,8 @@
             "resilience": 7,
             "notFlags": [
               "path_intel"
-            ]
+            ],
+            "health": 3
           },
           "effects": {
             "influence": 1,

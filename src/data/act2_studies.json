@@ -8288,7 +8288,8 @@
           "text": "Узяти Вітка на плечі й нести, скільки вийде",
           "nextSceneId": "a2_mil_03",
           "requires": {
-            "resilience": 5
+            "resilience": 5,
+            "health": 3
           },
           "effects": {
             "influence": 1

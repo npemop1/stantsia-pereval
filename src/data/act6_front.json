@@ -965,7 +965,8 @@
           "text": "Попросити в Лаптєва ще один день і ще одну гвинтівку на двох",
           "nextSceneId": "a6_dukla_01",
           "requires": {
-            "influence": 7
+            "influence": 7,
+            "maxSuspicion": 7
           },
           "setTitle": "Рядовий",
           "effects": {
@@ -2584,7 +2585,8 @@
             "resilience": 8,
             "notFlags": [
               "officer44"
-            ]
+            ],
+            "health": 3
           },
           "effects": {
             "health": -1,
@@ -6164,7 +6166,8 @@
           "text": "Тягти плуга до смерку, поки не дійде черга Дячука",
           "nextSceneId": "RETURN",
           "requires": {
-            "resilience": 8
+            "resilience": 8,
+            "health": 3
           },
           "setFlags": [
             "spring45",
@@ -6288,7 +6291,8 @@
           "text": "Піти до Сєдова просити, щоб отцеві передали торбу",
           "nextSceneId": "RETURN",
           "requires": {
-            "influence": 7
+            "influence": 7,
+            "maxSuspicion": 7
           },
           "effects": {
             "suspicion": 1
