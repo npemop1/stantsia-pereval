@@ -2988,7 +2988,7 @@
       "choices": [
         {
           "text": "«Не зіскочу, тату»",
-          "nextSceneId": "a1_s01",
+          "nextSceneId": "a1_first",
           "effects": {
             "resilience": 1
           },
@@ -3002,7 +3002,7 @@
         },
         {
           "text": "«А ти мені колись розкажеш про тунель?»",
-          "nextSceneId": "a1_s01",
+          "nextSceneId": "a1_first",
           "effects": {
             "wits": 1
           },
@@ -3024,7 +3024,7 @@
         },
         {
           "text": "«А в гору ти мене ще візьмеш?»",
-          "nextSceneId": "a1_s01",
+          "nextSceneId": "a1_first",
           "requires": {
             "flags": [
               "tn_done"
@@ -3043,7 +3043,7 @@
         },
         {
           "text": "Просто обійняти його, вперше за довгий час",
-          "nextSceneId": "a1_s01",
+          "nextSceneId": "a1_first",
           "effects": {
             "humanity": 1
           },
