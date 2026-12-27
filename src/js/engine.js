@@ -21,6 +21,9 @@ function actFor(id) {
   return act;
 }
 
+/** Номер акту сцени за порядком у manifest. */
+export const actIndex = (id) => manifest.acts.indexOf(actFor(id));
+
 // Платна гілка — свій «акт» із власною назвою й епіграфом (поля title/epigraph у файлі товару).
 const actKey = (id) => (id.startsWith('pd:') ? id.split(':', 2).join(':') : actFor(id).file);
 
@@ -64,7 +67,7 @@ async function paidScene(id) {
 export function newState() {
   const stats = {};
   for (const [k, v] of Object.entries(manifest.stats)) stats[k] = v.start ?? 0;
-  return { sceneId: manifest.start, stats, xp: xpFrom(stats), used: {}, profession: 'none', title: '', flags: [], purchases: [], currency: manifest.currency, known: [], page: 0 };
+  return { sceneId: manifest.start, stats, xp: xpFrom(stats), used: {}, profession: 'none', title: '', flags: [], purchases: [], currency: manifest.currency, known: [], riddles: {}, page: 0 };
 }
 
 /** Старі збереження: дописати стати й валюту, яких тоді ще не було. */

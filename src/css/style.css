@@ -260,11 +260,14 @@ html, body {
 .riddle-list details.on { border: 1px solid var(--gold, #e9c46a); }
 .riddle-list summary { padding: 11px 12px; font: 500 calc(15px * var(--fs, 1))/1.3 var(--read, serif); cursor: pointer; list-style: none; display: flex; justify-content: space-between; gap: 10px; }
 .riddle-list summary::after { content: '▾'; opacity: .6; }
-.riddle-list [open] summary::after { content: '▴'; }
+.riddle-list [open] > summary::after { content: '▴'; }
 .riddle-list summary::-webkit-details-marker { display: none; }
 .riddle-list .on summary { color: var(--gold, #e9c46a); }
 .riddle-list p { margin: 0; padding: 0 12px 10px; font: 400 calc(14px * var(--fs, 1))/1.45 var(--read, serif); }
 .riddle-list .answer { opacity: 1; color: var(--gold, #e9c46a); }
+.riddle-list .earlier { margin: 0 12px 12px; border: 0; border-top: 1px dashed var(--line); border-radius: 0; }
+.riddle-list .earlier summary { padding: 9px 0; font: 500 13px var(--sans); }
+.riddle-list .earlier p { padding: 0 0 8px; }
 .riddle-list .lost { font-style: italic; opacity: .65; }
 
 /* Сторінки прози: як у книжці */

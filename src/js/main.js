@@ -1,5 +1,6 @@
 import { CONFIG } from './config.js';
-import { loadManifest, getScene, actTitle, actEpigraph, newState, meetsRequires, isHidden, chanceOf, applyChoice, enterAct, isTrait, traitProgress, traitsByStrength, canChoose, recapOf, redirectOf, applyTitle, fixState, choiceHints, professionLabel, statsMeta, isDeadEnding, paidSets, endingsMeta, choiceRelations, choiceWeight, relationsOf, endingHints, riddlesMeta, stepScenes, stepKey, stepMet, isCrowdBg, portraitSide } from './engine.js';
+import { loadManifest, getScene, actIndex, actTitle, actEpigraph, newState, meetsRequires, isHidden, chanceOf, applyChoice, enterAct, isTrait, traitProgress, traitsByStrength, canChoose, redirectOf, applyTitle, fixState, choiceHints, professionLabel, statsMeta, isDeadEnding, paidSets, endingsMeta, choiceRelations, choiceWeight, relationsOf, endingHints, riddlesMeta, stepScenes, stepKey, stepMet, isCrowdBg, portraitSide } from './engine.js';
+import { recapOf } from './engine.js';
 import { initTelegram, haptic, hapticNote, HAPTIC_KEY, buyWithStars, testPayments, shareText, tg, isOwned, markOwned, restorePurchases } from './tg.js';
 import { icon } from './icons.js';
 import { breathGame, noteGame } from './minigame.js';
@@ -53,39 +54,50 @@ function markSeen(sceneId, c) {
   try { localStorage.setItem(SEEN_KEY, JSON.stringify([...seen])); } catch { /* сховище повне — не біда */ }
 }
 const ngPlus = () => ui.ngp !== false && openedEndings().length > 0;
-// Загадки: які зачіпки й відповіді гравець уже знайшов ({id загадки: [ключі кроків]}). Як і фінали, живуть
-// окремо від збереження: до деяких відповідей за одне проходження не дійти.
-const RIDDLES_KEY = 'pereval_riddles_v1';
-let found = (() => { try { return JSON.parse(localStorage.getItem(RIDDLES_KEY)); } catch { return null; } })();
-const foundSteps = (r) => r.steps.filter((s) => found[r.id]?.includes(stepKey(s)));
-const isSolved = (r) => foundSteps(r).some((s) => s.answer);
+// Загадки. У меню — лише те, що гравець прочитав у теперішній грі (state.riddles: {id загадки: [ключі кроків]}).
+// Окремо від збереження пам'ятаємо знайдене в усіх проходженнях: таку відповідь меню показує тільки на дотик.
+const RIDDLES_KEY = 'pereval_riddles_v2';
+localStorage.removeItem('pereval_riddles_v1'); // перша версія тягла відповіді зі старих проходжень
+const known = (() => { try { return JSON.parse(localStorage.getItem(RIDDLES_KEY)) || {}; } catch { return {}; } })();
+const mine = () => (state.riddles ??= riddlesFromPast());
+const stepsIn = (r, book) => r.steps.filter((s) => book[r.id]?.includes(stepKey(s)));
+const isSolved = (r) => [...stepsIn(r, mine()), ...stepsIn(r, known)].some((s) => s.answer);
 const solvedCount = () => riddlesMeta().filter(isSolved).length;
-function findRiddles(isMet) {
-  const news = [];
-  for (const r of riddlesMeta()) {
-    const fresh = r.steps.filter((s) => !found[r.id]?.includes(stepKey(s)) && isMet(s));
-    if (!fresh.length) continue;
-    const answer = fresh.some((s) => s.answer);
-    const label = answer ? (isSolved(r) ? 'Ще одна відповідь' : 'Загадку розгадано') : found[r.id] ? 'Нова зачіпка' : 'Нова загадка';
-    if (!fresh.every((s) => s.quiet)) news.push({ answer, riddle: label, text: r.q });
-    found[r.id] = [...(found[r.id] || []), ...fresh.map(stepKey)];
-  }
-  try { localStorage.setItem(RIDDLES_KEY, JSON.stringify(found)); } catch { /* сховище повне — не біда */ }
-  return news;
-}
+const addSteps = (book, r, steps) => { book[r.id] = [...new Set([...(book[r.id] || []), ...steps.map(stepKey)])]; };
+
 // Сцену прочитано: одна підказка вгорі, навіть коли в тунелі розгадується три загадки одразу.
 function riddleNews(id) {
-  const news = findRiddles((s) => stepMet(s, id, state));
+  const news = [];
+  for (const r of riddlesMeta()) {
+    const met = r.steps.filter((s) => stepMet(s, id, state));
+    const fresh = met.filter((s) => !stepsIn(r, mine()).includes(s) && !stepsIn(r, known).includes(s));
+    if (fresh.some((s) => !s.quiet)) {
+      const answer = fresh.some((s) => s.answer);
+      const label = answer ? (isSolved(r) ? 'Ще одна відповідь' : 'Загадку розгадано') : mine()[r.id] ? 'Нова зачіпка' : 'Нова загадка';
+      news.push({ answer, riddle: label, text: r.q });
+    }
+    if (met.length) { addSteps(mine(), r, met); addSteps(known, r, met); }
+  }
+  save();
+  try { localStorage.setItem(RIDDLES_KEY, JSON.stringify(known)); } catch { /* сховище повне — не біда */ }
   const top = news.filter((n) => n.answer);
   const list = top.length ? top : news;
   if (list.length > 1) state.notices = [...(state.notices || []), { riddle: top.length ? `Розгадано загадок: ${list.length}` : 'Загадки', text: 'Подивися в меню.' }];
   else if (list.length) state.notices = [...(state.notices || []), list[0]];
 }
-// Хто грав ще до появи загадок: беремо пройдене з його виборів і фіналів, без підказок на екрані.
+// Гру почато ще до появи загадок. Точно пройдене — сцени з «Кроку назад»; для давніших актів беремо
+// з усіх бачених сцен лише зачіпки: відповідь могла бути з іншого проходження.
 function riddlesFromPast() {
-  found = {};
-  const been = new Set([...openedEndings(), ...[...seen].map((k) => k.split('|')[0])]);
-  findRiddles((s) => (s.at ? stepScenes(s).some((id) => been.has(id)) : true) && meetsRequires(s.requires, state));
+  const book = {};
+  const been = new Set((state.history || []).map((h) => JSON.parse(h).sceneId));
+  const here = actIndex([...been, state.sceneId].filter((id) => !id.startsWith('pd:')).pop() ?? 'co_01');
+  const before = new Set([...seen].map((k) => k.split('|')[0]).filter((id) => !id.startsWith('pd:') && actIndex(id) < here));
+  for (const r of riddlesMeta()) {
+    const steps = r.steps.filter((s) => meetsRequires(s.requires, state)
+      && (!s.at || stepScenes(s).some((id) => been.has(id) || (!s.answer && before.has(id)))));
+    if (steps.length) addSteps(book, r, steps);
+  }
+  return book;
 }
 const PRICES = { undo: 3, hint: 2 }; // ціни ще погоджуємо
 const isReal = () => state?.mode === 'real';
@@ -956,17 +968,20 @@ async function showResult(prevStats) {
   await reveal(bgChanged, false);
 }
 
-// Лише ті загадки, на які гравець уже натрапив. Після першого фіналу нерозгадані кажуть, де шукати.
+// Лише ті загадки, на які гравець уже натрапив. На фіналі нерозгадані кажуть, де шукати наступного разу.
 function riddlesHtml() {
   const all = riddlesMeta();
-  const open = all.filter((r) => found[r.id]);
+  const p = (s) => `<p class="${s.answer ? 'answer' : ''}">${s.text}</p>`;
+  const open = all.filter((r) => mine()[r.id] || isSolved(r));
   if (!open.length) return '<p>Поки що жодної. Загадка з\'явиться тут сама, щойно ти на неї натрапиш.</p>';
   const left = all.length - open.length;
   return `<div class="riddle-list">${open.map((r) => {
-    const steps = foundSteps(r), solved = isSolved(r);
-    return `<details class="${solved ? 'on' : ''}"><summary>${r.q}</summary>
-      ${steps.map((s) => `<p class="${s.answer ? 'answer' : ''}">${s.text}</p>`).join('')}
-      ${!solved && openedEndings().length ? `<p class="lost">${r.lost}</p>` : ''}</details>`;
+    const steps = stepsIn(r, mine());
+    const earlier = stepsIn(r, known).filter((s) => s.answer && !steps.includes(s));
+    return `<details class="${isSolved(r) ? 'on' : ''}"><summary>${r.q}</summary>
+      ${steps.map(p).join('')}
+      ${earlier.length ? `<details class="earlier"><summary>Відповідь з іншого проходження</summary>${earlier.map(p).join('')}</details>` : ''}
+      ${!isSolved(r) && endingsMeta()[state.sceneId] ? `<p class="lost">${r.lost}</p>` : ''}</details>`;
   }).join('')}</div>${left ? `<p class="muted">Ще не трапилося: ${left}</p>` : ''}`;
 }
 
@@ -1249,7 +1264,6 @@ function applyTheme() {
   const saved = new URLSearchParams(location.search).has('reset') ? null : load();
   state = saved ? fixState(saved) : freshState();
   if (state.mode !== 'real') state.stats.grade = 30; // старі збереження — це «Історія»
-  if (!found) riddlesFromPast();
   titleScreen(saved);
 })();
 
@@ -1265,7 +1279,7 @@ function titleScreen(saved) {
     : '<button data-t="new" class="main">Почати історію</button>')
     + (Object.keys(readSlots()).length ? '<button data-t="saves">Збереження</button>' : '')
     + '<button data-t="settings">Налаштування</button>'
-    + (Object.keys(found).length ? `<button data-t="riddles">Загадки · ${solvedCount()} / ${riddlesMeta().length}</button>` : '')
+    + (Object.keys({ ...mine(), ...known }).length ? `<button data-t="riddles">Загадки · ${solvedCount()} / ${riddlesMeta().length}</button>` : '')
     + (opened ? `<button data-t="endings">Фінали · ${opened} / ${total}</button>` : '');
   $('titleBtns').onclick = async (e) => {
     const a = e.target.closest('button')?.dataset.t;
