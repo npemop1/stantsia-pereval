@@ -2,12 +2,16 @@ import { CONFIG } from './config.js';
 import { paidContent } from './tg.js';
 
 let manifest;
+let riddles = [];
 const acts = {}; // file -> {id: scene}
 const titles = {}; // file -> назва акту
 const epigraphs = {}; // file -> епіграф заставки
 
 export async function loadManifest() {
-  manifest = await (await fetch(CONFIG.DATA_PATH + 'manifest.json')).json();
+  [manifest, riddles] = await Promise.all([
+    fetch(CONFIG.DATA_PATH + 'manifest.json').then((r) => r.json()),
+    fetch(CONFIG.DATA_PATH + 'riddles.json').then((r) => r.json()).catch(() => []), // без загадок гра йде далі
+  ]);
   return manifest;
 }
 
@@ -246,6 +250,12 @@ export const endingsMeta = () => manifest.endings || {};
 export const paidSets = () => manifest.sets;
 export const isDeadEnding = (id) => (manifest.deadEndings || []).includes(id);
 export const endingHints = () => manifest.endingHints || {};
+
+/** Меню «Загадки» (riddles.json). Крок загадки: зачіпка або відповідь (answer), яку гравець щойно прочитав. */
+export const riddlesMeta = () => riddles;
+export const stepScenes = (s) => [s.at || []].flat();
+export const stepKey = (s) => [...stepScenes(s).slice(0, 1), ...(s.requires?.flags || [])].join('+');
+export const stepMet = (s, sceneId, st) => (!s.at || stepScenes(s).includes(sceneId)) && meetsRequires(s.requires, st);
 // Фони, де вже намальовані люди: портрет поверх них дублює обличчя — не показуємо.
 const bgName = (bg) => (bg || '').split('/').pop().replace(/\.\w+$/, '');
 export const isCrowdBg = (bg) => (manifest.crowdBg || []).includes(bgName(bg));

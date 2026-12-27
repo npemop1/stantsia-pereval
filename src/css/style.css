@@ -254,6 +254,19 @@ html, body {
 .endings-list li.on { opacity: 1; border-style: solid; color: var(--gold, #e9c46a); }
 .modal-box p { font: 400 13px/1.4 var(--sans); opacity: .85; }
 
+/* Загадки */
+.riddle-list { display: grid; gap: 8px; max-height: 58vh; overflow: auto; text-align: left; }
+.riddle-list details { flex: none; border: 1px dashed var(--line); border-radius: 12px; }
+.riddle-list details.on { border: 1px solid var(--gold, #e9c46a); }
+.riddle-list summary { padding: 11px 12px; font: 500 calc(15px * var(--fs, 1))/1.3 var(--read, serif); cursor: pointer; list-style: none; display: flex; justify-content: space-between; gap: 10px; }
+.riddle-list summary::after { content: '▾'; opacity: .6; }
+.riddle-list [open] summary::after { content: '▴'; }
+.riddle-list summary::-webkit-details-marker { display: none; }
+.riddle-list .on summary { color: var(--gold, #e9c46a); }
+.riddle-list p { margin: 0; padding: 0 12px 10px; font: 400 calc(14px * var(--fs, 1))/1.45 var(--read, serif); }
+.riddle-list .answer { opacity: 1; color: var(--gold, #e9c46a); }
+.riddle-list .lost { font-style: italic; opacity: .65; }
+
 /* Сторінки прози: як у книжці */
 .text.prose { font-family: var(--serif); font-size: 1.12rem; line-height: 1.6; text-align: left; }
 .text.prose:not(.line)::first-letter { float: left; font-size: 3.1em; line-height: .9; padding: 4px 8px 0 0; color: var(--gold, #e9c46a); }
