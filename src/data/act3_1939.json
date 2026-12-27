@@ -1688,6 +1688,59 @@
           "sfx": "mortar",
           "ambient": "audio/ambient_battle.mp3",
           "fx": "ash"
+        },
+        {
+          "text": "Поки міна летить, ти встигаєш подумати про сволок. Про той, до якого батько підкидав тебе після зміни, руками, чорними від мазуту. Угорі завжди була мить, коли ти вже не летиш і ще не падаєш.\nБатько ловив. Щоразу.",
+          "requires": {
+            "flags": [
+              "mem_hands"
+            ]
+          },
+          "bg": "backgrounds/home_kitchen_winter.webp",
+          "character": "characters/father_switchman.webp",
+          "ambient": "audio/ambient_home.mp3",
+          "music": "calm",
+          "fx": "none"
+        },
+        {
+          "text": "Міна свистить на одній ноті, і ти цю ноту знаєш. На ній мама замовкала, коли співала про сокола, що не знайшов, де сісти. Тісто на дошці, піч, Ганнуся спить.\nДалі в пісні щось було. Треба було спитати.",
+          "requires": {
+            "flags": [
+              "mem_song"
+            ]
+          },
+          "bg": "backgrounds/home_kitchen_winter.webp",
+          "character": "characters/mother_1926.webp",
+          "ambient": "audio/ambient_home.mp3",
+          "music": "calm",
+          "fx": "none"
+        },
+        {
+          "text": "Перша рветься за вербами, і по стінці окопу повзе жовте світло. Воно вигинається на камені так само, як удома на сволоку, коли повз вікно йшов нічний потяг.\nТоді ти лежав і чекав наступного. Тепер теж чекаєш.",
+          "requires": {
+            "flags": [
+              "mem_train"
+            ]
+          },
+          "bg": "backgrounds/home_room_night_1927.webp",
+          "character": null,
+          "ambient": "audio/ambient_home.mp3",
+          "music": "calm",
+          "fx": "none",
+          "sfx": "train"
+        },
+        {
+          "text": "Земля віддає в підошви. Тук. Тук-тук. То міни лягають десь далі, по той бік пагорба. Але вперше ти чув таке малим, під похиленим хрестом, коли за цеглою нікого не мало бути.\nТоді тобі ніхто не повірив.",
+          "requires": {
+            "flags": [
+              "heard_tunnel"
+            ]
+          },
+          "bg": "backgrounds/tunnel_bricked_1927.webp",
+          "character": null,
+          "ambient": "audio/ambient_wind.mp3",
+          "fx": "none",
+          "sfx": "clank"
         }
       ],
       "text": "Попадюк уже лежить на дні окопу й тягне тебе за пасок донизу.\n— Голову! Голову, кажу!",
@@ -1702,7 +1755,9 @@
       ],
       "textBg": "backgrounds/trenches_1939.webp",
       "textCharacter": null,
-      "fx": "ash"
+      "fx": "ash",
+      "textAmbient": "audio/ambient_battle.mp3",
+      "textMusic": "battle"
     },
     {
       "id": "a3_sx_03",
@@ -2052,11 +2107,26 @@
             "bonus": {
               "resilience": 0.04
             },
-            "fail": "a3_hide_caught"
+            "fail": "a3_hide_caught",
+            "bonusFlags": {
+              "rail26": 0.1
+            }
           },
           "result": [
             {
               "text": "Ти тихо відсуваєш дошку й вилазиш на дах. Ґонт холодний і слизький.",
+              "character": null,
+              "bg": "backgrounds/roof_tiles_1939.webp",
+              "ambient": "audio/ambient_wind.mp3",
+              "music": "tension"
+            },
+            {
+              "text": "Гребінь вузький, як рейка. По рейці ти колись дійшов до семафора, хоч і впав на сорок третьому кроці. Ноги це пам'ятають краще за тебе.",
+              "requires": {
+                "flags": [
+                  "rail26"
+                ]
+              },
               "character": null,
               "bg": "backgrounds/roof_tiles_1939.webp",
               "ambient": "audio/ambient_wind.mp3",
@@ -2121,7 +2191,60 @@
       "ambient": "audio/ambient_home.mp3",
       "character": null,
       "textSfx": "boots",
-      "music": "tension"
+      "music": "tension",
+      "pages": [
+        {
+          "text": "Ти лежиш горілиць, і до крокви можна дістати рукою. Колись батько підкидав тебе під самий сволок, і хата згори була маленька: мама, піч, колиска. «Літаєш», — казав він.\nТепер ти над тим самим сволоком, з другого боку.",
+          "requires": {
+            "flags": [
+              "mem_hands"
+            ]
+          },
+          "bg": "backgrounds/home_kitchen_winter.webp",
+          "character": "characters/father_switchman.webp",
+          "ambient": "audio/ambient_home.mp3",
+          "music": "calm",
+          "fx": "none"
+        },
+        {
+          "text": "Унизу мама місить тісто й співає, так, щоб чути було тільки на горищі. Про сокола, що летів над горами й не знайшов, де сісти. Ти ворушиш губами разом із нею.\nНа тому самому місці вона замовкає. Тільки цього разу не через пісню: рипнула хвіртка.",
+          "requires": {
+            "flags": [
+              "mem_song"
+            ]
+          },
+          "bg": "backgrounds/attic_1939.webp",
+          "character": null,
+          "ambient": "audio/ambient_home.mp3",
+          "music": "tension"
+        },
+        {
+          "text": "Уночі повз хату проходить військовий потяг, без вогнів. Ти чекаєш, що по кроквах поповзе жовта смуга, як у дитинстві по стелі, а вона не повзе.\nТи рахуєш вагони на слух. На сорок другому починає сіріти.",
+          "requires": {
+            "flags": [
+              "mem_train"
+            ]
+          },
+          "bg": "backgrounds/attic_1939.webp",
+          "character": null,
+          "ambient": "audio/ambient_home.mp3",
+          "music": "tension",
+          "sfx": "train"
+        },
+        {
+          "text": "На дах капає з гілки, в одне місце. Тук. Тук-тук. Ти слухаєш, як колись під горою, біля похиленого хреста.\nТоді ти стояв надворі, а стукав хтось ізсередини. Тепер усередині ти, і стукати не можна.",
+          "requires": {
+            "flags": [
+              "heard_tunnel"
+            ]
+          },
+          "bg": "backgrounds/tunnel_bricked_1927.webp",
+          "character": null,
+          "ambient": "audio/ambient_wind.mp3",
+          "fx": "none",
+          "sfx": "clank"
+        }
+      ]
     },
     {
       "id": "a3_hide_caught",
@@ -2757,6 +2880,61 @@
               "text": "Після третього разу дівчинка з третього поверху чекає на сходах.\n— Стефа, — каже вона. — Мене звати Стефа. Тільки татові не кажіть."
             }
           ]
+        }
+      ],
+      "pages": [
+        {
+          "text": "Гупає так, що зі склепіння сиплеться тиньк. Якийсь чоловік у кутку бере сина на руки й підносить до самої лампи, і малий забуває плакати.\nВід твого батька пахло залізом і морозом. Він підкидав тебе до сволока й казав: «Літаєш». Нічого вищого за той сволок ти тоді не знав.",
+          "requires": {
+            "flags": [
+              "mem_hands"
+            ]
+          },
+          "bg": "backgrounds/home_kitchen_winter.webp",
+          "character": "characters/father_switchman.webp",
+          "ambient": "audio/ambient_home.mp3",
+          "music": "calm",
+          "fx": "none"
+        },
+        {
+          "text": "Хтось у темному кутку наспівує дитині, без слів, самим носом. Мелодія чужа, але жінка збивається, і ти впізнаєш: отак само мама вривала свою, про сокола, який не знайшов, де сісти.\nТи думав тоді, що вона забула слова.",
+          "requires": {
+            "flags": [
+              "mem_song"
+            ]
+          },
+          "bg": "backgrounds/home_kitchen_winter.webp",
+          "character": "characters/mother_1926.webp",
+          "ambient": "audio/ambient_home.mp3",
+          "music": "calm",
+          "fx": "none"
+        },
+        {
+          "text": "Двері льоху нещільні. Коли на двірці щось займається, крізь щілину входить жовта смуга, повзе по склепінню, ламається на розі й гасне.\nУдома так світив у вікно нічний потяг. Ти лежав і чекав наступного, і наступний приходив за розкладом.",
+          "requires": {
+            "flags": [
+              "mem_train"
+            ]
+          },
+          "bg": "backgrounds/home_room_night_1927.webp",
+          "character": null,
+          "ambient": "audio/ambient_home.mp3",
+          "music": "calm",
+          "fx": "none",
+          "sfx": "train"
+        },
+        {
+          "text": "Між вибухами хтось стукає по трубі. Тук. Тук-тук. Усі підводять голови: це з сусіднього льоху, там теж сидять. Якийсь дід вистукує у відповідь ложкою.\nМалим ти чув таке за цеглою старого тунелю. Відповісти тоді ніхто не здогадався.",
+          "requires": {
+            "flags": [
+              "heard_tunnel"
+            ]
+          },
+          "bg": "backgrounds/tunnel_bricked_1927.webp",
+          "character": null,
+          "ambient": "audio/ambient_wind.mp3",
+          "fx": "none",
+          "sfx": "clank"
         }
       ]
     },
@@ -4581,6 +4759,59 @@
               "mq_4"
             ]
           }
+        },
+        {
+          "text": "Ти миєш руки, а вода у відрі однаково темна. У батька вони теж ніколи не відмивалися, мазут в'їдався аж під нігті, і тими руками він підкидав тебе до сволока.\n«Літаєш», — казав він. А мама сварилася за плями на сорочці.",
+          "requires": {
+            "flags": [
+              "mem_hands"
+            ]
+          },
+          "bg": "backgrounds/home_kitchen_winter.webp",
+          "character": "characters/father_switchman.webp",
+          "ambient": "audio/ambient_home.mp3",
+          "music": "calm",
+          "fx": "none"
+        },
+        {
+          "text": "Хтось із матів просить, щоб заспівали. Сестри не мають сили, і ти мугикаєш сам, що спливає: про сокола, який летів над горами й не знайшов, де сісти. Доходиш до того місця, де завжди замовкала мама.\n— А далі? — питають з темряви.\nДалі ти не знаєш.",
+          "requires": {
+            "flags": [
+              "mem_song"
+            ]
+          },
+          "bg": "backgrounds/home_kitchen_winter.webp",
+          "character": "characters/mother_1926.webp",
+          "ambient": "audio/ambient_home.mp3",
+          "music": "calm",
+          "fx": "none"
+        },
+        {
+          "text": "У дворі розвертається санітарна машина. Світло фар заходить у високі вікна, повзе по стелі, по кільцях, по канатах і зникає в кутку.\nУдома так світив нічний потяг. Ти лежав під периною й чекав наступного. Тут, хто може, відвертається до стіни.",
+          "requires": {
+            "flags": [
+              "mem_train"
+            ]
+          },
+          "bg": "backgrounds/home_room_night_1927.webp",
+          "character": null,
+          "ambient": "audio/ambient_home.mp3",
+          "music": "calm",
+          "fx": "none",
+          "sfx": "train"
+        },
+        {
+          "text": "Тук. Тук-тук. Ти завмираєш із рушником у руках, бо вже чув це, малим, біля похиленого хреста, за цеглою, де нікого не мало бути.\nТоді ти побіг додому. Тепер озираєшся, хто кличе.",
+          "requires": {
+            "flags": [
+              "heard_tunnel"
+            ]
+          },
+          "bg": "backgrounds/tunnel_bricked_1927.webp",
+          "character": null,
+          "ambient": "audio/ambient_wind.mp3",
+          "fx": "none",
+          "sfx": "clank"
         }
       ],
       "text": "Третя ночі. Оперувати більше нема кого. Стара сестра Філомена миє інструмент у відрі. Поручник не спить: говорити він не може, тому стукає олівцем об шведську стінку, щоб на нього глянули.",
@@ -5656,7 +5887,62 @@
       "fx": "ash",
       "music": "battle",
       "date": "Вересень 1939",
-      "sfx": "plane"
+      "sfx": "plane",
+      "pages": [
+        {
+          "text": "Літак заходить уздовж річки, і в рівчак тебе кидає чи то вибух, чи то власні ноги. На мить під тобою нічого нема, і зовсім тихо.\nТак само тихо було під сволоком, коли батько підкидав тебе після зміни. «Літаєш, — казав він. — Як паровоз».\nПотім вертається звук.",
+          "requires": {
+            "flags": [
+              "mem_hands"
+            ]
+          },
+          "bg": "backgrounds/home_kitchen_winter.webp",
+          "character": "characters/father_switchman.webp",
+          "ambient": "audio/ambient_home.mp3",
+          "music": "calm",
+          "fx": "none"
+        },
+        {
+          "text": "Між нальотами хтось у взводі мугикає, сам того не помічаючи. Тихо, як мама при печі, щоб нікого не розбудити.\nВона співала про сокола, що летів над горами й не знайшов, де сісти, і щоразу вривала на тому самому місці. Мугикання в окопі теж уривається. Летять.",
+          "requires": {
+            "flags": [
+              "mem_song"
+            ]
+          },
+          "bg": "backgrounds/home_kitchen_winter.webp",
+          "character": "characters/mother_1926.webp",
+          "ambient": "audio/ambient_home.mp3",
+          "music": "calm",
+          "fx": "none"
+        },
+        {
+          "text": "Уночі за річкою йдуть їхні машини. Світло повзе по фермах мосту, перебирає їх одну за одною й гасне, як гасла вдома на стелі смуга від нічного потяга.\nТоді ти чекав на наступну. Тепер рахуєш їх і записуєш.",
+          "requires": {
+            "flags": [
+              "mem_train"
+            ]
+          },
+          "bg": "backgrounds/home_room_night_1927.webp",
+          "character": null,
+          "ambient": "audio/ambient_home.mp3",
+          "music": "calm",
+          "fx": "none",
+          "sfx": "train"
+        },
+        {
+          "text": "Під мостом сапери кріплять ящики, і по бику йде стукіт. Тук. Тук-тук. На мить ти знов малий і стоїш під похиленим хрестом, а за цеглою хтось б'є молотком по рейці.\nЗа той стукіт мама вдарила тебе по руках. За цей обіцяють хрест.",
+          "requires": {
+            "flags": [
+              "heard_tunnel"
+            ]
+          },
+          "bg": "backgrounds/tunnel_bricked_1927.webp",
+          "character": null,
+          "ambient": "audio/ambient_wind.mp3",
+          "fx": "none",
+          "sfx": "clank"
+        }
+      ]
     },
     {
       "id": "a3_mx_tank",

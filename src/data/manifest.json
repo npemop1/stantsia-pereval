@@ -462,6 +462,7 @@
         "father_found": 1,
         "father_lviv_saved": 2,
         "father_switch42": 1,
+        "switch32": 1,
         "father_flag": 1,
         "father_stars": 1
       }
@@ -479,6 +480,7 @@
         "border_ok": 1,
         "refused_yura": -1,
         "yura_smuggle": 2,
+        "father_vouched": 1,
         "ev_yura": 1
       },
       "dead": "yura_dead"
