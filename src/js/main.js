@@ -448,6 +448,7 @@ async function show(id, prevStats, intro = false) {
   // а не тягне фон і портрет з останньої сторінки.
   const bgNow = reading ? lastOf('bg', scene.bg) : scene.textBg || scene.bg || lastOf('bg'); // без bg сцени — фон останньої сторінки
   const chNow = reading ? lastOf('character', scene.character) : 'textCharacter' in scene ? scene.textCharacter : scene.character;
+  const moved = bgNow !== currentBg;
   const bgChanged = setBackground(bgNow);
   setCharacter(chNow, !reading || lastAt('character') >= lastAt('bg'));
   // Погода сцени (fx) — лише поки на екрані її власний фон; сторінка може задати свою.
@@ -486,7 +487,7 @@ async function show(id, prevStats, intro = false) {
   snd = { amb: ambNow, mus: moodTrack(id, scene, ambNow, mus) };
   playMusic(snd.mus);
   quiet = false;
-  if (entering) cutSfx();
+  if (entering) cutSfx(); else if (moved) cutSfx(true);
   // Звуки: сцени (на вході), сторінки, основного тексту. Якщо їх кілька поспіль — по черзі, а не «перший з'їдає решту».
   const queue = [];
   if (entering && state.page === 0 && scene.sfx) queue.push(scene.sfx);
