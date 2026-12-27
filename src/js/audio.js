@@ -30,7 +30,8 @@ const SFX_GAIN = { cannon: 1.15, explosion: 1.1 };
 const AMB_GAIN = { home: 2.2, winter_night: 1.8, fire: 1.7, range: 1.5, village: 1.4, churchyard_vigil: 1.4, cab: 1.5, tunnel: 1.3, hall_adults: 1.25, depot: 1.25,
   river: 0.85, prison: 0.8, wind: 0.75, mountains: 0.6, forest: 0.5, station_war: 0.5, rain: 0.45 };
 // Де звук і є місцем, після витримки стишуємо менше: у будці паровоза має гуркотіти весь час, спів біля церкви має бути чутно.
-const AMB_BEDS = { cab: 0.24, churchyard_vigil: 0.16 };
+// Юрбу — навпаки, більше: тихий гомін під текстом чується як шепіт.
+const AMB_BEDS = { cab: 0.24, churchyard_vigil: 0.16, fair: 0.05, feast: 0.05 };
 
 // Три гучності: музика (тема заставки), ембієнт, ефекти. 0..1, зберігаються між запусками.
 const VOL_KEY = 'pereval_vol_v1';

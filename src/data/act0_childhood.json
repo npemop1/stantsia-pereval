@@ -2285,15 +2285,13 @@
           "result": [
             {
               "text": "Тадек знаходиться не одразу: його легко загубити, бо він єдиний у натовпі в матросці.",
-              "character": "characters/tadek_kid.webp",
-              "sfx": "crowd"
+              "character": "characters/tadek_kid.webp"
             }
           ]
         }
       ],
       "character": "characters/father_switchman.webp",
-      "fx": "leaves",
-      "textSfx": "crowd"
+      "fx": "leaves"
     },
     {
       "id": "a0_v02",
