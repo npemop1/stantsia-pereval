@@ -225,13 +225,16 @@ function setBackground(src) {
   });
 }
 
+// Тривалості переходів зі style.css: зміна фону (.bg) і відкриття заставки акту (.curtain).
+const BG_FADE = 1400;
+const CURTAIN_OUT = 1600;
 async function curtainIn(title, epigraph = '') {
   const [kicker, ...rest] = title.split('. ');
   $('curtain').innerHTML = (rest.length ? `<small>${kicker}</small><span>${rest.join('. ')}</span>` : `<span>${title}</span>`)
     + (epigraph ? `<em>${epigraph}</em>` : '');
   $('curtain').classList.add('show');
   sfx('chapter');
-  await wait(epigraph ? 4200 : 2200);
+  await wait((epigraph ? 4200 : 2200) - BG_FADE);
 }
 
 // Коротка підказка, коли гравець уперше бачить новий стат.
@@ -418,7 +421,8 @@ async function show(id, prevStats, intro = false) {
   currentAct = act;
   if (!paid) state.mainAct = act;
   $('app').classList.add('leaving');
-  if (newAct && !back) {
+  const curtain = newAct && !back;
+  if (curtain) {
     if (!paid && !intro && prevAct && prevAct !== actTitle('co_01') && state.page === 0) await actSummary(prevAct); // флешфорвард — не акт
     if (!state.actStart) state.actStart = { ...state.stats };
     // «Продовжити» й завантажений слот — не початок акту: автозбереження не чіпаємо.
@@ -444,6 +448,7 @@ async function show(id, prevStats, intro = false) {
   // а не тягне фон і портрет з останньої сторінки.
   const bgNow = reading ? lastOf('bg', scene.bg) : scene.textBg || scene.bg || lastOf('bg'); // без bg сцени — фон останньої сторінки
   const chNow = reading ? lastOf('character', scene.character) : 'textCharacter' in scene ? scene.textCharacter : scene.character;
+  const moved = bgNow !== currentBg;
   const bgChanged = setBackground(bgNow);
   setCharacter(chNow, !reading || lastAt('character') >= lastAt('bg'));
   // Погода сцени (fx) — лише поки на екрані її власний фон; сторінка може задати свою.
@@ -451,6 +456,12 @@ async function show(id, prevStats, intro = false) {
   const fxNow = !reading ? ('textFx' in scene ? scene.textFx : bgNow === scene.bg ? scene.fx : undefined)
     : lastOf('fx', bgNow === scene.bg ? scene.fx : undefined);
   setFx(fxNow, bgNow);
+  // Нова картинка й дата проступають ще під заставкою, інакше після неї на мить вертається старий кадр.
+  if (curtain) {
+    $('date').textContent = state.date || '';
+    await bgChanged;
+    await wait(BG_FADE);
+  }
   const pgNow = reading ? pageList[state.page] : null;
   const who = reading ? (pgNow?.speaker || '') : scene.speaker;
   showSpeaker(who, reading ? pgNow?.text : scene.text);
@@ -476,12 +487,12 @@ async function show(id, prevStats, intro = false) {
   snd = { amb: ambNow, mus: moodTrack(id, scene, ambNow, mus) };
   playMusic(snd.mus);
   quiet = false;
-  if (entering) cutSfx();
+  if (entering) cutSfx(); else if (moved) cutSfx(true);
   // Звуки: сцени (на вході), сторінки, основного тексту. Якщо їх кілька поспіль — по черзі, а не «перший з'їдає решту».
   const queue = [];
   if (entering && state.page === 0 && scene.sfx) queue.push(scene.sfx);
   if (pg?.sfx) queue.push(pg.sfx);
-  if (scene.textSfx && !reading && !again && (!entering || !pages.length)) queue.push(scene.textSfx);
+  if (scene.textSfx && !reading && !again) queue.push(scene.textSfx);
   queue.forEach((k, i) => setTimeout(() => sfx(k), (i ? 500 : 700) + i * 1600));
   $('date').textContent = state.date || '';
   document.body.dataset.season = seasonOf(state.date);
@@ -551,7 +562,7 @@ function waitOrTap(ms) {
 }
 
 async function reveal(bgChanged, newAct) {
-  if (newAct) { await bgChanged; $('curtain').classList.remove('show'); await wait(900); await waitOrTap(Math.max(0, sceneryMs() - 900)); }
+  if (newAct) { await bgChanged; $('curtain').classList.remove('show'); await wait(CURTAIN_OUT); await waitOrTap(Math.max(0, sceneryMs() - CURTAIN_OUT)); }
   else if ((await bgChanged) && sceneryMs()) await waitOrTap(sceneryMs());
   showCharacter();
   const dialog = $('dialog');

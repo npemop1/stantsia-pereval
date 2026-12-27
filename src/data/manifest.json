@@ -1037,6 +1037,8 @@
     "polonyna_fire_night_1943"
   ],
   "portraitHide": [
+    "carolers_threshold_1927",
+    "carolers_window_1927",
     "medsanbat_dawn_1945",
     "clinic_porch_queue_1938",
     "trench_waiting_1939",
@@ -1147,6 +1149,8 @@
     "mf_dugout_dark_1943"
   ],
   "crowdBg": [
+    "carolers_threshold_1927",
+    "carolers_window_1927",
     "alps_road_1945",
     "us_jeep_bread_1945",
     "evacuation_platform_1945",
