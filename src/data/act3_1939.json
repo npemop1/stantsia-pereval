@@ -5739,7 +5739,6 @@
               "character": null,
               "ambient": "audio/ambient_night.mp3",
               "bg": "backgrounds/night_tanks_1939.webp",
-              "sfx": "whisper",
               "music": "tension"
             }
           ],

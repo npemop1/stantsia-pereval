@@ -6636,7 +6636,7 @@
               "ambient": "audio/ambient_village.mp3",
               "bg": "backgrounds/spring_plough_1945.webp",
               "character": null,
-              "sfx": "laugh",
+              "sfx": "laugh_woman",
               "music": "calm"
             }
           ]
