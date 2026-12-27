@@ -492,7 +492,7 @@ async function show(id, prevStats, intro = false) {
   const queue = [];
   if (entering && state.page === 0 && scene.sfx) queue.push(scene.sfx);
   if (pg?.sfx) queue.push(pg.sfx);
-  if (scene.textSfx && !reading && !again && (!entering || !pages.length)) queue.push(scene.textSfx);
+  if (scene.textSfx && !reading && !again) queue.push(scene.textSfx);
   queue.forEach((k, i) => setTimeout(() => sfx(k), (i ? 500 : 700) + i * 1600));
   $('date').textContent = state.date || '';
   document.body.dataset.season = seasonOf(state.date);
