@@ -1380,7 +1380,7 @@
       "id": "a4_ev_wed1",
       "date": "Травень 1941",
       "bg": "backgrounds/village_wedding_1941.webp",
-      "ambient": "audio/ambient_fair.mp3",
+      "ambient": "audio/ambient_feast.mp3",
       "pages": [
         {
           "text": "У травні в сусідів весілля: Федоракова Олена виходить за машиніста з Стрия. Три дні музики. Скрипка, бубон, цимбали. Ти лежиш на горищі над щілиною й бачиш шматок двору: столи під грушею, хустки, рушники на воротах.",
@@ -1476,7 +1476,7 @@
       "pages": [
         {
           "text": "Наступного вечора в сусідів допивають рештки, і ти вперше дозволяєш собі вилізти на дах. Лежиш на теплій бляшаній покрівлі під зорями, і музика летить над усім Перевалом, над станцією, над тунелем. Здається, що війни нема. Хоча вона вже за місяць.",
-          "ambient": "audio/ambient_fair.mp3",
+          "ambient": "audio/ambient_feast.mp3",
           "bg": "backgrounds/roof_stars_wedding_1941.webp",
           "sfx": "violin"
         }
@@ -1492,7 +1492,7 @@
         }
       ],
       "textSfx": "violin",
-      "ambient": "audio/ambient_fair.mp3"
+      "ambient": "audio/ambient_feast.mp3"
     },
     {
       "id": "a4_law_01",
@@ -3484,7 +3484,7 @@
         },
         {
           "text": "Справжнє весілля ввечері, у дворі на Замарстинівській, під хупою з батькового таліту на чотирьох мітлах.",
-          "ambient": "audio/ambient_fair.mp3",
+          "ambient": "audio/ambient_feast.mp3",
           "bg": "backgrounds/wedding_courtyard_1940.webp",
           "character": null,
           "sfx": "violin",
@@ -3527,7 +3527,7 @@
             {
               "text": "Ти кажеш тост так голосно, що сусіди визирають з вікон. Давидова мама сміється, витираючи очі.",
               "character": "characters/david.webp",
-              "ambient": "audio/ambient_fair.mp3",
+              "ambient": "audio/ambient_feast.mp3",
               "sfx": "laugh_woman"
             }
           ]
@@ -4262,7 +4262,7 @@
       "id": "a4_pros_05",
       "date": "Вересень 1940",
       "bg": "backgrounds/stadium_lviv_1940.webp",
-      "ambient": "audio/ambient_fair.mp3",
+      "ambient": "audio/ambient_feast.mp3",
       "pages": [
         "Неділя, стадіон на Погоні. Грає «Динамо» Київ проти львівського «Спартака», який ще рік тому звався «Погонею» і вигравав чемпіонати Польщі. Трибуни набиті так, що люди сидять на парканах і на деревах за воротами. Продають пиво в паперових стаканчиках і насіння в кульках із вирваних сторінок польських підручників.",
         {
