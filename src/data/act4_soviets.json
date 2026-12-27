@@ -970,6 +970,7 @@
               "bg": "backgrounds/echelon_wagon_inside_1941.webp",
               "character": null,
               "sfx": "whistle",
+              "sfxAt": "Підлога тремтить під тобою",
               "ambient": "audio/ambient_train.mp3"
             }
           ]
@@ -5941,6 +5942,7 @@
           "character": "characters/hoffman.webp",
           "ambient": "audio/ambient_depot.mp3",
           "sfx": "clank",
+          "sfxAt": "Він ставить тебе на клепку броні",
           "music": "tension"
         }
       ],
@@ -7568,7 +7570,8 @@
             },
             {
               "text": "Третій вагон відчіпляють і заганяють на бічну колію, «до санобробки». Вартового ставлять одного, і той тримається від дверей якнайдалі.",
-              "sfx": "clank"
+              "sfx": "clank",
+              "sfxAt": "Третій вагон відчіпляють"
             },
             {
               "text": "Уночі двері хтось не замикає. Пані Вишневська виходить останньою, так само в капелюшку, і цього разу дивиться на тебе.\n— Висип, — каже вона. — Матір Божа. У мене. Висип.",
@@ -10368,6 +10371,7 @@
             {
               "text": "Ти йдеш від хвіртки до хвіртки й кажеш одне слово: «Мороз». Більше не треба.",
               "sfx": "knock",
+              "sfxAt": "Ти йдеш від хвіртки до хвіртки",
               "bg": "backgrounds/pereval_winter_night.webp",
               "character": null,
               "ambient": "audio/ambient_winter_night.mp3"
@@ -11036,7 +11040,8 @@
               "ambient": "audio/ambient_river.mp3",
               "bg": "backgrounds/stream_bridge_1927.webp",
               "character": null,
-              "sfx": "coins"
+              "sfx": "coins",
+              "sfxAt": "На базарі ложки беруть одразу"
             }
           ]
         }
@@ -11840,6 +11845,7 @@
               "bg": "backgrounds/krakow_carts_november_1940.webp",
               "character": null,
               "sfx": "clank",
+              "sfxAt": "Ти підважуєш, як удома",
               "music": "sad"
             }
           ]
@@ -12618,7 +12624,8 @@
       ],
       "date": "Червень 1941",
       "fx": "ash",
-      "sfx": "cannon"
+      "sfx": "cannon",
+      "sfxAt": "О четвертій ранку небо стає білим, а земля рудою"
     },
     {
       "id": "a4_redarmy_late",
@@ -14831,6 +14838,7 @@
             {
               "text": "Уночі гора здригається, глухо, ніби кашлянула. Зранку кажуть, що західний портал завалило, а людей у тунелі, слава Богу, не було: вийшли, бо хтось у сутінках кричав, що буде вибух. Ти не знаєш, хто кричав.",
               "sfx": "explosion",
+              "sfxAt": "Уночі гора здригається, глухо",
               "hit": "shake"
             }
           ]
