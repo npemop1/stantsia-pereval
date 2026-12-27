@@ -1,5 +1,5 @@
 import { CONFIG } from './config.js';
-import { loadManifest, getScene, actIndex, actTitle, actEpigraph, newState, meetsRequires, isHidden, chanceOf, applyChoice, enterAct, isTrait, traitProgress, traitsByStrength, canChoose, redirectOf, applyTitle, fixState, choiceHints, professionLabel, statsMeta, isDeadEnding, paidSets, endingsMeta, choiceRelations, choiceWeight, relationsOf, endingHints, riddlesMeta, stepScenes, stepKey, stepMet, isCrowdBg, portraitSide } from './engine.js';
+import { loadManifest, getScene, actIndex, actTitle, actEpigraph, newState, meetsRequires, isHidden, chanceOf, applyChoice, enterAct, isTrait, traitProgress, traitsByStrength, canChoose, recapOf, redirectOf, applyTitle, fixState, choiceHints, professionLabel, statsMeta, isDeadEnding, paidSets, endingsMeta, choiceRelations, choiceWeight, relationsOf, endingHints, riddlesMeta, stepScenes, stepKey, stepMet, isCrowdBg, portraitSide } from './engine.js';
 import { initTelegram, haptic, hapticNote, hapticLevel, setHapticLevel, buyWithStars, testPayments, shareText, tg, isOwned, markOwned, restorePurchases } from './tg.js';
 import { icon } from './icons.js';
 import { breathGame, noteGame } from './minigame.js';
@@ -144,6 +144,16 @@ function slotLabel(sl) {
 const LOG_MAX = 80;
 function logPush(entry) {
   state.log = [...(state.log || []), entry].slice(-LOG_MAX);
+}
+// Останні показані кадри (теж поза знімками): з них складається нагадування після «Продовжити».
+const FRAMES_MAX = 12;
+const frameKey = () => state.sceneId + (state.res ? '|r' + state.res.i : '|' + state.page);
+function framePush(frame) {
+  const frames = state.frames || [];
+  const last = frames[frames.length - 1];
+  const shownAgain = last && last.k === frameKey() && !last.c;
+  state.frames = [...(shownAgain ? frames.slice(0, -1) : frames), { k: frameKey(), a: currentAct || '', ...frame }].slice(-FRAMES_MAX);
+  save();
 }
 const onTitleNow = () => !$('title').hidden && !$('title').classList.contains('out');
 const esc = (t) => String(t).replace(/[&<>]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c]));
@@ -432,6 +442,55 @@ function proseText(on) {
   el.classList.toggle('line', on && el.textContent.startsWith('—'));
 }
 
+// «Продовжити»: гру відкриваємо на попередній картинці. Це лише перегляд: стан гри, вибори й показники не змінюються.
+let recap = { list: [], i: 0 };
+async function resume() {
+  recap = { list: recapOf(state.frames || [], frameKey()), i: 0 };
+  if (!recap.list.length) return show(state.sceneId, null, true);
+  currentAct = null;
+  return showRecap();
+}
+async function showRecap() {
+  const f = recap.list[recap.i];
+  if (!f) { // догортали до місця, де гравець зупинився
+    if (state.res) return show(state.sceneId, null); // посеред наслідку: sceneId — уже наступна сцена або RETURN
+    await getScene(state.sceneId);
+    return show(state.sceneId, null, actTitle(state.sceneId) !== currentAct);
+  }
+  const newAct = f.a !== currentAct;
+  currentAct = f.a;
+  const curtain = newAct && !!f.a;
+  if (curtain) { $('app').classList.add('leaving'); await curtainIn(f.a); }
+  const bgChanged = setBackground(f.bg);
+  setCharacter(f.ch, f.own);
+  setFx(f.fx || 'none');
+  if (curtain) { await bgChanged; await wait(BG_FADE); }
+  playAmbient(f.amb); playMusic(f.mus);
+  $('stats').style.visibility = f.noHud ? 'hidden' : '';
+  $('date').textContent = f.d;
+  document.body.dataset.season = seasonOf(f.d);
+  $('recap').hidden = false;
+  showSpeaker(f.s, f.t);
+  document.querySelector('.narration').dataset.voice = voiceOf(f.s);
+  $('text').textContent = f.t;
+  setCues([], f.t); // нагадування без звуків, але темп читання рахуємо за цим текстом
+  proseText(f.prose);
+  renderStats();
+  setCollapsed(false);
+  $('dialog').scrollTop = 0;
+  const box = $('choices');
+  box.innerHTML = '';
+  if (f.c) {
+    const was = document.createElement('div');
+    was.className = 'recap-choice';
+    was.textContent = `Твій вибір: ${f.c}`;
+    box.append(was);
+  }
+  box.append(card({ text: 'Далі', page: true, recap: 1 }, true, 0));
+  if (recap.i < recap.list.length - 1) box.append(card({ text: 'Одразу туди, де я зупинився', page: true, recap: recap.list.length }, true, 1));
+  await reveal(bgChanged, curtain);
+}
+
 /** intro = true — показати заставку акту навіть без зміни акту (нова гра). */
 async function show(id, prevStats, intro = false) {
   if (state.res) return showResult(prevStats);
@@ -548,6 +607,9 @@ async function show(id, prevStats, intro = false) {
   document.body.dataset.season = seasonOf(state.date);
   $('text').textContent = text;
   proseText(reading && !pgNow?.game);
+  $('recap').hidden = true;
+  framePush({ bg: bgNow, ch: chNow, own: !reading || lastAt('character') >= lastAt('bg'), fx: fxKind, ...snd,
+    d: state.date || '', s: who, t: $('text').textContent, prose: reading, noHud: scene.hud === false });
   renderStats(prevStats);
   if (!reading) riddleNews(id);
   showToasts();
@@ -745,6 +807,8 @@ function stepBack() {
   const log = state.log || [];
   const cut = log.map((e) => !!e.c).lastIndexOf(true);
   prev.log = cut >= 0 ? log.slice(0, cut) : log;
+  const frames = state.frames || [];
+  prev.frames = frames.slice(0, Math.max(0, frames.map((f) => !!f.c).lastIndexOf(true)));
   prev.purchases = state.purchases; // куплене не відкочується
   prev.mode = state.mode; // режим теж не відкочується: з «Історії» назад у реалістичний не можна
   if (prev.mode !== 'real') prev.flags = prev.flags.filter((f) => f !== 'mode_real');
@@ -795,6 +859,12 @@ async function choose(choice, btn) {
     try { await show(state.sceneId, null); } finally { busy = false; $('dialog').classList.remove('turn'); }
     return;
   }
+  if (choice.recap) { // нагадування: наступний кадр або одразу поточне місце
+    busy = true; $('dialog').classList.add('turn'); await wait(280);
+    recap.i += choice.recap;
+    try { await showRecap(); } finally { busy = false; $('dialog').classList.remove('turn'); }
+    return;
+  }
   if (choice.page) { // перегорнути сторінку без зміни сцени
     busy = true; $('dialog').classList.add('turn'); await wait(280);
     logPush({ t: $('text').textContent });
@@ -830,10 +900,11 @@ async function choose(choice, btn) {
   $('app').classList.add('leaving');
   const scene0 = state.sceneId;
   const prev = { ...state.stats, xp: { ...state.xp } };
-  const { history = [], log = [], ...snap } = state;
+  const { history = [], log = [], frames = [], ...snap } = state;
   const before = JSON.stringify(snap);
   state.history = state.iron ? [] : [...history, before].slice(-30);
   markSeen(state.sceneId, choice);
+  state.frames = frames.map((f, i) => (i === frames.length - 1 ? { ...f, c: choice.text } : f));
   logPush({ s: $('speaker').hidden ? '' : $('speaker').textContent, t: $('text').textContent, c: choice.text, a: currentAct, m: state.mainAct });
   const talk = choice.nextSceneId === state.sceneId && !choice.key; // запитання в розмові, після якого вертаєшся туди ж
   state.picks = [...(state.picks || []), { c: choice.text, w: talk ? 0 : choiceWeight(choice) }]; // для підсумку акту: журнал короткий, початок акту з нього випадає
@@ -848,7 +919,7 @@ async function choose(choice, btn) {
   catch (err) {
     // Сцена не відкрилась (нема зв'язку або дірка в сюжеті): вертаємо гравця до вибору, нічого не губимо.
     console.error(err);
-    state = fixState({ ...JSON.parse(before), history, log });
+    state = fixState({ ...JSON.parse(before), history, log, frames });
     save();
     await show(state.sceneId, null).catch(() => {});
     $('choices').prepend(note(navigator.onLine === false
@@ -890,6 +961,9 @@ async function showResult(prevStats) {
   document.querySelector('.narration').dataset.voice = voiceOf(obj.speaker);
   $('text').textContent = obj.text || line;
   proseText(true);
+  $('recap').hidden = true;
+  framePush({ bg: r.bg, ch: r.character, own: r.own !== false, fx: fxKind, ...(r.snd || snd),
+    d: state.date || '', s: obj.speaker, t: $('text').textContent, prose: true, noHud: $('stats').style.visibility === 'hidden' });
   renderStats(prevStats);
   showToasts();
   setCollapsed(false);
@@ -1223,7 +1297,7 @@ function titleScreen(saved) {
     if (a === 'new' && cont) return openMenu('confirm');
     if (a === 'new') return openMenu('mode');
     leaveTitle(stopSnow);
-    try { await show(state.sceneId, null, true); }
+    try { await (a === 'continue' ? resume() : show(state.sceneId, null, true)); }
     catch (err) { console.error(err); state = newState(); await show(state.sceneId, null, true); }
   };
   titleScreen.stop = stopSnow;

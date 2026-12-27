@@ -162,6 +162,20 @@ export function applyTitle(scene, st) {
   if (rule) st.title = rule.text || rule;
 }
 
+/** Нагадування після повернення: кадри від початку попередньої картинки до поточного місця (його ключ — key). */
+export function recapOf(frames, key) {
+  const past = [...frames];
+  let bg = null;
+  if (past.length && past[past.length - 1].k === key) ({ bg } = past.pop());
+  let from = past.length;
+  while (from && past[from - 1].bg === bg) from--; // те, що вже прочитано на поточній картинці
+  if (!from) return past.slice(-4); // іншої картинки в пам'яті нема
+  const prev = past[from - 1].bg;
+  const end = from;
+  while (from && past[from - 1].bg === prev) from--;
+  return past.slice(Math.max(from, end - 4)); // з попередньої картинки — щонайбільше чотири останні тексти
+}
+
 /** Вибори з умовою на прапорці — таємні: якщо умова не виконана, їх не видно взагалі. */
 export function isHidden(choice, st) {
   const r = choice.requires;
