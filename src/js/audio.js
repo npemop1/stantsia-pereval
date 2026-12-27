@@ -94,6 +94,7 @@ function resume() {
     const mpath = music?.path ?? wantedMusic;
     try { ctx.close(); } catch {}
     ctx = null; ambient = null; music = null; active.clear(); buffers.clear();
+    lastSfx = -99; // годинник нового контексту йде з нуля: зі старим часом сюжетні звуки мовчали б хвилинами
     wanted = path; wantedMusic = mpath;
     unlock(); // спрацює одразу або на наступному дотику
   }, 400);
