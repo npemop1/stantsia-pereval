@@ -1956,6 +1956,57 @@
           "bg": "backgrounds/nkvd_cellar_1944.webp",
           "character": "characters/investigator_1944.webp",
           "music": "tension"
+        },
+        {
+          "text": "Під ранок тебе кидають на цемент, і летиш ти довше, ніж мало би бути. Думаєш: зараз зловлять.\nБатько ловив завжди. Руки в нього були в мазуті, і на сорочці лишалося десять плям.",
+          "requires": {
+            "flags": [
+              "mem_hands"
+            ]
+          },
+          "bg": "backgrounds/home_kitchen_winter.webp",
+          "character": "characters/father_switchman.webp",
+          "ambient": "audio/ambient_home.mp3",
+          "music": "calm",
+          "fx": "none"
+        },
+        {
+          "text": "Він питає про маму, а ти чуєш, як вона місить тісто. Співає тихо, бо Ганнуся спить. Сокіл летить над горами й не знаходить, де сісти, і тут мама замовкає.\nТи замовкаєш там само. Виходить не так і важко: тебе вчили змалку.",
+          "requires": {
+            "flags": [
+              "mem_song"
+            ]
+          },
+          "bg": "backgrounds/home_kitchen_winter.webp",
+          "character": "characters/mother_1926.webp",
+          "ambient": "audio/ambient_home.mp3",
+          "music": "calm",
+          "fx": "none"
+        },
+        {
+          "text": "Лампочку гасять на годину, не довше. У темряві ти чекаєш, що по стелі поповзе жовта смуга, вигнеться й зникне в кутку, за іконою. Кутків тут чотири. Ікони жодної.\nДуже далеко свистить паровоз. На цю ніч вистачить.",
+          "requires": {
+            "flags": [
+              "mem_train"
+            ]
+          },
+          "bg": "backgrounds/home_room_night_1927.webp",
+          "character": null,
+          "ambient": "audio/ambient_home.mp3",
+          "music": "calm",
+          "fx": "none",
+          "sfx": "train"
+        },
+        {
+          "text": "Уночі ти стукаєш сам. Тук. Тук-тук. Не так, як із ним, а так, як чув малим з-за цегли, під похиленим хрестом.\nМоже, там уже хтось новий. Може, він теж спершу подумає, що йому вчулося.",
+          "requires": {
+            "flags": [
+              "heard_tunnel"
+            ]
+          },
+          "bg": "backgrounds/nkvd_cellar_1944.webp",
+          "character": null,
+          "ambient": "audio/ambient_prison.mp3"
         }
       ],
       "text": "Ти лежиш на цементі й дивишся на лампочку. Вона гуде, як джміль.",
@@ -2008,7 +2059,8 @@
         }
       ],
       "sfx": "door_cell",
-      "character": null
+      "character": null,
+      "textMusic": "tension"
     },
     {
       "id": "a6_ev_front",
@@ -2935,6 +2987,56 @@
             ]
           },
           "music": "calm"
+        },
+        {
+          "text": "Двоє санітарів перекладають тебе з нош на ліжко: раз, два, взяли. На мить під тобою нічого нема, і ти бачиш палату згори, маленьку, як колись хату: ліжка, лампа, дошка з дробами.\nУ старшого санітара руки в мазуті, удень він шофер. Ти засинаєш раніше, ніж торкаєшся сінника.",
+          "requires": {
+            "flags": [
+              "mem_hands"
+            ]
+          },
+          "bg": "backgrounds/field_hospital_1944.webp",
+          "character": null,
+          "ambient": "audio/ambient_hospital.mp3",
+          "fx": "none"
+        },
+        {
+          "text": "У гарячці приходить мама, молода, сідає на край ліжка й місить тісто просто на ковдрі. Співає про сокола. Ти боїшся ворухнутися, бо зараз буде те місце.\nВона дивиться на тебе й співає далі.\nПотім ти розплющуєш очі. Слова там були. Які, ти вже не пам'ятаєш.",
+          "requires": {
+            "flags": [
+              "mem_song"
+            ]
+          },
+          "bg": "backgrounds/field_hospital_1944.webp",
+          "character": "characters/mother_1926.webp",
+          "ambient": "audio/ambient_hospital.mp3",
+          "fx": "none"
+        },
+        {
+          "text": "У гарячці по стелі повзе жовта смуга, вигинається на балці й зникає в кутку. Ти чекаєш наступної, і приходить наступна.\nЛікарка питає, чого ти всміхаєшся.\n— Потяг, — кажеш ти.\nВона киває й записує температуру.",
+          "requires": {
+            "flags": [
+              "mem_train"
+            ]
+          },
+          "bg": "backgrounds/home_room_night_1927.webp",
+          "character": null,
+          "ambient": "audio/ambient_home.mp3",
+          "music": "calm",
+          "fx": "none",
+          "sfx": "train"
+        },
+        {
+          "text": "У гарячці хтось стукає. Тук. Тук-тук. Ти встаєш і йдеш відсувати цеглу, бо так стукають свої, і сестра двічі вкладає тебе назад.\n— Там люди, — пояснюєш ти.\n— Везде люди, — каже вона. — Лежи.",
+          "requires": {
+            "flags": [
+              "heard_tunnel"
+            ]
+          },
+          "bg": "backgrounds/field_hospital_1944.webp",
+          "character": null,
+          "ambient": "audio/ambient_hospital.mp3",
+          "fx": "none"
         }
       ],
       "text": "Надворі вже темно. Хтось у кутку кличе маму, і сестра несе йому води.",
@@ -5330,8 +5432,61 @@
           "bg": "backgrounds/laim_yard_burning_1945.webp",
           "character": null,
           "music": "tension"
+        },
+        {
+          "text": "У щілині за бараком тісно. Поруч дівчинка з Полтавщини сидить у батька на руках, і щоразу, як гупне, він трохи підкидає її, ніби так і треба, ніби граються.\nРуки в нього чорні, колійні. Твій робив так само, аж до сволока.",
+          "requires": {
+            "flags": [
+              "mem_hands"
+            ]
+          },
+          "bg": "backgrounds/home_kitchen_winter.webp",
+          "character": "characters/father_switchman.webp",
+          "ambient": "audio/ambient_home.mp3",
+          "music": "calm",
+          "fx": "none"
+        },
+        {
+          "text": "Гуде так, що себе не чути, і тому можна співати. Ти співаєш мамину, про сокола, що летів над горами й не знайшов, де сісти.\nНад Ляймом теж нема де сісти. На тому місці, де мама замовкала, замовкаєш і ти.",
+          "requires": {
+            "flags": [
+              "mem_song"
+            ]
+          },
+          "bg": "backgrounds/home_kitchen_winter.webp",
+          "character": "characters/mother_1926.webp",
+          "ambient": "audio/ambient_home.mp3",
+          "music": "calm",
+          "fx": "none"
+        },
+        {
+          "text": "По стелі бараку повзе світло, жовте, рівне, вигинається на балці. На мить ти вдома, під периною, і за вікном просто йде нічний потяг.\nОсь зараз воно зникне в кутку. Воно не зникає.",
+          "requires": {
+            "flags": [
+              "mem_train"
+            ]
+          },
+          "bg": "backgrounds/home_room_night_1927.webp",
+          "character": null,
+          "ambient": "audio/ambient_home.mp3",
+          "music": "calm",
+          "fx": "none",
+          "sfx": "train"
+        },
+        {
+          "text": "Рейки тріскають від жару. Тук. Тук-тук. Удома так стукали з-за цегли, під горою: свої, відсувай.\nВорота табору замкнені. Ти стоїш перед ними й уперше розумієш, як воно з того боку.",
+          "requires": {
+            "flags": [
+              "heard_tunnel"
+            ]
+          },
+          "bg": "backgrounds/laim_yard_burning_1945.webp",
+          "character": null,
+          "fx": "ash",
+          "sfx": "clank"
         }
-      ]
+      ],
+      "textMusic": "tension"
     },
     {
       "id": "a6_germany_04",
@@ -5765,6 +5920,25 @@
           "bg": "backgrounds/home_hut_wood_yard_1937.webp",
           "character": null,
           "music": "sad"
+        },
+        {
+          "text": "На полиці дві миски стоять окремо від решти.\n— Ота твоя, — каже мама. — На кожен Святвечір ставила. А друга Миколчина.\n— Чия?\n— Брата твого. Старшого. Вісімнадцять днів мав, ще перед тією війною. — Вона знімає твою миску й довго витирає фартухом, хоч та чиста. — Не казала тобі. Боялася, що накличу.",
+          "bg": "backgrounds/home_kitchen_summer_1934.webp",
+          "character": "characters/mother.webp",
+          "ambient": "audio/ambient_home.mp3",
+          "music": "calm"
+        },
+        {
+          "text": "— Я йому співала, — каже мама. — Про сокола. Він на тому місці заснув, я й замовкла, щоб не збудити. — Вона дивиться на полицю. — То й потім далі не могла. Ні тобі, ні Ганнусі.",
+          "requires": {
+            "flags": [
+              "mem_song"
+            ]
+          },
+          "bg": "backgrounds/home_kitchen_summer_1934.webp",
+          "character": "characters/mother.webp",
+          "ambient": "audio/ambient_home.mp3",
+          "music": "calm"
         }
       ],
       "text": "Мама ставить перед тобою миску, ложку, хліб, сіль, друге горня, прибирає горня, ставить знову. Потім нарешті сідає й дивиться на твої руки.\n— Ті самі, — каже вона. — Я думала, підмінили.",
@@ -5937,6 +6111,92 @@
           "bg": "backgrounds/xmas_kitchen_1943.webp",
           "character": null,
           "music": "holiday"
+        },
+        {
+          "text": "Зайва миска стоїть там, де й щороку. Мама рахує вголос.\n— Дідові Іванові. Стефанові. Василеві. — І не спиняється, як спинялася завжди. — І Миколці.\nБатько кладе ложку. Він не питає, хто це.\nПитаєш ти.",
+          "requires": {
+            "notFlags": [
+              "father_dead"
+            ]
+          },
+          "bg": "backgrounds/home_kitchen_winter.webp",
+          "character": "characters/mother.webp",
+          "ambient": "audio/ambient_home.mp3",
+          "music": "sad"
+        },
+        {
+          "text": "Зайва миска стоїть там, де й щороку. Мама рахує вголос.\n— Дідові Іванові. Стефанові. Василеві. Михайлові. — І не спиняється, як спинялася завжди. — І Миколці.\nТи питаєш, хто такий Миколка.",
+          "requires": {
+            "flags": [
+              "father_dead"
+            ]
+          },
+          "bg": "backgrounds/home_kitchen_winter.webp",
+          "character": "characters/mother.webp",
+          "ambient": "audio/ambient_home.mp3",
+          "music": "sad"
+        },
+        {
+          "text": "— Брат твій, — каже мама. — Старший. На самого Миколая вродився, взимку, ще перед тією війною. Вісімнадцять днів мав. На Святвечір я прокинулася, а піч вистигла. І він.\nВона рівняє ложки, щоб лежали в один бік.\n— Я спала, розумієш? Він плакав, певно, а я спала.",
+          "bg": "backgrounds/home_kitchen_winter.webp",
+          "character": "characters/mother.webp",
+          "ambient": "audio/ambient_home.mp3",
+          "music": "sad"
+        },
+        {
+          "text": "— То я потім до тебе вставала, — каже мама. — Щоночі. Стану й слухаю, чи дихаєш. Ти раз прокинувся, то я сказала, що воду шукаю.\n— Я пам'ятаю, — кажеш ти.\n— А ти ще сердився за ту шапку.",
+          "bg": "backgrounds/home_kitchen_winter.webp",
+          "character": "characters/mother.webp",
+          "ambient": "audio/ambient_home.mp3",
+          "music": "sad"
+        },
+        {
+          "text": "— Як ти родився і лампа згасла, усі в льоху молилися, — каже мама. — А я Гольдмана за рукав: свого не віддам. Він думав, що я зі страху не знаю, що кажу. — Вона витирає руки, хоч вони сухі. — А я одного вже раз віддала.",
+          "requires": {
+            "flags": [
+              "mama_sleeve"
+            ]
+          },
+          "bg": "backgrounds/home_kitchen_winter.webp",
+          "character": "characters/mother.webp",
+          "ambient": "audio/ambient_home.mp3",
+          "music": "sad"
+        },
+        {
+          "text": "— Я йому співала, — каже мама. — Про сокола. Він на тому місці заснув, я й замовкла, щоб не збудити. — Вона дивиться на миску. — То й потім далі не могла. Ні тобі, ні Ганнусі.",
+          "requires": {
+            "flags": [
+              "mem_song"
+            ]
+          },
+          "bg": "backgrounds/home_kitchen_winter.webp",
+          "character": "characters/mother.webp",
+          "ambient": "audio/ambient_home.mp3",
+          "music": "sad"
+        },
+        {
+          "text": "Батько встає і присуває миску ближче до печі. Там тепліше.",
+          "requires": {
+            "notFlags": [
+              "father_dead"
+            ]
+          },
+          "bg": "backgrounds/home_kitchen_winter.webp",
+          "character": "characters/father_1944.webp",
+          "ambient": "audio/ambient_home.mp3",
+          "music": "sad"
+        },
+        {
+          "text": "Ти встаєш і присуваєш миску ближче до печі. Там тепліше. Мама дивиться, чи не гаряче, і киває.",
+          "requires": {
+            "flags": [
+              "father_dead"
+            ]
+          },
+          "bg": "backgrounds/home_kitchen_winter.webp",
+          "character": "characters/mother.webp",
+          "ambient": "audio/ambient_home.mp3",
+          "music": "sad"
         }
       ],
       "text": "По селах ходить наказ: колядувати можна, але «без націоналістичних пісень». У наказі не сказано, які саме пісні націоналістичні, і хлопці вирішують, що жодна.",
@@ -11668,6 +11928,13 @@
           "music": "holiday"
         },
         {
+          "text": "Одну ложку Ярина відсипає окремо, у кришку від казанка.\n— То від твоєї мами. Сказала: на Миколку.\n— На якого Миколку?\nЯрина дивиться на тебе, чи не жартуєш.\n— На брата твого. Старшого. Він немовлям помер, ще до тебе. — Вона ставить кришку на теплий камінь. — Я думала, ти знаєш.",
+          "ambient": "audio/ambient_home.mp3",
+          "bg": "backgrounds/up_xmas_bunker_1944.webp",
+          "character": "characters/yaryna.webp",
+          "music": "sad"
+        },
+        {
           "text": "Ви співаєте «Бог предвічний» пошепки, бо за два кілометри стоїть застава. Пошепки виходить ніби здалеку, ніби хтось інший співає, а ви тільки слухаєте. Стефко плаче, ніхто не дивиться в його бік.",
           "ambient": "audio/ambient_home.mp3",
           "bg": "backgrounds/up_xmas_bunker_1944.webp",
@@ -11720,6 +11987,44 @@
               "bg": "backgrounds/home_kitchen_winter.webp",
               "character": "characters/mother.webp",
               "music": "calm"
+            },
+            {
+              "text": "— Ярина сказала тобі, — каже мама. Не питає.\n— Сказала.\n— Старший. На самого Миколая вродився, взимку, ще перед тією війною. Вісімнадцять днів мав. На Святвечір я прокинулася, а піч вистигла. І він.\nВона рівняє ложки, щоб лежали в один бік.\n— Я спала, розумієш? Він плакав, певно, а я спала.",
+              "bg": "backgrounds/home_kitchen_winter.webp",
+              "character": "characters/mother.webp",
+              "ambient": "audio/ambient_home.mp3",
+              "music": "sad"
+            },
+            {
+              "text": "— То я потім до тебе вставала, — каже мама. — Щоночі. Стану й слухаю, чи дихаєш. Ти раз прокинувся, то я сказала, що воду шукаю.\n— Я пам'ятаю, — кажеш ти.\n— А ти ще сердився за ту шапку.",
+              "bg": "backgrounds/home_kitchen_winter.webp",
+              "character": "characters/mother.webp",
+              "ambient": "audio/ambient_home.mp3",
+              "music": "sad"
+            },
+            {
+              "text": "— Як ти родився і лампа згасла, усі в льоху молилися, — каже мама. — А я Гольдмана за рукав: свого не віддам. Він думав, що я зі страху не знаю, що кажу. — Вона витирає руки, хоч вони сухі. — А я одного вже раз віддала.",
+              "requires": {
+                "flags": [
+                  "mama_sleeve"
+                ]
+              },
+              "bg": "backgrounds/home_kitchen_winter.webp",
+              "character": "characters/mother.webp",
+              "ambient": "audio/ambient_home.mp3",
+              "music": "sad"
+            },
+            {
+              "text": "— Я йому співала, — каже мама. — Про сокола. Він на тому місці заснув, я й замовкла, щоб не збудити. — Вона дивиться на миску. — То й потім далі не могла. Ні тобі, ні Ганнусі.",
+              "requires": {
+                "flags": [
+                  "mem_song"
+                ]
+              },
+              "bg": "backgrounds/home_kitchen_winter.webp",
+              "character": "characters/mother.webp",
+              "ambient": "audio/ambient_home.mp3",
+              "music": "sad"
             },
             {
               "text": "Кутю з лісу вона куштує кінчиком ложки.\n— Маку пожаліли, — каже вона. — Але солодка.\nЗа годину ти встигаєш піти до світання. У кишені в тебе теплий вареник, і ти несеш його Стефкові за пазухою, як курча.",

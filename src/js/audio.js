@@ -22,6 +22,7 @@ const SFX = { click: 'audio/sfx_click.mp3', choice: 'audio/sfx_choice.mp3', page
   'volley', 'katyusha', 'victory_whistles', 'stuka', 'mortar', 'hen', 'watch', 'bicycles', 'horse_neigh', 'steps_street', 'motorcycle', 'cart_runaway',
   'pistol_mag', 'jazz_band', 'radio_speech', 'harmonica', 'bombers_night', 'drymba', 'ski', 'march_song', 'mule', 'flare', 'wires_frost', 'carol2', 'breath_in', 'breath_out', 'hand_bell', 'chem_flash', 'glove'].forEach((k) => { SFX[k] = `audio/sfx_${k}.mp3`; });
 const LOOPED = new Set(['click', 'choice', 'page', 'reveal', 'ending', 'chapter']); // ці вантажимо одразу, решту — коли знадобляться
+const SONGS = new Set(['carol', 'carol2']); // співають: музика замовкає на весь їхній час
 // Файли вирівняно до −18 LUFS (19.12). Гармата й вибух — майже самі баси, у динаміку телефона тихіші: трохи підсилюємо.
 const SFX_GAIN = { cannon: 1.15, explosion: 1.1 };
 // Фони записано з різною гучністю (хата −31 LUFS, дощ −16): вирівнюємо до −22, щоб дощ не глушив, а хату було чути.
@@ -94,6 +95,7 @@ function resume() {
     const mpath = music?.path ?? wantedMusic;
     try { ctx.close(); } catch {}
     ctx = null; ambient = null; music = null; active.clear(); buffers.clear();
+    lastSfx = -99; // годинник нового контексту йде з нуля: зі старим часом сюжетні звуки мовчали б хвилинами
     wanted = path; wantedMusic = mpath;
     unlock(); // спрацює одразу або на наступному дотику
   }, 400);
@@ -212,6 +214,7 @@ export async function sfx(name, free = false) {
   if (!ctx || muted || !SFX[name] || (warOff && WAR.has(name))) return;
   const ui = LOOPED.has(name);
   if (!ui && !free && ctx.currentTime - lastSfx < SFX_GAP) return;
+  if (SONGS.has(name) && [...active].some((it) => it.song)) return; // ще співають — другий спів поверх не вмикаємо
   const buf = await load(SFX[name]);
   if (!buf) return;
   if (!ui && !free) {
@@ -225,36 +228,46 @@ export async function sfx(name, free = false) {
   src.connect(gain).connect(busSfx);
   src.start();
   if (ui) return;
-  const item = { src, gain, t: ctx.currentTime };
+  const item = { src, gain, t: ctx.currentTime, song: SONGS.has(name) };
   active.add(item);
   src.onended = () => active.delete(item);
-  duck(Math.min(buf.duration, 3));
+  if (SONGS.has(name)) duck(buf.duration, 0); else duck(Math.min(buf.duration, 3));
 }
 
-/** Нова сцена: довгі хвости попередніх звуків (гармата, натовп, колядка) м'яко гасимо. */
-export function cutSfx() {
+/** Нова сцена: довгі хвости попередніх звуків (гармата, натовп, колядка) м'яко гасимо. songsOnly — лише спів: на сторінці інше місце. */
+export function cutSfx(songsOnly = false) {
   if (!ctx) return;
   const t = ctx.currentTime;
+  let song = false;
   for (const it of active) {
+    if (songsOnly && !it.song) continue;
     if (t - it.t < 1.2) continue; // щойно почався — це звук нової сцени або наслідку
     it.gain.gain.cancelScheduledValues(t);
     it.gain.gain.setValueAtTime(it.gain.gain.value, t);
     it.gain.gain.linearRampToValueAtTime(0, t + 0.8);
     it.src.stop(t + 0.85);
     active.delete(it);
+    song ||= it.song;
+  }
+  if (song && music?.gain) { // колядку урвано — музика вертається одразу, а не через весь її час
+    const g = music.gain.gain;
+    g.cancelScheduledValues(t);
+    g.setValueAtTime(g.value, t);
+    g.linearRampToValueAtTime(musicVol(), t + 2);
   }
 }
 
 // Під сюжетним звуком музика на мить стишується, щоб тихі звуки (стук, машинка) не тонули.
-function duck(len) {
+// Під колядкою — зовсім: дві мелодії разом звучать як шум.
+const musicVol = () => (music.path.includes('title') ? TITLE_VOL : MOOD_VOL);
+function duck(len, low = 0.5) {
   if (!music?.gain) return;
-  const g = music.gain.gain, t = ctx.currentTime, v = path => (path.includes('title') ? TITLE_VOL : MOOD_VOL);
-  const full = v(music.path);
+  const g = music.gain.gain, t = ctx.currentTime, full = musicVol();
   g.cancelScheduledValues(t);
   g.setValueAtTime(g.value, t);
-  g.linearRampToValueAtTime(full * 0.5, t + 0.15);
-  g.setValueAtTime(full * 0.5, t + 0.15 + len);
-  g.linearRampToValueAtTime(full, t + 1.5 + len);
+  g.linearRampToValueAtTime(full * low, t + (low ? 0.15 : 0.6));
+  g.setValueAtTime(full * low, t + 0.6 + len);
+  g.linearRampToValueAtTime(full, t + 2 + len);
 }
 
 /** Підвантажити звук наперед (сусідні сцени), щоб він не запізнювався на мобільному інтернеті. */

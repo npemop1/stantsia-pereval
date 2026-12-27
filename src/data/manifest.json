@@ -462,6 +462,7 @@
         "father_found": 1,
         "father_lviv_saved": 2,
         "father_switch42": 1,
+        "switch32": 1,
         "father_flag": 1,
         "father_stars": 1
       }
@@ -479,6 +480,7 @@
         "border_ok": 1,
         "refused_yura": -1,
         "yura_smuggle": 2,
+        "father_vouched": 1,
         "ev_yura": 1
       },
       "dead": "yura_dead"
@@ -1037,6 +1039,8 @@
     "polonyna_fire_night_1943"
   ],
   "portraitHide": [
+    "carolers_threshold_1927",
+    "carolers_window_1927",
     "medsanbat_dawn_1945",
     "clinic_porch_queue_1938",
     "trench_waiting_1939",
@@ -1147,6 +1151,8 @@
     "mf_dugout_dark_1943"
   ],
   "crowdBg": [
+    "carolers_threshold_1927",
+    "carolers_window_1927",
     "alps_road_1945",
     "us_jeep_bread_1945",
     "evacuation_platform_1945",
