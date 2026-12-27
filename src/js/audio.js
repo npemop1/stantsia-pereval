@@ -214,6 +214,7 @@ export async function sfx(name, free = false) {
   if (!ctx || muted || !SFX[name] || (warOff && WAR.has(name))) return;
   const ui = LOOPED.has(name);
   if (!ui && !free && ctx.currentTime - lastSfx < SFX_GAP) return;
+  if (SONGS.has(name) && [...active].some((it) => it.song)) return; // ще співають — другий спів поверх не вмикаємо
   const buf = await load(SFX[name]);
   if (!buf) return;
   if (!ui && !free) {
