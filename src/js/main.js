@@ -1,5 +1,5 @@
 import { CONFIG } from './config.js';
-import { loadManifest, getScene, actTitle, actEpigraph, newState, meetsRequires, isHidden, chanceOf, applyChoice, enterAct, isTrait, traitProgress, traitsByStrength, canChoose, redirectOf, applyTitle, fixState, choiceHints, professionLabel, statsMeta, isDeadEnding, paidSets, endingsMeta, choiceRelations, choiceWeight, relationsOf, endingHints, isCrowdBg, portraitSide } from './engine.js';
+import { loadManifest, getScene, actTitle, actEpigraph, newState, meetsRequires, isHidden, chanceOf, applyChoice, enterAct, isTrait, traitProgress, traitsByStrength, canChoose, redirectOf, applyTitle, fixState, choiceHints, professionLabel, statsMeta, isDeadEnding, paidSets, endingsMeta, choiceRelations, choiceWeight, relationsOf, endingHints, riddlesMeta, stepScenes, stepKey, stepMet, isCrowdBg, portraitSide } from './engine.js';
 import { initTelegram, haptic, hapticNote, HAPTIC_KEY, buyWithStars, testPayments, shareText, tg, isOwned, markOwned, restorePurchases } from './tg.js';
 import { icon } from './icons.js';
 import { breathGame, noteGame } from './minigame.js';
@@ -53,6 +53,40 @@ function markSeen(sceneId, c) {
   try { localStorage.setItem(SEEN_KEY, JSON.stringify([...seen])); } catch { /* сховище повне — не біда */ }
 }
 const ngPlus = () => ui.ngp !== false && openedEndings().length > 0;
+// Загадки: які зачіпки й відповіді гравець уже знайшов ({id загадки: [ключі кроків]}). Як і фінали, живуть
+// окремо від збереження: до деяких відповідей за одне проходження не дійти.
+const RIDDLES_KEY = 'pereval_riddles_v1';
+let found = (() => { try { return JSON.parse(localStorage.getItem(RIDDLES_KEY)); } catch { return null; } })();
+const foundSteps = (r) => r.steps.filter((s) => found[r.id]?.includes(stepKey(s)));
+const isSolved = (r) => foundSteps(r).some((s) => s.answer);
+const solvedCount = () => riddlesMeta().filter(isSolved).length;
+function findRiddles(isMet) {
+  const news = [];
+  for (const r of riddlesMeta()) {
+    const fresh = r.steps.filter((s) => !found[r.id]?.includes(stepKey(s)) && isMet(s));
+    if (!fresh.length) continue;
+    const answer = fresh.some((s) => s.answer);
+    const label = answer ? (isSolved(r) ? 'Ще одна відповідь' : 'Загадку розгадано') : found[r.id] ? 'Нова зачіпка' : 'Нова загадка';
+    if (!fresh.every((s) => s.quiet)) news.push({ answer, riddle: label, text: r.q });
+    found[r.id] = [...(found[r.id] || []), ...fresh.map(stepKey)];
+  }
+  try { localStorage.setItem(RIDDLES_KEY, JSON.stringify(found)); } catch { /* сховище повне — не біда */ }
+  return news;
+}
+// Сцену прочитано: одна підказка вгорі, навіть коли в тунелі розгадується три загадки одразу.
+function riddleNews(id) {
+  const news = findRiddles((s) => stepMet(s, id, state));
+  const top = news.filter((n) => n.answer);
+  const list = top.length ? top : news;
+  if (list.length > 1) state.notices = [...(state.notices || []), { riddle: top.length ? `Розгадано загадок: ${list.length}` : 'Загадки', text: 'Подивися в меню.' }];
+  else if (list.length) state.notices = [...(state.notices || []), list[0]];
+}
+// Хто грав ще до появи загадок: беремо пройдене з його виборів і фіналів, без підказок на екрані.
+function riddlesFromPast() {
+  found = {};
+  const been = new Set([...openedEndings(), ...[...seen].map((k) => k.split('|')[0])]);
+  findRiddles((s) => (s.at ? stepScenes(s).some((id) => been.has(id)) : true) && meetsRequires(s.requires, state));
+}
 const PRICES = { undo: 3, hint: 2 }; // ціни ще погоджуємо
 const isReal = () => state?.mode === 'real';
 // Нова гра в обраному режимі. В «Історії» іспитів нема, тож оцінки одразу максимальні (усі дороги відкриті).
@@ -238,12 +272,12 @@ async function curtainIn(title, epigraph = '') {
 }
 
 // Коротка підказка, коли гравець уперше бачить новий стат.
-function toast(k, hold, text) {
-  const m = statsMeta()[k];
+function toast({ stat, text, riddle }, hold) {
+  const m = statsMeta()[stat];
   const t = document.createElement('div');
   t.className = 'toast';
-  sfx('reveal');
-  t.innerHTML = `${icon(k)}<span><b>${m.label}</b>${text || m.about || ''}</span>`;
+  if (!riddle) sfx('reveal'); // загадка — тихо, щоб не перебивати сцену
+  t.innerHTML = `${icon(riddle ? 'riddle' : stat)}<span><b>${riddle || m.label}</b>${text || m.about || ''}</span>`;
   $('app').append(t);
   setTimeout(() => t.classList.add('out'), hold - 600);
   setTimeout(() => t.remove(), hold);
@@ -254,10 +288,10 @@ let toastFree = 0;
 function showToasts() {
   const list = [...(state.revealed || []).map((k) => ({ stat: k })), ...(state.notices || [])];
   const hold = list.length > 1 ? 3600 : 5800;
-  for (const { stat, text } of list) {
+  for (const item of list) {
     const at = Math.max(Date.now() + 900, toastFree);
     toastFree = at + hold;
-    setTimeout(() => toast(stat, hold, text), at - Date.now());
+    setTimeout(() => toast(item, hold), at - Date.now());
   }
   state.revealed = [];
   state.notices = [];
@@ -500,6 +534,7 @@ async function show(id, prevStats, intro = false) {
   $('text').textContent = reading ? pages[state.page] : again ? scene.textAgain : scene.text;
   proseText(reading && !pgNow?.game);
   renderStats(prevStats);
+  if (!reading) riddleNews(id);
   showToasts();
 
   setCollapsed(false);
@@ -848,6 +883,20 @@ async function showResult(prevStats) {
   await reveal(bgChanged, false);
 }
 
+// Лише ті загадки, на які гравець уже натрапив. Після першого фіналу нерозгадані кажуть, де шукати.
+function riddlesHtml() {
+  const all = riddlesMeta();
+  const open = all.filter((r) => found[r.id]);
+  if (!open.length) return '<p>Поки що жодної. Загадка з\'явиться тут сама, щойно ти на неї натрапиш.</p>';
+  const left = all.length - open.length;
+  return `<div class="riddle-list">${open.map((r) => {
+    const steps = foundSteps(r), solved = isSolved(r);
+    return `<details class="${solved ? 'on' : ''}"><summary>${r.q}</summary>
+      ${steps.map((s) => `<p class="${s.answer ? 'answer' : ''}">${s.text}</p>`).join('')}
+      ${!solved && openedEndings().length ? `<p class="lost">${r.lost}</p>` : ''}</details>`;
+  }).join('')}</div>${left ? `<p class="muted">Ще не трапилося: ${left}</p>` : ''}`;
+}
+
 function openMenu(view = 'main') {
   const modal = $('modal');
   const same = !modal.hidden && modal.dataset.view === view; // перемкнули налаштування: без повторної появи
@@ -859,6 +908,12 @@ function openMenu(view = 'main') {
       <div class="modal-title">Фінали · ${opened.length} / ${total}</div>
       <ul class="endings-list">${Object.entries(endings).map(([id, t]) =>
         `<li class="${opened.includes(id) ? 'on' : ''}">${opened.includes(id) ? t + (realEndings().includes(id) ? ' <b class="real-star">★</b>' : '') + (ironEndings().includes(id) ? ' <b class="real-star">🔒</b>' : '') : 'Ще не відкрито'}</li>`).join('')}</ul>
+      <button data-a="main">Назад</button>
+    </div>`
+    : view === 'riddles'
+    ? `<div class="modal-box">
+      <div class="modal-title">Загадки · ${solvedCount()} / ${riddlesMeta().length}</div>
+      ${riddlesHtml()}
       <button data-a="main">Назад</button>
     </div>`
     : view === 'rel'
@@ -956,6 +1011,7 @@ function openMenu(view = 'main') {
       ${isReal() || state.iron ? '' : '<button data-a="saves">Збереження</button>'}
       <button data-a="hero">Герой</button>
       <button data-a="rel">Стосунки</button>
+      <button data-a="riddles">Загадки · ${solvedCount()} / ${riddlesMeta().length}</button>
       <button data-a="endings">Фінали · ${opened.length} / ${total}</button>
       <button data-a="settings">Налаштування</button>
       ${CONFIG.BETA ? '<button data-a="bug">Повідомити про помилку</button>' : ''}
@@ -1018,7 +1074,7 @@ function openMenu(view = 'main') {
     }
     const onTitle = !$('title').hidden && !$('title').classList.contains('out');
     if (onTitle && (a === 'main' || (!a && e.target === modal))) { modal.hidden = true; return; }
-    if (['endings', 'confirm', 'main', 'rel', 'hero', 'easywarn', 'saves', 'log', 'settings', 'bug'].includes(a)) return openMenu(a);
+    if (['endings', 'riddles', 'confirm', 'main', 'rel', 'hero', 'easywarn', 'saves', 'log', 'settings', 'bug'].includes(a)) return openMenu(a);
     if (a?.startsWith('put_')) { writeSlot(a.slice(4)); return openMenu('saves'); }
     if (a?.startsWith('get_')) {
       // «Залізний» і «Реалістичний» слотів не мають: завантаження стерло б їх без попередження.
@@ -1120,6 +1176,7 @@ function applyTheme() {
   const saved = new URLSearchParams(location.search).has('reset') ? null : load();
   state = saved ? fixState(saved) : freshState();
   if (state.mode !== 'real') state.stats.grade = 30; // старі збереження — це «Історія»
+  if (!found) riddlesFromPast();
   titleScreen(saved);
 })();
 
@@ -1135,13 +1192,13 @@ function titleScreen(saved) {
     : '<button data-t="new" class="main">Почати історію</button>')
     + (Object.keys(readSlots()).length ? '<button data-t="saves">Збереження</button>' : '')
     + '<button data-t="settings">Налаштування</button>'
+    + (Object.keys(found).length ? `<button data-t="riddles">Загадки · ${solvedCount()} / ${riddlesMeta().length}</button>` : '')
     + (opened ? `<button data-t="endings">Фінали · ${opened} / ${total}</button>` : '');
   $('titleBtns').onclick = async (e) => {
     const a = e.target.closest('button')?.dataset.t;
     if (!a) return;
     sfx('click'); haptic();
-    if (a === 'endings') return openMenu('endings');
-    if (a === 'saves' || a === 'settings') return openMenu(a);
+    if (['endings', 'riddles', 'saves', 'settings'].includes(a)) return openMenu(a);
     if (a === 'new' && cont) return openMenu('confirm');
     if (a === 'new') return openMenu('mode');
     leaveTitle(stopSnow);

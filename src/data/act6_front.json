@@ -7545,6 +7545,9 @@
               "character": null,
               "music": "calm"
             }
+          ],
+          "setFlags": [
+            "tin45"
           ]
         }
       ],
@@ -8515,6 +8518,104 @@
           "bg": "backgrounds/da_crooked_cross_1943.webp",
           "ambient": "audio/ambient_mountains.mp3",
           "music": "tension"
+        },
+        {
+          "text": "Поверх зошита ти кладеш конверт. Він ішов із того боку гори місяць: лісник, машиніст, дві провідниці. Марки нема. Адреса великими літерами, кожна свого зросту: «Стрілочникові з лампою».",
+          "requires": {
+            "flags": [
+              "action_tunnel"
+            ],
+            "notFlags": [
+              "book_to_hr"
+            ]
+          },
+          "bg": "backgrounds/da_crooked_cross_1943.webp",
+          "character": null,
+          "ambient": "audio/ambient_mountains.mp3",
+          "music": "calm",
+          "sfx": "page"
+        },
+        {
+          "text": "«Я Фейга, Шмуля-кравця менша. Пальто було мамине. Мама застебнула мене на всі ґудзики і сказала йти за тим, у кого лампа, і не озиратися.\nТут я Марійка, лісникова. Ходжу до школи, пальто мені вже по коліна. До школи сімсот двадцять шпал. Я досі рахую».",
+          "requires": {
+            "flags": [
+              "action_tunnel"
+            ],
+            "notFlags": [
+              "book_to_hr"
+            ]
+          },
+          "bg": "backgrounds/tunnel_girl_1942.webp",
+          "character": null,
+          "ambient": "audio/ambient_mountains.mp3",
+          "music": "calm"
+        },
+        {
+          "text": "«Лісник каже, нас мало бути вдвічі більше. А ті, що вернулися, теж ходять до школи?»\nЦей рядок ти читаєш один раз.",
+          "requires": {
+            "flags": [
+              "action_tunnel",
+              "half_back"
+            ],
+            "notFlags": [
+              "book_to_hr"
+            ]
+          },
+          "bg": "backgrounds/tunnel_girl_1942.webp",
+          "character": null,
+          "ambient": "audio/ambient_mountains.mp3",
+          "music": "sad"
+        },
+        {
+          "text": "«І ще. Ви казали, що вже близько, а було далеко. Я не серджуся».\nБіля серпня сорок другого в зошиті саме число, жодного імені. Ти слиниш олівець і дописуєш перше: «Фейга».",
+          "requires": {
+            "flags": [
+              "action_tunnel",
+              "co_lie"
+            ],
+            "notFlags": [
+              "book_to_hr"
+            ]
+          },
+          "bg": "backgrounds/da_crooked_cross_1943.webp",
+          "character": null,
+          "ambient": "audio/ambient_mountains.mp3",
+          "music": "calm",
+          "sfx": "pen"
+        },
+        {
+          "text": "«І ще. Вибачте, що я заснула. Лісник каже, Ви мене так і несли, аж до трави».\nБіля серпня сорок другого в зошиті саме число, жодного імені. Ти слиниш олівець і дописуєш перше: «Фейга».",
+          "requires": {
+            "flags": [
+              "action_tunnel",
+              "co_carry"
+            ],
+            "notFlags": [
+              "book_to_hr"
+            ]
+          },
+          "bg": "backgrounds/da_crooked_cross_1943.webp",
+          "character": null,
+          "ambient": "audio/ambient_mountains.mp3",
+          "music": "calm",
+          "sfx": "pen"
+        },
+        {
+          "text": "«І ще. Я тоді рахувала вголос, щоб Ви не збилися. Ви не збилися?»\nБіля серпня сорок другого в зошиті саме число, жодного імені. Ти слиниш олівець і дописуєш перше: «Фейга».",
+          "requires": {
+            "flags": [
+              "action_tunnel",
+              "co_truth"
+            ],
+            "notFlags": [
+              "book_to_hr"
+            ]
+          },
+          "bg": "backgrounds/da_crooked_cross_1943.webp",
+          "character": null,
+          "ambient": "audio/ambient_mountains.mp3",
+          "music": "calm",
+          "sfx": "pen"
         },
         {
           "text": "У шухляді лежить папір із московською печаткою: «Відрядити до Нюрнберга, з листопада». Ти виймаєш його, читаєш і кладеш назад. До листопада ще треба дожити.",

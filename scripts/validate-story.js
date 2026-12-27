@@ -125,6 +125,27 @@ for (const [id, { scene, file }] of scenes) {
 for (const id of Object.keys(manifest.endings || {})) if (id !== 'HEALTH' && !id.startsWith('pd:') && !scenes.has(id)) err(`manifest.endings: сцени "${id}" не існує`);
 for (const [id, { scene, file }] of scenes) if (/Кінець\./.test(scene.text) && !(manifest.endings || {})[id]) warn(`${file}:${id}: схожа на фінал, але немає в manifest.endings`);
 
+// Меню «Загадки»: сцени існують, прапорці хтось ставить, ключі кроків не збігаються (за ними зберігається знайдене)
+const setFlags = new Set();
+for (const { scene } of scenes.values()) for (const h of [...(scene.choices || []), ...(scene.pages || [])]) for (const f of [...(h.setFlags || []), ...(h.failFlags || []), ...(h.good ? [h.good] : [])]) setFlags.add(f);
+const riddles = readJson(path.join(DATA, 'riddles.json')) || [];
+for (const r of riddles) {
+  const keys = new Set();
+  if (!r.id || !r.q || !r.lost) err(`riddles.json:${r.id || '?'}: потрібні id, q, lost`);
+  if (!r.steps?.some((s) => s.answer)) err(`riddles.json:${r.id}: нема кроку з answer`);
+  (r.steps || []).forEach((s, i) => {
+    const where = `riddles.json:${r.id} steps#${i + 1}`;
+    const at = [s.at || []].flat();
+    if (!s.text) err(`${where}: порожній text`);
+    if (!at.length && !s.requires?.flags) err(`${where}: потрібне at або requires.flags`);
+    for (const id of at) if (!scenes.has(id)) err(`${where}: сцени "${id}" не існує`);
+    for (const f of [...(s.requires?.flags || []), ...(s.requires?.notFlags || [])]) if (!setFlags.has(f)) err(`${where}: прапорця "${f}" ніхто не ставить`);
+    const key = [...at.slice(0, 1), ...(s.requires?.flags || [])].join('+'); // той самий, що stepKey в engine.js
+    if (keys.has(key)) err(`${where}: ключ "${key}" уже є в цій загадці`);
+    keys.add(key);
+  });
+}
+
 // Досяжність від стартової сцени
 const seen = new Set();
 const stack = [manifest.start];
