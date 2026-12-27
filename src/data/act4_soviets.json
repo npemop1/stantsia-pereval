@@ -252,7 +252,7 @@
               "text": "Ганнуся зриває хустку й кидає на лаву.\n— Хочеш знати? Ну то й знай: офіцер з їдальні. Він годує мене, щоб я годувала тебе. Задоволений?\nВона хлопає дверима.",
               "character": "characters/hannusia.webp",
               "hit": "shake",
-              "sfx": "door"
+              "sfx": "door_slam"
             }
           ]
         }
@@ -886,7 +886,7 @@
               "bg": "backgrounds/forest_1939.webp",
               "character": null,
               "ambient": "audio/ambient_forest.mp3",
-              "sfx": "boots"
+              "sfx": "run_grass"
             }
           ],
           "failFlags": [],
@@ -3105,7 +3105,7 @@
             {
               "text": "Ірена кладе руку тобі на плече, і вальс перетворюється на фокстрот. Вона сміється й шепоче: «Пан навчився й цього».",
               "character": "characters/irena.webp",
-              "sfx": "orchestra"
+              "sfx": "waltz"
             }
           ]
         },
@@ -3527,7 +3527,7 @@
               "text": "Ти кажеш тост так голосно, що сусіди визирають з вікон. Давидова мама сміється, витираючи очі.",
               "character": "characters/david.webp",
               "ambient": "audio/ambient_fair.mp3",
-              "sfx": "laugh"
+              "sfx": "laugh_woman"
             }
           ]
         },
@@ -4171,7 +4171,7 @@
                   "flat_jadzia"
                 ]
               },
-              "sfx": "piano2"
+              "sfx": "mazurka"
             }
           ]
         },
@@ -5330,6 +5330,7 @@
           "result": [
             {
               "text": "Три роки. Сєдов виходить, грюкнувши дверима. Фрося хреститься під столом.",
+              "sfx": "door_slam",
               "character": "characters/abrahamowicz_defendant_1940.webp"
             }
           ]
@@ -5428,7 +5429,7 @@
               "abr_3"
             ]
           },
-          "sfx": "door_cell",
+          "sfx": "door_slam",
           "character": "characters/abrahamowicz_defendant_1940.webp"
         },
         {
@@ -10142,7 +10143,7 @@
           "ambient": "audio/ambient_home.mp3",
           "bg": "backgrounds/home_kitchen_1926.webp",
           "character": "characters/mother.webp",
-          "sfx": "door"
+          "sfx": "door_open"
         },
         {
           "text": "— Ліна Гольдманова заходила на свята, з доктором, — каже мама, поки ти їси. — Сиділа отут, де ти. Нічого не питала. Тільки чашку твою помила, а вона чиста стояла.",
@@ -12100,7 +12101,7 @@
             {
               "text": "Вона диктує, ти пишеш на слух, літерами, які вивчив у таборі. У вересні приходить відповідь, три рядки: живий, черевики малі, і хто це писав із такими помилками?\nІлона сміється так, що сідає на поріг.",
               "character": null,
-              "sfx": "laugh"
+              "sfx": "laugh_woman"
             }
           ]
         }
@@ -12199,7 +12200,7 @@
           "ambient": "audio/ambient_wind.mp3",
           "bg": "backgrounds/polish_camp_scotland_1940.webp",
           "character": "characters/witek_raf_1945.webp",
-          "sfx": "laugh"
+          "sfx": "laugh_one"
         },
         {
           "text": "У сорок третьому тебе знаходить лист із Нортолта, писаний кривими «ł». Вітек живий і літає. «Мені сказали, що в Шотландії є один Мельничук, який лагодить полякам стрілки. Я одразу зрозумів, що то ти, бо поляк би їх не лагодив».",
@@ -14350,8 +14351,8 @@
               "easter_skip"
             ]
           },
-          "bg": "backgrounds/easter_blessing_dawn_1941.webp",
-          "ambient": "audio/ambient_churchyard_vigil.mp3",
+          "bg": "backgrounds/easter_paska_kitchen_1941.webp",
+          "ambient": "audio/ambient_home.mp3",
           "character": "characters/mother.webp"
         },
         {

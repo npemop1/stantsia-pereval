@@ -125,7 +125,7 @@ sfx_carol («Бог предвічний», перший куплет) — зг�
 З 19.12 до 27.12 у грі стояв 41 файл із цих сервісів. Усі зведено заново: файл проєкту tools/mix-sounds-cc0.py. Нові звуки з безкоштовних планів ElevenLabs чи Suno в гру не ставити.
 Замінено: ambient_airfield, ambient_ballroom, ambient_battle, ambient_bells, ambient_cab, ambient_churchyard_vigil, ambient_cinema, ambient_city, ambient_depot, ambient_fair, ambient_hall_adults, ambient_home, ambient_hospital, ambient_lecture_hall, ambient_range, ambient_station_1928, ambient_tunnel, ambient_village, music_holiday, sfx_accordion, sfx_bell, sfx_boots, sfx_bullets, sfx_cannon, sfx_carol2, sfx_crowd_cheer, sfx_door, sfx_explosion, sfx_lash, sfx_laugh, sfx_orchestra, sfx_piano2, sfx_pour, sfx_sleigh, sfx_tram_bell, sfx_trembita, sfx_violin, sfx_whisper, sfx_whistle, sfx_whistle2, sfx_wires_frost.
 
-Без чужих записів: sfx_trembita, sfx_tram_bell, sfx_wires_frost (синтез, домішано записи CC0 зі списку), sfx_piano2, sfx_orchestra й вальс в ambient_ballroom (Й. Штраус, «На прекрасному голубому Дунаї», 1866, суспільне надбання; звучання — FluidR3 GM, ліцензія MIT).
+Без чужих записів: sfx_trembita, sfx_tram_bell, sfx_wires_frost (синтез, домішано записи CC0 зі списку), вальс в ambient_ballroom (Й. Штраус, «На прекрасному голубому Дунаї», 1866, суспільне надбання; звучання — FluidR3 GM, ліцензія MIT).
 sfx_carol2 — гурт, зведений із sfx_carol.
 
 Записи Pixabay (ліцензія Pixabay): music_holiday — Carol Of The Bells - Christmas Piano Music https://pixabay.com/music/christmas-carol-of-the-bells-christmas-piano-music-233788/ ; sfx_violin — French Folk Dance https://pixabay.com/sound-effects/film-special-effects-french-folk-dance-73682/ ; домішки: Distant Explosion https://pixabay.com/sound-effects/film-special-effects-distant-explosion-90743/ , Distant War Zone Bombardment https://pixabay.com/sound-effects/film-special-effects-sfx-distant-war-zone-bombardment-sound-effect-242655/ , Murmullos https://pixabay.com/sound-effects/people-murmullos-7133/ , Group of Friends Joking and Laughing https://pixabay.com/sound-effects/people-group-of-friends-joking-and-laughing-300997/ , Christmas Sleigh Bells Jingling https://pixabay.com/sound-effects/musical-christmas-sleigh-bells-jingling-451852/ , а також sfx_crowd, sfx_dogs, sfx_axe, sfx_applause, ambient_fire з таблиці вгорі.
@@ -195,3 +195,16 @@ sfx_carol2 — гурт, зведений із sfx_carol.
 - Very distant shot2.wav — moosegravy — https://freesound.org/s/431827/
 - Very distant shot.wav — moosegravy — https://freesound.org/s/431828/
 - Liquid Pouring No Ice.wav — ericlichtenberg — https://freesound.org/s/432350/
+
+### Того ж дня: 13 звуків зроблено ще раз за зауваженнями користувача, 8 нових
+ambient_city, ambient_fair, ambient_airfield, ambient_cab, ambient_churchyard_vigil, sfx_boots, sfx_crowd_cheer, sfx_door, sfx_lash, sfx_laugh, sfx_orchestra, sfx_piano2, sfx_whisper; нові: sfx_door_slam, sfx_door_open, sfx_run_grass, sfx_laugh_one, sfx_laugh_kids, sfx_laugh_woman, sfx_waltz, sfx_mazurka.
+
+Wikimedia Commons:
+- sfx_waltz — Й. Штраус, «На прекрасному голубому Дунаї», запис CC0 (Musopen / European Archive) https://commons.wikimedia.org/wiki/File:Strauss,_An_der_schönen_blauen_Donau.ogg
+- sfx_orchestra — Й. Ф. Вагнер, марш «Під двоголовим орлом» (1893), оркестр ВМС США, суспільне надбання https://commons.wikimedia.org/wiki/File:Under_the_Double_Eagle.ogg
+- sfx_mazurka — Ф. Шопен, мазурка соль мажор B. 16 № 1, грає Edward Neeman, суспільне надбання https://commons.wikimedia.org/wiki/File:Chopin_-_Mazurka_in_G_major,_B._16_No._1_(Edward_Neeman).flac
+
+Pixabay (ліцензія Pixabay), сторінка запису — https://pixabay.com/sound-effects/search/ за назвою, номер у дужках:
+small group laughing (6192); Small Airplane Flyby (13849); Prop Plane (14513); Hum of voices in a church before a concert in a small village of Switzerland (Vrin, Graubunden) (17067); parowoz_px48_mono (18068); Flea market ambience (Hungary) (19196); Murmur (27730); Padrenuestro (Our Father prayer in Spanish) (28312); Steam engine speeding up (28760); tram bell (29757); Heavy Footsteps Walking (35722); Stomping boots (36975); 2 horse carriage (41976); Laughter3 (43820); Wood Door Slam (46791); Market (67442); Horse and chariot 30 sec (73615); Carousel Organ (77835); Wooden Door Slamming Close (79934); swish whip (85481); Mixed Whip Crack 1 (102825); Whip Crack (123738); Whip Snap (242215); Men Laughing 03 (242216); Crackling Candle (246756); House door closing (274412); Running on dry leaves (295847); Running on dirt road (345729); Children laughing (377304); Crowd Cheering (379666)
+
+Freesound, CC0 (набір FSD50K): піаніно sfx_piano2 — 277110, 277111, 277113, 277118, 277124, 277125 (upright choiseul piano multisample); sfx_whisper — 392852 (Murmullos); sfx_laugh_woman — 118487 (FemaleLaughing). Адреса: https://freesound.org/s/<номер>/

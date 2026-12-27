@@ -756,7 +756,7 @@
       "textBg": "backgrounds/lantern_window_night_1927.webp",
       "date": "Березень 1927",
       "music": "tension",
-      "textSfx": "door",
+      "textSfx": "door_slam",
       "textAmbient": "audio/ambient_home.mp3"
     },
     {

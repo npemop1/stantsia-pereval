@@ -7525,8 +7525,7 @@
           }
         }
       ],
-      "character": null,
-      "sfx": "whisper"
+      "character": null
     },
     {
       "id": "a2_mex2_res",
@@ -9581,8 +9580,7 @@
               "mg_shoot"
             ]
           },
-          "character": "characters/colonel_jastrzebski.webp",
-          "sfx": "crowd_cheer"
+          "character": "characters/colonel_jastrzebski.webp"
         },
         {
           "text": "Кубок їде до сімнадцятого полку. Полковник дивиться йому вслід і нічого не каже, а це гірше.\n— Сьомий рік теж рік, — каже нарешті сержант і збирає гільзи в кашкет.",
@@ -10480,7 +10478,7 @@
             {
               "text": "Ти пирхаєш, Вітек регоче на весь стрій. Ґуркевич повертається повільно, як гармата.\n— Весело? Ну, весело буде до ранку, з відрами.\nУночі ви з Вітеком миєте коридор, і йому все одно весело.",
               "character": "characters/witek.webp",
-              "sfx": "laugh"
+              "sfx": "laugh_one"
             }
           ]
         },
@@ -12481,8 +12479,7 @@
             "score": -10
           }
         }
-      ],
-      "sfx": "whisper"
+      ]
     },
     {
       "id": "a2_xex2_res",
@@ -14697,7 +14694,7 @@
                   "saved_ivanko"
                 ]
               },
-              "sfx": "laugh"
+              "sfx": "laugh_one"
             }
           ]
         },
@@ -14719,7 +14716,7 @@
                   "saved_ivanko"
                 ]
               },
-              "sfx": "laugh"
+              "sfx": "laugh_one"
             }
           ]
         },
@@ -16630,7 +16627,7 @@
             {
               "text": "Ти стоїш у масці Смерті з косою з картону й мовчиш. Ковальський пише, Стефко регоче. Мовчання під маскою виходить гучнішим, ніж хотілося б.",
               "character": null,
-              "sfx": "laugh"
+              "sfx": "laugh_one"
             }
           ]
         },
@@ -16723,7 +16720,7 @@
                 ]
               },
               "character": "characters/petro.webp",
-              "sfx": "laugh"
+              "sfx": "laugh_one"
             }
           ],
           "requires": {
@@ -17156,7 +17153,7 @@
             {
               "text": "Ти зіскакуєш на ходу, ледь не падаєш у траву. Ярина регоче й біжить назустріч. Хвилина триває довго. Міхал потім кричить з будки, що буде доповідати, і доповідає Гофманові, і Гофман сміється.",
               "character": "characters/yaryna.webp",
-              "sfx": "laugh"
+              "sfx": "laugh_woman"
             }
           ]
         }
@@ -18240,7 +18237,7 @@
             {
               "text": "Черговий читає, ворушачи губами, тоді довго дивиться на вікно.\n— І справді дме, — каже він і затикає щілину твоїм протоколом.",
               "character": null,
-              "sfx": "laugh"
+              "sfx": "laugh_one"
             }
           ]
         }
@@ -18437,7 +18434,7 @@
               "bg": "backgrounds/station_office_night_1937.webp",
               "character": "characters/father_home_1937.webp",
               "ambient": "audio/ambient_station_1928.mp3",
-              "sfx": "door"
+              "sfx": "door_open"
             }
           ]
         }

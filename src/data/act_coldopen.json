@@ -59,8 +59,7 @@
           ]
         }
       ],
-      "textBg": "backgrounds/tunnel_girl_1942.webp",
-      "textSfx": "whisper"
+      "textBg": "backgrounds/tunnel_girl_1942.webp"
     },
     {
       "id": "co_02",

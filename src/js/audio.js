@@ -20,7 +20,8 @@ const SFX = { click: 'audio/sfx_click.mp3', choice: 'audio/sfx_choice.mp3', page
   'clock', 'fire', 'axe', 'chalk', 'door_cell', 'cough', 'water', 'wind', 'pen', 'coins', 'steps', 'whistle_mil',
   'whistle2', 'tinnitus', 'tram_bell', 'steam', 'boots', 'door', 'pour', 'crowd_cheer', 'lash', 'bullets', 'piano2',
   'volley', 'katyusha', 'victory_whistles', 'stuka', 'mortar', 'hen', 'watch', 'bicycles', 'horse_neigh', 'steps_street', 'motorcycle', 'cart_runaway',
-  'pistol_mag', 'jazz_band', 'radio_speech', 'harmonica', 'bombers_night', 'drymba', 'ski', 'march_song', 'mule', 'flare', 'wires_frost', 'carol2', 'breath_in', 'breath_out', 'hand_bell', 'chem_flash', 'glove'].forEach((k) => { SFX[k] = `audio/sfx_${k}.mp3`; });
+  'pistol_mag', 'jazz_band', 'radio_speech', 'harmonica', 'bombers_night', 'drymba', 'ski', 'march_song', 'mule', 'flare', 'wires_frost', 'carol2', 'breath_in', 'breath_out', 'hand_bell', 'chem_flash', 'glove',
+  'door_slam', 'door_open', 'run_grass', 'laugh_one', 'laugh_kids', 'laugh_woman', 'waltz', 'mazurka'].forEach((k) => { SFX[k] = `audio/sfx_${k}.mp3`; });
 const LOOPED = new Set(['click', 'choice', 'page', 'reveal', 'ending', 'chapter']); // ці вантажимо одразу, решту — коли знадобляться
 const SONGS = new Set(['carol', 'carol2']); // співають: музика замовкає на весь їхній час
 // Файли вирівняно до −18 LUFS (19.12). Гармата й вибух — майже самі баси, у динаміку телефона тихіші: трохи підсилюємо.
