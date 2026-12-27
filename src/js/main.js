@@ -171,7 +171,7 @@ function moodTrack(id, scene, amb, music) {
   // Тиша (ambient null) теж без джазу; місто воєнних років — теж.
   const k = ambKey(amb);
   if ((mood === 'calm' || mood === 'tension') && (!k || RURAL.has(k) || (mood === 'calm' && k !== 'tavern' && warYears()))) mood += '_rural';
-  // Міський саксофон-нуар (tension) — лише в місті й кабінетах; камера, бій, обстріл, станція війни — віолончель.
+  // Тривожне фортепіано (tension) — лише в місті й кабінетах; камера, бій, обстріл, станція війни — віолончель.
   else if (mood === 'tension' && !['office', 'city', 'tavern'].includes(k)) mood = 'tension_rural';
   return mood ? `audio/music_${mood}.mp3` : null;
 }

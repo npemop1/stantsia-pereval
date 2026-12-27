@@ -12030,18 +12030,20 @@
     {
       "id": "a2_cad_13",
       "date": "Травень 1937",
-      "bg": "backgrounds/manoeuvres_1937.webp",
-      "ambient": "audio/ambient_rain.mp3",
+      "bg": "backgrounds/manoeuvres_rain_1937.webp",
+      "ambient": "audio/ambient_wind.mp3",
       "character": "characters/oles.webp",
       "pages": [
         {
           "text": "Весняні маневри під Ломжею. Тиждень у полі: дощ, пилюка, знову дощ. Вантажівки грузнуть, коні падають, полковники сваряться на картах. Твій взвод — сорок резервістів, селян із-під Білостоку, яким ця війна набридла ще до початку. Вони кличуть тебе «пане підхорунжий» і мовчки чекають, чи ти дурень.",
           "sfx": "horse",
-          "character": null
+          "character": null,
+          "ambient": "audio/ambient_rain.mp3"
         },
         {
           "text": "На третій день — нічний марш і атака на світанку на «ворожий» пагорб. Чотири кілометри на годину, десять хвилин привалу. Ти йдеш попереду з компасом, і вперше розумієш, чому майор казав, що мапа чесна, а люди ні: на мапі не намальовано, що міст через річку вже два роки як згнив.",
-          "bg": "backgrounds/manoeuvres_dawn_1937.webp"
+          "bg": "backgrounds/manoeuvres_dawn_1937.webp",
+          "ambient": "audio/ambient_wind.mp3"
         }
       ],
       "text": "На світанку, на мокрому схилі, один із резервістів, Юзеф, старий, з вусами, спотикається, і його власна холоста граната вибухає в нього в руці. Холоста, але пальців у нього вже нема. Він сидить у траві й дивиться на руку здивовано, як на чужу.\nПосередник кричить, що атака триває. Олесь, твій заступник, дивиться на тебе.",
@@ -14437,7 +14439,13 @@
           ],
           "result": [
             {
-              "text": "Повістка горить у печі швидко, як усякий папір. Мама дивиться на вогонь і хреститься. Над горищем гуде вітер. Тепер ти знаєш кожну дошку на ньому.",
+              "text": "Повістка горить у печі швидко, як усякий папір. Мама дивиться на вогонь і хреститься.",
+              "bg": "backgrounds/home_kitchen_autumn_1939.webp",
+              "character": null,
+              "ambient": "audio/ambient_fire.mp3"
+            },
+            {
+              "text": "Над горищем гуде вітер. Тепер ти знаєш кожну дошку на ньому.",
               "bg": "backgrounds/attic_1939.webp",
               "character": null,
               "ambient": "audio/ambient_wind.mp3"
@@ -16019,7 +16027,8 @@
               "mail_police"
             ]
           },
-          "character": "characters/petro_summer_1937.webp"
+          "character": "characters/petro_summer_1937.webp",
+          "fx": "rain"
         },
         {
           "text": "Він лежить у ямі між шпалами, колода тримається на двох каменях. Поки тримається.\n— Важіль! Клини! — кричиш ти. Дванадцятеро дивляться на тебе, і видно, що згадують про Петруся. Тоді стають до бука. Коло тебе теж стають.",
@@ -16028,7 +16037,8 @@
               "mail_police"
             ]
           },
-          "character": null
+          "character": null,
+          "fx": "rain"
         },
         {
           "text": "— Разом, хлопці! — Дощ заливає очі.",
@@ -16060,7 +16070,6 @@
       ],
       "text": "Нога зламана. Десятник дивиться на годинник, тоді на вагон.\n— Днівку йому виплачу, — каже він. — До обіду. А ви чого стали?",
       "textCharacter": null,
-      "fx": "rain",
       "textFx": "rain",
       "textBg": "backgrounds/log_fall_1938.webp",
       "textAmbient": "audio/ambient_rain.mp3",
@@ -16099,7 +16108,8 @@
               "character": "characters/goldman.webp",
               "bg": "backgrounds/goldman_surgery_1935.webp",
               "ambient": "audio/ambient_home.mp3",
-              "music": "calm"
+              "music": "calm",
+              "fx": "none"
             }
           ]
         },
@@ -17261,7 +17271,8 @@
           "ambient": "audio/ambient_cab.mp3",
           "music": "tension",
           "character": "characters/hoffman.webp",
-          "sfx": "whistle"
+          "sfx": "whistle",
+          "fx": "none"
         },
         {
           "text": "«Ока» береться за гору. Вода біжить по шибках.",
@@ -18659,8 +18670,8 @@
           "result": [
             {
               "text": "Ви сидите на ґанку, доки не потемніє. Батько курить, ти слухаєш цвіркунів. Перед сном він каже:\n— Добре, що ти приїхав.\nБільше нічого, і нічого більше не треба.",
-              "character": "characters/father_home_1937.webp",
-              "bg": "backgrounds/home_hut_wood_yard_1937.webp",
+              "character": null,
+              "bg": "backgrounds/home_porch_dusk_1937.webp",
               "ambient": "audio/ambient_night.mp3",
               "requires": {
                 "profession": [
@@ -18672,8 +18683,8 @@
             },
             {
               "text": "Ви сидите на ґанку, доки не потемніє. Батько курить, ти слухаєш цвіркунів. Перед сном він каже:\n— Добре, що ти тут.\nБільше нічого, і нічого більше не треба.",
-              "character": "characters/father_home_1937.webp",
-              "bg": "backgrounds/home_hut_wood_yard_1937.webp",
+              "character": null,
+              "bg": "backgrounds/home_porch_dusk_1937.webp",
               "ambient": "audio/ambient_night.mp3",
               "requires": {
                 "profession": [
