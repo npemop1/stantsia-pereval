@@ -1,6 +1,6 @@
 import { CONFIG } from './config.js';
 import { loadManifest, getScene, actTitle, actEpigraph, newState, meetsRequires, isHidden, chanceOf, applyChoice, enterAct, isTrait, traitProgress, traitsByStrength, canChoose, redirectOf, applyTitle, fixState, choiceHints, professionLabel, statsMeta, isDeadEnding, paidSets, endingsMeta, choiceRelations, choiceWeight, relationsOf, endingHints, riddlesMeta, stepScenes, stepKey, stepMet, isCrowdBg, portraitSide } from './engine.js';
-import { initTelegram, haptic, hapticNote, HAPTIC_KEY, buyWithStars, testPayments, shareText, tg, isOwned, markOwned, restorePurchases } from './tg.js';
+import { initTelegram, haptic, hapticNote, hapticLevel, setHapticLevel, buyWithStars, testPayments, shareText, tg, isOwned, markOwned, restorePurchases } from './tg.js';
 import { icon } from './icons.js';
 import { breathGame, noteGame } from './minigame.js';
 import { workGame } from './minigame-work.js';
@@ -768,7 +768,7 @@ function pickOffer({ text, premium: { product, stars } }) {
 
 async function choose(choice, btn) {
   if (busy) return;
-  haptic();
+  haptic(choice.page || choice.res ? 'light' : choice.key || choice.setProfession || choice.chance ? 'heavy' : 'medium');
   sfx(choice.page || choice.res ? 'page' : 'choice');
   if (choice.res) { // наступний рядок наслідку або вже нова сцена
     busy = true; $('dialog').classList.add('turn'); await wait(280);
@@ -825,8 +825,7 @@ async function choose(choice, btn) {
   // Наслідок вибору: кілька рядків на тому ж кадрі, перш ніж нова сцена.
   const res = ((lucky ? choice.result : choice.failResult) || []).filter((r) => typeof r === 'string' || meetsRequires(r.requires, state));
   if (res.length) state.res = { lines: res, i: 0, snd, bg: currentBg, fx: fxKind, character };
-  if (!lucky) hapticNote('error');
-  else if (choice.setFlags?.length || choice.setProfession || choice.chance) haptic('medium');
+  if (!lucky) setTimeout(() => hapticNote('error'), 250); // окремо від поштовху самого вибору
   await wait(450); // інші вибори гаснуть, діалог іде вниз
   try { await show(state.sceneId, prev); }
   catch (err) {
@@ -981,7 +980,8 @@ function openMenu(view = 'main') {
         `<label class="set-row"><span>${l}</span><input type="range" min="0" max="100" step="5" data-v="${k}" value="${Math.round(volumes()[k] * 100)}"></label>`).join('')}
       <button data-a="war">Звуки війни (вибухи, постріли, сирени): ${ui.war === false ? 'вимкнено' : 'увімкнено'}</button>
       ${openedEndings().length ? `<button data-a="ngp">Нова гра+ (позначка «нове»): ${ui.ngp === false ? 'вимкнено' : 'увімкнено'}</button>` : ''}
-      <button data-a="haptic">Вібрація: ${localStorage.getItem(HAPTIC_KEY) === '1' ? 'вимкнено' : 'увімкнено'}</button>
+      <div class="set-row"><span>Вібрація</span><div class="seg">${['Без неї', 'Звичайна', 'Сильна'].map((l, i) => `<button data-a="haptic_${i}" class="${hapticLevel() === i ? 'on' : ''}">${l}</button>`).join('')}</div></div>
+      ${tg?.platform === 'ios' && hapticLevel() ? '<p class="muted">Торкнися рівня, і телефон має відгукнутися. Якщо тихо, відкрий на iPhone «Параметри», «Доступність», «Дотик» і ввімкни «Вібрація».</p>' : ''}
       ${isReal() ? '' : `<button data-a="hints">Підказки статів: ${hintsOff ? 'вимкнено' : 'увімкнено'}</button>`}
       <p class="set-sample">Сніг ліг на колію ще звечора, і стрілочник Мельничук довго стояв на ґанку, курив і слухав, чи не йде товарний.</p>
       <p class="muted">Спів на Великдень: парафія св. Михаїла, Вунсокет, США; запис о. Ентоні Перкінса (archive.org), ліцензія CC BY 2.5, уривок зведено з іншими звуками.</p>
@@ -1054,7 +1054,7 @@ function openMenu(view = 'main') {
     }
     if (a === 'bugsend') {
       const where = [`Сцена: ${state.sceneId}`, state.date, state.title, `режим: ${state.mode}${state.iron ? '+залізний' : ''}`,
-        `${CONFIG.VERSION}`, tg?.platform || navigator.platform].filter(Boolean).join(' · ');
+        `${CONFIG.VERSION}`, tg ? `${tg.platform} ${tg.version}` : navigator.platform].filter(Boolean).join(' · ');
       shareText(`«Станція Перевал», відгук:\n${$('bugText').value.trim() || '(без опису)'}\n\n${where}`).then((r) => {
         const n = $('bugNote');
         if (!n || r === 'shared') return;
@@ -1063,9 +1063,10 @@ function openMenu(view = 'main') {
       });
       return;
     }
-    if (a === 'haptic') {
-      localStorage.setItem(HAPTIC_KEY, localStorage.getItem(HAPTIC_KEY) === '1' ? '0' : '1');
+    if (a?.startsWith('haptic_')) {
+      setHapticLevel(+a.slice(7));
       haptic('medium');
+      setTimeout(() => haptic('medium'), 180); // проба з двох поштовхів: один легко сплутати з власним дотиком
       return openMenu('settings');
     }
     if (a?.startsWith('fs_') || a?.startsWith('pause_')) {

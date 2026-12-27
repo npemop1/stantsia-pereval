@@ -56,11 +56,17 @@ export function initTelegram() {
   tg.setBackgroundColor?.('#1b1712');
 }
 
-// Вібрація: легкий дотик на кожному виборі, сильніший — на важливому; «сповіщення» — провал кидка, фінал, кінець акту.
-export const HAPTIC_KEY = 'pereval_haptic_off';
-const hapticOn = () => localStorage.getItem(HAPTIC_KEY) !== '1';
-export const haptic = (type = 'light') => hapticOn() && tg?.HapticFeedback?.impactOccurred(type);
-export const hapticNote = (type) => hapticOn() && tg?.HapticFeedback?.notificationOccurred(type);
+// Вібрація: легкий дотик на «Далі», середній на виборі, сильний на важливому; «сповіщення» — провал кидка, фінал, кінець акту.
+// У пам'яті: '1' — вимкнено, '2' — сильна (усе на щабель міцніше), решта — звичайна.
+const HAPTIC_KEY = 'pereval_haptic_off';
+const IMPACTS = ['light', 'medium', 'heavy'];
+export const hapticLevel = () => ({ 1: 0, 2: 2 }[localStorage.getItem(HAPTIC_KEY)] ?? 1); // 0 вимкнено, 1 звичайна, 2 сильна
+export const setHapticLevel = (n) => localStorage.setItem(HAPTIC_KEY, ['1', '0', '2'][n]);
+export function haptic(type = 'light') {
+  const level = hapticLevel();
+  if (level) tg?.HapticFeedback?.impactOccurred(level === 2 ? IMPACTS[Math.min(2, IMPACTS.indexOf(type) + 1)] : type);
+}
+export const hapticNote = (type) => hapticLevel() && tg?.HapticFeedback?.notificationOccurred(type);
 
 /** Купівля за Stars. Повертає 'paid' | 'cancelled' | 'failed' | 'pending'. */
 export async function buyWithStars(product, stars, title) {
