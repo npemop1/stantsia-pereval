@@ -220,3 +220,9 @@ Freesound, CC0 (набір FSD50K), для ambient_cab і sfx_laugh_one:
 - Train Air Brake 02.wav — totalcult — https://freesound.org/s/388565/
 - Steam/hiss — wubitog — https://freesound.org/s/234782/
 - Laughing male.aif — bwav — https://freesound.org/s/203719/
+
+### 27.12, після третього прослуховування: ambient_school, ambient_train, ambient_office, ambient_mountains, ambient_quarry, ambient_steamer, ambient_rink, ambient_gym_hall, music_tension
+Pixabay (ліцензія Pixabay), сторінка запису — https://pixabay.com/sound-effects/search/ за назвою, номер у дужках:
+Dropping Rocks (5996); Hammer (6145); Stones Falling (6375); Writing On Paper (6988); Clock ticking, natural room verb (17249); Wind during snow storm #2 (17562); Harbour_Seagulls_Day_2 (22341); Mountain amb magpies raven beeps noisy BANFF 190107 (22447); slow chisel (25174); typewriter (26729); big ship stationary 1 (26891); skate fx (32721); Skating people on lake (49081); Engine Ship Ambience (54759); Ice skating in Annen (54930); 20170723 MS-Stereo: mountain forest ambience (58472); Hungarian train ride (59446); Inside the old train (66350); Squeaking Office Chair (67137); Sound inside school (72495); classrom-talk_01 (72871); Chalk_Board_Writing_Classroom_Natasha_Martinez_031215 (73702); boxing with bag (75715); Scattered running in auditorium (75856); boxing scuffle long (76166); gymnasium2 (78570); classroom sounds (98343); Inside Old Train (169418)
+music_tension — Pixabay «Dark Crime Piano» (506186), раніше був «Saxophone Dark Jazz».
+Freesound, CC0: Staten Island Ferry Horn.mp3 (261846) — далекий гудок в ambient_steamer.
