@@ -161,6 +161,9 @@
               "character": null,
               "fx": "none"
             }
+          ],
+          "setFlags": [
+            "mama_sleeve"
           ]
         },
         {
@@ -177,6 +180,9 @@
               "character": null,
               "fx": "none"
             }
+          ],
+          "setFlags": [
+            "mama_yura"
           ]
         },
         {
@@ -407,6 +413,9 @@
               "bg": "backgrounds/home_kitchen_winter.webp",
               "character": "characters/father_switchman.webp"
             }
+          ],
+          "setFlags": [
+            "mem_hands"
           ]
         },
         {
@@ -421,6 +430,9 @@
               "bg": "backgrounds/home_kitchen_winter.webp",
               "character": "characters/mother_1926.webp"
             }
+          ],
+          "setFlags": [
+            "mem_song"
           ]
         },
         {
@@ -436,6 +448,9 @@
               "character": null,
               "sfx": "train"
             }
+          ],
+          "setFlags": [
+            "mem_train"
           ]
         },
         {
