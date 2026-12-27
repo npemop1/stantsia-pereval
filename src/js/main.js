@@ -473,7 +473,6 @@ async function showRecap() {
   showSpeaker(f.s, f.t);
   document.querySelector('.narration').dataset.voice = voiceOf(f.s);
   $('text').textContent = f.t;
-  setCues([], f.t); // нагадування без звуків, але темп читання рахуємо за цим текстом
   proseText(f.prose);
   renderStats();
   setCollapsed(false);

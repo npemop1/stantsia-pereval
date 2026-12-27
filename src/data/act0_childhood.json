@@ -2733,7 +2733,6 @@
       "bg": "backgrounds/loco_cab_1929.webp",
       "ambient": "audio/ambient_station_1928.mp3",
       "character": "characters/hoffman.webp",
-      "speaker": "Гофман",
       "pages": [
         {
           "text": "Гофман тебе тоді в депо не видав. Відтоді, зустрівши, казав «Guten Tag, чесний злодію» і давав потримати масляний ключ, а це в депо вважалося великою честю.",
