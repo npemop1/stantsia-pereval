@@ -21,14 +21,16 @@ const SFX = { click: 'audio/sfx_click.mp3', choice: 'audio/sfx_choice.mp3', page
   'whistle2', 'tinnitus', 'tram_bell', 'steam', 'boots', 'door', 'pour', 'crowd_cheer', 'lash', 'bullets', 'piano2',
   'volley', 'katyusha', 'victory_whistles', 'stuka', 'mortar', 'hen', 'watch', 'bicycles', 'horse_neigh', 'steps_street', 'motorcycle', 'cart_runaway',
   'pistol_mag', 'jazz_band', 'radio_speech', 'harmonica', 'bombers_night', 'drymba', 'ski', 'march_song', 'mule', 'flare', 'wires_frost', 'carol2', 'breath_in', 'breath_out', 'hand_bell', 'chem_flash', 'glove',
-  'door_slam', 'door_open', 'run_grass', 'laugh_one', 'laugh_kids', 'laugh_woman', 'waltz', 'mazurka'].forEach((k) => { SFX[k] = `audio/sfx_${k}.mp3`; });
+  'door_slam', 'door_open', 'run_grass', 'laugh_one', 'laugh_kids', 'laugh_woman', 'waltz', 'mazurka', 'laugh_man'].forEach((k) => { SFX[k] = `audio/sfx_${k}.mp3`; });
 const LOOPED = new Set(['click', 'choice', 'page', 'reveal', 'ending', 'chapter']); // ці вантажимо одразу, решту — коли знадобляться
 const SONGS = new Set(['carol', 'carol2']); // співають: музика замовкає на весь їхній час
 // Файли вирівняно до −18 LUFS (19.12). Гармата й вибух — майже самі баси, у динаміку телефона тихіші: трохи підсилюємо.
 const SFX_GAIN = { cannon: 1.15, explosion: 1.1 };
 // Фони записано з різною гучністю (хата −31 LUFS, дощ −16): вирівнюємо до −22, щоб дощ не глушив, а хату було чути.
-const AMB_GAIN = { home: 2.2, winter_night: 1.8, fire: 1.7, range: 1.5, village: 1.4, churchyard_vigil: 1.4, tunnel: 1.3, hall_adults: 1.25, depot: 1.25,
+const AMB_GAIN = { home: 2.2, winter_night: 1.8, fire: 1.7, range: 1.5, village: 1.4, churchyard_vigil: 1.4, cab: 1.5, tunnel: 1.3, hall_adults: 1.25, depot: 1.25,
   river: 0.85, prison: 0.8, wind: 0.75, mountains: 0.6, forest: 0.5, station_war: 0.5, rain: 0.45 };
+// Де звук і є місцем, після витримки стишуємо менше: у будці паровоза має гуркотіти весь час, спів біля церкви має бути чутно.
+const AMB_BEDS = { cab: 0.24, churchyard_vigil: 0.16 };
 
 // Три гучності: музика (тема заставки), ембієнт, ефекти. 0..1, зберігаються між запусками.
 const VOL_KEY = 'pereval_vol_v1';
@@ -138,12 +140,13 @@ function trimSilence(buf) {
 // Наростання до повної гучності, витримка, потім стишення до тихого фону.
 function swell(gain, path) {
   const g = gain.gain, t = ctx.currentTime;
-  const k = AMB_GAIN[path.replace(/^.*ambient_|\.mp3$/g, '')] || 1;
+  const place = path.replace(/^.*ambient_|\.mp3$/g, '');
+  const k = AMB_GAIN[place] || 1;
   g.cancelScheduledValues(t);
   g.setValueAtTime(g.value, t);
   g.linearRampToValueAtTime(AMBIENT_VOL * k, t + FADE);
   g.setValueAtTime(AMBIENT_VOL * k, t + FADE + AMB_HOLD);
-  g.linearRampToValueAtTime(AMB_BED * k, t + FADE + AMB_HOLD + 4);
+  g.linearRampToValueAtTime((AMB_BEDS[place] || AMB_BED) * k, t + FADE + AMB_HOLD + 4);
 }
 
 /** path: 'audio/x.mp3' — грати; null — тиша; undefined — лишити поточний. */

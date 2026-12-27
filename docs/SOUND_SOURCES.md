@@ -205,6 +205,19 @@ Wikimedia Commons:
 - sfx_mazurka — Ф. Шопен, мазурка соль мажор B. 16 № 1, грає Edward Neeman, суспільне надбання https://commons.wikimedia.org/wiki/File:Chopin_-_Mazurka_in_G_major,_B._16_No._1_(Edward_Neeman).flac
 
 Pixabay (ліцензія Pixabay), сторінка запису — https://pixabay.com/sound-effects/search/ за назвою, номер у дужках:
-small group laughing (6192); Small Airplane Flyby (13849); Prop Plane (14513); Hum of voices in a church before a concert in a small village of Switzerland (Vrin, Graubunden) (17067); parowoz_px48_mono (18068); Flea market ambience (Hungary) (19196); Murmur (27730); Padrenuestro (Our Father prayer in Spanish) (28312); Steam engine speeding up (28760); tram bell (29757); Heavy Footsteps Walking (35722); Stomping boots (36975); 2 horse carriage (41976); Laughter3 (43820); Wood Door Slam (46791); Market (67442); Horse and chariot 30 sec (73615); Carousel Organ (77835); Wooden Door Slamming Close (79934); swish whip (85481); Mixed Whip Crack 1 (102825); Whip Crack (123738); Whip Snap (242215); Men Laughing 03 (242216); Crackling Candle (246756); House door closing (274412); Running on dry leaves (295847); Running on dirt road (345729); Children laughing (377304); Crowd Cheering (379666)
+small group laughing (6192); Small Airplane Flyby (13849); Prop Plane (14513); Hum of voices in a church before a concert in a small village of Switzerland (Vrin, Graubunden) (17067); parowoz_px48_mono (18068); Flea market ambience (Hungary) (19196); Steam engine speeding up (28760); tram bell (29757); Heavy Footsteps Walking (35722); Stomping boots (36975); 2 horse carriage (41976); Laughter3 (43820); Wood Door Slam (46791); Market (67442); Horse and chariot 30 sec (73615); Carousel Organ (77835); Wooden Door Slamming Close (79934); swish whip (85481); Mixed Whip Crack 1 (102825); Whip Crack (123738); Whip Snap (242215); Men Laughing 03 (242216); Crackling Candle (246756); House door closing (274412); Running on dry leaves (295847); Running on dirt road (345729); Children laughing (377304); Crowd Cheering (379666)
 
 Freesound, CC0 (набір FSD50K): піаніно sfx_piano2 — 277110, 277111, 277113, 277118, 277124, 277125 (upright choiseul piano multisample); sfx_whisper — 392852 (Murmullos); sfx_laugh_woman — 118487 (FemaleLaughing). Адреса: https://freesound.org/s/<номер>/
+
+### Того ж дня, після другого прослуховування: ambient_cab, ambient_churchyard_vigil, sfx_laugh_one; новий sfx_laugh_man
+ambient_churchyard_vigil — спів із Божественної літургії українською, парафія св. Михаїла УПЦ, Вунсокет (США), запис о. Ентоні Перкінса, 02.09.2007, ліцензія CC BY 2.5 (потрібен підпис: він є в Налаштуваннях гри, не прибирати). Уривок 43:56–44:46, додано луну, свічки, вітер, пса. https://archive.org/details/Fr.AnthonyPerkinsDL_UK_20070902.mp3
+sfx_laugh_man — колишній sfx_laugh_one (Pixabay, Men Laughing 03, 242216).
+
+Freesound, CC0 (набір FSD50K), для ambient_cab і sfx_laugh_one:
+- steam_locomotive_close.aif — Heigh-hoo — https://freesound.org/s/9922/
+- Ja Loco 11mp3.mp3 — mrtimmydee — https://freesound.org/s/125848/
+- Train Air Brake 01.wav — totalcult — https://freesound.org/s/388568/
+- Train Air Brake 02.wav — totalcult — https://freesound.org/s/388565/
+- Steam/hiss — wubitog — https://freesound.org/s/234782/
+- Laugh 3.wav — ecfike — https://freesound.org/s/154508/
+- Laugh 4.wav — ecfike — https://freesound.org/s/154509/

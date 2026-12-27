@@ -929,6 +929,7 @@ function openMenu(view = 'main') {
       <button data-a="haptic">Вібрація: ${localStorage.getItem(HAPTIC_KEY) === '1' ? 'вимкнено' : 'увімкнено'}</button>
       ${isReal() ? '' : `<button data-a="hints">Підказки статів: ${hintsOff ? 'вимкнено' : 'увімкнено'}</button>`}
       <p class="set-sample">Сніг ліг на колію ще звечора, і стрілочник Мельничук довго стояв на ґанку, курив і слухав, чи не йде товарний.</p>
+      <p class="muted">Спів на Великдень: парафія св. Михаїла, Вунсокет, США; запис о. Ентоні Перкінса (archive.org), ліцензія CC BY 2.5, уривок зведено з іншими звуками.</p>
       <button data-a="${onTitleNow() ? 'close' : 'main'}">Назад</button>
     </div>`
     : view === 'bug'
