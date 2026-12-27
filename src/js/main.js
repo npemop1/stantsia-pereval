@@ -5,6 +5,7 @@ import { icon } from './icons.js';
 import { breathGame, noteGame } from './minigame.js';
 import { workGame } from './minigame-work.js';
 import { initAudio, playAmbient, playMusic, volumes, setVolume, sfx, cutSfx, preloadSfx, isMuted, toggleMuted, setWarSounds } from './audio.js';
+import { setCues, textShown, textRead, clearCues } from './cues.js';
 
 const $ = (id) => document.getElementById(id);
 const ROMAN = ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX', 'X'];
@@ -512,8 +513,6 @@ async function show(id, prevStats, intro = false) {
   showSpeaker(who, reading ? pgNow?.text : scene.text);
   // «Голос» мовця: родина, друзі, влада — свій шрифт імені й свій колір рамки.
   document.querySelector('.narration').dataset.voice = voiceOf(who);
-  if (pgNow?.hit) hit(pgNow.hit);
-  else if (entering && scene.hit) hit(scene.hit);
   // Сторінка може мати свій звук (sfx) і свій фон звуку (ambient, діє і далі в цій сцені).
   const pg = reading ? pageList[state.page] : null;
   const pgAmb = pageList.slice(0, reading ? state.page + 1 : pageList.length).filter((p) => typeof p === 'object' && 'ambient' in p).pop();
@@ -533,16 +532,21 @@ async function show(id, prevStats, intro = false) {
   playMusic(snd.mus);
   quiet = false;
   if (entering) cutSfx(); else if (moved) cutSfx(true);
-  // Звуки: сцени (на вході), сторінки, основного тексту. Якщо їх кілька поспіль — по черзі, а не «перший з'їдає решту».
+  // textAgain — короткий рядок замість основного тексту, коли запитання повернуло гравця в ту саму сцену.
+  const text = reading ? pages[state.page] : again ? scene.textAgain : scene.text;
+  // Звуки: сцени (на вході), сторінки, основного тексту. Кожен чекає свого місця в тексті (cues.js).
   const queue = [];
-  if (entering && state.page === 0 && scene.sfx) queue.push(scene.sfx);
-  if (pg?.sfx) queue.push(pg.sfx);
-  if (scene.textSfx && !reading && !again) queue.push(scene.textSfx);
-  queue.forEach((k, i) => setTimeout(() => sfx(k), (i ? 500 : 700) + i * 1600));
+  if (entering && state.page === 0 && scene.sfx) queue.push({ k: scene.sfx, at: scene.sfxAt });
+  if (pg?.sfx) queue.push({ k: pg.sfx, at: pg.sfxAt });
+  if (scene.textSfx && !reading && !again) queue.push({ k: scene.textSfx, at: scene.textSfxAt });
+  // Трус і спалах — разом зі звуком, до якого належать; без звуку — одразу.
+  const shake = pgNow?.hit || (entering && scene.hit);
+  if (shake && queue.length) queue.at(-1).hit = () => hit(shake);
+  else if (shake) hit(shake);
+  setCues(queue, text);
   $('date').textContent = state.date || '';
   document.body.dataset.season = seasonOf(state.date);
-  // textAgain — короткий рядок замість основного тексту, коли запитання повернуло гравця в ту саму сцену.
-  $('text').textContent = reading ? pages[state.page] : again ? scene.textAgain : scene.text;
+  $('text').textContent = text;
   proseText(reading && !pgNow?.game);
   renderStats(prevStats);
   if (!reading) riddleNews(id);
@@ -616,6 +620,7 @@ async function reveal(bgChanged, newAct) {
   setTimeout(() => dialog.classList.remove('fresh'), 450);
   dialog.classList.remove('enter'); void dialog.offsetWidth; dialog.classList.add('enter');
   $('app').classList.remove('leaving');
+  textShown();
   moreBelow();
 }
 
@@ -780,6 +785,7 @@ function pickOffer({ text, premium: { product, stars } }) {
 async function choose(choice, btn) {
   if (busy) return;
   haptic(choice.page || choice.res ? 'light' : choice.key || choice.setProfession || choice.chance ? 'heavy' : 'medium');
+  textRead(choice.page || choice.res);
   sfx(choice.page || choice.res ? 'page' : 'choice');
   if (choice.res) { // наступний рядок наслідку або вже нова сцена
     busy = true; $('dialog').classList.add('turn'); await wait(280);
@@ -864,8 +870,9 @@ async function showResult(prevStats) {
   if ('character' in obj) { r.character = obj.character; r.own = true; }
   setCharacter(r.character, r.own !== false);
   setFx(r.fx, r.bg);
-  if (obj.hit) hit(obj.hit);
-  if (obj.sfx) setTimeout(() => sfx(obj.sfx), 300);
+  const shake = obj.hit && (() => hit(obj.hit));
+  if (shake && !obj.sfx) shake();
+  setCues(obj.sfx ? [{ k: obj.sfx, at: obj.sfxAt, hit: shake }] : [], obj.text || line, 300);
   // Рядок наслідку може змінити звук місця, музику й дату (діють і на наступних рядках; нова сцена бере своє).
   if (quiet) { // гру відкрили посеред наслідку: вертаємо звук, що грав
     const was = r.snd || { amb: state.amb ?? null, mus: moodTrack(state.sceneId, null, state.amb) };
@@ -1235,7 +1242,7 @@ async function goHome() {
   clearTimeout(leaveTitle.timer);
   titleScreen.stop?.();
   save();
-  cutSfx(); playAmbient(null); setFx('none'); quiet = true;
+  clearCues(); cutSfx(); playAmbient(null); setFx('none'); quiet = true;
   delete document.body.dataset.season;
   $('title').hidden = false; void $('title').offsetWidth;
   $('title').classList.remove('out');

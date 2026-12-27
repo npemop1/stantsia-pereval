@@ -168,6 +168,7 @@ function pickChoice(st, taken) {
   for (let run = 1; run <= RUNS && dry < 2; run++) {
     const ctx = await browser.newContext({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 1 });
     await ctx.addInitScript(() => { if (!localStorage.getItem('pereval_ui_v1')) localStorage.setItem('pereval_ui_v1', JSON.stringify({ fs: 1, pause: 2 })); });
+    await ctx.addInitScript(() => localStorage.setItem('pereval_pace_v1', '2000')); // звуки чекають читання (cues.js): прохід «читає» миттєво
     await ctx.addInitScript(AUDIO_SPY);
     const page = await ctx.newPage();
     page.on('pageerror', (e) => errors.push(`прохід ${run}: ${e.message}`));

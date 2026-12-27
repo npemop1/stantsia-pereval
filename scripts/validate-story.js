@@ -31,7 +31,7 @@ const PROFS = new Set(Object.keys(manifest.professions || {}));
 const REQ_EXTRA = new Set(['profession', 'flags', 'notFlags', 'top', 'maxSuspicion', 'maxHealth']);
 const CHOICE_KEYS = new Set(['text', 'nextSceneId', 'effects', 'requires', 'setProfession', 'setTitle', 'setFlags', 'premium', 'chance', 'currency', 'hideLocked', 'key', 'correct', 'result', 'failResult', 'failEffects', 'failFlags']);
 const GAMES = new Set(['breath', 'note', 'operation', 'lungs', 'bandage', 'shooting', 'cross', 'handwriting', 'scales', 'lift', 'firebox']);
-const SCENE_KEYS = new Set(['id', 'bg', 'character', 'ambient', 'speaker', 'text', 'choices', 'redirect', 'pages', 'date', 'title', 'hud', 'exam', 'sfx', 'music', 'fx', 'hit', 'textBg', 'textCharacter', 'textSfx', 'textMusic', 'textFx', 'textAmbient', 'textDate', 'textAgain']);
+const SCENE_KEYS = new Set(['id', 'bg', 'character', 'ambient', 'speaker', 'text', 'choices', 'redirect', 'pages', 'date', 'title', 'hud', 'exam', 'sfx', 'music', 'fx', 'hit', 'textBg', 'textCharacter', 'textSfx', 'sfxAt', 'textSfxAt', 'textMusic', 'textFx', 'textAmbient', 'textDate', 'textAgain']);
 
 for (const act of manifest.acts || []) {
   const file = path.join(DATA, act.file);
@@ -49,6 +49,10 @@ for (const act of manifest.acts || []) {
     if (!s.text) err(`${where}: порожній text`);
     // Файли: сама сцена, її сторінки й рядки-наслідки виборів.
     const holders = [s, ...(s.pages || []), ...(s.choices || []).flatMap((c) => [...(c.result || []), ...(c.failResult || [])])];
+    // sfxAt — слова, після яких грає звук: мають бути в тому тексті, що на екрані
+    const first = s.pages?.length ? s.pages[0].text || s.pages[0] : s.text;
+    for (const h of holders) if (h.sfxAt && !(h === s ? first : h.text).includes(h.sfxAt)) err(`${where}: sfxAt «${h.sfxAt}» — таких слів у тексті нема`);
+    if (s.textSfxAt && !s.text.includes(s.textSfxAt)) err(`${where}: textSfxAt «${s.textSfxAt}» — таких слів у тексті нема`);
     for (const h of holders) {
       if (typeof h !== 'object') continue;
       for (const key of ['bg', 'character', 'ambient', 'textBg', 'textCharacter']) {
