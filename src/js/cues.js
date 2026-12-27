@@ -24,7 +24,7 @@ function play(cue) {
 
 export function clearCues() {
   [...timers, ...waiting.map((c) => c.timer)].forEach(clearTimeout);
-  timers = []; waiting = []; shownAt = 0;
+  timers = []; waiting = []; shownAt = 0; text = '';
 }
 
 /** Нова сторінка. cues: [{ k, at?, hit? }] — звук, після яких слів грати, трус чи спалах разом із ним. */
@@ -53,15 +53,15 @@ export function textShown() {
 /** Гравець натиснув кнопку. onlyNext — на сторінці було саме «Далі»: за нею видно темп читання. */
 export function textRead(onlyNext) {
   if (!shownAt) return clearCues();
-  const t = now(), read = t - shownAt - START;
+  const t = now(), read = t - shownAt - START, length = text.length;
   // Читав швидше, ніж ми гадали: звук грає на перегортанні (крім співу: він довгий і зайшов би в нову сцену).
   // Проклацав не читаючи — не грає зовсім.
   const late = waiting.find((c) => !SONGS.has(c.k) && read > (c.due - shownAt) / 2);
   clearCues();
   if (late) play({ k: late.k });
-  const v = text.length / (read / 1000);
+  const v = length / (read / 1000);
   // Відійшов від телефона або проклацав — не рахуємо. Темп понад 45 задає лише qa-walk, його не чіпаємо.
-  if (onlyNext && text.length > 80 && v > 8 && v < 45 && pace <= 45) {
+  if (onlyNext && length > 80 && v > 8 && v < 45 && pace <= 45) {
     pace += (v - pace) * 0.3;
     localStorage.setItem(PACE_KEY, pace.toFixed(1));
   }
