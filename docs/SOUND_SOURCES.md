@@ -219,5 +219,4 @@ Freesound, CC0 (набір FSD50K), для ambient_cab і sfx_laugh_one:
 - Train Air Brake 01.wav — totalcult — https://freesound.org/s/388568/
 - Train Air Brake 02.wav — totalcult — https://freesound.org/s/388565/
 - Steam/hiss — wubitog — https://freesound.org/s/234782/
-- Laugh 3.wav — ecfike — https://freesound.org/s/154508/
-- Laugh 4.wav — ecfike — https://freesound.org/s/154509/
+- Laughing male.aif — bwav — https://freesound.org/s/203719/
