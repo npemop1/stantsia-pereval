@@ -1,10 +1,11 @@
 import { CONFIG } from './config.js';
-import { loadManifest, getScene, actIndex, actTitle, actEpigraph, newState, meetsRequires, isHidden, chanceOf, applyChoice, enterAct, isTrait, traitProgress, traitsByStrength, canChoose, redirectOf, applyTitle, fixState, choiceHints, professionLabel, statsMeta, isDeadEnding, paidSets, endingsMeta, choiceRelations, choiceWeight, relationsOf, endingHints, riddlesMeta, stepScenes, stepKey, stepMet, isCrowdBg, portraitSide } from './engine.js';
-import { initTelegram, haptic, hapticNote, HAPTIC_KEY, buyWithStars, testPayments, shareText, tg, isOwned, markOwned, restorePurchases } from './tg.js';
+import { loadManifest, getScene, actIndex, actTitle, actEpigraph, newState, meetsRequires, isHidden, chanceOf, applyChoice, enterAct, isTrait, traitProgress, traitsByStrength, canChoose, recapOf, redirectOf, applyTitle, fixState, choiceHints, professionLabel, statsMeta, isDeadEnding, paidSets, endingsMeta, choiceRelations, choiceWeight, relationsOf, endingHints, riddlesMeta, stepScenes, stepKey, stepMet, isCrowdBg, portraitSide } from './engine.js';
+import { initTelegram, haptic, hapticNote, hapticLevel, setHapticLevel, buyWithStars, testPayments, shareText, tg, isOwned, markOwned, restorePurchases } from './tg.js';
 import { icon } from './icons.js';
 import { breathGame, noteGame } from './minigame.js';
 import { workGame } from './minigame-work.js';
 import { initAudio, playAmbient, playMusic, volumes, setVolume, sfx, cutSfx, preloadSfx, isMuted, toggleMuted, setWarSounds } from './audio.js';
+import { setCues, textShown, textRead, clearCues } from './cues.js';
 
 const $ = (id) => document.getElementById(id);
 const ROMAN = ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX', 'X'];
@@ -144,6 +145,16 @@ const LOG_MAX = 80;
 function logPush(entry) {
   state.log = [...(state.log || []), entry].slice(-LOG_MAX);
 }
+// Останні показані кадри (теж поза знімками): з них складається нагадування після «Продовжити».
+const FRAMES_MAX = 12;
+const frameKey = () => state.sceneId + (state.res ? '|r' + state.res.i : '|' + state.page);
+function framePush(frame) {
+  const frames = state.frames || [];
+  const last = frames[frames.length - 1];
+  const shownAgain = last && last.k === frameKey() && !last.c;
+  state.frames = [...(shownAgain ? frames.slice(0, -1) : frames), { k: frameKey(), a: currentAct || '', ...frame }].slice(-FRAMES_MAX);
+  save();
+}
 const onTitleNow = () => !$('title').hidden && !$('title').classList.contains('out');
 const esc = (t) => String(t).replace(/[&<>]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c]));
 function load() {
@@ -178,13 +189,13 @@ function renderStats(prev) {
 const MOOD_BY_AMB = { home: 'calm', school: 'calm', station_1928: 'calm', mountains: 'calm', city: 'calm', office: 'tension', train: 'calm',
   bells: 'calm', battle: 'battle', hall: 'calm', tavern: 'calm', church: 'calm', hospital: 'tension', night: 'calm', river: 'calm', fire: 'calm',
   prison: 'tension', station_war: 'tension', forest: 'tension', rain: 'calm', wind: 'calm', tunnel: 'tension',
-  village: 'calm', fair: 'calm', depot: 'calm', hall_adults: 'calm', cinema: 'calm',
+  village: 'calm', fair: 'calm', feast: 'calm', depot: 'calm', hall_adults: 'calm', cinema: 'calm',
   lecture_hall: 'calm', ballroom: 'calm', range: 'calm', airfield: 'calm', cab: 'calm', barracks: 'calm', deport_night: 'tension', aktion_night: 'tension',
   winter_night: 'calm', csarda: 'calm', dp_camp: 'calm', churchyard_vigil: 'calm', desert_camp: 'calm', frogs_river: 'calm', quarry: 'tension', steamer: 'calm', rink: 'calm', gym_hall: 'calm' };
 // Сум і бій — лише коли сцена каже про це (music) або грає фон бою; вітер сам собою не горе.
 // Без джазу: село, гори, ліс, церква, школа, зали (іспити й суди), тунель, потяг, депо, ярмарок, читальня, кіно в містечку.
 const RURAL = new Set(['home', 'mountains', 'forest', 'fire', 'river', 'night', 'wind', 'rain', 'station_1928', 'bells', 'church', 'school', 'hall', 'hospital', 'tunnel',
-  'train', 'village', 'fair', 'depot', 'hall_adults', 'cinema', 'lecture_hall', 'range', 'airfield', 'cab', 'barracks', 'deport_night', 'aktion_night', 'winter_night', 'csarda',
+  'train', 'village', 'fair', 'feast', 'depot', 'hall_adults', 'cinema', 'lecture_hall', 'range', 'airfield', 'cab', 'barracks', 'deport_night', 'aktion_night', 'winter_night', 'csarda',
   'dp_camp', 'churchyard_vigil', 'desert_camp', 'frogs_river', 'quarry', 'steamer', 'rink', 'gym_hall']);
 const ambKey = (a) => (a || '').replace(/^.*ambient_|\.mp3$/g, '');
 // Місто й установи після вересня 1939 — уже не джазовий Львів.
@@ -431,6 +442,54 @@ function proseText(on) {
   el.classList.toggle('line', on && el.textContent.startsWith('—'));
 }
 
+// «Продовжити»: гру відкриваємо на попередній картинці. Це лише перегляд: стан гри, вибори й показники не змінюються.
+let recap = { list: [], i: 0 };
+async function resume() {
+  recap = { list: recapOf(state.frames || [], frameKey()), i: 0 };
+  if (!recap.list.length) return show(state.sceneId, null, true);
+  currentAct = null;
+  return showRecap();
+}
+async function showRecap() {
+  const f = recap.list[recap.i];
+  if (!f) { // догортали до місця, де гравець зупинився
+    if (state.res) return show(state.sceneId, null); // посеред наслідку: sceneId — уже наступна сцена або RETURN
+    await getScene(state.sceneId);
+    return show(state.sceneId, null, actTitle(state.sceneId) !== currentAct);
+  }
+  const newAct = f.a !== currentAct;
+  currentAct = f.a;
+  const curtain = newAct && !!f.a;
+  if (curtain) { $('app').classList.add('leaving'); await curtainIn(f.a); }
+  const bgChanged = setBackground(f.bg);
+  setCharacter(f.ch, f.own);
+  setFx(f.fx || 'none');
+  if (curtain) { await bgChanged; await wait(BG_FADE); }
+  playAmbient(f.amb); playMusic(f.mus);
+  $('stats').style.visibility = f.noHud ? 'hidden' : '';
+  $('date').textContent = f.d;
+  document.body.dataset.season = seasonOf(f.d);
+  $('recap').hidden = false;
+  showSpeaker(f.s, f.t);
+  document.querySelector('.narration').dataset.voice = voiceOf(f.s);
+  $('text').textContent = f.t;
+  proseText(f.prose);
+  renderStats();
+  setCollapsed(false);
+  $('dialog').scrollTop = 0;
+  const box = $('choices');
+  box.innerHTML = '';
+  if (f.c) {
+    const was = document.createElement('div');
+    was.className = 'recap-choice';
+    was.textContent = `Твій вибір: ${f.c}`;
+    box.append(was);
+  }
+  box.append(card({ text: 'Далі', page: true, recap: 1 }, true, 0));
+  if (recap.i < recap.list.length - 1) box.append(card({ text: 'Одразу туди, де я зупинився', page: true, recap: recap.list.length }, true, 1));
+  await reveal(bgChanged, curtain);
+}
+
 /** intro = true — показати заставку акту навіть без зміни акту (нова гра). */
 async function show(id, prevStats, intro = false) {
   if (state.res) return showResult(prevStats);
@@ -512,8 +571,6 @@ async function show(id, prevStats, intro = false) {
   showSpeaker(who, reading ? pgNow?.text : scene.text);
   // «Голос» мовця: родина, друзі, влада — свій шрифт імені й свій колір рамки.
   document.querySelector('.narration').dataset.voice = voiceOf(who);
-  if (pgNow?.hit) hit(pgNow.hit);
-  else if (entering && scene.hit) hit(scene.hit);
   // Сторінка може мати свій звук (sfx) і свій фон звуку (ambient, діє і далі в цій сцені).
   const pg = reading ? pageList[state.page] : null;
   const pgAmb = pageList.slice(0, reading ? state.page + 1 : pageList.length).filter((p) => typeof p === 'object' && 'ambient' in p).pop();
@@ -533,17 +590,25 @@ async function show(id, prevStats, intro = false) {
   playMusic(snd.mus);
   quiet = false;
   if (entering) cutSfx(); else if (moved) cutSfx(true);
-  // Звуки: сцени (на вході), сторінки, основного тексту. Якщо їх кілька поспіль — по черзі, а не «перший з'їдає решту».
+  // textAgain — короткий рядок замість основного тексту, коли запитання повернуло гравця в ту саму сцену.
+  const text = reading ? pages[state.page] : again ? scene.textAgain : scene.text;
+  // Звуки: сцени (на вході), сторінки, основного тексту. Кожен чекає свого місця в тексті (cues.js).
   const queue = [];
-  if (entering && state.page === 0 && scene.sfx) queue.push(scene.sfx);
-  if (pg?.sfx) queue.push(pg.sfx);
-  if (scene.textSfx && !reading && !again) queue.push(scene.textSfx);
-  queue.forEach((k, i) => setTimeout(() => sfx(k), (i ? 500 : 700) + i * 1600));
+  if (entering && state.page === 0 && scene.sfx) queue.push({ k: scene.sfx, at: scene.sfxAt });
+  if (pg?.sfx) queue.push({ k: pg.sfx, at: pg.sfxAt });
+  if (scene.textSfx && !reading && !again) queue.push({ k: scene.textSfx, at: scene.textSfxAt });
+  // Трус і спалах — разом зі звуком, до якого належать; без звуку — одразу.
+  const shake = pgNow?.hit || (entering && scene.hit);
+  if (shake && queue.length) queue.at(-1).hit = () => hit(shake);
+  else if (shake) hit(shake);
+  setCues(queue, text);
   $('date').textContent = state.date || '';
   document.body.dataset.season = seasonOf(state.date);
-  // textAgain — короткий рядок замість основного тексту, коли запитання повернуло гравця в ту саму сцену.
-  $('text').textContent = reading ? pages[state.page] : again ? scene.textAgain : scene.text;
+  $('text').textContent = text;
   proseText(reading && !pgNow?.game);
+  $('recap').hidden = true;
+  framePush({ bg: bgNow, ch: chNow, own: !reading || lastAt('character') >= lastAt('bg'), fx: fxKind, ...snd,
+    d: state.date || '', s: who, t: $('text').textContent, prose: reading, noHud: scene.hud === false });
   renderStats(prevStats);
   if (!reading) riddleNews(id);
   showToasts();
@@ -616,6 +681,7 @@ async function reveal(bgChanged, newAct) {
   setTimeout(() => dialog.classList.remove('fresh'), 450);
   dialog.classList.remove('enter'); void dialog.offsetWidth; dialog.classList.add('enter');
   $('app').classList.remove('leaving');
+  textShown();
   moreBelow();
 }
 
@@ -740,6 +806,8 @@ function stepBack() {
   const log = state.log || [];
   const cut = log.map((e) => !!e.c).lastIndexOf(true);
   prev.log = cut >= 0 ? log.slice(0, cut) : log;
+  const frames = state.frames || [];
+  prev.frames = frames.slice(0, Math.max(0, frames.map((f) => !!f.c).lastIndexOf(true)));
   prev.purchases = state.purchases; // куплене не відкочується
   prev.mode = state.mode; // режим теж не відкочується: з «Історії» назад у реалістичний не можна
   if (prev.mode !== 'real') prev.flags = prev.flags.filter((f) => f !== 'mode_real');
@@ -779,7 +847,8 @@ function pickOffer({ text, premium: { product, stars } }) {
 
 async function choose(choice, btn) {
   if (busy) return;
-  haptic();
+  haptic(choice.page || choice.res ? 'light' : choice.key || choice.setProfession || choice.chance ? 'heavy' : 'medium');
+  textRead(choice.page || choice.res);
   sfx(choice.page || choice.res ? 'page' : 'choice');
   if (choice.res) { // наступний рядок наслідку або вже нова сцена
     busy = true; $('dialog').classList.add('turn'); await wait(280);
@@ -787,6 +856,12 @@ async function choose(choice, btn) {
     state.res.i++;
     if (state.res.i >= state.res.lines.length) state.res = null;
     try { await show(state.sceneId, null); } finally { busy = false; $('dialog').classList.remove('turn'); }
+    return;
+  }
+  if (choice.recap) { // нагадування: наступний кадр або одразу поточне місце
+    busy = true; $('dialog').classList.add('turn'); await wait(280);
+    recap.i += choice.recap;
+    try { await showRecap(); } finally { busy = false; $('dialog').classList.remove('turn'); }
     return;
   }
   if (choice.page) { // перегорнути сторінку без зміни сцени
@@ -824,10 +899,11 @@ async function choose(choice, btn) {
   $('app').classList.add('leaving');
   const scene0 = state.sceneId;
   const prev = { ...state.stats, xp: { ...state.xp } };
-  const { history = [], log = [], ...snap } = state;
+  const { history = [], log = [], frames = [], ...snap } = state;
   const before = JSON.stringify(snap);
   state.history = state.iron ? [] : [...history, before].slice(-30);
   markSeen(state.sceneId, choice);
+  state.frames = frames.map((f, i) => (i === frames.length - 1 ? { ...f, c: choice.text } : f));
   logPush({ s: $('speaker').hidden ? '' : $('speaker').textContent, t: $('text').textContent, c: choice.text, a: currentAct, m: state.mainAct });
   const talk = choice.nextSceneId === state.sceneId && !choice.key; // запитання в розмові, після якого вертаєшся туди ж
   state.picks = [...(state.picks || []), { c: choice.text, w: talk ? 0 : choiceWeight(choice) }]; // для підсумку акту: журнал короткий, початок акту з нього випадає
@@ -836,14 +912,13 @@ async function choose(choice, btn) {
   // Наслідок вибору: кілька рядків на тому ж кадрі, перш ніж нова сцена.
   const res = ((lucky ? choice.result : choice.failResult) || []).filter((r) => typeof r === 'string' || meetsRequires(r.requires, state));
   if (res.length) state.res = { lines: res, i: 0, snd, bg: currentBg, fx: fxKind, character };
-  if (!lucky) hapticNote('error');
-  else if (choice.setFlags?.length || choice.setProfession || choice.chance) haptic('medium');
+  if (!lucky) setTimeout(() => hapticNote('error'), 250); // окремо від поштовху самого вибору
   await wait(450); // інші вибори гаснуть, діалог іде вниз
   try { await show(state.sceneId, prev); }
   catch (err) {
     // Сцена не відкрилась (нема зв'язку або дірка в сюжеті): вертаємо гравця до вибору, нічого не губимо.
     console.error(err);
-    state = fixState({ ...JSON.parse(before), history, log });
+    state = fixState({ ...JSON.parse(before), history, log, frames });
     save();
     await show(state.sceneId, null).catch(() => {});
     $('choices').prepend(note(navigator.onLine === false
@@ -865,8 +940,9 @@ async function showResult(prevStats) {
   if ('character' in obj) { r.character = obj.character; r.own = true; }
   setCharacter(r.character, r.own !== false);
   setFx(r.fx, r.bg);
-  if (obj.hit) hit(obj.hit);
-  if (obj.sfx) setTimeout(() => sfx(obj.sfx), 300);
+  const shake = obj.hit && (() => hit(obj.hit));
+  if (shake && !obj.sfx) shake();
+  setCues(obj.sfx ? [{ k: obj.sfx, at: obj.sfxAt, hit: shake }] : [], obj.text || line, 300);
   // Рядок наслідку може змінити звук місця, музику й дату (діють і на наступних рядках; нова сцена бере своє).
   if (quiet) { // гру відкрили посеред наслідку: вертаємо звук, що грав
     const was = r.snd || { amb: state.amb ?? null, mus: moodTrack(state.sceneId, null, state.amb) };
@@ -884,6 +960,9 @@ async function showResult(prevStats) {
   document.querySelector('.narration').dataset.voice = voiceOf(obj.speaker);
   $('text').textContent = obj.text || line;
   proseText(true);
+  $('recap').hidden = true;
+  framePush({ bg: r.bg, ch: r.character, own: r.own !== false, fx: fxKind, ...(r.snd || snd),
+    d: state.date || '', s: obj.speaker, t: $('text').textContent, prose: true, noHud: $('stats').style.visibility === 'hidden' });
   renderStats(prevStats);
   showToasts();
   setCollapsed(false);
@@ -995,7 +1074,8 @@ function openMenu(view = 'main') {
         `<label class="set-row"><span>${l}</span><input type="range" min="0" max="100" step="5" data-v="${k}" value="${Math.round(volumes()[k] * 100)}"></label>`).join('')}
       <button data-a="war">Звуки війни (вибухи, постріли, сирени): ${ui.war === false ? 'вимкнено' : 'увімкнено'}</button>
       ${openedEndings().length ? `<button data-a="ngp">Нова гра+ (позначка «нове»): ${ui.ngp === false ? 'вимкнено' : 'увімкнено'}</button>` : ''}
-      <button data-a="haptic">Вібрація: ${localStorage.getItem(HAPTIC_KEY) === '1' ? 'вимкнено' : 'увімкнено'}</button>
+      <div class="set-row"><span>Вібрація</span><div class="seg">${['Без неї', 'Звичайна', 'Сильна'].map((l, i) => `<button data-a="haptic_${i}" class="${hapticLevel() === i ? 'on' : ''}">${l}</button>`).join('')}</div></div>
+      ${tg?.platform === 'ios' && hapticLevel() ? '<p class="muted">Торкнися рівня, і телефон має відгукнутися. Якщо тихо, відкрий на iPhone «Параметри», «Доступність», «Дотик» і ввімкни «Вібрація».</p>' : ''}
       ${isReal() ? '' : `<button data-a="hints">Підказки статів: ${hintsOff ? 'вимкнено' : 'увімкнено'}</button>`}
       <p class="set-sample">Сніг ліг на колію ще звечора, і стрілочник Мельничук довго стояв на ґанку, курив і слухав, чи не йде товарний.</p>
       <p class="muted">Спів на Великдень: парафія св. Михаїла, Вунсокет, США; запис о. Ентоні Перкінса (archive.org), ліцензія CC BY 2.5, уривок зведено з іншими звуками.</p>
@@ -1068,7 +1148,7 @@ function openMenu(view = 'main') {
     }
     if (a === 'bugsend') {
       const where = [`Сцена: ${state.sceneId}`, state.date, state.title, `режим: ${state.mode}${state.iron ? '+залізний' : ''}`,
-        `${CONFIG.VERSION}`, tg?.platform || navigator.platform].filter(Boolean).join(' · ');
+        `${CONFIG.VERSION}`, tg ? `${tg.platform} ${tg.version}` : navigator.platform].filter(Boolean).join(' · ');
       shareText(`«Станція Перевал», відгук:\n${$('bugText').value.trim() || '(без опису)'}\n\n${where}`).then((r) => {
         const n = $('bugNote');
         if (!n || r === 'shared') return;
@@ -1077,9 +1157,10 @@ function openMenu(view = 'main') {
       });
       return;
     }
-    if (a === 'haptic') {
-      localStorage.setItem(HAPTIC_KEY, localStorage.getItem(HAPTIC_KEY) === '1' ? '0' : '1');
+    if (a?.startsWith('haptic_')) {
+      setHapticLevel(+a.slice(7));
       haptic('medium');
+      setTimeout(() => haptic('medium'), 180); // проба з двох поштовхів: один легко сплутати з власним дотиком
       return openMenu('settings');
     }
     if (a?.startsWith('fs_') || a?.startsWith('pause_')) {
@@ -1215,7 +1296,7 @@ function titleScreen(saved) {
     if (a === 'new' && cont) return openMenu('confirm');
     if (a === 'new') return openMenu('mode');
     leaveTitle(stopSnow);
-    try { await show(state.sceneId, null, true); }
+    try { await (a === 'continue' ? resume() : show(state.sceneId, null, true)); }
     catch (err) { console.error(err); state = newState(); await show(state.sceneId, null, true); }
   };
   titleScreen.stop = stopSnow;
@@ -1234,7 +1315,7 @@ async function goHome() {
   clearTimeout(leaveTitle.timer);
   titleScreen.stop?.();
   save();
-  cutSfx(); playAmbient(null); setFx('none'); quiet = true;
+  clearCues(); cutSfx(); playAmbient(null); setFx('none'); quiet = true;
   delete document.body.dataset.season;
   $('title').hidden = false; void $('title').offsetWidth;
   $('title').classList.remove('out');
