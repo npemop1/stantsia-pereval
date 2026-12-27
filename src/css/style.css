@@ -111,9 +111,9 @@ html, body {
 .leaving .shade { opacity: .5; }
 .curtain {
   position: absolute; inset: 0; z-index: 8; display: grid; place-content: center; gap: 12px; padding: 0 28px;
-  text-align: center; background: #050403; opacity: 0; pointer-events: none; transition: opacity .8s ease;
+  text-align: center; background: #050403; opacity: 0; pointer-events: none; transition: opacity 1.6s ease;
 }
-.curtain.show { opacity: 1; pointer-events: auto; }
+.curtain.show { opacity: 1; pointer-events: auto; transition-duration: .8s; }
 .curtain small { font: 500 12px/1 var(--sans); letter-spacing: .42em; text-transform: uppercase; color: var(--brass); }
 .curtain span { font: 600 30px/1.2 var(--serif); color: var(--paper); }
 .curtain small, .curtain span { opacity: 0; transform: translateY(8px); transition: opacity .7s, transform .9s; }

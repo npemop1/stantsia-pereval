@@ -225,13 +225,16 @@ function setBackground(src) {
   });
 }
 
+// Тривалості переходів зі style.css: зміна фону (.bg) і відкриття заставки акту (.curtain).
+const BG_FADE = 1400;
+const CURTAIN_OUT = 1600;
 async function curtainIn(title, epigraph = '') {
   const [kicker, ...rest] = title.split('. ');
   $('curtain').innerHTML = (rest.length ? `<small>${kicker}</small><span>${rest.join('. ')}</span>` : `<span>${title}</span>`)
     + (epigraph ? `<em>${epigraph}</em>` : '');
   $('curtain').classList.add('show');
   sfx('chapter');
-  await wait(epigraph ? 4200 : 2200);
+  await wait((epigraph ? 4200 : 2200) - BG_FADE);
 }
 
 // Коротка підказка, коли гравець уперше бачить новий стат.
@@ -418,7 +421,8 @@ async function show(id, prevStats, intro = false) {
   currentAct = act;
   if (!paid) state.mainAct = act;
   $('app').classList.add('leaving');
-  if (newAct && !back) {
+  const curtain = newAct && !back;
+  if (curtain) {
     if (!paid && !intro && prevAct && prevAct !== actTitle('co_01') && state.page === 0) await actSummary(prevAct); // флешфорвард — не акт
     if (!state.actStart) state.actStart = { ...state.stats };
     // «Продовжити» й завантажений слот — не початок акту: автозбереження не чіпаємо.
@@ -451,6 +455,12 @@ async function show(id, prevStats, intro = false) {
   const fxNow = !reading ? ('textFx' in scene ? scene.textFx : bgNow === scene.bg ? scene.fx : undefined)
     : lastOf('fx', bgNow === scene.bg ? scene.fx : undefined);
   setFx(fxNow, bgNow);
+  // Нова картинка й дата проступають ще під заставкою, інакше після неї на мить вертається старий кадр.
+  if (curtain) {
+    $('date').textContent = state.date || '';
+    await bgChanged;
+    await wait(BG_FADE);
+  }
   const pgNow = reading ? pageList[state.page] : null;
   const who = reading ? (pgNow?.speaker || '') : scene.speaker;
   showSpeaker(who, reading ? pgNow?.text : scene.text);
@@ -551,7 +561,7 @@ function waitOrTap(ms) {
 }
 
 async function reveal(bgChanged, newAct) {
-  if (newAct) { await bgChanged; $('curtain').classList.remove('show'); await wait(900); await waitOrTap(Math.max(0, sceneryMs() - 900)); }
+  if (newAct) { await bgChanged; $('curtain').classList.remove('show'); await wait(CURTAIN_OUT); await waitOrTap(Math.max(0, sceneryMs() - CURTAIN_OUT)); }
   else if ((await bgChanged) && sceneryMs()) await waitOrTap(sceneryMs());
   showCharacter();
   const dialog = $('dialog');
