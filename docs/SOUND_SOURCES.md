@@ -233,3 +233,7 @@ ambient_fair, sfx_crowd перероблено, ambient_feast новий. Сир
 ### 28.12, сміх Ліни на танцях: новий sfx_laugh_girl
 
 Freesound, CC0 (набір FSD50K): sfx_laugh_girl — 219769 (Girl Giggling Cutely, MadamVicious), перші 2,6 с, лише обрізка й гучність. Користувач обрав із шести варіантів.
+
+### 28.12, купальський спів: нові sfx_kupala, sfx_kupala2
+
+Вікісховище, «Pine Kupalo Ukraine - Zhytomyr region - Osivka village.webm», Олег Коробов, село Осівка на Житомирщині, ліцензія CC BY-SA 4.0 (потрібен підпис: він є в Налаштуваннях гри, не прибирати). sfx_kupala: 9,95–34,1 с, sfx_kupala2: 87,2–114,4 с; лише обрізка, загасання й гучність (−18 LUFS). https://commons.wikimedia.org/wiki/File:Pine_Kupalo_Ukraine_-_Zhytomyr_region_-_Osivka_village.webm
