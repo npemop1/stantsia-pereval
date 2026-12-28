@@ -229,3 +229,7 @@ Freesound, CC0: Staten Island Ferry Horn.mp3 (261846) — далекий гуд�
 
 ## 28.12.2026: юрба без розбірливих голосів
 ambient_fair, sfx_crowd перероблено, ambient_feast новий. Сировина з Pixabay (ліцензія Pixabay, перелічена вище): 19196, 67442 (юрба), 77835 (катеринка), 377304 (діти), 43820 (сміх), 41976 (віз). Старий запис Crowd Murmuring у sfx_crowd більше не вжито. Скрипт: mix-sounds-fair.py у файлах проєкту.
+
+### 28.12, сміх Ліни на танцях: новий sfx_laugh_girl
+
+Freesound, CC0 (набір FSD50K): sfx_laugh_girl — 219769 (Girl Giggling Cutely, MadamVicious), перші 2,6 с, лише обрізка й гучність. Користувач обрав із шести варіантів.

@@ -292,6 +292,9 @@
       "love": "yaryna_love",
       "flags": {
         "yaryna_met": 1,
+        "yaryna_bag": 1,
+        "yaryna_hands": 1,
+        "yaryna_alone": -1,
         "yaryna_dance": 1,
         "yaryna_tunnel": 1,
         "yaryna_close": 2,
@@ -318,6 +321,7 @@
         "zosia_hand": 2,
         "zosia_waltz": 2,
         "zosia_hid": -1,
+        "zosia_owned": 1,
         "zosia_dict": 2,
         "zosia_letters": 2
       }
@@ -1163,6 +1167,12 @@
     "search_chest_1931",
     "search_lamp_1931",
     "search_shirts_1931",
+    "yaryna_sheep_1932",
+    "yaryna_bells_1932",
+    "yaryna_guards_1932",
+    "zosia_walk_1932",
+    "rink_empty_1932",
+    "gym_board_1932",
     "carolers_threshold_1927",
     "carolers_window_1927",
     "carolers_table_1927",

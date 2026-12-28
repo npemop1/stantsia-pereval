@@ -630,7 +630,14 @@ async function show(id, prevStats, intro = false) {
         onSkip: () => { setDark(0); next.click(); },
       }));
     } else if (pgNow?.game === 'note') {
-      box.append(noteGame({ onDone: () => box.append(next), onSkip: () => next.click() }));
+      // Учитель помітив записку: сторінка ставить прапорець `caught`, від нього залежить, що буде далі.
+      box.append(noteGame({
+        onDone: (caught) => {
+          if (caught && pgNow.caught && !state.flags.includes(pgNow.caught)) { state.flags.push(pgNow.caught); save(); }
+          box.append(next);
+        },
+        onSkip: () => next.click(),
+      }));
     } else {
       // Гра про роботу: за вправність сторінка ставить прапорець `good`, від нього залежать репліки далі.
       const game = pgNow?.game && workGame(pgNow.game, {

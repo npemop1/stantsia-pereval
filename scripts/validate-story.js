@@ -131,7 +131,7 @@ for (const [id, { scene, file }] of scenes) if (/Кінець\./.test(scene.text
 
 // Меню «Загадки»: сцени існують, прапорці хтось ставить, ключі кроків не збігаються (за ними зберігається знайдене)
 const setFlags = new Set();
-for (const { scene } of scenes.values()) for (const h of [...(scene.choices || []), ...(scene.pages || [])]) for (const f of [...(h.setFlags || []), ...(h.failFlags || []), ...(h.good ? [h.good] : [])]) setFlags.add(f);
+for (const { scene } of scenes.values()) for (const h of [...(scene.choices || []), ...(scene.pages || [])]) for (const f of [...(h.setFlags || []), ...(h.failFlags || []), ...(h.good ? [h.good] : []), ...(h.caught ? [h.caught] : [])]) setFlags.add(f);
 const riddles = readJson(path.join(DATA, 'riddles.json')) || [];
 for (const r of riddles) {
   const keys = new Set();
