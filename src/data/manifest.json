@@ -253,7 +253,7 @@
       "name": "Ліна",
       "love": "lina_love",
       "flags": {
-        "lina_met": 1,
+        "lina_stone": 1, "lina_almost": 1, "lina_first_kiss": 2, "lina_met": 1,
         "lina40": 1,
         "met_lina_war": 1,
         "lina_close": 2,
@@ -1158,6 +1158,18 @@
     "mf_dugout_dark_1943"
   ],
   "crowdBg": [
+    "lviv_arrival_1934",
+    "law_aula_1934",
+    "law_freshmen_evening_1934",
+    "med_freshmen_stairs_1934",
+    "mil_gate_1934",
+    "mil_potatoes_1934",
+    "lina_cherries_1934",
+    "lina_cherry_stones_1934",
+    "lina_hannusia_bucket_1934",
+    "lina_bench_snow_1935",
+    "lina_shoulder_1935",
+    "lina_train_window_1935",
     "bench_yard_1930",
     "yura_newspaper_1930",
     "books_burning_1930",
