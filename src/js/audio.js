@@ -293,6 +293,9 @@ export function setWarSounds(on) {
   if (asked?.includes('battle')) playAmbient(asked); // перемкнути бій ↔ вітер одразу
 }
 
+/** Що грає зараз (або заграє після першого дотику): щоб вернути після трейлера. */
+export const nowPlaying = () => ({ ambient: asked ?? null, music: wantedMusic });
+
 export const isMuted = () => muted;
 
 export function toggleMuted() {

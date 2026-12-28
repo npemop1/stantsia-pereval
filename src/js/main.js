@@ -5,6 +5,7 @@ import { icon } from './icons.js';
 import { breathGame, noteGame } from './minigame.js';
 import { workGame } from './minigame-work.js';
 import { initAudio, playAmbient, playMusic, volumes, setVolume, sfx, cutSfx, preloadSfx, isMuted, toggleMuted, setWarSounds } from './audio.js';
+import { trailerFor, playTrailer } from './trailer.js';
 import { rhythm, stopRhythm } from './rhythm.js';
 import { setCues, textShown, textRead, clearCues } from './cues.js';
 
@@ -657,7 +658,10 @@ async function show(id, prevStats, intro = false) {
   const stub = /у роботі/.test(scene.text);
   if (stub) {
     $('text').textContent = scene.text.replace(/\n*Продовження[^\n]*у роботі\.?/, '').trim();
-    box.append(note('Далі буде. Ця гілка ще пишеться: спробуй інший вибір або інший шлях.', 'beta'));
+    // Платні гілки всі написані: без оплати (бета) чи без зв'язку сервер їх просто не віддає.
+    box.append(note(!id.startsWith('pd:') ? 'Далі буде. Ця гілка ще пишеться: спробуй інший вибір або інший шлях.'
+      : testPayments ? 'Ця гілка готова, але в беті вона закрита. Вона відкриється, коли в грі запрацює справжня оплата. Поки що спробуй інший вибір.'
+        : 'Гілка твоя, але зараз не завантажилась. Перевір зв\'язок, зроби крок назад і вибери її ще раз: платити вдруге не треба.', 'beta'));
   }
   if (endings[id]) { markEnding(id); hapticNote('warning'); setTimeout(() => sfx('ending'), 700); box.append(note(`Фінал «${endings[id]}»`)); if (scene.hud !== false) box.append(heroEnd(isDeadEnding(id))); }
   const list = scene.choices.filter((c) => !isHidden(c, state));
@@ -827,21 +831,24 @@ function stepBack() {
   return show(state.sceneId, null);
 }
 
-// Що купити: саму гілку, усі гілки свого героя (коли шлях уже вибрано) чи всю гру.
-function pickOffer({ text, premium: { product, stars } }) {
+// Що купити: саму гілку, усі гілки свого героя (коли шлях уже вибрано) чи всю гру. Перед цінами — трейлер гілки.
+async function pickOffer({ text, premium: { product, stars } }) {
+  const trailer = await trailerFor(product);
   const sets = paidSets();
   const hero = /^(pr_|a0_|a1_)/.test(state.sceneId) ? null : sets[state.profession];
-  const offers = [{ product, stars, title: text, items: [] },
+  const offers = [{ product, stars, title: trailer?.title || text, items: [] },
     // Набір, у якому лишилося докупити менше, ніж він коштує (гілка зазвичай 100), не пропонуємо.
     ...[hero, sets.all].filter((s) => s?.items.includes(product) && s.items.filter((p) => !isOwned(p)).length * 100 > s.stars)];
-  if (offers.length === 1) return offers[0];
-  const modal = $('modal');
+  if (offers.length === 1 && !trailer) return offers[0];
   const about = (s) => (s === sets.all ? `Усі ${s.items.length} платних гілок, за всіх героїв` : `Гілок: ${s.items.length}. Усе, що може трапитися твоєму героєві`);
+  const buttons = `${offers.map((o, i) => `<button data-i="${i}" class="mode-opt"><b>${i ? o.title : trailer ? 'Відкрити гілку' : 'Лише ця гілка'}<span class="chip gold">${icon('star')}${o.stars}</span></b>${i ? `<small>${about(o)}</small>` : ''}</button>`).join('')}
+    <p class="muted">Куплене лишається назавжди, і в новій грі теж.</p>
+    <button data-i="no" class="ghost">Не зараз</button>`;
+  if (trailer) return offers[await playTrailer(product, trailer, buttons)];
+  const modal = $('modal');
   modal.innerHTML = `<div class="modal-box offers">
     <div class="modal-title">Платна гілка</div>
-    ${offers.map((o, i) => `<button data-i="${i}" class="mode-opt"><b>${i ? o.title : 'Лише ця гілка'}<span class="chip gold">${icon('star')}${o.stars}</span></b>${i ? `<small>${about(o)}</small>` : ''}</button>`).join('')}
-    <p class="muted">Куплене лишається назавжди, і в новій грі теж.</p>
-    <button data-i="no" class="ghost">Не зараз</button>
+    ${buttons}
   </div>`;
   modal.dataset.view = 'offers';
   modal.hidden = false;

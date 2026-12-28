@@ -516,3 +516,38 @@ html, body {
 @media (max-height: 720px) { .panel:has(.work-game) { max-height: calc(100% - 96px - var(--safe-top, 0px)); } }
 @media (max-height: 480px) { .panel:has(.work-game) .text { display: none; } .work-game .wg-field { width: auto; max-width: 100%; height: 118px; } .wg-letter { width: 180px; } .work-game .breath-tip { min-height: 0; max-width: 100%; } }
 @media (max-height: 640px) { .wg-field { width: min(100%, 270px); } .wg-act { min-height: 46px; } .work-game .breath-tip { min-height: 1.9em; font-size: 13px; } .wg-paper, .wg-lines button { font-size: 13px; } }
+
+/* Трейлер платної гілки */
+.trailer { position: absolute; inset: 0; z-index: 45; overflow: hidden; background: #0b0a08; color: #f4ead6; user-select: none; -webkit-user-select: none; }
+.tr-pic { position: absolute; inset: 0; background: center/cover; opacity: 0; transition: opacity .5s; }
+.tr-pic.on { opacity: 1; animation: trZoom 9s linear both; }
+@keyframes trZoom { from { transform: scale(1.03); } to { transform: scale(1.16); } }
+.tr-shade { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0,0,0,.45), transparent 22%, transparent 48%, rgba(8,8,6,.92) 82%); }
+.ended .tr-shade { background: linear-gradient(180deg, transparent, rgba(8,8,6,.5) 32%, rgba(8,8,6,.9) 50%); }
+.tr-bars { position: absolute; top: calc(12px + var(--safe-top)); left: 14px; right: 14px; display: flex; gap: 5px; }
+.tr-bars i { flex: 1; height: 3px; border-radius: 3px; background: linear-gradient(#f0c56a, #f0c56a) no-repeat rgba(255,255,255,.3); background-size: 0 100%; }
+.tr-bars i.done { background-size: 100% 100%; }
+.tr-bars i.run { animation: trBar linear both; }
+@keyframes trBar { from { background-size: 0 100%; } to { background-size: 100% 100%; } }
+.tr-skip { position: absolute; top: calc(24px + var(--safe-top)); right: 14px; min-height: 40px; padding: 0 16px; border: 0; border-radius: 99px; background: rgba(0,0,0,.55); color: inherit; font: 500 14px var(--sans); cursor: pointer; }
+.tr-cap { position: absolute; left: 24px; right: 24px; bottom: calc(76px + var(--safe-bottom)); min-height: 5.6em; text-align: center; }
+.tr-cap.show p { animation: fadeUp .5s .15s ease-out both; }
+.trailer small { font: 600 13px var(--sans); color: #f0c56a; }
+.tr-cap p { margin: 8px 0 0; font: 400 calc(23px * var(--fs, 1))/1.35 var(--read, serif); text-shadow: 0 2px 10px #000; text-wrap: balance; }
+.ended .tr-cap, .ended .tr-bars, .ended .tr-skip { display: none; }
+.tr-end { position: absolute; inset: 0; display: flex; flex-direction: column; overflow-y: auto; padding: 24px 20px calc(18px + var(--safe-bottom)); text-align: center; }
+.tr-end[hidden] { display: none; }
+.tr-end > :first-child { margin-top: auto; }
+.tr-end h2 { margin: 4px 0 8px; font: 600 33px/1.1 var(--serif); font-variant-numeric: lining-nums; color: #f0c56a; text-shadow: 0 2px 10px #000; text-wrap: balance; }
+.tr-end > p { margin: 0; font: 400 calc(17px * var(--fs, 1))/1.42 var(--read, serif); text-wrap: balance; }
+.tr-end ul { list-style: none; margin: 12px 0 14px; padding: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; }
+.tr-end li { padding: 6px 11px; border-radius: 99px; background: rgba(255,255,255,.13); font: 500 13px var(--sans); }
+.tr-offers { display: grid; gap: 9px; }
+.tr-offers button { padding: 12px 14px; border-radius: 14px; border: 1px solid rgba(255,255,255,.24); background: rgba(0,0,0,.35); color: inherit; font: 600 15px var(--sans); cursor: pointer; }
+.tr-offers .mode-opt { text-align: left; }
+.tr-offers .mode-opt b { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+.tr-offers .mode-opt small { display: block; margin-top: 4px; font-weight: 400; color: inherit; opacity: .8; }
+.tr-offers .mode-opt:first-child { background: linear-gradient(135deg, #f0c56a, #d99a2b); border: 0; color: #1b1408; }
+.tr-offers .mode-opt:first-child .chip { background: rgba(27,20,8,.14); color: inherit; border: 0; }
+.tr-offers .muted { margin: 0; color: inherit; opacity: .75; font: 400 13px var(--sans); }
+.tr-again { min-height: 44px; margin-top: 4px; border: 0; background: none; color: #f0c56a; font: 500 14px var(--sans); cursor: pointer; }

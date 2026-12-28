@@ -132,6 +132,20 @@ for (const [id, { scene, file }] of scenes) if (/Кінець\./.test(scene.text
 // Меню «Загадки»: сцени існують, прапорці хтось ставить, ключі кроків не збігаються (за ними зберігається знайдене)
 const setFlags = new Set();
 for (const { scene } of scenes.values()) for (const h of [...(scene.choices || []), ...(scene.pages || [])]) for (const f of [...(h.setFlags || []), ...(h.failFlags || []), ...(h.good ? [h.good] : []), ...(h.caught ? [h.caught] : [])]) setFlags.add(f);
+// Трейлери платних гілок: у кожної гілки свій, чотири кадри, картинки й звуки на місці.
+const trailers = readJson(path.join(DATA, 'trailers.json')) || {};
+for (const p of manifest.sets.all.items) if (!trailers[p]) err(`trailers.json: нема трейлера гілки "${p}"`);
+for (const [p, t] of Object.entries(trailers)) {
+  const where = `trailers.json:${p}`;
+  if (!manifest.sets.all.items.includes(p)) err(`${where}: такої гілки нема в manifest.sets.all`);
+  if (!t.title || !t.when || !t.about || !t.scenes || !t.min) err(`${where}: потрібні title, when, about, scenes, min`);
+  if (t.frames?.length !== 4) err(`${where}: має бути 4 кадри`);
+  for (const f of t.frames || []) {
+    if (!f.text) err(`${where}: кадр без підпису`);
+    for (const file of [`backgrounds/${f.bg}.webp`, f.sfx && `audio/sfx_${f.sfx}.mp3`, `audio/music_${t.music}.mp3`]) if (file && !fs.existsSync(path.join(ASSETS, file))) err(`${where}: нема файлу ${file}`);
+  }
+}
+
 const riddles = readJson(path.join(DATA, 'riddles.json')) || [];
 for (const r of riddles) {
   const keys = new Set();
