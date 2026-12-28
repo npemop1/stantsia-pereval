@@ -2,7 +2,7 @@
 // Картинки, звук, шрифти: спершу кеш (вони не змінюються), тож переглянуте відкривається й без інтернету.
 const CACHE = 'pereval-v34'; // v2: замінено sfx_cry
 const SHELL = ['./', 'index.html', 'src/css/style.css', 'src/css/themes/glass.css', 'src/css/skins/light.css',
-  'src/js/main.js', 'src/js/engine.js', 'src/js/config.js', 'src/js/tg.js', 'src/js/audio.js', 'src/js/cues.js', 'src/js/sfx-words.js', 'src/js/icons.js', 'src/js/minigame.js', 'src/js/minigame-work.js',
+  'src/js/main.js', 'src/js/engine.js', 'src/js/config.js', 'src/js/tg.js', 'src/js/rhythm.js', 'src/js/audio.js', 'src/js/cues.js', 'src/js/sfx-words.js', 'src/js/icons.js', 'src/js/minigame.js', 'src/js/minigame-work.js',
   'src/data/manifest.json', 'src/data/riddles.json'];
 
 self.addEventListener('install', (e) => {

@@ -5,6 +5,7 @@ import { icon } from './icons.js';
 import { breathGame, noteGame } from './minigame.js';
 import { workGame } from './minigame-work.js';
 import { initAudio, playAmbient, playMusic, volumes, setVolume, sfx, cutSfx, preloadSfx, isMuted, toggleMuted, setWarSounds } from './audio.js';
+import { rhythm, stopRhythm } from './rhythm.js';
 import { setCues, textShown, textRead, clearCues } from './cues.js';
 
 const $ = (id) => document.getElementById(id);
@@ -349,7 +350,7 @@ function setFx(fx, bg = '') {
 function setDark(v) { $('dark').style.opacity = v * 0.95; }
 function hit(kind) {
   for (const k of [].concat(kind)) {
-    if (k === 'shake' || k === 'boom') { $('app').classList.remove('shake'); void $('app').offsetWidth; $('app').classList.add('shake'); haptic('heavy'); }
+    if (k === 'shake' || k === 'boom') { $('app').classList.remove('shake'); void $('app').offsetWidth; $('app').classList.add('shake'); rhythm('shake', true); }
     if (k === 'flash' || k === 'boom') { $('flash').classList.remove('on'); void $('flash').offsetWidth; $('flash').classList.add('on'); }
   }
 }
@@ -659,6 +660,8 @@ async function show(id, prevStats, intro = false) {
   if (scene.exam && isReal() && state.hintShown !== id) box.append(card({ text: 'Підказка: яка відповідь правильна', hint: true }, true, list.length));
   if ((stub || endings[id]) && canBack) box.append(card(BACK, true, list.length));
   await reveal(bgChanged, newAct);
+  // Ризикований вибір у страшну мить: чути, як калатає серце.
+  if (!again && state.sceneId === id && list.some((c) => c.chance) && /battle|tension/.test(snd.mus)) rhythm('heart', true);
 }
 
 // Діалог повертається, коли нова картинка вже почала проявлятися.
@@ -847,6 +850,7 @@ function pickOffer({ text, premium: { product, stars } }) {
 
 async function choose(choice, btn) {
   if (busy) return;
+  stopRhythm();
   haptic(choice.page || choice.res ? 'light' : choice.key || choice.setProfession || choice.chance ? 'heavy' : 'medium');
   textRead(choice.page || choice.res);
   sfx(choice.page || choice.res ? 'page' : 'choice');
@@ -990,7 +994,11 @@ function riddlesHtml() {
   }).join('')}</div>${left ? `<p class="muted">Ще не трапилося: ${left}</p>` : ''}`;
 }
 
+// Проба вібрації в Налаштуваннях: кожен дотик до рівня дає наступну.
+const SAMPLES = [['train', 'стукіт коліс'], ['heart', 'серце'], ['explosion', 'вибух'], ['knock', 'стук у двері']];
+let sample = -1;
 function openMenu(view = 'main') {
+  if (view !== 'settings') sample = -1;
   const modal = $('modal');
   const same = !modal.hidden && modal.dataset.view === view; // перемкнули налаштування: без повторної появи
   const endings = endingsMeta();
@@ -1075,7 +1083,8 @@ function openMenu(view = 'main') {
       <button data-a="war">Звуки війни (вибухи, постріли, сирени): ${ui.war === false ? 'вимкнено' : 'увімкнено'}</button>
       ${openedEndings().length ? `<button data-a="ngp">Нова гра+ (позначка «нове»): ${ui.ngp === false ? 'вимкнено' : 'увімкнено'}</button>` : ''}
       <div class="set-row"><span>Вібрація</span><div class="seg">${['Без неї', 'Звичайна', 'Сильна'].map((l, i) => `<button data-a="haptic_${i}" class="${hapticLevel() === i ? 'on' : ''}">${l}</button>`).join('')}</div></div>
-      ${tg?.platform === 'ios' && hapticLevel() ? '<p class="muted">Торкнися рівня, і телефон має відгукнутися. Якщо тихо, відкрий на iPhone «Параметри», «Доступність», «Дотик» і ввімкни «Вібрація».</p>' : ''}
+      ${hapticLevel() ? `<p class="muted">${sample < 0 ? 'Торкнися рівня, щоб відчути пробу: колеса, серце, вибух, стук у двері.' : `Проба: ${SAMPLES[sample][1]}. Торкнися ще раз, буде ${SAMPLES[(sample + 1) % SAMPLES.length][1]}.`}</p>` : ''}
+      ${tg?.platform === 'ios' && hapticLevel() ? '<p class="muted">Якщо телефон мовчить, відкрий на iPhone «Параметри», «Доступність», «Дотик» і ввімкни «Вібрація».</p>' : ''}
       ${isReal() ? '' : `<button data-a="hints">Підказки статів: ${hintsOff ? 'вимкнено' : 'увімкнено'}</button>`}
       <p class="set-sample">Сніг ліг на колію ще звечора, і стрілочник Мельничук довго стояв на ґанку, курив і слухав, чи не йде товарний.</p>
       <p class="muted">Спів на Великдень: парафія св. Михаїла, Вунсокет, США; запис о. Ентоні Перкінса (archive.org), ліцензія CC BY 2.5, уривок зведено з іншими звуками.</p>
@@ -1159,8 +1168,8 @@ function openMenu(view = 'main') {
     }
     if (a?.startsWith('haptic_')) {
       setHapticLevel(+a.slice(7));
-      haptic('medium');
-      setTimeout(() => haptic('medium'), 180); // проба з двох поштовхів: один легко сплутати з власним дотиком
+      sample = (sample + 1) % SAMPLES.length;
+      stopRhythm(); rhythm(SAMPLES[sample][0]);
       return openMenu('settings');
     }
     if (a?.startsWith('fs_') || a?.startsWith('pause_')) {

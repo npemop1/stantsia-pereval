@@ -56,15 +56,16 @@ export function initTelegram() {
   tg.setBackgroundColor?.('#1b1712');
 }
 
-// Вібрація: легкий дотик на «Далі», середній на виборі, сильний на важливому; «сповіщення» — провал кидка, фінал, кінець акту.
+// Вібрація на дотик (ритми подій — rhythm.js): легкий дотик на «Далі», середній на виборі, сильний на важливому; «сповіщення» — провал кидка, фінал, кінець акту.
 // У пам'яті: '1' — вимкнено, '2' — сильна (усе на щабель міцніше), решта — звичайна.
 const HAPTIC_KEY = 'pereval_haptic_off';
 const IMPACTS = ['light', 'medium', 'heavy'];
 export const hapticLevel = () => ({ 1: 0, 2: 2 }[localStorage.getItem(HAPTIC_KEY)] ?? 1); // 0 вимкнено, 1 звичайна, 2 сильна
 export const setHapticLevel = (n) => localStorage.setItem(HAPTIC_KEY, ['1', '0', '2'][n]);
+export const impact = (type) => tg?.HapticFeedback?.impactOccurred(type); // сирий поштовх, для rhythm.js
 export function haptic(type = 'light') {
   const level = hapticLevel();
-  if (level) tg?.HapticFeedback?.impactOccurred(level === 2 ? IMPACTS[Math.min(2, IMPACTS.indexOf(type) + 1)] : type);
+  if (level) impact(level === 2 ? IMPACTS[Math.min(2, IMPACTS.indexOf(type) + 1)] : type);
 }
 export const hapticNote = (type) => hapticLevel() && tg?.HapticFeedback?.notificationOccurred(type);
 
