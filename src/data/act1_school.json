@@ -1444,8 +1444,8 @@
         },
         {
           "text": "А в Перевалі поліція зі Стрия йде хата за хатою, від тартака до станції. Три вечори поспіль ви бачите з вікна їхні ліхтарі, щоразу ближче.\nБатько сидить біля печі й палить старі газети з читальні.\n— Нащо ти? Вони ж дозволені, — каже мама.\n— Сьогодні дозволені, — каже батько й підкладає ще одну.",
-          "bg": "backgrounds/stove_fire_night.webp",
-          "character": "characters/father_home_1937.webp",
+          "bg": "backgrounds/search_papers_1931.webp",
+          "character": null,
           "speaker": "Батько",
           "ambient": "audio/ambient_home.mp3",
           "music": "tension",
@@ -1458,7 +1458,7 @@
               "underground_seed"
             ]
           },
-          "bg": "backgrounds/stove_fire_night.webp",
+          "bg": "backgrounds/home_kitchen_1926.webp",
           "character": null,
           "speaker": "Батько",
           "ambient": "audio/ambient_home.mp3",
@@ -1467,7 +1467,7 @@
         },
         {
           "text": "На четвертий ранок, ще поночі, у двері грюкають і до вас.\nЇх п'ятеро, з карабінами, мокрі по коліна, і жодного знайомого лиця. Старший знімає кашкет перед образом, витирає чоботи об мамин половик і аж тоді каже:\n— Прошу всіх на середину хати. І руки так, щоб я бачив.",
-          "bg": "backgrounds/home_kitchen_1926.webp",
+          "bg": "backgrounds/search_door_1931.webp",
           "character": null,
           "speaker": "",
           "ambient": "audio/ambient_home.mp3",
@@ -1477,7 +1477,7 @@
         },
         {
           "text": "Шукають так, ніби людину можна сховати в горщику. Скриню вивертають на підлогу, разом із маминим весільним вінком. Один лізе на горище й коле багнетом сіно. Другий коле в коморі капусту, тоді сінник, ще теплий від Ганнусі.\nГаннуся стоїть боса на лаві й рахує дірки вголос.\n— Сім, — каже вона йому. — А хто зашиватиме?",
-          "bg": "backgrounds/attic_hatch_boots_1939.webp",
+          "bg": "backgrounds/search_chest_1931.webp",
           "character": null,
           "speaker": "Ганнуся",
           "ambient": "audio/ambient_home.mp3",
@@ -1491,7 +1491,7 @@
               "zosia"
             ]
           },
-          "bg": "backgrounds/home_kitchen_1926.webp",
+          "bg": "backgrounds/search_lamp_1931.webp",
           "character": null,
           "speaker": "",
           "ambient": "audio/ambient_home.mp3",
@@ -1505,7 +1505,7 @@
               "zosia"
             ]
           },
-          "bg": "backgrounds/home_kitchen_1926.webp",
+          "bg": "backgrounds/search_lamp_1931.webp",
           "character": null,
           "speaker": "",
           "ambient": "audio/ambient_home.mp3",
@@ -1513,7 +1513,7 @@
           "fx": "none"
         }
       ],
-      "textCharacter": "characters/father_home_1937.webp",
+      "textCharacter": null,
       "text": "— Тепер сорочки, — каже старший. — До лампи, по одному.\nШукають рану в боці. Батько розстібається поволі, ґудзик за ґудзиком, як у лікаря. На ребрах у нього синець, жовтий, завбільшки з долоню. Наймолодший тицяє в нього пальцем:\n— А то що?\n— Буфер, — каже батько. — У вівторок.\nВін стоїть голий до пояса посеред власної хати, і всі на нього дивляться: чужі, мама, Ганнуся.",
       "choices": [
         {
@@ -1555,7 +1555,8 @@
             }
           ]
         }
-      ]
+      ],
+      "textBg": "backgrounds/search_shirts_1931.webp"
     },
     {
       "id": "a1_g01",
