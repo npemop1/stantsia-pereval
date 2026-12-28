@@ -1,4 +1,5 @@
 import { CONFIG } from './config.js';
+import { rhythm } from './rhythm.js';
 
 // Web Audio, а не <audio>: на iOS у <audio> не змінюється гучність (немає плавних переходів),
 // а loop дає чутну паузу на стику.
@@ -216,7 +217,8 @@ let lastSfx = -99;
 const active = new Set(); // сюжетні звуки, що ще звучать: { src, gain, t }
 /** free — поза чергою (грім погоди не забирає місце в сюжетних звуків). */
 export async function sfx(name, free = false) {
-  if (!ctx || muted || !SFX[name] || (warOff && WAR.has(name))) return;
+  if (!ctx || !SFX[name] || (warOff && WAR.has(name))) return;
+  if (muted) { if (!free) rhythm(name); return; } // без звуку подію все одно чути рукою
   const ui = LOOPED.has(name);
   if (!ui && !free && ctx.currentTime - lastSfx < SFX_GAP) return;
   if (SONGS.has(name) && [...active].some((it) => it.song)) return; // ще співають — другий спів поверх не вмикаємо
@@ -232,6 +234,7 @@ export async function sfx(name, free = false) {
   src.buffer = buf;
   src.connect(gain).connect(busSfx);
   src.start();
+  if (!free) rhythm(name); // free — міні-ігри, там вібрує сам дотик
   if (ui) return;
   const item = { src, gain, t: ctx.currentTime, song: SONGS.has(name) };
   active.add(item);
