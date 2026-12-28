@@ -189,7 +189,7 @@ export function noteGame({ onDone, onSkip }) {
     teacher.remove();
     pad.remove();
     root.querySelector('.breath-skip').remove();
-    onDone();
+    onDone(caught > 0);
   }
 
   // Час іде з першого дотику: доки гравець роздивляється картинку, вчитель спокійно пише.

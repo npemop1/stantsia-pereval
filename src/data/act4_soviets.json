@@ -2544,6 +2544,17 @@
           "bg": "backgrounds/office_safe_1940.webp",
           "character": null,
           "sfx": "telegraph"
+        },
+        {
+          "text": "Ти дивишся на телеграму, а чуєш батька, на ґанку, шість років тому: «Колись законники спитають тебе про мене. І про тунель».\nТоді ти не спитав, звідки він знає.",
+          "requires": {
+            "flags": [
+              "dad34_law"
+            ]
+          },
+          "bg": "backgrounds/office_safe_1940.webp",
+          "character": null,
+          "ambient": "audio/ambient_office.mp3"
         }
       ]
     },
@@ -3858,6 +3869,16 @@
           "requires": {
             "flags": [
               "irena_promise"
+            ]
+          },
+          "bg": "backgrounds/rented_room_1936.webp",
+          "character": "characters/irena_winter.webp"
+        },
+        {
+          "text": "— Тато тебе чекав, — каже Ірена. — Тоді, в травні. Стежку розчистив до вовчого броду, сліди хотів показати. Усе питав: де ж той твій правник?",
+          "requires": {
+            "flags": [
+              "ball_irena"
             ]
           },
           "bg": "backgrounds/rented_room_1936.webp",

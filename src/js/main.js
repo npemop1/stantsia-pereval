@@ -630,7 +630,14 @@ async function show(id, prevStats, intro = false) {
         onSkip: () => { setDark(0); next.click(); },
       }));
     } else if (pgNow?.game === 'note') {
-      box.append(noteGame({ onDone: () => box.append(next), onSkip: () => next.click() }));
+      // Учитель помітив записку: сторінка ставить прапорець `caught`, від нього залежить, що буде далі.
+      box.append(noteGame({
+        onDone: (caught) => {
+          if (caught && pgNow.caught && !state.flags.includes(pgNow.caught)) { state.flags.push(pgNow.caught); save(); }
+          box.append(next);
+        },
+        onSkip: () => next.click(),
+      }));
     } else {
       // Гра про роботу: за вправність сторінка ставить прапорець `good`, від нього залежать репліки далі.
       const game = pgNow?.game && workGame(pgNow.game, {
@@ -779,7 +786,8 @@ function card(choice, enabled, i) {
     const num = m.hud === 'eye' ? '' : (isTrait(stat) ? '' : Math.abs(delta)) + (m.hud === 'money' ? ' ' + state.currency : '');
     return `<span class="chip ${good ? 'pos' : 'neg'}">${icon(stat)}<span>${(delta > 0 ? '+' : '−').repeat(isTrait(stat) && Math.abs(delta) > 1 ? 2 : 1)}${num}</span><em>${m.label}</em></span>`;
   });
-  const reqText = req.map((r) => (r.profession ? r.profession.join(' / ') : r.stat === 'maxSuspicion' ? 'Доки не під підозрою' : `${meta[r.stat].label} ≥ ${r.value}`)).join(' · ');
+  // В «Історії» іспитів нема, тож умова за оцінками завжди виконана: не показуємо.
+  const reqText = req.filter((r) => r.stat !== 'grade' || isReal()).map((r) => (r.profession ? r.profession.join(' / ') : r.stat === 'maxSuspicion' ? 'Доки не під підозрою' : `${meta[r.stat].label} ≥ ${r.value}`)).join(' · ');
   if (reqText) chips.unshift(`<span class="chip req ${enabled ? 'ok' : ''}">${icon(enabled ? 'check' : 'lock')}${reqText}</span>`);
   choiceRelations(choice, state).forEach(({ name, delta }) => chips.push(
     `<span class="chip rel ${delta > 0 ? 'pos' : 'neg'}">${icon('bond')}<span>${name} ${delta > 0 ? 'запам\'ятає' : 'не забуде'}</span></span>`));
@@ -1088,6 +1096,7 @@ function openMenu(view = 'main') {
       ${isReal() ? '' : `<button data-a="hints">Підказки статів: ${hintsOff ? 'вимкнено' : 'увімкнено'}</button>`}
       <p class="set-sample">Сніг ліг на колію ще звечора, і стрілочник Мельничук довго стояв на ґанку, курив і слухав, чи не йде товарний.</p>
       <p class="muted">Спів на Великдень: парафія св. Михаїла, Вунсокет, США; запис о. Ентоні Перкінса (archive.org), ліцензія CC BY 2.5, уривок зведено з іншими звуками.</p>
+      <p class="muted">Купальські пісні: село Осівка на Житомирщині, 2006 рік; запис Олега Коробова (Вікісховище), ліцензія CC BY-SA 4.0, два уривки вирівняно за гучністю.</p>
       <button data-a="${onTitleNow() ? 'close' : 'main'}">Назад</button>
     </div>`
     : view === 'bug'

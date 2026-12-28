@@ -273,7 +273,8 @@ html, body {
 /* Сторінки прози: як у книжці */
 .text.prose { font-family: var(--serif); font-size: 1.12rem; line-height: 1.6; text-align: left; }
 .text.prose:not(.line)::first-letter { float: left; font-size: 3.1em; line-height: .9; padding: 4px 8px 0 0; color: var(--gold, #e9c46a); }
-.dialog.scenery .choices { opacity: 0; pointer-events: none; }
+/* animation: none — інакше закінчена поява кнопок (.enter) перебиває opacity, і «Далі» стоїть без тексту */
+.dialog.scenery .narration, .dialog.scenery .choices { opacity: 0; pointer-events: none; animation: none !important; }
 .dialog.fresh .choices { pointer-events: none; }
 .dialog.enter .choices { animation: fadeUp .5s .1s ease-out both; }
 .dialog.turn .narration { opacity: 0; transform: translateX(-18px); transition: opacity .28s, transform .28s; }
