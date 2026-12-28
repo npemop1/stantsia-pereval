@@ -786,7 +786,8 @@ function card(choice, enabled, i) {
     const num = m.hud === 'eye' ? '' : (isTrait(stat) ? '' : Math.abs(delta)) + (m.hud === 'money' ? ' ' + state.currency : '');
     return `<span class="chip ${good ? 'pos' : 'neg'}">${icon(stat)}<span>${(delta > 0 ? '+' : '−').repeat(isTrait(stat) && Math.abs(delta) > 1 ? 2 : 1)}${num}</span><em>${m.label}</em></span>`;
   });
-  const reqText = req.map((r) => (r.profession ? r.profession.join(' / ') : r.stat === 'maxSuspicion' ? 'Доки не під підозрою' : `${meta[r.stat].label} ≥ ${r.value}`)).join(' · ');
+  // В «Історії» іспитів нема, тож умова за оцінками завжди виконана: не показуємо.
+  const reqText = req.filter((r) => r.stat !== 'grade' || isReal()).map((r) => (r.profession ? r.profession.join(' / ') : r.stat === 'maxSuspicion' ? 'Доки не під підозрою' : `${meta[r.stat].label} ≥ ${r.value}`)).join(' · ');
   if (reqText) chips.unshift(`<span class="chip req ${enabled ? 'ok' : ''}">${icon(enabled ? 'check' : 'lock')}${reqText}</span>`);
   choiceRelations(choice, state).forEach(({ name, delta }) => chips.push(
     `<span class="chip rel ${delta > 0 ? 'pos' : 'neg'}">${icon('bond')}<span>${name} ${delta > 0 ? 'запам\'ятає' : 'не забуде'}</span></span>`));
