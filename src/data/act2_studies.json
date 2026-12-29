@@ -2988,7 +2988,6 @@
       "ambient": "audio/ambient_rain.mp3",
       "music": "calm",
       "character": null,
-      "speaker": "Ліна",
       "fx": "none",
       "pages": [
         {
@@ -3007,9 +3006,16 @@
           "character": null,
           "sfx": "thunder",
           "music": "tension"
+        },
+        {
+          "text": "Вона бере в одну руку свічку, а в другу твою руку, і веде тебе нагору. Сходи скриплять, і вперше в житті тобі байдуже, хто почує.",
+          "bg": "backgrounds/lina_stairs_candle_1938.webp",
+          "character": null,
+          "fx": "none",
+          "music": "calm"
         }
       ],
-      "text": "Вона бере в одну руку свічку, а в другу твою руку, і веде тебе нагору. Сходи скриплять, і вперше в житті тобі байдуже, хто почує.\nНа останній сходинці свічку задуває протяг.",
+      "text": "На останній сходинці свічку задуває протяг.",
       "textBg": "backgrounds/lina_stairs_candle_1938.webp",
       "textFx": "dark",
       "choices": [
@@ -3051,8 +3057,7 @@
         }
       ],
       "text": "— Дурний ти, — каже вона десь перед світанком, уже сонно. — Хороший і дурний. Добре, я почекаю. Тільки не ще три роки.",
-      "textBg": "backgrounds/lina_stairs_candle_1938.webp",
-      "textFx": "dark",
+      "textBg": "backgrounds/lina_storm_window_1938.webp",
       "choices": [
         {
           "text": "Поцілувати її й мовчати далі",
