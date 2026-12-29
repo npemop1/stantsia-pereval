@@ -1037,7 +1037,8 @@ function openMenu(view = 'main') {
       <div class="hero-card"><img id="heroImg" alt="">
         <div><b>Андрій Мельничук</b><span>${state.title || (state.profession && state.profession !== 'none' ? professionLabel(state.profession) : 'Син стрілочника')}</span><span>${state.date || ''}</span><span>Народився у вересні 1916-го, у льоху, під гарматами.</span></div></div>
       <ul class="traits">${traitsByStrength(state).filter((k) => state.known.includes(k)).map((k) => { const m = statsMeta()[k], v = state.stats[k];
-        return `<li class="${v >= m.helpAt ? 'on' : ''}">${icon(k)}<span><b>${m.label} ${v}</b>${m.does}${v >= m.helpAt ? '' : ` <i>Від ${m.helpAt}.</i>`}</span></li>`; }).join('')}</ul>
+        return `<li class="${v >= m.helpAt ? 'on' : ''}">${icon(k)}<span><b>${m.label} ${v}</b>${m.does}${v >= m.helpAt ? '' : ` <i>Від ${m.helpAt}.</i>`}</span></li>`; }).join('')}${state.known.includes('money')
+        ? `<li class="on">${icon('money')}<span><b>${statsMeta().money.label} ${state.stats.money} ${state.currency}</b>${statsMeta().money.does}</span></li>` : ''}</ul>
       <button data-a="main">Назад</button>
     </div>`
     : view === 'mode'
