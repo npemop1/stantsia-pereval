@@ -729,6 +729,10 @@
         "ra_oksana": 2
       }
     },
+    "stetsiuk": {
+      "name": "Ксеня Стецюк",
+      "flags": { "qt_pet": 1, "qt_saved": 2, "qt_closed": -3, "qt_cleared": 3, "qt_wrote": 2, "qt_truth": 1, "qt_shut": -4 }
+    },
     "moyshe": {
       "name": "Мойше Ляйзер",
       "flags": {

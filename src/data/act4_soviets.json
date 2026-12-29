@@ -1657,7 +1657,9 @@
               "kept_lists"
             ]
           },
-          "character": null
+          "character": null,
+          "bg": "backgrounds/soviet_office_1940.webp",
+          "ambient": "audio/ambient_office.mp3"
         },
         {
           "text": "Михась Гуменюк, якого ти витягнув із тюрми у вересні, прислав тобі через Петруся мішечок сушених грибів і записку з однієї фрази: «Я пам'ятаю».",
@@ -1665,7 +1667,9 @@
             "flags": [
               "misha_saved"
             ]
-          }
+          },
+          "bg": "backgrounds/soviet_office_1940.webp",
+          "ambient": "audio/ambient_office.mp3"
         },
         {
           "text": "Біля вікна, з теками, сидить секретар. Молодий, у гімнастерці без петлиць, з гітарним мозолем на пальцях. Ярослав Довгань. Він піднімає очі, впізнає тебе й усміхається: та сама усмішка, ніби застиглий віск.",
@@ -1674,7 +1678,9 @@
             "flags": [
               "ln_dovhan"
             ]
-          }
+          },
+          "bg": "backgrounds/soviet_office_1940.webp",
+          "ambient": "audio/ambient_office.mp3"
         },
         {
           "text": "Сєдов, гортаючи твою анкету, раптом питає: «А де поземельні книги окружного суду, товаришу Мельничук? Архів порожній. Сорок томів. Кажуть, їх хтось вивіз возом під час облоги». Ти кажеш, що не знаєш. Він довго дивиться на тебе й робить позначку олівцем.",
@@ -1683,7 +1689,9 @@
             "flags": [
               "lb_done"
             ]
-          }
+          },
+          "bg": "backgrounds/soviet_office_1940.webp",
+          "ambient": "audio/ambient_office.mp3"
         },
         {
           "text": "Анкету ти здав усю, чотири сторінки. Чиновник у віконці прочитав її до кінця, що буває рідко, підвів на тебе очі й поставив галочку. Ти не певен, що це добре.",
@@ -1691,7 +1699,9 @@
             "flags": [
               "registered_honest"
             ]
-          }
+          },
+          "bg": "backgrounds/soviet_office_1940.webp",
+          "ambient": "audio/ambient_office.mp3"
         },
         {
           "text": "Анкету ти здав із самим університетом. Чиновник у віконці перегорнув її, подивився на тебе довше, ніж треба, і нічого не сказав. Тільки щось записав олівцем на полях.",
@@ -1699,7 +1709,9 @@
             "flags": [
               "hid_past"
             ]
-          }
+          },
+          "bg": "backgrounds/soviet_office_1940.webp",
+          "ambient": "audio/ambient_office.mp3"
         },
         {
           "text": "Анкету ти здав таку, що її, кажуть, показують новеньким як зразок. Може, саме тому вона й потрапила на цей стіл.",
@@ -1707,7 +1719,9 @@
             "flags": [
               "form_clean"
             ]
-          }
+          },
+          "bg": "backgrounds/soviet_office_1940.webp",
+          "ambient": "audio/ambient_office.mp3"
         },
         {
           "text": "— Старий Абрагамович, кажуть, пропонував вам свою мантію, — каже Сєдов. — А ви не взяли. Кухарка чула. Отже, у судді ви не хочете. Я таке поважаю: людина знає, чого боїться.\nВін відсуває вбік папірець, на якому вже було надруковано «народний суддя».",
@@ -1716,7 +1730,9 @@
               "abr_refused"
             ]
           },
-          "character": "characters/sedov.webp"
+          "character": "characters/sedov.webp",
+          "bg": "backgrounds/soviet_office_1940.webp",
+          "ambient": "audio/ambient_office.mp3"
         }
       ],
       "character": "characters/sedov.webp",
@@ -2176,7 +2192,9 @@
         },
         {
           "text": "За вечерею ти розказуєш, як старий Абрагамович поклав тобі на коліна свою мантію, і як ти її не взяв.\nБатько кладе ложку.\n— Давав, — каже він. — А ти не взяв.\n— То небезпечна річ, тату. Тепер за таке садять.\n— Небезпечна, — погоджується батько й більше не їсть.",
-          "character": "characters/father_home_1937.webp"
+          "character": "characters/father_home_1937.webp",
+          "bg": "backgrounds/home_kitchen_autumn_1939.webp",
+          "ambient": "audio/ambient_home.mp3"
         },
         {
           "text": "— Не біда! — каже мама надто голосно. — Не біда, синку. Живий, ситий, і сорочка чиста. А сукню ту хай носить, хто хоче.\nВона насипає тобі ще, хоч миска повна.",
@@ -5956,7 +5974,7 @@
       "ambient": "audio/ambient_office.mp3",
       "pages": [
         {
-          "text": "Мантію Абрагамовича ти тримаєш у шафі, у маминому рушнику й у газеті. Народному судді мантія не належить: ти засідаєш у піджаку, під портретом, і в перший день сам не знаєш, куди подіти руки.",
+          "text": "Мантію Абрагамовича ти розгортаєш один раз, у перший же вечір, у своєму кабінеті в суді: хай провітриться. Потім знову ховаєш у мамин рушник, у газету й замикаєш у шафі. Народному судді мантія не належить: ти засідаєш у піджаку, під портретом, і спершу сам не знаєш, куди подіти руки.",
           "requires": {
             "flags": [
               "abr_gown"
@@ -6061,7 +6079,7 @@
           "character": null
         }
       ],
-      "text": "Конверт товстий. Ти знаєш, що в ньому, ще не торкнувшись. Вітюк уже біля дверей, рука на клямці, і чекає, що ти скажеш.",
+      "text": "Конверт товстий. Ти знаєш, що в ньому, ще не торкнувшись. Вітюк уже біля дверей, рука на клямці.\n— Голова суду взяв, прокурор узяв, — каже він, ніби про погоду. — То по-сусідськи. А хто не бере, товаришу суддя, про того в нас одразу питають: чого він такий чистий? Що він там про нас пише?",
       "choices": [
         {
           "text": "Узяти конверт. Зима справді",
@@ -6094,7 +6112,7 @@
           ],
           "result": [
             {
-              "text": "Вітюк забирає конверт і дивиться на тебе з повагою, як на дурня, що не знає ціни дровам.",
+              "text": "Вітюк забирає конверт і дивиться на тебе, як на дурня, що не знає ціни дровам.\n— Дарма, — каже він з порога. — Мене вже спитають, чи ви взяли. Мушу щось відповісти.",
               "character": null
             }
           ]
@@ -6116,6 +6134,11 @@
               "character": null,
               "bg": "backgrounds/people_court_1940.webp",
               "ambient": "audio/ambient_hall_adults.mp3"
+            },
+            {
+              "text": "Увечері швейцар подає тобі пальто й шепоче:\n— Той, з управління, пішов просто до товариша Сєдова. Казав, що суддя Мельничук обізвав радянську установу базаром. Сєдов записав.",
+              "character": null,
+              "bg": "backgrounds/lviv_stairwell_1939.webp"
             }
           ]
         }
@@ -6302,7 +6325,7 @@
       "id": "a4_jud_c1d",
       "bg": "backgrounds/people_court_1940.webp",
       "character": "characters/nina_kravchenko.webp",
-      "text": "Справа лежить на столі до ранку, і ти так і не вмикаєш світла.",
+      "text": "Справа лежить на столі до ранку, і лампу ти так і не гасиш.",
       "choices": [
         {
           "text": "Далі",
@@ -6315,15 +6338,19 @@
       "textCharacter": null,
       "pages": [
         {
-          "text": "Увечері ти заходиш до шафи й довго дивишся на мантію в газеті.",
+          "text": "Увечері, коли суд порожніє, ти відмикаєш у кабінеті шафу, розгортаєш газету й довго дивишся на мантію Абрагамовича.",
           "requires": {
             "flags": [
               "abr_gown"
             ]
-          }
+          },
+          "bg": "backgrounds/judge_gown_1939.webp",
+          "character": null,
+          "ambient": "audio/ambient_home.mp3"
         }
       ],
-      "ambient": "audio/ambient_office.mp3"
+      "ambient": "audio/ambient_office.mp3",
+      "textBg": "backgrounds/handwriting_desk_1939.webp"
     },
     {
       "id": "a4_jud_c2a",
@@ -6832,10 +6859,12 @@
               "gown_worn"
             ]
           },
-          "character": null
+          "character": null,
+          "bg": "backgrounds/judge_gown_1939.webp",
+          "ambient": "audio/ambient_home.mp3"
         },
         {
-          "text": "Мантія в шафі. Ти не відкриваєш шафу цілий тиждень.",
+          "text": "Мантія лежить у шафі. Ти не відмикаєш її цілий тиждень.",
           "requires": {
             "flags": [
               "abr_gown"
@@ -6844,8 +6873,8 @@
               "gown_worn"
             ]
           },
-          "ambient": "audio/ambient_home.mp3",
-          "bg": "backgrounds/judge_gown_1939.webp",
+          "ambient": "audio/ambient_office.mp3",
+          "bg": "backgrounds/office_safe_1940.webp",
           "character": null
         },
         {
@@ -6856,7 +6885,9 @@
               "path_judge"
             ]
           },
-          "character": null
+          "character": null,
+          "bg": "backgrounds/lviv_stairwell_1939.webp",
+          "ambient": "audio/ambient_office.mp3"
         }
       ],
       "text": "Цілий тиждень ти ходиш на роботу й назад, як заведений, і ні з ким не говориш.",
@@ -6869,7 +6900,7 @@
           ]
         }
       ],
-      "textBg": "backgrounds/judge_gown_1939.webp",
+      "textBg": "backgrounds/rented_room_1936.webp",
       "ambient": "audio/ambient_prison.mp3",
       "textAmbient": "audio/ambient_home.mp3",
       "textCharacter": null
@@ -12233,6 +12264,658 @@
           },
           "to": "a4_vote40",
           "ret": true
+        },
+        {
+          "requires": {
+            "flags": [
+              "law_quit"
+            ],
+            "notFlags": [
+              "qt40a",
+              "crossed_san"
+            ]
+          },
+          "to": "a4_qt_01",
+          "ret": true
+        }
+      ]
+    },
+    {
+      "id": "a4_qt_01",
+      "date": "Квітень 1940",
+      "bg": "backgrounds/gate_jug_evening_1944.webp",
+      "character": null,
+      "ambient": "audio/ambient_wind.mp3",
+      "music": "calm",
+      "speaker": "Ксеня",
+      "textBg": "backgrounds/night_kitchen_1942.webp",
+      "textCharacter": null,
+      "textAmbient": "audio/ambient_home.mp3",
+      "textMusic": "tension",
+      "pages": [
+        {
+          "text": "Квітень 1940-го, Перевал. Минуло пів року, відколи ти відмовився служити в Сєдова й вернувся зі Львова додому. Диплом юриста лежить у скрині, під рушниками. Удень про нього ніхто не згадує.",
+          "bg": "backgrounds/gate_jug_evening_1944.webp",
+          "character": null,
+          "ambient": "audio/ambient_wind.mp3"
+        },
+        {
+          "text": "О пів на першу ночі хтось шкребе у вікно від городу. Батько на зміні. Мама прикручує лампу й відчиняє сама.\nНа порозі Ксеня Стецюк з верхнього кінця, з сином Тимком, якому дев'ять. Її чоловік Панас був за Польщі сільським старостою. У січні його забрали, і відтоді про нього ні слова.",
+          "bg": "backgrounds/night_kitchen_1942.webp",
+          "character": null,
+          "ambient": "audio/ambient_home.mp3",
+          "sfx": "knock",
+          "sfxAt": "О пів на першу ночі"
+        },
+        {
+          "text": "— Кажуть, ви у Львові на законника вивчилися, — каже Ксеня. На «ви», хоч пам'ятає тебе ще без штанів.\nВона розв'язує хустину, викладає чотири яйця, а поруч два папери. Один чистий. Другий друкований, із сільради.",
+          "bg": "backgrounds/night_kitchen_1942.webp",
+          "character": null
+        },
+        {
+          "text": "Ти підсуваєш їй табуретку. «Ти його спершу посади, — казав батько восени, коли тримав твою мантію. — А тоді питай».\nКсеня сідає на самий краєчок. Видно, що в кабінетах їй цього ще не пропонували.",
+          "requires": {
+            "flags": [
+              "gown_father"
+            ]
+          }
+        },
+        {
+          "text": "— На чистому напишіть до прокурора: де мій Панас і за що сидить, — просить вона. — А друкований Гриценко велів заповнити. Каже, без нього скарги не розглядають."
+        }
+      ],
+      "text": "Ти підсуваєш друкований аркуш до лампи. Хто живе в хаті. Скільки кому років. Хто хворий і чи витримає дорогу.\nПро самого Панаса там нема жодного рядка.\n— То як писати? — питає Ксеня. Тимко тримає чорнильницю обома руками.",
+      "choices": [
+        {
+          "text": "Скаргу написати, а друкований аркуш спалити: він не про Панаса",
+          "nextSceneId": "a4_qt_02",
+          "requires": {
+            "wits": 6
+          },
+          "effects": {
+            "humanity": 1,
+            "suspicion": 1
+          },
+          "setFlags": [
+            "qt40a",
+            "qt_pet",
+            "qt_saved"
+          ],
+          "key": true,
+          "result": [
+            {
+              "text": "— Навіщо їм знати, чи дитина витримає дорогу? — питаєш ти.\nКсеня дивиться на аркуш, тоді на Тимка. Сама кидає папір у піч і сама тримає кочергу, доки не згорить.",
+              "bg": "backgrounds/night_dough_1942.webp",
+              "character": null,
+              "ambient": "audio/ambient_home.mp3",
+              "sfx": "fire"
+            },
+            {
+              "text": "Скаргу ти пишеш до другої ночі. Адресу ставиш не Ксенину, а її сестри, з Ясениці.\n— Завтра ж ідіть до неї, — кажеш ти. — Тижнів на два. І сусідам не кажіть.\nЯйця вона лишає. Усі чотири.",
+              "bg": "backgrounds/night_kitchen_1942.webp",
+              "character": null,
+              "sfx": "pen"
+            }
+          ]
+        },
+        {
+          "text": "Заповнити все, як велять: і скаргу, і друкований аркуш",
+          "nextSceneId": "a4_qt_02",
+          "effects": {
+            "influence": 1
+          },
+          "setFlags": [
+            "qt40a",
+            "qt_pet",
+            "qt_taken"
+          ],
+          "key": true,
+          "result": [
+            {
+              "text": "Скарга виходить добра, зі статтями, така, за яку у Львові брали двадцять злотих.\nДрукований аркуш Ксеня диктує сама: Ксенія, тридцять два. Тимофій, дев'ять. Обоє здорові.",
+              "bg": "backgrounds/night_kitchen_1942.webp",
+              "character": null,
+              "sfx": "pen"
+            },
+            {
+              "text": "— Здорові, то добре писати? — питає вона.\n— Добре, — кажеш ти й ставиш крапку."
+            }
+          ]
+        },
+        {
+          "text": "Порадити нічого не писати, а везти передачу від тюрми до тюрми",
+          "nextSceneId": "a4_qt_02",
+          "effects": {
+            "humanity": 1
+          },
+          "setFlags": [
+            "qt40a",
+            "qt_parcel",
+            "qt_saved"
+          ],
+          "key": true,
+          "result": [
+            {
+              "text": "— Ні того, ні того, — кажеш ти. — Спечіть хліба й везіть до Стрия. Не візьмуть, то до Самбора, тоді до Дрогобича. Де візьмуть, там він і сидить.\n— А цей? — Ксеня показує на друкований аркуш.\n— А цей згубіть.",
+              "bg": "backgrounds/night_kitchen_1942.webp",
+              "character": null
+            },
+            {
+              "text": "За кілька днів вона виходить зі стрийського потяга. Порожній кошик несе обома руками, як повний.\n— Узяли, — каже вона тобі самими губами й іде далі. А назавтра їде знову.",
+              "bg": "backgrounds/station_pereval_soviet_1941.webp",
+              "character": null,
+              "ambient": "audio/ambient_station_1928.mp3",
+              "sfx": "train"
+            }
+          ]
+        },
+        {
+          "text": "«Я більше не юрист. Ідіть до Гриценка»",
+          "nextSceneId": "a4_qt_02",
+          "effects": {
+            "humanity": -2,
+            "suspicion": -1
+          },
+          "setFlags": [
+            "qt40a",
+            "qt_closed",
+            "qt_taken"
+          ],
+          "key": true,
+          "result": [
+            {
+              "text": "Ксеня не просить удруге. Зав'язує яйця назад у хустину, і вузол виходить у неї з третього разу.\nТимко ставить чорнильницю на стіл, рівно посередині.",
+              "bg": "backgrounds/night_kitchen_1942.webp",
+              "character": null
+            },
+            {
+              "text": "— Я б відчинила, — каже мама, коли кроки стихають. Більше того вечора вона не каже нічого.\nНаступного дня друкований аркуш Ксені заповнює Гриценко. Безплатно.",
+              "bg": "backgrounds/night_kitchen_1942.webp",
+              "character": "characters/mother.webp"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "a4_qt_02",
+      "date": "Квітень 1940",
+      "bg": "backgrounds/kleparow_wagons_1940.webp",
+      "character": null,
+      "ambient": "audio/ambient_deport_night.mp3",
+      "music": "tension",
+      "speaker": "Мама",
+      "textBg": "backgrounds/gate_jug_evening_1944.webp",
+      "textCharacter": null,
+      "textAmbient": "audio/ambient_village.mp3",
+      "textMusic": "calm",
+      "pages": [
+        {
+          "text": "Ніч проти тринадцятого квітня. Вертається мороз, і на станції Перевал знову стоять товарні вагони, як у лютому. Тоді вивозили польських лісників та осадників. Тепер приїхали по родини тих, хто вже сидить: по жінок, дітей і старих.\nГриценко веде солдатів від хати до хати. У руках у нього стос друкованих аркушів, складений за вулицями.",
+          "bg": "backgrounds/kleparow_wagons_1940.webp",
+          "character": null,
+          "ambient": "audio/ambient_deport_night.mp3",
+          "sfx": "train",
+          "sfxAt": ""
+        },
+        {
+          "text": "До Ксениної хати стукають о третій. Двері на клямці, піч холодна. Її аркуша в стосі нема, і лейтенант питає в Гриценка, чи тут узагалі хтось живе.\n— Була якась, — каже Гриценко.\nКсеня з Тимком тієї ночі сплять у сестри в Ясениці.",
+          "requires": {
+            "flags": [
+              "qt_saved",
+              "qt_pet"
+            ]
+          },
+          "bg": "backgrounds/pereval_winter_night.webp",
+          "character": null,
+          "ambient": "audio/ambient_winter_night.mp3",
+          "sfx": "knock"
+        },
+        {
+          "text": "До Ксениної хати стукають о третій. Двері на клямці, піч холодна. Її аркуша в стосі нема, і лейтенант питає в Гриценка, чи тут узагалі хтось живе.\n— Була якась, — каже Гриценко.\nКсеня з Тимком тієї ночі сидять під тюремним муром у Стрию, у черзі з передачами.",
+          "requires": {
+            "flags": [
+              "qt_saved",
+              "qt_parcel"
+            ]
+          },
+          "bg": "backgrounds/pereval_winter_night.webp",
+          "character": null,
+          "ambient": "audio/ambient_winter_night.mp3",
+          "sfx": "knock"
+        },
+        {
+          "text": "Ксенин аркуш лежить у стосі третім. Заповнений твоїм почерком, розбірливо. Їй дають пів години.\nВона не плаче. Зашиває гроші Тимкові в куртку, бо так робили в лютому ті, хто здогадався.",
+          "requires": {
+            "flags": [
+              "qt_taken",
+              "qt_pet"
+            ]
+          },
+          "bg": "backgrounds/dw_mother_packing_1940.webp",
+          "character": null,
+          "ambient": "audio/ambient_home.mp3",
+          "music": "sad"
+        },
+        {
+          "text": "Ксенин аркуш лежить у стосі третім. Заповнений Гриценковим почерком, з двома помилками. Їй дають пів години.\nВона не плаче. Зашиває гроші Тимкові в куртку, бо так робили в лютому ті, хто здогадався.",
+          "requires": {
+            "flags": [
+              "qt_taken",
+              "qt_closed"
+            ]
+          },
+          "bg": "backgrounds/dw_mother_packing_1940.webp",
+          "character": null,
+          "ambient": "audio/ambient_home.mp3",
+          "music": "sad"
+        },
+        {
+          "text": "На станцію ти прибігаєш, коли вагони вже зачинили. З віконця падає зім'ятий папірець. Друковані літери, Тимкова рука:\n«ДЯДЬКУ АНДРІЮ СКАРГУ МИ ВІДІСЛАЛИ».\nЕшелон іде до Казахстану.",
+          "requires": {
+            "flags": [
+              "qt_taken",
+              "qt_pet"
+            ]
+          },
+          "bg": "backgrounds/dw_wagon_hatch_night_1940.webp",
+          "character": null,
+          "ambient": "audio/ambient_deport_night.mp3",
+          "music": "sad"
+        },
+        {
+          "text": "На станцію ти приходиш, коли вагони вже зачинили. У віконці Тимко. Він бачить тебе й піднімає руку. Не махає, просто показує, що бачить.\nЕшелон іде до Казахстану.",
+          "requires": {
+            "flags": [
+              "qt_taken",
+              "qt_closed"
+            ]
+          },
+          "bg": "backgrounds/dw_wagon_hatch_night_1940.webp",
+          "character": null,
+          "ambient": "audio/ambient_deport_night.mp3",
+          "music": "sad"
+        },
+        {
+          "text": "За два тижні вночі знову шкребуть у вікно. Цього разу їх троє. Ксеня не казала про тебе нікому, тільки сестрі. Сестра теж нікому, тільки кумі.",
+          "requires": {
+            "flags": [
+              "qt_saved"
+            ]
+          },
+          "bg": "backgrounds/night_kitchen_1942.webp",
+          "character": null,
+          "ambient": "audio/ambient_home.mp3",
+          "music": "calm",
+          "sfx": "knock"
+        },
+        {
+          "text": "Два тижні до вашого вікна ніхто не підходить. Тоді приходить стара Волошиниха, та, що на виборах шукала, з кого вибирати.\n— Ти Ксені від щирого серця писав, — каже вона. — То вони, прокляті, папір задом наперед читають. Мені теж пиши. Мені сімдесят, мене везти невигідно.",
+          "requires": {
+            "flags": [
+              "qt_taken",
+              "qt_pet"
+            ]
+          },
+          "bg": "backgrounds/night_kitchen_1942.webp",
+          "character": null,
+          "ambient": "audio/ambient_home.mp3",
+          "music": "calm",
+          "sfx": "knock"
+        },
+        {
+          "text": "Два тижні до вашого вікна ніхто не підходить. Тоді приходить стара Волошиниха, та, що на виборах шукала, з кого вибирати. Вона не шкребе, а гупає.\n— Ксеню ти не пустив, — каже вона. — То мене пусти. Мені сімдесят, мене везти невигідно.",
+          "requires": {
+            "flags": [
+              "qt_closed"
+            ]
+          },
+          "bg": "backgrounds/night_kitchen_1942.webp",
+          "character": null,
+          "ambient": "audio/ambient_home.mp3",
+          "music": "calm",
+          "sfx": "knock"
+        }
+      ],
+      "text": "Відтоді ходять щотижня. У кого чоловіка забрали, у кого корову, кому податок написали двічі. Більше йти нема до кого: адвокатів у районі не лишилося.\nМама придумує знак. Стоїть на стовпчику біля хвіртки глечик, то можна заходити. Нема глечика, то в хаті чужі.\n— Тільки ти мені скажи, — питає вона, — ставити його чи ні?",
+      "choices": [
+        {
+          "text": "«Ставте, мамо. Кому треба, хай заходить»",
+          "nextSceneId": "RETURN",
+          "effects": {
+            "humanity": 1,
+            "suspicion": 2
+          },
+          "setFlags": [
+            "qt40b",
+            "qt_practice"
+          ],
+          "key": true,
+          "result": [
+            {
+              "text": "До літа в тебе мозоль на середньому пальці, як у першому класі. Платять хто чим: яйцями, сиром, а найбільше тим, що в сільраді кажуть: «Не знаємо, хто то пише».",
+              "bg": "backgrounds/gate_jug_evening_1944.webp",
+              "character": null,
+              "ambient": "audio/ambient_village.mp3"
+            }
+          ]
+        },
+        {
+          "text": "«Ставте. Але хай кожен переписує своєю рукою»",
+          "nextSceneId": "RETURN",
+          "requires": {
+            "wits": 6
+          },
+          "effects": {
+            "wits": 1,
+            "suspicion": 1
+          },
+          "setFlags": [
+            "qt40b",
+            "qt_practice",
+            "qt_hand"
+          ],
+          "key": true,
+          "result": [
+            {
+              "text": "Ти диктуєш, вони пишуть. Коваль виводить літери, як підкови, по одній. Хто не вміє, за того пише дитина з третього класу.",
+              "bg": "backgrounds/night_kitchen_1942.webp",
+              "character": null,
+              "ambient": "audio/ambient_home.mp3",
+              "sfx": "pen"
+            },
+            {
+              "text": "— Щоб жодного папірця твоїм почерком, — каже мама. Чернетки вона палить сама, перед сном, замість молитви. Потім таки молиться.",
+              "bg": "backgrounds/night_kitchen_1942.webp",
+              "character": "characters/mother.webp",
+              "sfx": "fire"
+            }
+          ]
+        },
+        {
+          "text": "«Ставте. Але за пораду хай платять»",
+          "nextSceneId": "RETURN",
+          "effects": {
+            "money": 10,
+            "suspicion": 1
+          },
+          "setFlags": [
+            "qt40b",
+            "qt_practice",
+            "qt_paid"
+          ],
+          "key": true,
+          "result": [
+            {
+              "text": "Скарга п'ять карбованців, порада два. Платять мовчки й дякують уже не так. Зате Ганнуся має чоботи.\nВолошиниха кладе на стіл монету, ще цісарську.\n— Решти не треба, — каже вона.",
+              "bg": "backgrounds/night_kitchen_1942.webp",
+              "character": null,
+              "ambient": "audio/ambient_home.mp3",
+              "sfx": "coins"
+            }
+          ]
+        },
+        {
+          "text": "«Не ставте. Хай ідуть повз»",
+          "nextSceneId": "RETURN",
+          "effects": {
+            "suspicion": -2,
+            "humanity": -1
+          },
+          "setFlags": [
+            "qt40b",
+            "qt_dark"
+          ],
+          "key": true,
+          "result": [
+            {
+              "text": "Глечик стоїть у сінях на полиці. Двічі за ту весну ти чуєш кроки від городу. Вони доходять до хвіртки, стоять і вертаються.\nМама щосуботи витирає з нього пил.",
+              "bg": "backgrounds/home_kitchen_spring_1934.webp",
+              "character": "characters/mother.webp",
+              "ambient": "audio/ambient_home.mp3"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "a4_qt_03",
+      "date": "Листопад 1940",
+      "bg": "backgrounds/pereval_winter_fog.webp",
+      "character": null,
+      "ambient": "audio/ambient_wind.mp3",
+      "music": "tension",
+      "speaker": "Сєдов",
+      "textBg": "backgrounds/village_council_1940.webp",
+      "textCharacter": "characters/sedov.webp",
+      "textAmbient": "audio/ambient_office.mp3",
+      "pages": [
+        {
+          "text": "Листопад 1940-го. Гриценків хлопець прибігає до вас у хату: Андрія кличуть у сільраду, зараз же.\nСам Гриценко стоїть у сільраді в сінях і мне кашкета.\n— Там до тебе, зі Львова, — каже він пошепки. — Сидить на моєму стільці.",
+          "bg": "backgrounds/pereval_winter_fog.webp",
+          "character": "characters/hrytsenko_1940.webp",
+          "ambient": "audio/ambient_wind.mp3"
+        },
+        {
+          "text": "За столом Сєдов. Рік тому у Львові він пропонував тобі посаду в радянському суді, а ти відмовився й поїхав додому.\n— Я ж казав, що ми про вас не забудемо, — каже Сєдов. — Гарне місце Перевал. Тільки сиро.",
+          "bg": "backgrounds/village_council_1940.webp",
+          "character": "characters/sedov.webp",
+          "ambient": "audio/ambient_office.mp3"
+        },
+        {
+          "text": "Він кладе на червону скатертину аркуш. «Призначити». Твоє прізвище надруковано, посада порожня, дата торішня, жовтнева.\n— Возив із собою, — каже він. — Людей з вищою освітою в районі четверо. Двоє сидять. Третій я.",
+          "bg": "backgrounds/village_council_1940.webp",
+          "character": "characters/sedov.webp",
+          "sfx": "page"
+        },
+        {
+          "text": "Поруч лягає тека, повна скарг. Тих самих, що ти писав ночами.\n— Двадцять дев'ять, і всі одним почерком, — каже Сєдов. — Красивий почерк. Я його з твоєї анкети пам'ятаю.",
+          "requires": {
+            "flags": [
+              "qt_practice"
+            ],
+            "notFlags": [
+              "qt_hand"
+            ]
+          },
+          "bg": "backgrounds/village_council_1940.webp",
+          "character": "characters/sedov.webp",
+          "sfx": "page"
+        },
+        {
+          "text": "Поруч лягає тека, повна скарг. Тих самих, що ти диктував ночами.\n— Двадцять дев'ять людей, двадцять дев'ять почерків, — каже Сєдов. — І в усіх кома перед «що» на місці. У коваля. У баби Волошинихи. Я сам її ставлю через раз.",
+          "requires": {
+            "flags": [
+              "qt_hand"
+            ]
+          },
+          "bg": "backgrounds/village_council_1940.webp",
+          "character": "characters/sedov.webp",
+          "sfx": "page"
+        },
+        {
+          "text": "— Кажуть, до тебе ночами ходили люди з паперами, — додає Сєдов. — А ти не пустив. Ні мені не служиш, ні їм. — Він дивиться на тебе з цікавістю. — І довго ти думаєш так устояти?",
+          "requires": {
+            "flags": [
+              "qt_dark"
+            ]
+          },
+          "bg": "backgrounds/village_council_1940.webp",
+          "character": "characters/sedov.webp"
+        }
+      ],
+      "text": "Сєдов відкручує ковпачок ручки й кладе її поперек аркуша.\n— Посаду впиши сам, яку хочеш, — каже він. — Я питаю вдруге, Мельничук. Утретє я питаю інакше.",
+      "choices": [
+        {
+          "text": "«Я вам відповів ще у Львові. Ні»",
+          "nextSceneId": "RETURN",
+          "effects": {
+            "resilience": 1,
+            "suspicion": 2
+          },
+          "setFlags": [
+            "qt40c",
+            "quit_twice"
+          ],
+          "key": true,
+          "result": [
+            {
+              "text": "Сєдов не сердиться. Закручує ковпачок, перевертає аркуш і пише на звороті сьогоднішню дату.\n— Це щоб я не збився, котрий раз, — каже він.",
+              "bg": "backgrounds/village_council_1940.webp",
+              "character": "characters/sedov.webp",
+              "ambient": "audio/ambient_office.mp3",
+              "sfx": "pen"
+            },
+            {
+              "text": "У сінях на лаві сидить Гриценко.\n— Живий? — питає він. — То йди, йди. Не стій коло мене.",
+              "bg": "backgrounds/village_council_1940.webp",
+              "character": "characters/hrytsenko_1940.webp"
+            }
+          ]
+        },
+        {
+          "text": "«Я стрілочників син. Підписую тільки накладні»",
+          "nextSceneId": "RETURN",
+          "requires": {
+            "notFlags": [
+              "qt_practice"
+            ]
+          },
+          "hideLocked": true,
+          "effects": {
+            "wits": 1,
+            "suspicion": 1
+          },
+          "setFlags": [
+            "qt40c",
+            "quit_twice"
+          ],
+          "key": true,
+          "result": [
+            {
+              "text": "Сєдов дивиться на твої руки. Нігті чорні, на долоні мозоль.\n— Накладні, — повторює він. — Гаразд. Тільки ешелони, Мельничук, теж я замовляю.",
+              "bg": "backgrounds/village_council_1940.webp",
+              "character": "characters/sedov.webp",
+              "ambient": "audio/ambient_office.mp3"
+            },
+            {
+              "text": "Він перевертає аркуш, ставить на звороті дату й ховає в теку, окремо від інших паперів.",
+              "bg": "backgrounds/village_council_1940.webp",
+              "character": "characters/sedov.webp",
+              "sfx": "pen"
+            }
+          ]
+        },
+        {
+          "text": "Пообіцяти, що скарг більше не буде",
+          "nextSceneId": "RETURN",
+          "requires": {
+            "flags": [
+              "qt_practice"
+            ]
+          },
+          "hideLocked": true,
+          "effects": {
+            "suspicion": -3,
+            "humanity": -1
+          },
+          "setFlags": [
+            "qt40c",
+            "qt_promise"
+          ],
+          "key": true,
+          "result": [
+            {
+              "text": "— Слово юриста? — питає Сєдов.\n— Слово.\nВін ховає порожній аркуш назад і зав'язує теку на два вузли.",
+              "bg": "backgrounds/village_council_1940.webp",
+              "character": "characters/sedov.webp",
+              "ambient": "audio/ambient_office.mp3"
+            },
+            {
+              "text": "Увечері мама знімає глечик зі стовпчика. За тиждень приходить Волошиниха, бачить порожній стовпчик і сідає на перелаз. Сидить, доки не змерзне.",
+              "bg": "backgrounds/gate_jug_evening_1944.webp",
+              "character": null,
+              "ambient": "audio/ambient_wind.mp3",
+              "music": "sad"
+            }
+          ]
+        },
+        {
+          "text": "«Залиште мене на місці. Грамотну скаргу вам легше читати»",
+          "nextSceneId": "RETURN",
+          "requires": {
+            "flags": [
+              "qt_practice"
+            ],
+            "influence": 6
+          },
+          "hideLocked": true,
+          "effects": {
+            "influence": 1,
+            "suspicion": -1
+          },
+          "setFlags": [
+            "qt40c",
+            "qt_deal"
+          ],
+          "key": true,
+          "result": [
+            {
+              "text": "Сєдов сміється, уперше за вечір.\n— А правда, — каже він. — Раніше писали «просимо ласки», і шукай, чого хочуть. А тепер прізвище, дата, стаття. Пиши, Мельничук, пиши. Я з твоїх скарг знаю, хто в районі чого боїться.",
+              "bg": "backgrounds/village_council_1940.webp",
+              "character": "characters/sedov.webp",
+              "ambient": "audio/ambient_office.mp3",
+              "sfx": "laugh_man"
+            },
+            {
+              "text": "Додому ти йдеш помалу. Глечик стоїть на стовпчику, біля хвіртки вже хтось чекає. Тепер кожну скаргу ти перечитуєш двічі: раз очима прокурора, раз очима Сєдова.",
+              "bg": "backgrounds/gate_jug_evening_1944.webp",
+              "character": null,
+              "ambient": "audio/ambient_wind.mp3"
+            }
+          ]
+        },
+        {
+          "text": "Вписати: «секретар суду, по четвергах»",
+          "nextSceneId": "RETURN",
+          "effects": {
+            "money": 10,
+            "influence": 1,
+            "suspicion": -3,
+            "humanity": -1
+          },
+          "setFlags": [
+            "qt40c",
+            "qt_clerk"
+          ],
+          "key": true,
+          "result": [
+            {
+              "text": "— Секретар, — читає Сєдов. — Скромно. Але підпис є підпис.\nВін дмухає на чорнило, доки не висохне.",
+              "bg": "backgrounds/village_council_1940.webp",
+              "character": "characters/sedov.webp",
+              "ambient": "audio/ambient_office.mp3",
+              "sfx": "pen"
+            },
+            {
+              "text": "Щочетверга ти їздиш до Сколього й пишеш протоколи. Спізнився на роботу на двадцять одну хвилину, маєш пів року примусових робіт.\n— Дев'ятнадцять? — перепитуєш ти суддю щоразу. За дев'ятнадцять не судять.\nНа третій місяць суддя каже:\n— Пишіть дев'ятнадцять. Я втомився.",
+              "bg": "backgrounds/people_court_1940.webp",
+              "character": null,
+              "ambient": "audio/ambient_hall_adults.mp3"
+            },
+            {
+              "text": "Глечика мама більше не ставить. До секретаря суду вночі не ходять.",
+              "requires": {
+                "flags": [
+                  "qt_practice"
+                ]
+              },
+              "bg": "backgrounds/home_kitchen_winter.webp",
+              "character": "characters/mother.webp",
+              "ambient": "audio/ambient_home.mp3",
+              "music": "sad"
+            }
+          ]
         }
       ]
     },
@@ -12722,6 +13405,19 @@
         {
           "requires": {
             "flags": [
+              "law_quit"
+            ],
+            "notFlags": [
+              "qt40a",
+              "crossed_san"
+            ]
+          },
+          "to": "a4_qt_01",
+          "ret": true
+        },
+        {
+          "requires": {
+            "flags": [
               "lina_love"
             ],
             "notFlags": [
@@ -12765,6 +13461,18 @@
             ]
           },
           "to": "a4_home_odd40",
+          "ret": true
+        },
+        {
+          "requires": {
+            "flags": [
+              "law_quit"
+            ],
+            "notFlags": [
+              "qt40c"
+            ]
+          },
+          "to": "a4_qt_03",
           "ret": true
         },
         {
