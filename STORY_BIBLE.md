@@ -74,6 +74,9 @@
 - Дівчинка в чужому пальті (1942): Фейга, менша донька Шмуля-кравця, пальто мамине; живе в лісника за горою як Марійка. Лист від неї в серпні 1945-го, біля зошита (`action_tunnel`, без `book_to_hr`); кінець листа за `co_*`, рядок про тих, що вернулися, за `half_back`.
 - Стукіт без `heard_tunnel`: 1942-го батько сам б'є молотком по рейці й пояснює знак. Меню «Загадки»: src/data/riddles.json.
 
+- Серпень 1938 (a2_lv_01…04, `lv38`, лише з `lina_love` без `yaryna_love`/`lina_cold`): перша ніч `lina_night38` або ніч без сну `lina_wait38`, сьома шпилька `lina_pin`; хто побачив уранці: `dad_saw38`/`kov_saw38`/`doc_saw38`. Близькість завжди за кадром. Прощання в серпні 1939 (a2_lv_39, `lv39`): `lina_engaged`/`lina_told39`/`pin_given39`. Луна: a4_home_lina40, a5_lina_41, a5_lina42, a5_after_action, a6_end_dp.
+- Мантія Абрагамовича (a3_judge_01): `abr_close` / `abr_unsure` (обидва з `abr_gown`) / `abr_refused` → додому (a4_gown_01…03 або a4_gown_no; маркер `gown_home`): `gown_proud`/`gown_father`/`gown_doubt`, `gown_lina`; після відмови `ref_truth`/`ref_proud`/`ref_letter`. Хто відмовився, стає суддею лише з Впливом 6. Суд (a4_jud_c2c): вийти в мантії `gown_worn` (ризик) або `ref_spoke` (три роки). Лист 1945 (a6_jud_02) закриває всі три.
+
 ## Прапорці
 `saw_tunnel`, `kept_secret`, `took_blame`, `lina_love`, `yaryna_love`, `stefko_trust`, `tadek_friend`, `petro_way`, `owes_hrytsenko`, `rebel`, `volunteer`, `evader`, `judge`, `commander`, `book_kept`/`book_given`/`book_burned`.
 

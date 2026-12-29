@@ -237,3 +237,7 @@ Freesound, CC0 (набір FSD50K): sfx_laugh_girl — 219769 (Girl Giggling Cut
 ### 28.12, купальський спів: нові sfx_kupala, sfx_kupala2
 
 Вікісховище, «Pine Kupalo Ukraine - Zhytomyr region - Osivka village.webm», Олег Коробов, село Осівка на Житомирщині, ліцензія CC BY-SA 4.0 (потрібен підпис: він є в Налаштуваннях гри, не прибирати). sfx_kupala: 9,95–34,1 с, sfx_kupala2: 87,2–114,4 с; лише обрізка, загасання й гучність (−18 LUFS). https://commons.wikimedia.org/wiki/File:Pine_Kupalo_Ukraine_-_Zhytomyr_region_-_Osivka_village.webm
+
+### 29.12, сирена тривоги: sfx_siren замінено
+
+Freesound, CC0 (набір FSD50K): 273750 (Sirena Explosió Mina.wav, u92983), справжня механічна сирена з шахти; відлуння й гучність. Під нею власний sfx_plane з гри. Користувач обрав п'ятий варіант із шести. https://freesound.org/s/273750/
