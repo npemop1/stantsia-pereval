@@ -4915,11 +4915,12 @@
             }
           ]
         }
-      ]
+      ],
+      "textBg": "backgrounds/hungarian_post_night_1942.webp"
     },
     {
       "id": "a5_pass_fail",
-      "bg": "backgrounds/hungarian_post_summer_1942.webp",
+      "bg": "backgrounds/hungarian_post_night_1942.webp",
       "ambient": "audio/ambient_mountains.mp3",
       "text": "Сержант рве перепустку навпіл, повільно, щоб ти бачив.\n— Цей папір підписав офіцер, якого вже немає, — каже він. — Тут тепер інший порядок.\nГольдманів знімають із підводи й садять у кузов німецької вантажівки, що якраз іде вниз. Доктор устигає кинути тобі саквояж. Ти ловиш його. Ти не знаєш навіщо.",
       "choices": [
@@ -5904,7 +5905,6 @@
       "bg": "backgrounds/pereval_winter_night.webp",
       "ambient": "audio/ambient_winter_night.mp3",
       "date": "Лютий 1943",
-      "speaker": "Ярина",
       "character": "characters/lina_hiding_1942.webp",
       "music": "sad",
       "pages": [
