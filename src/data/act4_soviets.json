@@ -15044,12 +15044,31 @@
             "money": 15
           },
           "setFlags": [
-            "hungarian_interpreter"
+            "hungarian_interpreter",
+            "late41"
           ],
           "result": [
             {
               "text": "Офіцер тисне тобі руку.\n— Дорога додому, — повторює він. — Так, саме так.",
               "character": null
+            },
+            {
+              "text": "Третього липня ти вертаєшся через той самий перевал, яким ішов у тридцять дев'ятому, тільки тепер сидиш на передку угорського воза. Капітан питає, як зветься кожна гора, і записує. Унизу, за поворотом, видно вашу трубу. Димить.",
+              "bg": "backgrounds/hungarians_pass_july_1941.webp",
+              "character": null,
+              "ambient": "audio/ambient_mountains.mp3",
+              "date": "Липень 1941",
+              "sfx": "horse",
+              "music": "calm"
+            },
+            {
+              "text": "Мама бачить мундир раніше, ніж тебе, і не відчиняє. Ти кажеш крізь двері:\n— Мамо.\nЗасув вона не може знайти довго, хоч шукає його щодня двадцять років.",
+              "bg": "backgrounds/home_hut_wood_yard_1937.webp",
+              "character": null,
+              "ambient": "audio/ambient_village.mp3",
+              "date": "Липень 1941",
+              "sfx": "knock",
+              "music": "calm"
             }
           ]
         },
@@ -15538,7 +15557,17 @@
             }
           ],
           "failFlags": [],
-          "key": true
+          "key": true,
+          "failResult": [
+            {
+              "text": "На третю ніч тебе витягають з копиці двоє на мотоциклі. Гімнастерки на тобі нема, зате голова стрижена, по-солдатському. Один світить на неї ліхтариком і сміється.",
+              "bg": "backgrounds/gb_field_smoke_1941.webp",
+              "character": null,
+              "ambient": "audio/ambient_night.mp3",
+              "sfx": "engine",
+              "music": "tension"
+            }
+          ]
         },
         {
           "text": "Вийти до німців із піднятими руками",
@@ -15672,7 +15701,17 @@
             }
           ],
           "failFlags": [],
-          "key": true
+          "key": true,
+          "failResult": [
+            {
+              "text": "На третю ніч тебе витягають з копиці двоє на мотоциклі. Гімнастерки на тобі нема, зате голова стрижена, по-солдатському. Один світить на неї ліхтариком і сміється.",
+              "bg": "backgrounds/gb_field_smoke_1941.webp",
+              "character": null,
+              "ambient": "audio/ambient_night.mp3",
+              "sfx": "engine",
+              "music": "tension"
+            }
+          ]
         },
         {
           "text": "Вийти до німців із піднятими руками",
