@@ -65,7 +65,9 @@
       "start": 5,
       "max": 999,
       "hud": "money",
-      "about": "Кожна влада приносить свої гроші й забирає старі."
+      "about": "Стільки злотих ти можеш витратити. П'ять уже було відкладено, решта прийшла тепер. Дрібняки не рахуються: в одному злотому сто грошів.",
+      "does": "Стільки ти можеш витратити. Як на щось не вистачає, вибір замкнений. Дрібняки не рахуються. Кожна влада приносить свої гроші й забирає старі.",
+      "changed": "Нова влада, нові гроші. Було {old}, стало {new}"
     },
     "suspicion": {
       "label": "Підозра",
@@ -729,6 +731,10 @@
         "ra_oksana": 2
       }
     },
+    "stetsiuk": {
+      "name": "Ксеня Стецюк",
+      "flags": { "qt_pet": 1, "qt_saved": 2, "qt_closed": -3, "qt_cleared": 3, "qt_wrote": 2, "qt_truth": 1, "qt_shut": -4 }
+    },
     "moyshe": {
       "name": "Мойше Ляйзер",
       "flags": {
@@ -1178,6 +1184,30 @@
     "mf_dugout_dark_1943"
   ],
   "crowdBg": [
+    "night_march_autumn_1939",
+    "deport_sledge_night_1940",
+    "arrest_yard_night_1940",
+    "pow_march_rain_1939",
+    "lviv_papers_burning_1941",
+    "war_news_street_1939",
+    "echelon_leaves_mothers_1939",
+    "regiment_road_first_sept_1939",
+    "lviv_week_street_1939",
+    "brygidky_gate_open_1939",
+    "night_escape_garden_1939",
+    "soldiers_parting_forest_1939",
+    "misha_trial_1939",
+    "misha_train_home_1939",
+    "sich_led_dawn_1939",
+    "logging_climb_1936",
+    "petro_arrest_dawn_1938",
+    "ostap_truck_leaves_1937",
+    "snow_walk_tea_1929",
+    "vertep_play_1927",
+    "wagon_tin_bury_1929",
+    "yura_arrest_1927",
+    "tavern_quarrel_1927",
+    "gym_exam_board_1929",
     "lviv_planes_noon_1939",
     "lviv_station_smoke_1939",
     "landlady_glass_1939",
@@ -1831,6 +1861,10 @@
     "wp_village_police_1931",
     "xmas_kitchen_1943",
     "zaolzie_1938",
+    "zaolzie_bridge_1938",
+    "zaolzie_czechs_1938",
+    "zaolzie_masaryk_1938",
+    "zaolzie_old_czech_1938",
     "zaolzie_post_1938",
     "zb_beet_wagon_1933",
     "zb_ice_break_1933",

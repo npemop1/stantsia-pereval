@@ -218,7 +218,11 @@ export function applyChoice(choice, st) {
   // Здоров'я саме не вбиває: смерть буває лише сюжетна (кидок chance). Але кволому гірше в кожному кидку.
   if (st.stats.health < 1) st.stats.health = 1;
   if (choice.currency && st.currency !== choice.currency.name) { // нова влада — нові гроші за поганим курсом (лише раз)
-    st.stats.money = Math.floor(st.stats.money * choice.currency.rate);
+    const old = st.stats.money;
+    st.stats.money = Math.floor(old * choice.currency.rate);
+    if (old && st.known.includes('money')) {
+      st.notices.push({ stat: 'money', text: manifest.stats.money.changed.replace('{old}', `${old} ${st.currency}`).replace('{new}', `${st.stats.money} ${choice.currency.name}`) });
+    }
     st.currency = choice.currency.name;
     if (st.stats.suspicion > 1) { st.stats.suspicion = Math.floor(st.stats.suspicion / 2); st.notices.push({ stat: 'suspicion', text: manifest.stats.suspicion.reset }); }
   }
