@@ -85,7 +85,7 @@
       "pages": [
         {
           "text": "Осінь ти ходиш вулицею, як усі, і щоразу дивуєшся, що можна. Польського війська нема, постерунку нема, шукати тебе нікому. Ти копаєш картоплю, латаєш дах і спиш у хаті, в ліжку, розкинувши руки.",
-          "bg": "backgrounds/home_hut_wood_yard_1937.webp",
+          "bg": "backgrounds/home_yard_autumn_1939.webp",
           "character": null,
           "ambient": "audio/ambient_village.mp3",
           "date": "Осінь 1939",
@@ -102,8 +102,8 @@
               "informer"
             ]
           },
-          "bg": "backgrounds/pereval_winter_fog.webp",
-          "character": null,
+          "bg": "backgrounds/pereval_street_1939.webp",
+          "character": "characters/hrytsenko_1940.webp",
           "ambient": "audio/ambient_wind.mp3"
         },
         {
@@ -114,8 +114,8 @@
               "hrytsenko_debt"
             ]
           },
-          "bg": "backgrounds/pereval_winter_fog.webp",
-          "character": null,
+          "bg": "backgrounds/pereval_street_1939.webp",
+          "character": "characters/hrytsenko_1940.webp",
           "ambient": "audio/ambient_wind.mp3"
         },
         {
@@ -129,8 +129,8 @@
               "hrytsenko_debt"
             ]
           },
-          "bg": "backgrounds/pereval_winter_fog.webp",
-          "character": null,
+          "bg": "backgrounds/pereval_street_1939.webp",
+          "character": "characters/hrytsenko_1940.webp",
           "ambient": "audio/ambient_wind.mp3"
         },
         {
@@ -141,8 +141,9 @@
             ]
           },
           "ambient": "audio/ambient_home.mp3",
-          "bg": "backgrounds/home_kitchen_winter.webp",
-          "fx": "none"
+          "bg": "backgrounds/home_kitchen_autumn_1939.webp",
+          "fx": "none",
+          "character": null
         },
         {
           "text": "Того чоловіка з блокнотом, що дивився на тебе на площі, ти бачиш знову: тепер він сидить у сільраді, за столом під портретом, і щоразу, як ти проходиш повз вікно, підводить голову.",
@@ -152,7 +153,8 @@
             ]
           },
           "bg": "backgrounds/village_council_1940.webp",
-          "ambient": "audio/ambient_wind.mp3"
+          "ambient": "audio/ambient_wind.mp3",
+          "character": null
         }
       ],
       "date": "Зима 1940",
@@ -675,7 +677,7 @@
           "result": [
             {
               "text": "Ти злазиш уночі й стоїш посеред двору. Мороз хапає за ніс. Над станцією зорі, і жодної людини.",
-              "bg": "backgrounds/pereval_winter_night.webp",
+              "bg": "backgrounds/home_yard_winter_night_1940.webp",
               "character": null,
               "fx": "snow",
               "ambient": "audio/ambient_winter_night.mp3",
@@ -685,7 +687,7 @@
           "failResult": [
             {
               "text": "Три ночі минають добре. На четверту сніг рипить не під тобою. За парканом спалахує ліхтар і стає просто на тобі, босому, посеред двору.\n— Стой! Хто такий?\nДрабина за спиною стоїть приставлена до горища. Пояснювати нема чого.",
-              "bg": "backgrounds/pereval_winter_night.webp",
+              "bg": "backgrounds/home_yard_winter_night_1940.webp",
               "character": null,
               "ambient": "audio/ambient_winter_night.mp3",
               "date": "Грудень 1940",
@@ -736,6 +738,15 @@
             "fail": "a4_hide_dead1"
           },
           "result": [
+            {
+              "text": "Уночі ти пролазиш під вагон із мішком. Вугілля холодне й гостре.",
+              "bg": "backgrounds/freight_night_1931.webp",
+              "character": null,
+              "ambient": "audio/ambient_night.mp3",
+              "music": "tension"
+            }
+          ],
+          "failResult": [
             {
               "text": "Уночі ти пролазиш під вагон із мішком. Вугілля холодне й гостре.",
               "bg": "backgrounds/freight_night_1931.webp",
@@ -885,7 +896,7 @@
           "result": [
             {
               "text": "Ти лізеш нагору, востаннє, як кажеш собі. Мама прибирає драбину.",
-              "bg": "backgrounds/attic_1939.webp",
+              "bg": "backgrounds/attic_night_1939.webp",
               "character": null,
               "sfx": "boots"
             }
@@ -897,7 +908,7 @@
           "failResult": [
             {
               "text": "Мама не встигає прибрати драбину. Чоботи вже в сінях, тоді на щаблях, і ляда відлітає вгору разом зі світлом.\n— Вилазь, — каже чоловік у кашкеті, навіть не зло. — Війна. Вилазь.",
-              "bg": "backgrounds/attic_1939.webp",
+              "bg": "backgrounds/attic_night_1939.webp",
               "character": null,
               "ambient": "audio/ambient_home.mp3",
               "music": "tension",
@@ -930,7 +941,16 @@
             }
           ],
           "failFlags": [],
-          "key": true
+          "key": true,
+          "failResult": [
+            {
+              "text": "Ти вислизаєш через повітку, коли вони вже стукають у двері.",
+              "bg": "backgrounds/street_summer_1941.webp",
+              "character": null,
+              "sfx": "knock",
+              "music": "tension"
+            }
+          ]
         },
         {
           "text": "Вийти до них самому, щоб не тягли при мамі",
@@ -993,9 +1013,9 @@
     },
     {
       "id": "a4_hide_dragged",
-      "bg": "backgrounds/home_kitchen_1926.webp",
-      "ambient": "audio/ambient_home.mp3",
-      "text": "Тебе виводять у самих підштаниках. Мама біжить слідом із сорочкою в руках і так і не встигає віддати. Ганнуся стоїть на ґанку й не плаче. Це найстрашніше.\nВ ешелоні таких, як ти, повний вагон: ухилянтів, «неблагонадійних», не взятих на облік. Вишколу не буде. Гвинтівок теж поки що.",
+      "bg": "backgrounds/gb_wagon_west_1941.webp",
+      "ambient": "audio/ambient_train.mp3",
+      "text": "В ешелоні таких, як ти, повний вагон: ухилянтів, «неблагонадійних», не взятих на облік. Вишколу не буде. Гвинтівок теж поки що.",
       "choices": [
         {
           "text": "Сісти на підлогу вагона",
@@ -1007,7 +1027,7 @@
           "result": [
             {
               "text": "Підлога тремтить під тобою, як колись рейка на запасній. Колія бере своє.",
-              "bg": "backgrounds/echelon_wagon_inside_1941.webp",
+              "bg": "backgrounds/gb_wagon_west_1941.webp",
               "character": null,
               "sfx": "whistle",
               "sfxAt": "Підлога тремтить під тобою",
@@ -1016,7 +1036,32 @@
           ]
         }
       ],
-      "music": "sad"
+      "music": "sad",
+      "character": null,
+      "pages": [
+        {
+          "text": "Тебе виводять у самих підштаниках. Мама біжить слідом із сорочкою в руках і так і не встигає віддати. Ганнуся стоїть на ґанку й не плаче. Це найстрашніше.",
+          "bg": "backgrounds/home_yard_winter_night_1940.webp",
+          "character": null,
+          "ambient": "audio/ambient_winter_night.mp3",
+          "requires": {
+            "notFlags": [
+              "taken41"
+            ]
+          }
+        },
+        {
+          "text": "Тебе виводять у самих підштаниках. Мама біжить слідом із сорочкою в руках і так і не встигає віддати. Ганнуся стоїть на ґанку й не плаче. Це найстрашніше.",
+          "bg": "backgrounds/street_summer_1941.webp",
+          "character": null,
+          "ambient": "audio/ambient_home.mp3",
+          "requires": {
+            "flags": [
+              "taken41"
+            ]
+          }
+        }
+      ]
     },
     {
       "id": "a4_hide_dead2",
@@ -1188,7 +1233,14 @@
               "character": null
             }
           ],
-          "failFlags": []
+          "failFlags": [],
+          "failResult": [
+            {
+              "text": "Ви йдете полониною, пригнувшись. Промінь прожектора повзе по снігу ліворуч від вас.",
+              "fx": "snow",
+              "character": null
+            }
+          ]
         },
         {
           "text": "Праворуч, потоком. Узяти в діда половину його мішка",
@@ -1709,7 +1761,8 @@
             ]
           },
           "bg": "backgrounds/soviet_office_1940.webp",
-          "ambient": "audio/ambient_office.mp3"
+          "ambient": "audio/ambient_office.mp3",
+          "character": null
         },
         {
           "text": "Біля вікна, з теками, сидить секретар. Молодий, у гімнастерці без петлиць, з гітарним мозолем на пальцях. Ярослав Довгань. Він піднімає очі, впізнає тебе й усміхається: та сама усмішка, ніби застиглий віск.",
@@ -1741,7 +1794,8 @@
             ]
           },
           "bg": "backgrounds/soviet_office_1940.webp",
-          "ambient": "audio/ambient_office.mp3"
+          "ambient": "audio/ambient_office.mp3",
+          "character": null
         },
         {
           "text": "Анкету ти здав із самим університетом. Чиновник у віконці перегорнув її, подивився на тебе довше, ніж треба, і нічого не сказав. Тільки щось записав олівцем на полях.",
@@ -1751,7 +1805,8 @@
             ]
           },
           "bg": "backgrounds/soviet_office_1940.webp",
-          "ambient": "audio/ambient_office.mp3"
+          "ambient": "audio/ambient_office.mp3",
+          "character": null
         },
         {
           "text": "Анкету ти здав таку, що її, кажуть, показують новеньким як зразок. Може, саме тому вона й потрапила на цей стіл.",
@@ -1761,7 +1816,8 @@
             ]
           },
           "bg": "backgrounds/soviet_office_1940.webp",
-          "ambient": "audio/ambient_office.mp3"
+          "ambient": "audio/ambient_office.mp3",
+          "character": null
         },
         {
           "text": "— Старий Абрагамович, кажуть, пропонував вам свою мантію, — каже Сєдов. — А ви не взяли. Кухарка чула. Отже, у судді ви не хочете. Я таке поважаю: людина знає, чого боїться.\nВін відсуває вбік папірець, на якому вже було надруковано «народний суддя».",
@@ -2171,7 +2227,8 @@
         },
         {
           "text": "Мама виносить тобі згорток. Мантію вона загорнула в чистий рушник, а вже тоді в газету.\n— На людях не розгортай, — каже вона. — Червоні такого не люблять. Але знай, що вона в тебе є.",
-          "character": "characters/mother.webp"
+          "character": "characters/mother.webp",
+          "bg": "backgrounds/home_room_1930.webp"
         }
       ],
       "text": "Батько проводжає тебе до воріт і поправляє тобі комір. Рука в нього важка, і він тримає її на твоєму плечі довше, ніж треба для коміра.",
@@ -2228,7 +2285,8 @@
               "law_quit"
             ]
           },
-          "character": null
+          "character": null,
+          "bg": "backgrounds/home_kitchen_autumn_1939.webp"
         },
         {
           "text": "За вечерею ти розказуєш, як старий Абрагамович поклав тобі на коліна свою мантію, і як ти її не взяв.\nБатько кладе ложку.\n— Давав, — каже він. — А ти не взяв.\n— То небезпечна річ, тату. Тепер за таке садять.\n— Небезпечна, — погоджується батько й більше не їсть.",
@@ -3077,7 +3135,16 @@
             }
           ],
           "failFlags": [],
-          "key": true
+          "key": true,
+          "failResult": [
+            {
+              "text": "Ти чекаєш, і кожна ніч довша за попередню.",
+              "character": null,
+              "ambient": "audio/ambient_home.mp3",
+              "bg": "backgrounds/study_night_1940.webp",
+              "sfx": "clock"
+            }
+          ]
         }
       ],
       "character": "characters/sedov.webp",
@@ -4259,7 +4326,8 @@
               "text": "Господиня ховає тебе в коморі за мішками. Над містом гудуть літаки.",
               "character": null,
               "hit": "boom",
-              "sfx": "plane"
+              "sfx": "plane",
+              "bg": "backgrounds/lviv_june_1941.webp"
             }
           ]
         },
@@ -4289,7 +4357,7 @@
       "pages": [
         {
           "text": "22 червня 1941-го, неділя. О четвертій ранку знову гудуть літаки, і цього разу всі знають, чиї. Господиня стоїть посеред кімнати з подушкою в руках, бо два роки тому взяла саме її.",
-          "bg": "backgrounds/lviv_june_1941.webp",
+          "bg": "backgrounds/rented_room_1936.webp",
           "character": null,
           "ambient": "audio/ambient_battle.mp3",
           "sfx": "plane",
@@ -4618,7 +4686,13 @@
               "sfx": "train"
             }
           ],
-          "failFlags": []
+          "failFlags": [],
+          "failResult": [
+            {
+              "text": "— Це моя наречена, — кажеш ти й береш Ірену під руку. Рука в неї як дерев'яна. Конвоїр дивиться на неї, на тебе, на твою кишеню.",
+              "character": "characters/irena_winter.webp"
+            }
+          ]
         },
         {
           "text": "Віддати Ірені своє пальто й лишитися з нею до кінця",
@@ -4988,7 +5062,13 @@
               "character": "characters/zenek_soviet.webp"
             }
           ],
-          "failFlags": []
+          "failFlags": [],
+          "failResult": [
+            {
+              "text": "Ти береш справу. Свідки, накладні, все. Зенек дивиться на тебе з надією.",
+              "character": "characters/zenek_soviet.webp"
+            }
+          ]
         },
         {
           "text": "Узятися, але гроші повернути: «Я не за плату»",
@@ -5104,7 +5184,13 @@
               "character": "characters/slavko_prisoner.webp"
             }
           ],
-          "failFlags": []
+          "failFlags": [],
+          "failResult": [
+            {
+              "text": "Ти встаєш і вимагаєш свідків. Прокурор дивиться на тебе з подивом, суддя — на годинник.",
+              "character": "characters/slavko_prisoner.webp"
+            }
+          ]
         },
         {
           "text": "Просити милосердя: молодий, з села, його обдурили старші",
@@ -5129,7 +5215,13 @@
               "character": "characters/slavko_prisoner.webp"
             }
           ],
-          "failFlags": []
+          "failFlags": [],
+          "failResult": [
+            {
+              "text": "Ти говориш про село, про маму, про молодість. Славко дивиться на тебе з ненавистю.",
+              "character": "characters/slavko_prisoner.webp"
+            }
+          ]
         },
         {
           "text": "Відбути номер, як велять: «Покладаюсь на розсуд суду»",
@@ -5778,6 +5870,14 @@
           ],
           "failFlags": [
             "slavko_pistol_kept"
+          ],
+          "failResult": [
+            {
+              "text": "Ти лишаєшся в прокуратурі до ночі. Ключ від шафи з доказами висить там, де й завжди, і дверцята відчиняються без звуку.",
+              "bg": "backgrounds/nkvd_office_night_1940.webp",
+              "character": null,
+              "ambient": "audio/ambient_night.mp3"
+            }
           ]
         },
         {
@@ -6800,7 +6900,13 @@
               "character": "characters/sedov.webp"
             }
           ],
-          "failFlags": []
+          "failFlags": [],
+          "failResult": [
+            {
+              "text": "— Виправдати, — кажеш ти. Фрося випускає повітря. Сєдов закурює просто в нарадчій кімнаті й сідає слухати, як ви голосуєте.",
+              "character": "characters/sedov.webp"
+            }
+          ]
         },
         {
           "text": "Вийти до зали в його мантії й виправдати",
@@ -6847,6 +6953,12 @@
             {
               "text": "— Іменем закону, — кажеш ти.\nНе «іменем народу». Сєдов відриває олівець від паперу.",
               "bg": "backgrounds/gown_trial_1940.webp",
+              "character": null
+            }
+          ],
+          "failResult": [
+            {
+              "text": "Ти вдягаєш мантію в нарадчій кімнаті, просто поверх піджака. Вона пахне нафталіном і чужим тютюном.\n— Виправдати, — кажеш ти засідателям.",
               "character": null
             }
           ]
@@ -6911,7 +7023,7 @@
               "gown_doubt"
             ]
           },
-          "bg": "backgrounds/rented_room_1936.webp",
+          "bg": "backgrounds/ln_night_room_1936.webp",
           "character": null
         }
       ],
@@ -7545,7 +7657,13 @@
               "character": "characters/hoffman.webp"
             }
           ],
-          "failFlags": []
+          "failFlags": [],
+          "failResult": [
+            {
+              "text": "Ти працюєш напилком до ночі, тихо, як злодій.",
+              "character": "characters/hoffman.webp"
+            }
+          ]
         },
         {
           "text": "Винести з башти ящик снарядів для Стефкового схрону",
@@ -8484,7 +8602,12 @@
               }
             }
           ],
-          "failFlags": []
+          "failFlags": [],
+          "failResult": [
+            {
+              "text": "Ти розкриваєш рану ширше, і запах каже тобі більше, ніж лампа. Хлопці тримають Стефка за плечі й дивляться в стелю."
+            }
+          ]
         },
         {
           "text": "Шукати кулю, витягти її: інакше не загоїться",
@@ -8513,7 +8636,12 @@
               }
             }
           ],
-          "failFlags": []
+          "failFlags": [],
+          "failResult": [
+            {
+              "text": "Куля десь коло самої кістки. Ти ведеш затискачем навпомацки, а Стефко тримає в зубах ремінь і не кричить."
+            }
+          ]
         },
         {
           "text": "Відрізати ногу зараз, поки не пізно. Живий без ноги кращий, ніж мертвий з ногою",
@@ -8655,6 +8783,12 @@
             "fail": "a4_law_gulag"
           },
           "result": [
+            {
+              "text": "Ти вимагаєш статтю й докази, рівно, як на суді.",
+              "character": "characters/investigator.webp"
+            }
+          ],
+          "failResult": [
             {
               "text": "Ти вимагаєш статтю й докази, рівно, як на суді.",
               "character": "characters/investigator.webp"
@@ -9029,7 +9163,13 @@
             }
           ],
           "failFlags": [],
-          "key": true
+          "key": true,
+          "failResult": [
+            {
+              "text": "Ти пишеш довго, підбираючи слова.",
+              "character": "characters/rubtsova.webp"
+            }
+          ]
         }
       ],
       "pages": [
@@ -9242,7 +9382,13 @@
               "character": null
             }
           ],
-          "failFlags": []
+          "failFlags": [],
+          "failResult": [
+            {
+              "text": "Ти пишеш довідку, швидко, з усіма печатками.",
+              "character": null
+            }
+          ]
         },
         {
           "text": "Сунути їй у кишеню всі гроші й аспірин",
@@ -10185,6 +10331,11 @@
               "text": "Слідчий підводить очі вперше.",
               "character": "characters/investigator.webp"
             }
+          ],
+          "failResult": [
+            {
+              "text": "Слідчий підводить очі вперше. Дивиться довго, тоді опускає їх назад у папери.\n— Мою доньку лікують радянські лікарі, — каже він."
+            }
           ]
         },
         {
@@ -10942,7 +11093,13 @@
               "date": "Осінь 1940"
             }
           ],
-          "failFlags": []
+          "failFlags": [],
+          "failResult": [
+            {
+              "text": "— Мене змусили, — кажеш ти, і голос не здригається. Тадек дивиться на суддю.",
+              "character": "characters/tadek.webp"
+            }
+          ]
         },
         {
           "text": "Сказати правду: ти пішов служити сам",
@@ -11222,6 +11379,12 @@
             "fail": "a4_mil_u_dead"
           },
           "result": [
+            {
+              "text": "Ви лежите в засідці до світанку. Мокре листя холодить крізь шинель.",
+              "character": null
+            }
+          ],
+          "failResult": [
             {
               "text": "Ви лежите в засідці до світанку. Мокре листя холодить крізь шинель.",
               "character": null
@@ -11769,7 +11932,8 @@
             "flags": [
               "at_done"
             ]
-          }
+          },
+          "bg": "backgrounds/home_kitchen_autumn_1939.webp"
         }
       ],
       "character": "characters/mother.webp",
@@ -11888,7 +12052,7 @@
               "character": null,
               "sfx": "axe",
               "ambient": "audio/ambient_village.mp3",
-              "bg": "backgrounds/home_hut_wood_yard_1937.webp"
+              "bg": "backgrounds/home_yard_autumn_1939.webp"
             }
           ]
         }
@@ -11903,7 +12067,7 @@
               "law_quit"
             ]
           },
-          "bg": "backgrounds/home_hut_wood_yard_1937.webp",
+          "bg": "backgrounds/home_yard_autumn_1939.webp",
           "character": null,
           "ambient": "audio/ambient_village.mp3",
           "date": "Жовтень 1939",
@@ -12480,7 +12644,7 @@
               "returned_from_hungary"
             ]
           },
-          "bg": "backgrounds/home_hut_wood_yard_1937.webp",
+          "bg": "backgrounds/home_yard_winter_1940.webp",
           "character": null,
           "ambient": "audio/ambient_village.mp3",
           "date": "Зима 1940",
@@ -14292,6 +14456,12 @@
               "sfx": "steps",
               "music": "calm"
             }
+          ],
+          "failResult": [
+            {
+              "text": "— Я простий робітник, — кажеш ти й трешся носом об рукав, як усі на станції.",
+              "character": "characters/investigator.webp"
+            }
           ]
         },
         {
@@ -14393,7 +14563,14 @@
               "character": "characters/moyshe.webp"
             }
           ],
-          "failFlags": []
+          "failFlags": [],
+          "failResult": [
+            {
+              "text": "— Ти Михайло Лисак, — шепочеш ти. Мойше дивиться на тебе, і в його очах страх і надія водночас.",
+              "bg": "backgrounds/pow_camp_1939.webp",
+              "character": "characters/moyshe.webp"
+            }
+          ]
         },
         {
           "text": "Лишитися з поляками: ти служив з ними",
@@ -14419,7 +14596,7 @@
       "music": "tension",
       "pages": [
         {
-          "text": "Гвинтівки ви складаєте на купу край дороги, затвори окремо. Далі вас женуть пішки, п'ять днів, під дощем. Конвою мало, але ніхто не тікає: ноги не слухаються, та й куди. Селянки виносять хліб до дороги, і ділите його не ножем, а ниткою, щоб рівно.",
+          "text": "Гвинтівки лишаються купою край дороги, затвори окремо. Вас женуть пішки, п'ять днів, під дощем. Конвою мало, але ніхто не тікає: ноги не слухаються, та й куди. Селянки виносять хліб до дороги, і ділите його не ножем, а ниткою, щоб рівно.",
           "bg": "backgrounds/pow_march_rain_1939.webp",
           "character": null,
           "ambient": "audio/ambient_rain.mp3",
@@ -14581,7 +14758,15 @@
               "sfx": "water"
             }
           ],
-          "failFlags": []
+          "failFlags": [],
+          "failResult": [
+            {
+              "text": "Ти входиш у воду. Вона холодна, як ніж.",
+              "bg": "backgrounds/river_crossing_1939.webp",
+              "character": null,
+              "sfx": "water"
+            }
+          ]
         },
         {
           "text": "Лишитися в Кракові",
@@ -14797,7 +14982,8 @@
           "result": [
             {
               "text": "Уночі ви виходите з табору через дірку в паркані.",
-              "character": null
+              "character": null,
+              "bg": "backgrounds/internment_camp_night_1940.webp"
             },
             {
               "text": "На кораблі зі Сплита ти вперше розгортаєш прапор при людях. Хтось хреститься.",
@@ -14821,13 +15007,20 @@
               "music": "tension"
             },
             {
-              "text": "Навесні ти пробуєш удруге й доходиш до самої Драви. Вода висока, на мосту двоє з собакою. До табору вертаєшся сам, на захололу вечерю, і ніхто навіть не записує, що тебе не було.",
-              "bg": "backgrounds/internment_camp_1940.webp",
+              "text": "Навесні ти пробуєш удруге й доходиш до самої Драви. Вода висока, на мосту двоє з собакою.",
+              "bg": "backgrounds/river_crossing_1939.webp",
               "character": null,
-              "ambient": "audio/ambient_wind.mp3",
+              "ambient": "audio/ambient_river.mp3",
               "date": "Весна 1940",
               "music": "sad",
               "fx": "none"
+            },
+            {
+              "text": "До табору вертаєшся сам, на захололу вечерю, і ніхто навіть не записує, що тебе не було.",
+              "bg": "backgrounds/internment_camp_1940.webp",
+              "character": null,
+              "ambient": "audio/ambient_wind.mp3",
+              "date": "Весна 1940"
             }
           ]
         },
@@ -15193,7 +15386,7 @@
     },
     {
       "id": "a4_redarmy_01",
-      "bg": "backgrounds/echelon_wagon_inside_1941.webp",
+      "bg": "backgrounds/gb_wagon_west_1941.webp",
       "ambient": "audio/ambient_train.mp3",
       "speaker": "Сержант",
       "text": "Ешелон на схід. У вагоні пахне потом і страхом. Ніхто не знає, куди везуть і хто тепер ворог.\nНа восьмий день за вікном степ без краю, а на станціях баби продають варені яйця й пиріжки. Сержант-сибіряк роздає вам шинелі не на зріст і каже «западенці» так, як колись капрал казав «русини».",
@@ -15412,6 +15605,11 @@
               "text": "Ти починаєш про виробничий план, і політрук слухає, кивнувши.",
               "character": null
             }
+          ],
+          "failResult": [
+            {
+              "text": "Ти починаєш про виробничий план, далі про нові окопи, і сам чуєш, як гладко виходить. Політрук не перебиває."
+            }
           ]
         }
       ],
@@ -15527,7 +15725,15 @@
             }
           ],
           "failFlags": [],
-          "key": true
+          "key": true,
+          "failResult": [
+            {
+              "text": "Кулемет праворуч замовкає перший. Хлопець поруч рахує свої набої вголос: сім, шість. Потім не рахує.",
+              "character": null,
+              "hit": "boom",
+              "sfx": "shot"
+            }
+          ]
         },
         {
           "text": "Зняти гімнастерку й іти додому лісами",
@@ -15561,7 +15767,7 @@
           "failResult": [
             {
               "text": "На третю ніч тебе витягають з копиці двоє на мотоциклі. Гімнастерки на тобі нема, зате голова стрижена, по-солдатському. Один світить на неї ліхтариком і сміється.",
-              "bg": "backgrounds/gb_field_smoke_1941.webp",
+              "bg": "backgrounds/haystack_motorcycle_1941.webp",
               "character": null,
               "ambient": "audio/ambient_night.mp3",
               "sfx": "engine",
@@ -15579,7 +15785,8 @@
           "result": [
             {
               "text": "Ти виходиш на дорогу з піднятими руками. Німецький мотоцикліст навіть не зупиняється, тільки махає: туди.",
-              "character": null
+              "character": null,
+              "bg": "backgrounds/gb_retreat_road_1941.webp"
             }
           ]
         }
@@ -15611,7 +15818,7 @@
         },
         {
           "text": "Висаджують коло самого кордону. За річкою видно німецького вартового: він миє казанок і махає вам рукою. Місяць ви копаєте окопи, і місяць вам кажуть, що стріляти не можна, хоч би що.",
-          "bg": "backgrounds/trench_shallow_1939.webp",
+          "bg": "backgrounds/border_trenches_june_1941.webp",
           "character": null,
           "ambient": "audio/ambient_forest.mp3",
           "date": "Червень 1941",
@@ -15625,7 +15832,7 @@
     {
       "id": "a4_redarmy_late",
       "date": "Червень 1941",
-      "bg": "backgrounds/echelon_steppe_1941.webp",
+      "bg": "backgrounds/gb_retreat_road_1941.webp",
       "ambient": "audio/ambient_station_war.mp3",
       "pages": [
         {
@@ -15637,7 +15844,8 @@
           "text": "Під Тернополем на ешелон заходять літаки. Двічі. Після другого разу вагонів лишається менше, ніж було, а вас висаджують у поле, роздають одну гвинтівку на трьох і по обоймі на гвинтівку й ведуть пішки, і лейтенант, на рік молодший за тебе, сам не знає куди.",
           "hit": "boom",
           "sfx": "plane",
-          "bg": "backgrounds/echelon_wagon_inside_1941.webp"
+          "bg": "backgrounds/echelon_air_raid_1939.webp",
+          "character": null
         }
       ],
       "text": "На третій день ви лежите в канаві біля дороги, якою відходять усі, а навпроти нікого не видно, тільки пил над полем. Хтось із галицьких хлопців каже: «Додому двісті кілометрів. Дійдемо».",
@@ -15672,7 +15880,15 @@
             }
           ],
           "failFlags": [],
-          "key": true
+          "key": true,
+          "failResult": [
+            {
+              "text": "Кулемет праворуч замовкає перший. Хлопець поруч рахує свої набої вголос: сім, шість. Потім не рахує.",
+              "character": null,
+              "hit": "boom",
+              "sfx": "shot"
+            }
+          ]
         },
         {
           "text": "Зняти гімнастерку й іти додому лісами",
@@ -15705,7 +15921,7 @@
           "failResult": [
             {
               "text": "На третю ніч тебе витягають з копиці двоє на мотоциклі. Гімнастерки на тобі нема, зате голова стрижена, по-солдатському. Один світить на неї ліхтариком і сміється.",
-              "bg": "backgrounds/gb_field_smoke_1941.webp",
+              "bg": "backgrounds/haystack_motorcycle_1941.webp",
               "character": null,
               "ambient": "audio/ambient_night.mp3",
               "sfx": "engine",
@@ -15855,7 +16071,13 @@
               "character": null
             }
           ],
-          "failFlags": []
+          "failFlags": [],
+          "failResult": [
+            {
+              "text": "Ти киваєш. Поручник тисне тобі руку, міцно, по-офіцерськи.",
+              "character": null
+            }
+          ]
         },
         {
           "text": "Намалювати їм мапу лісу на обгортці, а самому лишитися",
@@ -15945,7 +16167,8 @@
             "flags": [
               "pow_wait"
             ]
-          }
+          },
+          "bg": "backgrounds/pow_camp_1939.webp"
         },
         {
           "text": "Після карцеру тебе кладуть у лазарет. Там ти й дізнаєшся, що українців відпускають.",
@@ -16035,7 +16258,13 @@
               "character": "characters/investigator.webp"
             }
           ],
-          "failFlags": []
+          "failFlags": [],
+          "failResult": [
+            {
+              "text": "— Глухий, кажете? — Слідчий нахиляється ближче.",
+              "character": "characters/investigator.webp"
+            }
+          ]
         },
         {
           "text": "Відмовитися прямо",
@@ -17536,7 +17765,8 @@
             ]
           },
           "bg": "backgrounds/home_room_1930.webp",
-          "ambient": "audio/ambient_home.mp3"
+          "ambient": "audio/ambient_home.mp3",
+          "character": "characters/hnat_nkvd_1939.webp"
         },
         {
           "text": "Він питає про Остапа Дмитровича. Ти кажеш, що не знаєш, де той. Гнат киває:\n— Добре. Хай і далі ніхто не знає. І хай сюди не їде.\nЦе все, що він може для нього зробити. Або все, що хоче.",
@@ -17549,7 +17779,8 @@
             ]
           },
           "bg": "backgrounds/home_room_1930.webp",
-          "ambient": "audio/ambient_home.mp3"
+          "ambient": "audio/ambient_home.mp3",
+          "character": "characters/hnat_nkvd_1939.webp"
         },
         {
           "text": "Він знаходить маму очима одразу, у натовпі на площі, й усміхається.\n— Таких повертають, — каже голосно, щоб чули всі. — Такий закон. Син ваш знає.\nУ папці біля вашого прізвища з'являється знак питання. «Олівцем, — пише мама. — Але олівець у них не стирається».",
