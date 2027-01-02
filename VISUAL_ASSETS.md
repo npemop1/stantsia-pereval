@@ -1093,5 +1093,13 @@
 1531. `home_yard_autumn_1939` → `a4_hide_01`, `a4_home_02`: те саме подвір'я в жовтні, картопля.
 1532. `ostap_porch_evening_1937` → `a2_hstrike_02`: шкільний ґанок, учитель у капцях, вантажівка.
 
+1517. `mob_yard_sept_1944` → `a6_mob_01`: мобілізація на подвір'ї, вересень 1944.
+1518. `medsanbat_road_1945` → `a6_ma_01`: медсанбат на засніженій дорозі.
+1519. `night_escort_aug_1945` → `a6_book_nkvd`: серпнева ніч, боєць із ліхтарем, без речей.
+1520. `norilsk_line_1951` → `a6_end_guide`: колія біля Норильська.
+1521. `return_suitcase_1957` → `a6_end_guide`, `a6_end_siberia`: повернення з фанерною валізою.
+1533. `deport_village_winter_1944` → `a6_end_siberia`: вивезення взимку.
+Зроблено скриптом: `deport_village_aug_1945` (серпнева версія), портрети `hrytsenko_strybok_1944` (пов'язка) і `hrytsenko_trybunal_1945` (суд).
+
 Нічні версії наявних картинок зроблено скриптом, без генерації (у тексті ніч, а на картинці був день):
 `bridge_yavoriv_night_1939`, `internment_camp_night_1940`, `pow_field_camp_night_1941`, `hospital_ward_night_1936`, `forest_dark_night_1939`, `fm_quarry_night_1939`, `fm_sangar_night_1944`, `mf_road_night_1943`, `ms_storch_meadow_night_1944`, `ns_snowplow_night_1940`, `gb_booth_night_1942`, `gb_print_night_1943`, `gb_wall_semaphore_night_1944`, `ra_hospital_night_1940`, `up_camp_snow_night_1943`, `up_dugout_night_1941`, `church_cemetery_night_1942`, `military_school_night_1934`, `pros_office_night_1939`, `cemetery_forty_snow_1942`, `home_kitchen_night_1943`, `ostap_truck_leaves_dusk_1937`.
