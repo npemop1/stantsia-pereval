@@ -8825,7 +8825,8 @@
               "path_army_med"
             ]
           },
-          "character": null
+          "character": null,
+          "bg": "backgrounds/lina_platform_parcel_1939.webp"
         },
         {
           "text": "Кінець серпня 1939-го. Островський відпускає тебе на дві доби до батьків: «Поки ще ходять потяги. Першого щоб були тут».",
@@ -8834,7 +8835,8 @@
               "path_surgeon"
             ]
           },
-          "character": null
+          "character": null,
+          "bg": "backgrounds/lviv_station_1939.webp"
         },
         {
           "text": "Кінець серпня 1939-го. Ти знов у Львові, по вату й ефір, і ледве їх випросив. Гольдман телеграфує одне слово: «Вертайтеся».",
@@ -8846,7 +8848,7 @@
           "character": null
         }
       ],
-      "textBg": "backgrounds/lina_platform_parcel_1939.webp",
+      "textBg": "backgrounds/lina_parcel_hand_1939.webp",
       "textCharacter": null
     },
     {
