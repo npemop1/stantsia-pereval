@@ -1135,3 +1135,28 @@
 1592. `lina_gate_autumn_1939` → `a4_gown_no`: осінній вечір 1939 року, Ліна біля хвіртки саду, рука на хвіртці.
 1593. `lina_parcel_hand_1939` → `a2_med_10`: Ліна на вокзалі подає пакунок просто гравцеві (Андрія на картинці нема: не в кожного медика є мундир).
 1594. `hungarian_post_night_1942` → `a5_action_pass`: угорський пост уночі, сержант підносить папір до ліхтаря.
+
+## Друга перевірка актів 0, 2–5 (02.01.2027)
+Олійний живопис, 9:16, без тексту. Уже в грі.
+1522. `operating_theatre_night_1938` → `a2_med_08`: порожня операційна вночі, двоє біля лампи.
+1523. `surrender_rifles_1939` → `a3_vol_05`, `a3_mob_04`: узлісся, складають гвинтівки, мотоцикл із коляскою.
+1524. `border_trenches_june_1941` → `a4_redarmy_03`: копають над річкою, на тому березі миють казанок.
+1525. `night_search_1943` → `a5_night43`: нічний трус у хаті.
+1526. `weigl_gate_1942` → `a5_mc_weigl2`: брама інституту, перевіряють торбинки.
+1527. `haystack_motorcycle_1941` → `a4_redarmy_03`, `a4_redarmy_late`, `a5_redarmy41_01`: скирта вночі, мотоцикл і ліхтарик.
+1528. `wounded_carts_forest_1939` → `a3_vol_05`: вози з пораненими на лісовій дорозі.
+1529. `home_yard_winter_1940` → `a4_home_03`: подвір'я взимку, дровітня.
+1530. `home_yard_winter_night_1940` → `a4_hide_05b`: те саме подвір'я вночі.
+1531. `home_yard_autumn_1939` → `a4_hide_01`, `a4_home_02`: те саме подвір'я в жовтні, картопля.
+1532. `ostap_porch_evening_1937` → `a2_hstrike_02`: шкільний ґанок, учитель у капцях, вантажівка.
+
+1517. `mob_yard_sept_1944` → `a6_mob_01`: мобілізація на подвір'ї, вересень 1944.
+1518. `medsanbat_road_1945` → `a6_ma_01`: медсанбат на засніженій дорозі.
+1519. `night_escort_aug_1945` → `a6_book_nkvd`: серпнева ніч, боєць із ліхтарем, без речей.
+1520. `norilsk_line_1951` → `a6_end_guide`: колія біля Норильська.
+1521. `return_suitcase_1957` → `a6_end_guide`, `a6_end_siberia`: повернення з фанерною валізою.
+1533. `deport_village_winter_1944` → `a6_end_siberia`: вивезення взимку.
+Зроблено скриптом: `deport_village_aug_1945` (серпнева версія), портрети `hrytsenko_strybok_1944` (пов'язка) і `hrytsenko_trybunal_1945` (суд).
+
+Нічні версії наявних картинок зроблено скриптом, без генерації (у тексті ніч, а на картинці був день):
+`bridge_yavoriv_night_1939`, `internment_camp_night_1940`, `pow_field_camp_night_1941`, `hospital_ward_night_1936`, `forest_dark_night_1939`, `fm_quarry_night_1939`, `fm_sangar_night_1944`, `mf_road_night_1943`, `ms_storch_meadow_night_1944`, `ns_snowplow_night_1940`, `gb_booth_night_1942`, `gb_print_night_1943`, `gb_wall_semaphore_night_1944`, `ra_hospital_night_1940`, `up_camp_snow_night_1943`, `up_dugout_night_1941`, `church_cemetery_night_1942`, `military_school_night_1934`, `pros_office_night_1939`, `cemetery_forty_snow_1942`, `home_kitchen_night_1943`, `ostap_truck_leaves_dusk_1937`.

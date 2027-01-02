@@ -4189,7 +4189,7 @@
             ]
           },
           "bg": "backgrounds/train_carriage_winter.webp",
-          "character": "characters/abrahamowicz.webp",
+          "character": null,
           "ambient": "audio/ambient_train.mp3",
           "music": "calm",
           "date": "Лютий 1939"
@@ -4353,7 +4353,7 @@
             ]
           },
           "bg": "backgrounds/train_carriage_winter.webp",
-          "character": "characters/abrahamowicz.webp",
+          "character": null,
           "ambient": "audio/ambient_train.mp3",
           "music": "calm",
           "date": "Лютий 1939"
@@ -4480,7 +4480,7 @@
             ]
           },
           "bg": "backgrounds/train_carriage_winter.webp",
-          "character": "characters/abrahamowicz.webp",
+          "character": null,
           "ambient": "audio/ambient_train.mp3",
           "music": "calm",
           "date": "Лютий 1939"
@@ -6621,7 +6621,7 @@
       "pages": [
         {
           "text": "З листопада другому курсові дають нічні зміни: подати воду, поміряти гарячку, покликати, коли треба кликати. Колійник коло вікна не спить і щоночі питає, о котрій пройшов стрийський.\n— Двадцять п'ять по другій, — кажеш ти, бо вже вивчив.\n— Спізнюється, — тішиться він. — За мене не спізнювався.",
-          "bg": "backgrounds/hospital_ward_1936.webp",
+          "bg": "backgrounds/hospital_ward_night_1936.webp",
           "ambient": "audio/ambient_hospital.mp3",
           "music": "calm",
           "character": null,
@@ -6629,7 +6629,7 @@
         },
         {
           "text": "Якось він питає, звідки ти, і, почувши про Перевал, підводиться на лікті.\n— Там стрілка на запасній туго ходила.\n— Батько мастив.\n— То ти Михайлів? — Він довго дивиться на тебе, шукаючи когось у твоєму лиці. — Скажи татові, що Сенько з Самбора кланявся.",
-          "bg": "backgrounds/hospital_ward_1936.webp",
+          "bg": "backgrounds/hospital_ward_night_1936.webp",
           "ambient": "audio/ambient_hospital.mp3",
           "music": "calm",
           "character": null
@@ -6692,7 +6692,8 @@
         }
       ],
       "music": "sad",
-      "textDate": "Лютий 1936"
+      "textDate": "Лютий 1936",
+      "textBg": "backgrounds/hospital_ward_night_1936.webp"
     },
     {
       "id": "a2_mtalk_01",
@@ -7030,7 +7031,12 @@
           ],
           "result": [
             {
-              "text": "Конверт важкий. Ти виписуєш рецепт, і рука виводить латинські літери так само рівно, як на іспиті. Пані дякує, цілує тебе в щоку й іде. Вночі ти не спиш.",
+              "text": "Конверт важкий. Ти виписуєш рецепт, і рука виводить латинські літери так само рівно, як на іспиті. Пані дякує, цілує тебе в щоку й іде.",
+              "character": null
+            },
+            {
+              "text": "Вночі ти не спиш.",
+              "bg": "backgrounds/ln_night_room_1936.webp",
               "character": null
             }
           ]
@@ -8255,8 +8261,8 @@
           "result": [
             {
               "text": "Операційна вночі страшніша, ніж удень: лампи гудуть, кахель холодний, кожен крок дзвенить. Ти працюєш швидко, як ніколи. Ніхто не приходить. Поки що.",
-              "bg": "backgrounds/surgery_theatre_1938.webp",
-              "character": "characters/stefko.webp",
+              "bg": "backgrounds/operating_theatre_night_1938.webp",
+              "character": null,
               "ambient": "audio/ambient_hospital.mp3",
               "music": "tension"
             },
@@ -8265,7 +8271,16 @@
               "character": "characters/prof_ostrowski.webp"
             }
           ],
-          "key": true
+          "key": true,
+          "failResult": [
+            {
+              "text": "Операційна вночі страшніша, ніж удень: лампи гудуть, кахель холодний, кожен крок дзвенить. Ти працюєш швидко, як ніколи. Ніхто не приходить. Поки що.",
+              "bg": "backgrounds/operating_theatre_night_1938.webp",
+              "character": null,
+              "ambient": "audio/ambient_hospital.mp3",
+              "music": "tension"
+            }
+          ]
         },
         {
           "text": "Зашити, а вранці записати в журнал «впав на плуг»",
@@ -8514,7 +8529,8 @@
           "character": null
         }
       ],
-      "textSfx": "knock"
+      "textSfx": "knock",
+      "bg": "backgrounds/ln_night_room_1936.webp"
     },
     {
       "id": "a2_med_08b",
@@ -9611,7 +9627,9 @@
             "flags": [
               "typhus_trip"
             ]
-          }
+          },
+          "bg": "backgrounds/typhus_village_1940.webp",
+          "character": null
         }
       ],
       "text": "Після операції Островський миє руки довго, до ліктів, і не дивиться на тебе.\n— У травні третій ригорозум, Мельничук. Хто складе на відмінно, того візьму до себе асистентом. Хто ні, той поїде лікувати корів. Без образи для корів.",
@@ -10114,7 +10132,8 @@
             "notFlags": [
               "mex2_failed"
             ]
-          }
+          },
+          "bg": "backgrounds/exam_corridor_med_1936.webp"
         },
         {
           "text": "Мар'ян чекає під вікном.\n— Я склав ще того тижня, — каже він, ніби вибачається. — А тепер і ти.",
@@ -12479,7 +12498,8 @@
           "failResult": [
             {
               "text": "Кроки на снігу звучать надто гучно. Тобі здається, що хтось дивиться з-за дерев.",
-              "character": null
+              "character": null,
+              "bg": "backgrounds/ra_night_forest_1940.webp"
             }
           ],
           "failFlags": [],
@@ -12629,7 +12649,8 @@
           "result": [
             {
               "text": "Угорський лейтенант приймає людей, як приймають вантаж: розписується, кланяється, відводить. Один із хлопців обертається й дивиться на тебе. Ти тримаєш руку під козирком, поки вони не зникнуть.",
-              "character": null
+              "character": null,
+              "bg": "backgrounds/sich_led_dawn_1939.webp"
             }
           ]
         },
@@ -13347,9 +13368,14 @@
           ],
           "result": [
             {
-              "text": "Ти пирхаєш, Вітек регоче на весь стрій. Ґуркевич повертається повільно, як гармата.\n— Весело? Ну, весело буде до ранку, з відрами.\nУночі ви з Вітеком миєте коридор, і йому все одно весело.",
+              "text": "Ти пирхаєш, Вітек регоче на весь стрій. Ґуркевич повертається повільно, як гармата.\n— Весело? Ну, весело буде до ранку, з відрами.",
               "character": "characters/witek.webp",
               "sfx": "laugh_one"
+            },
+            {
+              "text": "Уночі ви з Вітеком миєте коридор, і йому все одно весело.",
+              "bg": "backgrounds/military_school_night_1934.webp",
+              "character": "characters/witek.webp"
             }
           ]
         },
@@ -17089,7 +17115,7 @@
           "text": "Восени в читальні не зачиняють дверей: в Остапа Дмитровича радіо, і люди стоять аж на сходах. Мюнхен, Судети, Тєшин. Тоді раптом Хуст, і хтось ззаду перепитує:\n— Наш Хуст?\n— Той, що за горою, — каже вчитель. — Пішки три дні. А дізнаємося з Праги.",
           "bg": "backgrounds/prosvita_hall_1931.webp",
           "ambient": "audio/ambient_hall_adults.mp3",
-          "character": "characters/ostap.webp",
+          "character": "characters/ostap_1930.webp",
           "sfx": "radio"
         },
         {
@@ -17356,7 +17382,7 @@
       "bg": "backgrounds/mobilization_poster_1939.webp",
       "ambient": "audio/ambient_station_war.mp3",
       "speaker": "Мама",
-      "text": "Кінець серпня 1939-го. На дверях пошти — оголошення про загальну мобілізацію. На станції стоять ешелони з гарматами, ніхто не спить.\nУвечері мама приносить конверт. Повістка. Вона тримає його обома руками, ніби той гарячий.\n— Синку… Що робитимеш?",
+      "text": "Увечері мама приносить конверт. Повістка. Вона тримає його обома руками, ніби той гарячий.\n— Синку… Що робитимеш?",
       "choices": [
         {
           "text": "Узяти повістку й завтра йти на збірний пункт",
@@ -17478,10 +17504,18 @@
           "character": "characters/father_home_1937.webp",
           "ambient": "audio/ambient_home.mp3",
           "date": "Серпень 1939"
+        },
+        {
+          "text": "Кінець серпня 1939-го. На дверях пошти — оголошення про загальну мобілізацію. На станції стоять ешелони з гарматами, ніхто не спить.",
+          "bg": "backgrounds/mobilization_poster_1939.webp",
+          "character": null,
+          "ambient": "audio/ambient_station_war.mp3",
+          "date": "Серпень 1939"
         }
       ],
-      "textBg": "backgrounds/mobilization_poster_1939.webp",
-      "textCharacter": "characters/mother.webp"
+      "textBg": "backgrounds/home_kitchen_autumn_1939.webp",
+      "textCharacter": "characters/mother.webp",
+      "textAmbient": "audio/ambient_home.mp3"
     },
     {
       "id": "a2_hdep_01",
@@ -18131,7 +18165,7 @@
       "date": "Серпень 1937",
       "bg": "backgrounds/peasant_strike_1937.webp",
       "ambient": "audio/ambient_mountains.mp3",
-      "text": "На п'ятий день із Самбора приїжджає півсотні поліції на вантажівках. Міст очищають за десять хвилин. Стріляють угору, а потім уже не вгору: десь під Перемишлем, кажуть, убили кількох, а тут тільки б'ють прикладами.\nУвечері приходять по Остапа Дмитровича: хтось записав, що це він «підбурював». Учитель стоїть на ґанку школи в домашніх капцях і застібає ґудзики піджака, повільно, один за одним.",
+      "text": "Увечері приходять по Остапа Дмитровича: хтось записав, що це він «підбурював». Учитель стоїть на ґанку школи в домашніх капцях і застібає ґудзики піджака, повільно, один за одним.",
       "choices": [
         {
           "text": "Сказати поліції, що вчитель цілий день був з тобою на рибі",
@@ -18146,11 +18180,11 @@
           "result": [
             {
               "text": "Слова виходять самі:\n— Пан учитель був зі мною на потоці. Від рання. Ловили пструга.\nПоліцай записує, хоч добре бачить, що ти брешеш. Остап Дмитрович дивиться на тебе з ґанку й ледь помітно хитає головою: не треба було.",
-              "character": "characters/ostap.webp"
+              "character": null
             },
             {
               "text": "Старший мне блокнот, дивиться на вчителеві капці, на тебе, на людей, що зійшлися під школу.\n— Ловили, то ловили, — каже він і лізе в кабіну.\nВантажівка їде порожня. Остап Дмитрович ще довго застібає той самий ґудзик.",
-              "bg": "backgrounds/ostap_truck_leaves_1937.webp",
+              "bg": "backgrounds/ostap_truck_leaves_dusk_1937.webp",
               "character": null,
               "music": "calm"
             }
@@ -18191,13 +18225,21 @@
           "result": [
             {
               "text": "Його ведуть повз тебе. Учитель не дивиться ні на кого, тільки під ноги, щоб не спіткнутися в капцях. За ним поліцай несе його окуляри, бо той їх забув.",
-              "character": "characters/ostap.webp"
+              "character": null
             }
           ]
         }
       ],
-      "sfx": "shot",
-      "music": "tension"
+      "music": "tension",
+      "pages": [
+        {
+          "text": "На п'ятий день із Самбора приїжджає півсотні поліції на вантажівках. Міст очищають за десять хвилин. Стріляють угору, а потім уже не вгору: десь під Перемишлем, кажуть, убили кількох, а тут тільки б'ють прикладами.",
+          "bg": "backgrounds/peasant_strike_1937.webp",
+          "character": null,
+          "sfx": "shot"
+        }
+      ],
+      "textBg": "backgrounds/ostap_porch_evening_1937.webp"
     },
     {
       "id": "a2_hyura_01",
@@ -18236,14 +18278,15 @@
               "asked_yura"
             ]
           },
-          "bg": "backgrounds/home_kitchen_winter.webp",
+          "bg": "backgrounds/home_kitchen_autumn_1939.webp",
           "character": "characters/did_yura.webp",
           "ambient": "audio/ambient_home.mp3"
         },
         {
           "text": "Жовтень 1937-го. На полонині перший сніг, мокрий, легкий. Кордон з Чехословаччиною йде по хребту, і вночі на ньому видно тільки стовпчики й собачі сліди. Польська прикордонна сторожа ходить парами, чеські жандарми поодинці, бо в них, каже дід, «совість легша».",
           "bg": "backgrounds/border_first_snow_1937.webp",
-          "ambient": "audio/ambient_winter_night.mp3"
+          "ambient": "audio/ambient_winter_night.mp3",
+          "character": null
         }
       ],
       "text": "— Туди тютюн, — дід Юра підкидає в руці торбинку. — Назад кремінці до запальничок і сахарин: легке, як пір'я, на сто злотих, і пес не чує, бо не пахне. Один раз туди, один раз назад. Як зловлять, то ти мене не знаєш.\nЗа годину ви вже на хребті. Унизу, за сто кроків, гавкає пес.",
@@ -18747,7 +18790,7 @@
           ],
           "result": [
             {
-              "text": "Гриценко слухає, киває раз, і все. А вночі на серпантині стоять постерункові. Мадяри тікають через ліс, їх так і не ловлять. Петруся ловлять.",
+              "text": "Гриценко слухає, киває раз, і все.",
               "requires": {
                 "flags": [
                   "mail_police"
@@ -18756,6 +18799,17 @@
               "character": "characters/hrytsenko_1930.webp",
               "ambient": "audio/ambient_office.mp3",
               "bg": "backgrounds/posterunok_1934.webp"
+            },
+            {
+              "text": "А вночі на серпантині стоять постерункові. Мадяри тікають через ліс, їх так і не ловлять. Петруся ловлять.",
+              "requires": {
+                "flags": [
+                  "mail_police"
+                ]
+              },
+              "bg": "backgrounds/pereval_winter_night.webp",
+              "character": null,
+              "ambient": "audio/ambient_winter_night.mp3"
             },
             {
               "text": "На світанку його ведуть через містечко, двоє по боках, без шапки. Повз вашу хату теж. Ти стоїш за фіранкою. Петрусь на вікна не дивиться.",
@@ -19444,7 +19498,9 @@
           "text": "— За хвірткою хтось стояв, — каже мама. — У капелюсі. Спитала, кого треба, а він каже: дим гарний. — Вона відсуває фіранку на палець. — Андрію, ти нічого не хочеш мені сказати? Ні, то й добре. Мішай мак.",
           "requires": {
             "suspicion": 6
-          }
+          },
+          "bg": "backgrounds/home_kitchen_winter.webp",
+          "character": "characters/mother.webp"
         }
       ],
       "speaker": "Мама",
@@ -20495,7 +20551,7 @@
       "date": "Жовтень 1938",
       "bg": "backgrounds/loco_station_dusk_1938.webp",
       "ambient": "audio/ambient_station_1928.mp3",
-      "character": "characters/ostap.webp",
+      "character": "characters/ostap_1930.webp",
       "speaker": "Остап Дмитрович",
       "music": "calm",
       "redirect": [
@@ -22413,6 +22469,14 @@
               },
               "character": "characters/stefko.webp"
             }
+          ],
+          "failResult": [
+            {
+              "text": "Третю хвилю ви відбиваєте. Четверту теж. Стефко поруч лається так, що чути, мабуть, і угорцям.\nТоді щось коротко б'є тебе в груди, як ліктем у тисняві. Ти сідаєш на дно рову, просто щоб перевести дух.",
+              "character": "characters/stefko.webp",
+              "sfx": "shot",
+              "hit": "shake"
+            }
           ]
         },
         {
@@ -22443,6 +22507,14 @@
                 ]
               },
               "bg": "backgrounds/krasne_wounded_1939.webp"
+            }
+          ],
+          "failResult": [
+            {
+              "text": "Ти виносиш чотирьох. П'ятий, хлопчина з Тячева, обіймає тебе за шию й просить не поспішати.\nДо рову лишається кроків десять, коли руки його раптом розтуляються. Ти ще встигаєш здивуватися, що падаєш і ти.",
+              "bg": "backgrounds/krasne_wounded_1939.webp",
+              "character": null,
+              "sfx": "shot"
             }
           ]
         },
