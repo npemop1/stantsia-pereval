@@ -1156,7 +1156,12 @@
 1520. `norilsk_line_1951` → `a6_end_guide`: колія біля Норильська.
 1521. `return_suitcase_1957` → `a6_end_guide`, `a6_end_siberia`: повернення з фанерною валізою.
 1533. `deport_village_winter_1944` → `a6_end_siberia`: вивезення взимку.
+1534. `jb_footbridge_dusk_1944`: двоє на кладці через лісовий потік, жовтень 1944 (платна гілка).
+1535. `ms_storch_cart_1944`: літак зі складеними крилами на возі з волами (платна гілка).
+1536. `ec_lists_table_1945`: стіл зі списками в таборі, черга (платна гілка).
+1537. `ec_bicycle_road_1945`: велосипедом до Регенсбурга (платна гілка).
+1538. `ms_storch_belly_1944`: той самий літак на череві в отаві; стара `ms_belly_landing_1944` показувала інший літак (платна гілка).
 Зроблено скриптом: `deport_village_aug_1945` (серпнева версія), портрети `hrytsenko_strybok_1944` (пов'язка) і `hrytsenko_trybunal_1945` (суд).
 
 Нічні версії наявних картинок зроблено скриптом, без генерації (у тексті ніч, а на картинці був день):
-`bridge_yavoriv_night_1939`, `internment_camp_night_1940`, `pow_field_camp_night_1941`, `hospital_ward_night_1936`, `forest_dark_night_1939`, `fm_quarry_night_1939`, `fm_sangar_night_1944`, `mf_road_night_1943`, `ms_storch_meadow_night_1944`, `ns_snowplow_night_1940`, `gb_booth_night_1942`, `gb_print_night_1943`, `gb_wall_semaphore_night_1944`, `ra_hospital_night_1940`, `up_camp_snow_night_1943`, `up_dugout_night_1941`, `church_cemetery_night_1942`, `military_school_night_1934`, `pros_office_night_1939`, `cemetery_forty_snow_1942`, `home_kitchen_night_1943`, `ostap_truck_leaves_dusk_1937`.
+`bridge_yavoriv_night_1939`, `internment_camp_night_1940`, `pow_field_camp_night_1941`, `hospital_ward_night_1936`, `forest_dark_night_1939`, `fm_quarry_night_1939`, `fm_sangar_night_1944`, `mf_road_night_1943`, `ms_storch_meadow_night_1944`, `ns_snowplow_night_1940`, `gb_booth_night_1942`, `gb_print_night_1943`, `gb_wall_semaphore_night_1944`, `ra_hospital_night_1940`, `up_camp_snow_night_1943`, `up_dugout_night_1941`, `church_cemetery_night_1942`, `military_school_night_1934`, `pros_office_night_1939`, `cemetery_forty_snow_1942`, `home_kitchen_night_1943`, `ostap_truck_leaves_dusk_1937`, `dukla_slope_night_1944`, `gymnasium_night_1944`.
