@@ -305,11 +305,12 @@
               "at_done"
             ]
           },
-          "bg": "backgrounds/at_field_stop_1939.webp",
+          "bg": "backgrounds/night_march_autumn_1939.webp",
           "character": null,
-          "ambient": "audio/ambient_wind.mp3",
+          "ambient": "audio/ambient_night.mp3",
           "music": "tension",
-          "sfx": "steps"
+          "sfx": "steps",
+          "fx": "none"
         },
         {
           "text": "Зелінський, кажуть тобі, лишився в тому кюветі під ешелоном. Уламок, малий, як горошина. Вуса йому хтось поправив, перш ніж накрити.",
